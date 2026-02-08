@@ -46,7 +46,7 @@ export function WeekCalendarGrid({
       sx={{
         display: "flex",
         flexDirection: "column",
-        height: "min(78vh, 980px)",
+        height: { xs: "min(70vh, 900px)", md: "min(78vh, 980px)" },
         overflow: "hidden",
         borderRadius: 3,
         bgcolor: "background.paper",
@@ -55,7 +55,7 @@ export function WeekCalendarGrid({
       <Box sx={{ flex: 1, overflow: "auto" }}>
         <Box
           sx={{
-            minWidth: 980,
+            minWidth: { sm: 860, md: 980 },
             display: "grid",
             gridTemplateColumns: `${LEFT_COL_PX}px repeat(7, minmax(0, 1fr))`,
             gridTemplateRows: `${HEADER_PX}px ${bodyHeight}px`,

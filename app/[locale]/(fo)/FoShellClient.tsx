@@ -49,8 +49,14 @@ export default function FoLayout({ children, pageStatuses }: Props) {
   const handleCloseMenu = () => setAnchorEl(null);
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <AppBar position="sticky" elevation={0}>
+    <Box
+      sx={{
+        minHeight: "100dvh",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <AppBar position="sticky">
         <Container maxWidth="lg">
           <Toolbar
             disableGutters
@@ -214,15 +220,16 @@ export default function FoLayout({ children, pageStatuses }: Props) {
         </Container>
       </AppBar>
 
-      <Container
-        maxWidth="lg"
-        sx={{
-          flex: 1,
-          py: { xs: 2, sm: 3, md: 4 },
-        }}
-      >
-        {children}
-      </Container>
+      <Box component="main" sx={{ flex: 1, width: "100%" }}>
+        <Container
+          maxWidth="lg"
+          sx={{
+            py: { xs: 2, sm: 3, md: 4 },
+          }}
+        >
+          {children}
+        </Container>
+      </Box>
     </Box>
   );
 }

@@ -29,7 +29,7 @@ export function WeekGrid({
       {/* Mobile: keep the current list-style columns */}
       <Box
         sx={{
-          display: { xs: "grid", md: "none" },
+          display: { xs: "grid", sm: "none" },
           gap: 2,
           gridTemplateColumns: "1fr",
         }}
@@ -51,7 +51,7 @@ export function WeekGrid({
       </Box>
 
       {/* Desktop: calendar-like grid with hours column */}
-      <Box sx={{ display: { xs: "none", md: "block" } }}>
+      <Box sx={{ display: { xs: "none", sm: "block" } }}>
         <WeekCalendarGrid
           weekDays={weekDays}
           byDay={byDay}

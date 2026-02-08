@@ -97,7 +97,7 @@ export default function BoShellClient({
   );
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex" }}>
+    <Box sx={{ minHeight: "100dvh", display: "flex" }}>
       {/* Sidebar */}
       <Drawer
         variant={isDesktop ? "permanent" : "temporary"}
@@ -110,6 +110,9 @@ export default function BoShellClient({
           [`& .MuiDrawer-paper`]: {
             width: drawerWidth,
             boxSizing: "border-box",
+            borderRight: "1px solid rgba(15, 23, 42, 0.10)",
+            backgroundColor: "rgba(255,255,255,0.85)",
+            backdropFilter: "blur(10px)",
           },
         }}
       >
@@ -138,10 +141,12 @@ export default function BoShellClient({
         </AppBar>
 
         <Box
+          component="main"
           sx={{
             p: { xs: 2, sm: 3, md: 4 },
             maxWidth: 1400,
             mx: "auto",
+            width: "100%",
           }}
         >
           {children}

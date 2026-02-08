@@ -5,8 +5,17 @@ body {
 }
 
 body {
-  background: #f5f5f5;
-  font-family: Arial, Helvetica, sans-serif;
+  /* Background and typography are primarily controlled via MUI CssBaseline
+     (see app/theme.ts). Keep this file focused on layout safety defaults. */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Better mobile viewport behavior */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
 }
