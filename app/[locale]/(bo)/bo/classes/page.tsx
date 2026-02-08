@@ -47,7 +47,11 @@ export default async function ClassesAdminPage() {
         </Link>
       }
     >
-      <ClassesAdminClient items={items} emptyLabel={t("empty")} editLabel={t("edit")} />
+      <ClassesAdminClient
+        items={items}
+        emptyLabel={t("empty")}
+        editLabel={t("edit")}
+      />
     </BoPage>
   );
 }

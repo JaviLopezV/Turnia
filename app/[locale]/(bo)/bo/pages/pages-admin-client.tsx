@@ -39,7 +39,9 @@ type Props = {
 
 type Snack = { open: boolean; severity: "success" | "error"; message: string };
 
-function statusChipColor(status: PageStatus): "success" | "warning" | "default" {
+function statusChipColor(
+  status: PageStatus,
+): "success" | "warning" | "default" {
   if (status === "ACTIVE") return "success";
   if (status === "UNDER_CONSTRUCTION") return "warning";
   return "default";
@@ -215,7 +217,9 @@ export default function PagesAdminClient({ locale, pages }: Props) {
         <Box>
           {filtered.length === 0 ? (
             <Box sx={{ p: 3 }}>
-              <Typography color="text.secondary">{t("search.empty")}</Typography>
+              <Typography color="text.secondary">
+                {t("search.empty")}
+              </Typography>
             </Box>
           ) : (
             filtered.map((p, idx) => {
@@ -296,7 +300,9 @@ export default function PagesAdminClient({ locale, pages }: Props) {
                         <MenuItem value="UNDER_CONSTRUCTION">
                           {t("status.UNDER_CONSTRUCTION")}
                         </MenuItem>
-                        <MenuItem value="INACTIVE">{t("status.INACTIVE")}</MenuItem>
+                        <MenuItem value="INACTIVE">
+                          {t("status.INACTIVE")}
+                        </MenuItem>
                       </Select>
 
                       {saving ? (

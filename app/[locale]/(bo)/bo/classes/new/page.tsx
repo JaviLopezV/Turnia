@@ -23,7 +23,9 @@ export default function NewClassPage() {
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("10:00");
   const [type, setType] = useState<"COLECTIVA" | "PRIVADA">("COLECTIVA");
-  const [recurrence, setRecurrence] = useState<"3m" | "6m" | "9m" | "12m">("3m");
+  const [recurrence, setRecurrence] = useState<"3m" | "6m" | "9m" | "12m">(
+    "3m",
+  );
 
   const router = useRouter();
   const params = useParams();
@@ -57,7 +59,9 @@ export default function NewClassPage() {
               label={t("fields.title")}
               required
               error={state.ok === false && !!state.fieldErrors?.title}
-              helperText={state.ok === false ? state.fieldErrors?.title?.[0] : ""}
+              helperText={
+                state.ok === false ? state.fieldErrors?.title?.[0] : ""
+              }
             />
 
             <TextField
@@ -68,10 +72,18 @@ export default function NewClassPage() {
               value={type}
               onChange={(e) => setType(e.target.value as any)}
               error={state.ok === false && !!state.fieldErrors?.type}
-              helperText={state.ok === false ? state.fieldErrors?.type?.[0] : t("fields.typeHelp")}
+              helperText={
+                state.ok === false
+                  ? state.fieldErrors?.type?.[0]
+                  : t("fields.typeHelp")
+              }
             >
-              <MenuItem value="COLECTIVA">{t("fields.typeOptions.collective")}</MenuItem>
-              <MenuItem value="PRIVADA">{t("fields.typeOptions.private")}</MenuItem>
+              <MenuItem value="COLECTIVA">
+                {t("fields.typeOptions.collective")}
+              </MenuItem>
+              <MenuItem value="PRIVADA">
+                {t("fields.typeOptions.private")}
+              </MenuItem>
             </TextField>
 
             {type === "COLECTIVA" ? (
@@ -83,12 +95,24 @@ export default function NewClassPage() {
                 value={recurrence}
                 onChange={(e) => setRecurrence(e.target.value as any)}
                 error={state.ok === false && !!state.fieldErrors?.recurrence}
-                helperText={state.ok === false ? state.fieldErrors?.recurrence?.[0] : t("fields.recurrenceHelp")}
+                helperText={
+                  state.ok === false
+                    ? state.fieldErrors?.recurrence?.[0]
+                    : t("fields.recurrenceHelp")
+                }
               >
-                <MenuItem value="3m">{t("fields.recurrenceOptions.m3")}</MenuItem>
-                <MenuItem value="6m">{t("fields.recurrenceOptions.m6")}</MenuItem>
-                <MenuItem value="9m">{t("fields.recurrenceOptions.m9")}</MenuItem>
-                <MenuItem value="12m">{t("fields.recurrenceOptions.y1")}</MenuItem>
+                <MenuItem value="3m">
+                  {t("fields.recurrenceOptions.m3")}
+                </MenuItem>
+                <MenuItem value="6m">
+                  {t("fields.recurrenceOptions.m6")}
+                </MenuItem>
+                <MenuItem value="9m">
+                  {t("fields.recurrenceOptions.m9")}
+                </MenuItem>
+                <MenuItem value="12m">
+                  {t("fields.recurrenceOptions.y1")}
+                </MenuItem>
               </TextField>
             ) : (
               <input type="hidden" name="recurrence" value="" />
@@ -112,7 +136,9 @@ export default function NewClassPage() {
               onChange={(e) => setStartDate(e.target.value)}
               inputProps={{ min: today }}
               error={state.ok === false && !!state.fieldErrors?.startDate}
-              helperText={state.ok === false ? state.fieldErrors?.startDate?.[0] : ""}
+              helperText={
+                state.ok === false ? state.fieldErrors?.startDate?.[0] : ""
+              }
             />
 
             <TextField
@@ -124,17 +150,19 @@ export default function NewClassPage() {
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
               error={state.ok === false && !!state.fieldErrors?.startTime}
-              helperText={state.ok === false ? state.fieldErrors?.startTime?.[0] : ""}
+              helperText={
+                state.ok === false ? state.fieldErrors?.startTime?.[0] : ""
+              }
             />
 
-<TextField
-  name="endDate_display"
-  type="date"
-  label={t("fields.endDate")}
-  value={startDate}
-  disabled
-  InputLabelProps={{ shrink: true }}
-/>
+            <TextField
+              name="endDate_display"
+              type="date"
+              label={t("fields.endDate")}
+              value={startDate}
+              disabled
+              InputLabelProps={{ shrink: true }}
+            />
 
             <input type="hidden" name="endDate" value={startDate} />
 
@@ -147,7 +175,9 @@ export default function NewClassPage() {
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
               error={state.ok === false && !!state.fieldErrors?.endTime}
-              helperText={state.ok === false ? state.fieldErrors?.endTime?.[0] : ""}
+              helperText={
+                state.ok === false ? state.fieldErrors?.endTime?.[0] : ""
+              }
             />
 
             <TextField
@@ -158,10 +188,17 @@ export default function NewClassPage() {
               inputProps={{ min: 1 }}
               required
               error={state.ok === false && !!state.fieldErrors?.capacity}
-              helperText={state.ok === false ? state.fieldErrors?.capacity?.[0] : ""}
+              helperText={
+                state.ok === false ? state.fieldErrors?.capacity?.[0] : ""
+              }
             />
 
-            <Button type="submit" variant="contained" size="large" disabled={isPending}>
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={isPending}
+            >
               {isPending ? t("submit.pending") : t("submit.idle")}
             </Button>
           </Stack>

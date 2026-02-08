@@ -116,7 +116,12 @@ export default function EditUserForm({ locale, user }: Props) {
             }
           />
 
-          <Button type="submit" variant="contained" size="large" disabled={isPending}>
+          <Button
+            type="submit"
+            variant="contained"
+            size="large"
+            disabled={isPending}
+          >
             {isPending ? t("submit.pending") : t("submit.idle")}
           </Button>
         </Stack>

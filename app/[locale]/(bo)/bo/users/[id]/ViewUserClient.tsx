@@ -65,12 +65,18 @@ function fmtShort(iso: string) {
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-      <Typography sx={{ width: { sm: 220 }, fontWeight: 800 }}>{label}</Typography>
+      <Typography sx={{ width: { sm: 220 }, fontWeight: 800 }}>
+        {label}
+      </Typography>
       {/*
         Typography renders as <p> by default. Some values (e.g. MUI <Chip/>) render as <div>,
         and <div> inside <p> is invalid HTML and causes hydration warnings in Next.js.
       */}
-      <Typography component="div" color="text.secondary" sx={{ wordBreak: "break-word" }}>
+      <Typography
+        component="div"
+        color="text.secondary"
+        sx={{ wordBreak: "break-word" }}
+      >
         {value}
       </Typography>
     </Stack>
@@ -112,14 +118,20 @@ function BookingList({ items }: { items: BookingDto[] }) {
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {fmtShort(s.startsAt)} – {fmtShort(s.endsAt)}
-                    {s.instructor ? ` · ${t("history.instructor")}: ${s.instructor}` : ""}
+                    {s.instructor
+                      ? ` · ${t("history.instructor")}: ${s.instructor}`
+                      : ""}
                   </Typography>
                 </Box>
 
                 <Stack direction="row" spacing={1} alignItems="center">
                   <Chip
                     size="small"
-                    label={b.status === "ACTIVE" ? t("history.status.active") : t("history.status.canceled")}
+                    label={
+                      b.status === "ACTIVE"
+                        ? t("history.status.active")
+                        : t("history.status.canceled")
+                    }
                     color={b.status === "ACTIVE" ? "success" : "default"}
                     variant="outlined"
                   />
@@ -148,10 +160,18 @@ export default function ViewUserClient({
   const now = Date.now();
   const upcoming = bookings
     .filter((b) => new Date(b.session.startsAt).getTime() >= now)
-    .sort((a, b) => new Date(a.session.startsAt).getTime() - new Date(b.session.startsAt).getTime());
+    .sort(
+      (a, b) =>
+        new Date(a.session.startsAt).getTime() -
+        new Date(b.session.startsAt).getTime(),
+    );
   const past = bookings
     .filter((b) => new Date(b.session.startsAt).getTime() < now)
-    .sort((a, b) => new Date(b.session.startsAt).getTime() - new Date(a.session.startsAt).getTime());
+    .sort(
+      (a, b) =>
+        new Date(b.session.startsAt).getTime() -
+        new Date(a.session.startsAt).getTime(),
+    );
 
   return (
     <Stack spacing={2}>
@@ -171,7 +191,10 @@ export default function ViewUserClient({
           <Stack spacing={2} p={3}>
             <Row label={t("details.id")} value={user.id} />
             <Row label={t("details.email")} value={user.email} />
-            <Row label={t("details.name")} value={user.name || t("details.noName")} />
+            <Row
+              label={t("details.name")}
+              value={user.name || t("details.noName")}
+            />
             <Row
               label={t("details.notes")}
               value={user.notes ? user.notes : t("details.noNotes")}
@@ -181,19 +204,36 @@ export default function ViewUserClient({
               label={t("details.access")}
               value={
                 user.disabled ? (
-                  <Chip size="small" label={t("details.disabled")} variant="outlined" />
+                  <Chip
+                    size="small"
+                    label={t("details.disabled")}
+                    variant="outlined"
+                  />
                 ) : (
-                  <Chip size="small" label={t("details.enabled")} variant="outlined" color="success" />
+                  <Chip
+                    size="small"
+                    label={t("details.enabled")}
+                    variant="outlined"
+                    color="success"
+                  />
                 )
               }
             />
             <Row
               label={t("details.availableClasses")}
-              value={t("details.availableClassesValue", { n: user.availableClasses })}
+              value={t("details.availableClassesValue", {
+                n: user.availableClasses,
+              })}
             />
             <Divider />
-            <Row label={t("details.createdAt")} value={fmtDateTime(user.createdAt)} />
-            <Row label={t("details.updatedAt")} value={fmtDateTime(user.updatedAt)} />
+            <Row
+              label={t("details.createdAt")}
+              value={fmtDateTime(user.createdAt)}
+            />
+            <Row
+              label={t("details.updatedAt")}
+              value={fmtDateTime(user.updatedAt)}
+            />
           </Stack>
         </Paper>
       ) : (

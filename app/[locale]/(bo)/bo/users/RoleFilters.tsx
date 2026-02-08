@@ -34,7 +34,9 @@ export default function RoleFilters({ locale, labels, selectedRole }: Props) {
 
       <Tabs
         value={selectedRole}
-        onChange={(_, value) => router.push(hrefFor(locale, value as RoleFilter))}
+        onChange={(_, value) =>
+          router.push(hrefFor(locale, value as RoleFilter))
+        }
         variant="scrollable"
         scrollButtons="auto"
         sx={{ px: 1 }}

@@ -58,11 +58,13 @@ export default async function ViewUserPage({ params }: Params) {
       actions={<UserNavTabs id={id} active="view" />}
     >
       <ViewUserClient
-        user={{
-          ...user,
-          createdAt: user.createdAt.toISOString(),
-          updatedAt: user.updatedAt.toISOString(),
-        } as any}
+        user={
+          {
+            ...user,
+            createdAt: user.createdAt.toISOString(),
+            updatedAt: user.updatedAt.toISOString(),
+          } as any
+        }
         bookings={
           bookings.map((b) => ({
             ...b,

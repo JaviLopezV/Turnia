@@ -76,7 +76,11 @@ function parseDateInputValue(v: string) {
   return dt;
 }
 
-export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Props) {
+export default function ClassesAdminClient({
+  items,
+  emptyLabel,
+  editLabel,
+}: Props) {
   const t = useTranslations("bo.boClasses.filters");
   const today = React.useMemo(() => startOfTodayLocal(), []);
 
@@ -84,12 +88,14 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
   const [tab, setTab] = React.useState<"active" | "all" | "past">("active");
   const [q, setQ] = React.useState("");
   const [type, setType] = React.useState<string>("all");
-  const [availability, setAvailability] = React.useState<"all" | "spots" | "full">(
-    "all",
-  );
+  const [availability, setAvailability] = React.useState<
+    "all" | "spots" | "full"
+  >("all");
   const [from, setFrom] = React.useState<string>(toDateInputValue(today));
   const [to, setTo] = React.useState<string>("");
-  const [sort, setSort] = React.useState<"startsAsc" | "startsDesc">("startsAsc");
+  const [sort, setSort] = React.useState<"startsAsc" | "startsDesc">(
+    "startsAsc",
+  );
 
   const allTypes = React.useMemo(() => {
     const uniq = new Set(items.map((i) => i.type).filter(Boolean));
@@ -115,7 +121,7 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
     const fromD = parseDateInputValue(from);
     const toD = parseDateInputValue(to);
     const todayMs = today.getTime();
-
+    console.log(items);
     const out = items
       .filter((i) => {
         const starts = new Date(i.startsAt);
@@ -125,12 +131,16 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
         if (tab === "active" && isPast) return false;
         if (tab === "past" && !isPast) return false;
 
-        if (fromD && startsMs < fromD.getTime()) return false;
-        if (toD) {
-          // inclusive end date: compare < nextDay
-          const next = new Date(toD);
-          next.setDate(next.getDate() + 1);
-          if (startsMs >= next.getTime()) return false;
+        // Solo aplicar rango de fechas cuando NO estás en "all"
+        if (tab !== "all") {
+          if (fromD && startsMs < fromD.getTime()) return false;
+
+          if (toD) {
+            // inclusive end date: compare < nextDay
+            const next = new Date(toD);
+            next.setDate(next.getDate() + 1);
+            if (startsMs >= next.getTime()) return false;
+          }
         }
 
         if (type !== "all" && i.type !== type) return false;
@@ -153,6 +163,7 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
 
     return out;
   }, [availability, from, items, q, sort, tab, to, today, type]);
+  console.log(filtered);
 
   const reset = () => {
     setTab("active");
@@ -184,8 +195,11 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
             alignItems={{ xs: "stretch", md: "center" }}
             gap={1.5}
           >
-            <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-              <Chip label={`${t("total")}: ${stats.total}`} variant="outlined" />
+            {/* <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
+              <Chip
+                label={`${t("total")}: ${stats.total}`}
+                variant="outlined"
+              />
               <Chip
                 label={`${t("active")}: ${stats.upcoming}`}
                 color="primary"
@@ -193,9 +207,50 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
               />
               <Chip label={`${t("past")}: ${stats.past}`} variant="outlined" />
               <Chip label={`${t("full")}: ${stats.full}`} variant="outlined" />
-            </Stack>
+            </Stack> */}
+            <Tabs
+              value={tab}
+              onChange={(_, v) => {
+                setTab(v);
 
-            <Stack direction="row" gap={1} alignItems="center" justifyContent="flex-end">
+                if (v === "active") {
+                  setFrom(toDateInputValue(today));
+                  setTo("");
+                }
+
+                if (v === "past") {
+                  setFrom(""); // sin límite inferior -> muestra todo lo pasado
+                  setTo(toDateInputValue(today)); // opcional: hasta hoy (incl.)
+                }
+
+                if (v === "all") {
+                  setFrom("");
+                  setTo("");
+                }
+              }}
+            >
+              <Tab
+                value="active"
+                label={`${t("tabActive")}: ${stats.upcoming}`}
+                sx={{ minHeight: 40 }}
+              />
+              <Tab
+                value="all"
+                label={`${t("tabAll")}: ${stats.total}`}
+                sx={{ minHeight: 40 }}
+              />
+              <Tab
+                value="past"
+                label={`${t("tabPast")}: ${stats.past}`}
+                sx={{ minHeight: 40 }}
+              />
+            </Tabs>
+            <Stack
+              direction="row"
+              gap={1}
+              alignItems="center"
+              justifyContent="flex-end"
+            >
               <Tooltip title={t("reset")}>
                 <span>
                   <IconButton onClick={reset} size="small" aria-label="Reset">
@@ -205,16 +260,6 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
               </Tooltip>
             </Stack>
           </Stack>
-
-          <Tabs
-            value={tab}
-            onChange={(_, v) => setTab(v)}
-            sx={{ minHeight: 40 }}
-          >
-            <Tab value="active" label={t("tabActive")} sx={{ minHeight: 40 }} />
-            <Tab value="all" label={t("tabAll")} sx={{ minHeight: 40 }} />
-            <Tab value="past" label={t("tabPast")} sx={{ minHeight: 40 }} />
-          </Tabs>
 
           <Divider />
 
@@ -240,7 +285,11 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
 
             <FormControl size="small" sx={{ minWidth: 180 }}>
               <InputLabel>{t("type")}</InputLabel>
-              <Select value={type} label={t("type")} onChange={(e) => setType(String(e.target.value))}>
+              <Select
+                value={type}
+                label={t("type")}
+                onChange={(e) => setType(String(e.target.value))}
+              >
                 <MenuItem value="all">{t("all")}</MenuItem>
                 {allTypes.map((t) => (
                   <MenuItem key={t} value={t}>
@@ -284,7 +333,11 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
 
             <FormControl size="small" sx={{ minWidth: 200 }}>
               <InputLabel>{t("sort")}</InputLabel>
-              <Select value={sort} label={t("sort")} onChange={(e) => setSort(e.target.value as any)}>
+              <Select
+                value={sort}
+                label={t("sort")}
+                onChange={(e) => setSort(e.target.value as any)}
+              >
                 <MenuItem value="startsAsc">{t("sortAsc")}</MenuItem>
                 <MenuItem value="startsDesc">{t("sortDesc")}</MenuItem>
               </Select>
@@ -320,7 +373,12 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
                   }}
                 >
                   <Stack spacing={0.75}>
-                    <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
+                    <Stack
+                      direction="row"
+                      gap={1}
+                      alignItems="center"
+                      flexWrap="wrap"
+                    >
                       <Typography fontWeight={900}>{s.title}</Typography>
                       <Chip label={s.type} size="small" variant="outlined" />
                       <Chip
@@ -353,7 +411,10 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
                     alignItems="center"
                     flexWrap="wrap"
                   >
-                    <Link href={`/bo/classes/${s.id}`} style={{ textDecoration: "none" }}>
+                    <Link
+                      href={`/bo/classes/${s.id}`}
+                      style={{ textDecoration: "none" }}
+                    >
                       <Button
                         size="small"
                         variant="outlined"
@@ -362,7 +423,10 @@ export default function ClassesAdminClient({ items, emptyLabel, editLabel }: Pro
                         {t("view")}
                       </Button>
                     </Link>
-                    <Link href={`/bo/classes/${s.id}/edit`} style={{ textDecoration: "none" }}>
+                    <Link
+                      href={`/bo/classes/${s.id}/edit`}
+                      style={{ textDecoration: "none" }}
+                    >
                       <Button
                         size="small"
                         variant="contained"

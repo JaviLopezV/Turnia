@@ -19,7 +19,7 @@ function getIP(req: NextRequest) {
  */
 export async function rateLimitOr429(
   req: NextRequest,
-  opts: { key: string; limit: number; windowMs: number }
+  opts: { key: string; limit: number; windowMs: number },
 ): Promise<NextResponse | null> {
   const ip = getIP(req);
   const now = Date.now();
@@ -36,8 +36,7 @@ export async function rateLimitOr429(
 
   if (count > opts.limit) {
     const ttl = await redis.ttl(redisKey);
-    const retryAfterSec =
-      typeof ttl === "number" && ttl > 0 ? ttl : windowSec;
+    const retryAfterSec = typeof ttl === "number" && ttl > 0 ? ttl : windowSec;
 
     return NextResponse.json(
       { error: "RATE_LIMITED", retryAfterSec },
@@ -46,7 +45,7 @@ export async function rateLimitOr429(
         headers: {
           "Retry-After": String(retryAfterSec),
         },
-      }
+      },
     );
   }
 

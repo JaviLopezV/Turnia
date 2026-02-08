@@ -181,8 +181,17 @@ export default function EditClassForm({ session }: Props) {
             }
           />
 
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ pt: 1 }}>
-            <Button type="submit" variant="contained" size="large" disabled={isPending}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+            sx={{ pt: 1 }}
+          >
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={isPending}
+            >
               {isPending ? t("submit.pending") : t("submit.idle")}
             </Button>
 

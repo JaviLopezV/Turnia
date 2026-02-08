@@ -80,8 +80,10 @@ export default function BookingsAdminClient({
   return (
     <Stack spacing={1.5}>
       {bookings.map((b) => {
-        const isBusyCancel: boolean = busyCancelId !== null && busyCancelId === b.id;
-        const isBusyAttend: boolean = busyAttendId !== null && busyAttendId === b.id;
+        const isBusyCancel: boolean =
+          busyCancelId !== null && busyCancelId === b.id;
+        const isBusyAttend: boolean =
+          busyAttendId !== null && busyAttendId === b.id;
         return (
           <Box
             key={b.id}

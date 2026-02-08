@@ -192,13 +192,19 @@ export async function createClassSession(
       }
 
       if (toCreate.length === 0) {
-        return { ok: false, formError: "No hay fechas para crear con esa recurrencia." };
+        return {
+          ok: false,
+          formError: "No hay fechas para crear con esa recurrencia.",
+        };
       }
 
       const created = await prisma.$transaction(async (tx) => {
         const ids: string[] = [];
         for (const data of toCreate) {
-          const r = await tx.classSession.create({ data, select: { id: true } });
+          const r = await tx.classSession.create({
+            data,
+            select: { id: true },
+          });
           ids.push(r.id);
         }
         return ids;

@@ -38,7 +38,8 @@ export default function ViewClassHeader({ cs }: { cs: ClassHeader }) {
 
   async function handleDelete() {
     // eslint-disable-next-line no-alert
-    if (!confirm("¿Eliminar esta clase? Esto eliminará también sus reservas.")) return;
+    if (!confirm("¿Eliminar esta clase? Esto eliminará también sus reservas."))
+      return;
     try {
       setIsDeleting(true);
       await deleteClassSession(locale, cs.id);

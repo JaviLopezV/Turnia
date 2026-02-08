@@ -3,7 +3,6 @@
 import * as React from "react";
 import {
   Box,
-  Chip,
   Divider,
   IconButton,
   Paper,
@@ -34,6 +33,8 @@ function roleLabelKey(role: RoleFilter) {
   return `roles.${role}` as const;
 }
 
+type TabFilter = "ALL" | "DISABLED" | Role;
+
 export default function UsersAdminClient({
   locale,
   actorRole,
@@ -42,7 +43,7 @@ export default function UsersAdminClient({
 }: Props) {
   const t = useTranslations("bo.users");
 
-  const [role, setRole] = React.useState<RoleFilter>("ALL");
+  const [tab, setTab] = React.useState<TabFilter>("ALL");
   const [q, setQ] = React.useState("");
 
   const stats = React.useMemo(() => {
@@ -59,22 +60,31 @@ export default function UsersAdminClient({
 
   const filtered = React.useMemo(() => {
     const qNorm = q.trim().toLowerCase();
+
     return users
       .filter((u) => {
-        if (role !== "ALL" && u.role !== role) return false;
+        // Tab filter
+        if (tab === "DISABLED") {
+          if (!u.disabled) return false;
+        } else if (tab !== "ALL") {
+          // tab is a Role
+          if (u.role !== tab) return false;
+        }
+
+        // Search
         if (!qNorm) return true;
         const hay = `${u.email} ${u.name ?? ""}`.toLowerCase();
         return hay.includes(qNorm);
       })
       .sort((a, b) => {
-        // Mantener agrupado por rol y luego por email
+        // Keep grouped by role, then email
         if (a.role !== b.role) return a.role.localeCompare(b.role);
         return a.email.localeCompare(b.email);
       });
-  }, [q, role, users]);
+  }, [q, tab, users]);
 
   const reset = () => {
-    setRole("ALL");
+    setTab("ALL");
     setQ("");
   };
 
@@ -98,29 +108,39 @@ export default function UsersAdminClient({
             alignItems={{ xs: "stretch", md: "center" }}
             gap={1.5}
           >
-            <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-              <Chip
-                label={`${t("filters.total")}: ${stats.total}`}
-                variant="outlined"
+            <Tabs
+              value={tab}
+              onChange={(_, v) => setTab(v)}
+              variant="scrollable"
+              scrollButtons="auto"
+              sx={{ minHeight: 40 }}
+            >
+              <Tab
+                value="ALL"
+                label={`${t(roleLabelKey("ALL") as any)}: ${stats.total}`}
+                sx={{ minHeight: 40 }}
               />
-              <Chip
-                label={`${t("roles.SUPERADMIN")}: ${stats.byRole.SUPERADMIN}`}
-                variant="outlined"
+              <Tab
+                value="SUPERADMIN"
+                label={`${t(roleLabelKey("SUPERADMIN") as any)}: ${stats.byRole.SUPERADMIN}`}
+                sx={{ minHeight: 40 }}
               />
-              <Chip
-                label={`${t("roles.ADMIN")}: ${stats.byRole.ADMIN}`}
-                variant="outlined"
+              <Tab
+                value="ADMIN"
+                label={`${t(roleLabelKey("ADMIN") as any)}: ${stats.byRole.ADMIN}`}
+                sx={{ minHeight: 40 }}
               />
-              <Chip
-                label={`${t("roles.CLIENT")}: ${stats.byRole.CLIENT}`}
-                color="primary"
-                variant="outlined"
+              <Tab
+                value="CLIENT"
+                label={`${t(roleLabelKey("CLIENT") as any)}: ${stats.byRole.CLIENT}`}
+                sx={{ minHeight: 40 }}
               />
-              <Chip
+              <Tab
+                value="DISABLED"
                 label={`${t("filters.disabled")}: ${stats.disabled}`}
-                variant="outlined"
+                sx={{ minHeight: 40 }}
               />
-            </Stack>
+            </Tabs>
 
             <Stack
               direction="row"
@@ -137,35 +157,6 @@ export default function UsersAdminClient({
               </Tooltip>
             </Stack>
           </Stack>
-
-          <Tabs
-            value={role}
-            onChange={(_, v) => setRole(v)}
-            variant="scrollable"
-            scrollButtons="auto"
-            sx={{ minHeight: 40 }}
-          >
-            <Tab
-              value="ALL"
-              label={t(roleLabelKey("ALL") as any)}
-              sx={{ minHeight: 40 }}
-            />
-            <Tab
-              value="SUPERADMIN"
-              label={t(roleLabelKey("SUPERADMIN") as any)}
-              sx={{ minHeight: 40 }}
-            />
-            <Tab
-              value="ADMIN"
-              label={t(roleLabelKey("ADMIN") as any)}
-              sx={{ minHeight: 40 }}
-            />
-            <Tab
-              value="CLIENT"
-              label={t(roleLabelKey("CLIENT") as any)}
-              sx={{ minHeight: 40 }}
-            />
-          </Tabs>
 
           <Divider />
 

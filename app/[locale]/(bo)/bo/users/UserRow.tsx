@@ -100,13 +100,19 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
           justifyContent={{ xs: "flex-start", md: "center" }}
           sx={{ minWidth: { md: 260 } }}
         >
-          <Chip size="small" label={t(roleLabelKey(user.role) as any)} variant="outlined" />
+          <Chip
+            size="small"
+            label={t(roleLabelKey(user.role) as any)}
+            variant="outlined"
+          />
           <Chip
             size="small"
             label={user.disabled ? t("status.disabled") : t("status.enabled")}
             color={user.disabled ? "warning" : "success"}
             variant="outlined"
-            icon={user.disabled ? <BlockOutlinedIcon /> : <CheckCircleOutlineIcon />}
+            icon={
+              user.disabled ? <BlockOutlinedIcon /> : <CheckCircleOutlineIcon />
+            }
           />
           {isSelf && (
             <Chip size="small" label={t("selfProtected")} variant="outlined" />
@@ -121,13 +127,23 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
           justifyContent="flex-end"
         >
           <form action={setUserDisabled.bind(null, locale, user.id)}>
-            <input type="hidden" name="disabled" value={user.disabled ? "false" : "true"} />
+            <input
+              type="hidden"
+              name="disabled"
+              value={user.disabled ? "false" : "true"}
+            />
             <Button
               size="small"
               type="submit"
               disabled={!canDisable}
               variant="outlined"
-              startIcon={user.disabled ? <CheckCircleOutlineIcon /> : <BlockOutlinedIcon />}
+              startIcon={
+                user.disabled ? (
+                  <CheckCircleOutlineIcon />
+                ) : (
+                  <BlockOutlinedIcon />
+                )
+              }
             >
               {user.disabled ? t("actions.enable") : t("actions.disable")}
             </Button>
@@ -150,7 +166,12 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
                 <MenuItem value="CLIENT">{t("roles.CLIENT")}</MenuItem>
               </Select>
 
-              <Button size="small" type="submit" disabled={isSelf} variant="contained">
+              <Button
+                size="small"
+                type="submit"
+                disabled={isSelf}
+                variant="contained"
+              >
                 {t("actions.saveRole")}
               </Button>
             </form>
@@ -168,19 +189,35 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
                 variant="outlined"
                 startIcon={<AdminPanelSettingsOutlinedIcon />}
               >
-                {user.role === "ADMIN" ? t("actions.removeAdmin") : t("actions.makeAdmin")}
+                {user.role === "ADMIN"
+                  ? t("actions.removeAdmin")
+                  : t("actions.makeAdmin")}
               </Button>
             </form>
           )}
 
-          <Link href={`/bo/users/${user.id}`} style={{ textDecoration: "none" }}>
-            <Button size="small" variant="text" startIcon={<VisibilityOutlinedIcon />}>
+          <Link
+            href={`/bo/users/${user.id}`}
+            style={{ textDecoration: "none" }}
+          >
+            <Button
+              size="small"
+              variant="text"
+              startIcon={<VisibilityOutlinedIcon />}
+            >
               {t("actions.view")}
             </Button>
           </Link>
 
-          <Link href={`/bo/users/${user.id}/edit`} style={{ textDecoration: "none" }}>
-            <Button size="small" variant="text" startIcon={<EditOutlinedIcon />}>
+          <Link
+            href={`/bo/users/${user.id}/edit`}
+            style={{ textDecoration: "none" }}
+          >
+            <Button
+              size="small"
+              variant="text"
+              startIcon={<EditOutlinedIcon />}
+            >
               {t("actions.edit")}
             </Button>
           </Link>

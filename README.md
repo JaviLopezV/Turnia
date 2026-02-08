@@ -28,12 +28,14 @@
 ## 🎯 Funcionalidades principales
 
 ### Frontoffice (clientes)
+
 - Acceso por idioma (`/es`, `/en`)
 - Visualización de clases
 - Gestión de reservas
 - PWA con soporte offline
 
 ### Backoffice (administración)
+
 - Panel de administración con control por roles
 - Gestión de clases y reservas
 - Gestión de usuarios
@@ -46,17 +48,20 @@
 Implementado con **NextAuth (Credentials Provider)**
 
 ### Roles
+
 - `SUPERADMIN`
 - `ADMIN`
 - `CLIENT`
 
 ### Flujo
+
 - Login con email/password
 - Passwords hasheadas con bcrypt
 - Sesión con JWT
 - `role` e `id` se inyectan en token y sesión
 
 ### Redirecciones
+
 - Sin sesión → `/[locale]/auth`
 - ADMIN/SUPERADMIN → `/[locale]/bo/classes`
 - CLIENT → sección Frontoffice
@@ -80,6 +85,7 @@ POST /api/auth/register
 ## 🗄️ Base de Datos
 
 ### User
+
 - id (cuid)
 - email (unique)
 - password
@@ -89,6 +95,7 @@ POST /api/auth/register
 - deletedAt
 
 ### ORM
+
 - Prisma + adapter-pg
 - PostgreSQL (Neon recomendado)
 
@@ -128,6 +135,7 @@ DELETE /api/account
 ```
 
 Modo: **soft delete**
+
 - `deleted = true`
 - `deletedAt = now()`
 
