@@ -185,7 +185,50 @@
       }
     },
     "home": {
-      "title": "Home"
+      "title": "Home",
+      "chips": {
+        "role": "Role: {role}",
+        "active": "Active",
+        "disabled": "Disabled",
+        "credits": "Available classes: {count}"
+      },
+      "actions": {
+        "bookClass": "Book a class",
+        "settings": "Settings"
+      },
+      "profile": {
+        "noName": "No name",
+        "memberSince": "Member since",
+        "lastUpdate": "Last update",
+        "totalBookings": "Bookings",
+        "totalBookingsValue": "{active} active · {canceled} canceled"
+      },
+      "upcoming": {
+        "title": "Upcoming classes",
+        "viewAll": "View all",
+        "nextLine": "{when} · {type}",
+        "instructor": "Instructor: {name}",
+        "empty": "No upcoming classes.",
+        "listTitle": "Your next 3 bookings",
+        "bookingActive": "Active",
+        "emptyList": "You haven't booked any class yet."
+      },
+      "quick": {
+        "title": "Quick actions",
+        "subtitle": "Do it in one click",
+        "cards": {
+          "classes": {
+            "title": "Browse classes",
+            "body": "Check the calendar and book your spot.",
+            "cta": "Go to classes"
+          },
+          "bookings": {
+            "title": "Manage bookings",
+            "body": "Review your upcoming classes or cancel if needed.",
+            "cta": "Go to my bookings"
+          }
+        }
+      }
     },
     "blog": {
       "title": "Blog",

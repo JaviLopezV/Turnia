@@ -185,7 +185,50 @@
       }
     },
     "home": {
-      "title": "Inicio"
+      "title": "Inicio",
+      "chips": {
+        "role": "Rol: {role}",
+        "active": "Activa",
+        "disabled": "Deshabilitada",
+        "credits": "Clases disponibles: {count}"
+      },
+      "actions": {
+        "bookClass": "Reservar clase",
+        "settings": "Ajustes"
+      },
+      "profile": {
+        "noName": "Sin nombre",
+        "memberSince": "Alta",
+        "lastUpdate": "Última actualización",
+        "totalBookings": "Reservas",
+        "totalBookingsValue": "{active} activas · {canceled} canceladas"
+      },
+      "upcoming": {
+        "title": "Próximas clases",
+        "viewAll": "Ver todas",
+        "nextLine": "{when} · {type}",
+        "instructor": "Profe: {name}",
+        "empty": "No tienes clases próximas.",
+        "listTitle": "Tus próximas 3 reservas",
+        "bookingActive": "Activa",
+        "emptyList": "Aún no has reservado ninguna clase."
+      },
+      "quick": {
+        "title": "Accesos rápidos",
+        "subtitle": "Hazlo en un clic",
+        "cards": {
+          "classes": {
+            "title": "Explorar clases",
+            "body": "Consulta el calendario y reserva tu plaza.",
+            "cta": "Ir a clases"
+          },
+          "bookings": {
+            "title": "Gestionar reservas",
+            "body": "Revisa tus próximas clases o cancela si lo necesitas.",
+            "cta": "Ir a mis reservas"
+          }
+        }
+      }
     },
     "blog": {
       "title": "Blog",
