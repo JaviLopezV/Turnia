@@ -37,7 +37,6 @@ function canDisableTarget(actorRole: Role, targetRole: Role) {
 
 function canEditRole(actorRole: Role, targetRole: Role) {
   if (actorRole === "SUPERADMIN") return true;
-  // ADMIN: puede alternar CLIENT <-> ADMIN (nunca tocar SUPERADMIN)
   return actorRole === "ADMIN" && targetRole !== "SUPERADMIN";
 }
 
@@ -60,17 +59,13 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
   const canRoleChange = canEditRole(actorRole, user.role) && !isSelf;
 
   return (
-    <Box
-      sx={{
-        px: { xs: 2, md: 3 },
-        py: 2,
-      }}
-    >
+    <Box sx={{ px: { xs: 2, md: 3 }, py: 2 }}>
       <Stack
         direction={{ xs: "column", md: "row" }}
         spacing={{ xs: 1.5, md: 2 }}
         alignItems={{ xs: "stretch", md: "center" }}
         justifyContent="space-between"
+        sx={{ width: "100%", maxWidth: "100%" }}
       >
         {/* Left: identity */}
         <Stack direction="row" spacing={1.5} alignItems="center" minWidth={0}>
@@ -78,7 +73,7 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
             {initials(user.name, user.email)}
           </Avatar>
 
-          <Box minWidth={0}>
+          <Box minWidth={0} sx={{ width: "100%" }}>
             <Typography fontWeight={800} noWrap>
               {user.name || t("noName")}
             </Typography>
@@ -119,109 +114,159 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
           )}
         </Stack>
 
-        {/* Right: actions */}
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={1}
-          alignItems={{ xs: "stretch", sm: "center" }}
-          justifyContent="flex-end"
-        >
-          <form action={setUserDisabled.bind(null, locale, user.id)}>
-            <input
-              type="hidden"
-              name="disabled"
-              value={user.disabled ? "false" : "true"}
-            />
-            <Button
-              size="small"
-              type="submit"
-              disabled={!canDisable}
-              variant="outlined"
-              startIcon={
-                user.disabled ? (
-                  <CheckCircleOutlineIcon />
-                ) : (
-                  <BlockOutlinedIcon />
-                )
-              }
-            >
-              {user.disabled ? t("actions.enable") : t("actions.disable")}
-            </Button>
-          </form>
-
-          {actorRole === "SUPERADMIN" ? (
-            <form
-              action={setUserRole.bind(null, locale, user.id)}
-              style={{ display: "inline-flex", gap: 8, alignItems: "center" }}
-            >
-              <Select
-                name="role"
-                defaultValue={user.role}
-                size="small"
-                disabled={isSelf}
-                sx={{ minWidth: 170 }}
-              >
-                <MenuItem value="SUPERADMIN">{t("roles.SUPERADMIN")}</MenuItem>
-                <MenuItem value="ADMIN">{t("roles.ADMIN")}</MenuItem>
-                <MenuItem value="CLIENT">{t("roles.CLIENT")}</MenuItem>
-              </Select>
-
-              <Button
-                size="small"
-                type="submit"
-                disabled={isSelf}
-                variant="contained"
-              >
-                {t("actions.saveRole")}
-              </Button>
-            </form>
-          ) : (
-            <form action={setUserRole.bind(null, locale, user.id)}>
-              <input
-                type="hidden"
-                name="role"
-                value={user.role === "ADMIN" ? "CLIENT" : "ADMIN"}
-              />
-              <Button
-                size="small"
-                type="submit"
-                disabled={!canRoleChange}
-                variant="outlined"
-                startIcon={<AdminPanelSettingsOutlinedIcon />}
-              >
-                {user.role === "ADMIN"
-                  ? t("actions.removeAdmin")
-                  : t("actions.makeAdmin")}
-              </Button>
-            </form>
-          )}
-
-          <Link
-            href={`/bo/users/${user.id}`}
-            style={{ textDecoration: "none" }}
+        {/* Right: actions (responsive) */}
+        <Box sx={{ width: { xs: "100%", md: "auto" } }}>
+          <Stack
+            direction="row"
+            gap={1}
+            flexWrap="wrap"
+            alignItems="center"
+            justifyContent={{ xs: "flex-start", md: "flex-end" }}
+            sx={{ width: "100%" }}
           >
-            <Button
-              size="small"
-              variant="text"
-              startIcon={<VisibilityOutlinedIcon />}
-            >
-              {t("actions.view")}
-            </Button>
-          </Link>
+            <Box sx={{ width: { xs: "100%", sm: "auto" } }}>
+              <form
+                action={setUserDisabled.bind(null, locale, user.id)}
+                style={{ width: "100%" }}
+              >
+                <input
+                  type="hidden"
+                  name="disabled"
+                  value={user.disabled ? "false" : "true"}
+                />
+                <Button
+                  fullWidth
+                  size="small"
+                  type="submit"
+                  disabled={!canDisable}
+                  variant="outlined"
+                  startIcon={
+                    user.disabled ? (
+                      <CheckCircleOutlineIcon />
+                    ) : (
+                      <BlockOutlinedIcon />
+                    )
+                  }
+                  sx={{ width: { xs: "100%", sm: "auto" } }}
+                >
+                  {user.disabled ? t("actions.enable") : t("actions.disable")}
+                </Button>
+              </form>
+            </Box>
 
-          <Link
-            href={`/bo/users/${user.id}/edit`}
-            style={{ textDecoration: "none" }}
-          >
-            <Button
-              size="small"
-              variant="text"
-              startIcon={<EditOutlinedIcon />}
-            >
-              {t("actions.edit")}
-            </Button>
-          </Link>
-        </Stack>
+            {actorRole === "SUPERADMIN" ? (
+              <Box sx={{ width: { xs: "100%", sm: "auto" } }}>
+                <form
+                  action={setUserRole.bind(null, locale, user.id)}
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    width: "100%",
+                  }}
+                >
+                  <Select
+                    name="role"
+                    defaultValue={user.role}
+                    size="small"
+                    disabled={isSelf}
+                    sx={{
+                      width: { xs: "100%", sm: "auto" },
+                      minWidth: { xs: 0, sm: 170 },
+                      flex: { xs: "1 1 220px", sm: "0 0 auto" },
+                    }}
+                  >
+                    <MenuItem value="SUPERADMIN">
+                      {t("roles.SUPERADMIN")}
+                    </MenuItem>
+                    <MenuItem value="ADMIN">{t("roles.ADMIN")}</MenuItem>
+                    <MenuItem value="CLIENT">{t("roles.CLIENT")}</MenuItem>
+                  </Select>
+
+                  <Button
+                    fullWidth
+                    size="small"
+                    type="submit"
+                    disabled={isSelf}
+                    variant="contained"
+                    sx={{ width: { xs: "100%", sm: "auto" } }}
+                  >
+                    {t("actions.saveRole")}
+                  </Button>
+                </form>
+              </Box>
+            ) : (
+              <Box sx={{ width: { xs: "100%", sm: "auto" } }}>
+                <form
+                  action={setUserRole.bind(null, locale, user.id)}
+                  style={{ width: "100%" }}
+                >
+                  <input
+                    type="hidden"
+                    name="role"
+                    value={user.role === "ADMIN" ? "CLIENT" : "ADMIN"}
+                  />
+                  <Button
+                    fullWidth
+                    size="small"
+                    type="submit"
+                    disabled={!canRoleChange}
+                    variant="outlined"
+                    startIcon={<AdminPanelSettingsOutlinedIcon />}
+                    sx={{ width: { xs: "100%", sm: "auto" } }}
+                  >
+                    {user.role === "ADMIN"
+                      ? t("actions.removeAdmin")
+                      : t("actions.makeAdmin")}
+                  </Button>
+                </form>
+              </Box>
+            )}
+
+            <Box sx={{ width: { xs: "100%", sm: "auto" } }}>
+              <Link
+                href={`/bo/users/${user.id}`}
+                style={{
+                  textDecoration: "none",
+                  width: "100%",
+                  display: "block",
+                }}
+              >
+                <Button
+                  fullWidth
+                  size="small"
+                  variant="text"
+                  startIcon={<VisibilityOutlinedIcon />}
+                  sx={{ width: { xs: "100%", sm: "auto" } }}
+                >
+                  {t("actions.view")}
+                </Button>
+              </Link>
+            </Box>
+
+            <Box sx={{ width: { xs: "100%", sm: "auto" } }}>
+              <Link
+                href={`/bo/users/${user.id}/edit`}
+                style={{
+                  textDecoration: "none",
+                  width: "100%",
+                  display: "block",
+                }}
+              >
+                <Button
+                  fullWidth
+                  size="small"
+                  variant="text"
+                  startIcon={<EditOutlinedIcon />}
+                  sx={{ width: { xs: "100%", sm: "auto" } }}
+                >
+                  {t("actions.edit")}
+                </Button>
+              </Link>
+            </Box>
+          </Stack>
+        </Box>
       </Stack>
 
       <Divider sx={{ mt: 2 }} />
