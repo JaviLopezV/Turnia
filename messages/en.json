@@ -244,6 +244,7 @@
       "empty": "No classes yet.",
       "edit": "Edit",
       "filters": {
+        "filters": "Filters",
         "total": "Total",
         "active": "Active",
         "past": "Past",

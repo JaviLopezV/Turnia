@@ -1,6 +1,13 @@
 "use client";
 
+import * as React from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Box,
   Button,
   Chip,
@@ -17,14 +24,15 @@ import {
   TextField,
   Tooltip,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
+
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import ClearIcon from "@mui/icons-material/Clear";
-import { Link } from "@/i18n/navigation";
-import * as React from "react";
-import { useTranslations } from "next-intl";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 type SessionItem = {
   id: string;
@@ -84,6 +92,10 @@ export default function ClassesAdminClient({
   const t = useTranslations("bo.boClasses.filters");
   const today = React.useMemo(() => startOfTodayLocal(), []);
 
+  const theme = useTheme();
+  // Tablet/phone: show accordion (lg and below)
+  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
+
   // UI state
   const [tab, setTab] = React.useState<"active" | "all" | "past">("active");
   const [q, setQ] = React.useState("");
@@ -96,6 +108,9 @@ export default function ClassesAdminClient({
   const [sort, setSort] = React.useState<"startsAsc" | "startsDesc">(
     "startsAsc",
   );
+
+  // Optional: control accordion open/close on mobile
+  const [filtersOpen, setFiltersOpen] = React.useState(false);
 
   const allTypes = React.useMemo(() => {
     const uniq = new Set(items.map((i) => i.type).filter(Boolean));
@@ -121,7 +136,7 @@ export default function ClassesAdminClient({
     const fromD = parseDateInputValue(from);
     const toD = parseDateInputValue(to);
     const todayMs = today.getTime();
-    console.log(items);
+
     const out = items
       .filter((i) => {
         const starts = new Date(i.startsAt);
@@ -163,7 +178,6 @@ export default function ClassesAdminClient({
 
     return out;
   }, [availability, from, items, q, sort, tab, to, today, type]);
-  console.log(filtered);
 
   const reset = () => {
     setTab("active");
@@ -174,6 +188,91 @@ export default function ClassesAdminClient({
     setTo("");
     setSort("startsAsc");
   };
+
+  // Filters block (reused for desktop and accordion)
+  const FiltersContent = (
+    <Stack
+      direction={{ xs: "column", lg: "row" }}
+      gap={1.5}
+      alignItems={{ xs: "stretch", lg: "center" }}
+    >
+      <TextField
+        size="small"
+        placeholder={t("searchPlaceholder")}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        InputProps={{
+          startAdornment: (
+            <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
+              <SearchIcon fontSize="small" />
+            </Box>
+          ),
+        }}
+        sx={{ flex: 1, minWidth: 260 }}
+      />
+
+      <FormControl size="small" sx={{ minWidth: 180 }}>
+        <InputLabel>{t("type")}</InputLabel>
+        <Select
+          value={type}
+          label={t("type")}
+          onChange={(e) => setType(String(e.target.value))}
+        >
+          <MenuItem value="all">{t("all")}</MenuItem>
+          {allTypes.map((tt) => (
+            <MenuItem key={tt} value={tt}>
+              {tt}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+
+      <FormControl size="small" sx={{ minWidth: 200 }}>
+        <InputLabel>{t("capacity")}</InputLabel>
+        <Select
+          value={availability}
+          label={t("capacity")}
+          onChange={(e) => setAvailability(e.target.value as any)}
+        >
+          <MenuItem value="all">{t("all")}</MenuItem>
+          <MenuItem value="spots">{t("hasSpots")}</MenuItem>
+          <MenuItem value="full">{t("isFull")}</MenuItem>
+        </Select>
+      </FormControl>
+
+      <TextField
+        size="small"
+        label={t("from")}
+        type="date"
+        value={from}
+        onChange={(e) => setFrom(e.target.value)}
+        InputLabelProps={{ shrink: true }}
+        sx={{ minWidth: 170 }}
+      />
+
+      <TextField
+        size="small"
+        label={t("to")}
+        type="date"
+        value={to}
+        onChange={(e) => setTo(e.target.value)}
+        InputLabelProps={{ shrink: true }}
+        sx={{ minWidth: 170 }}
+      />
+
+      <FormControl size="small" sx={{ minWidth: 200 }}>
+        <InputLabel>{t("sort")}</InputLabel>
+        <Select
+          value={sort}
+          label={t("sort")}
+          onChange={(e) => setSort(e.target.value as any)}
+        >
+          <MenuItem value="startsAsc">{t("sortAsc")}</MenuItem>
+          <MenuItem value="startsDesc">{t("sortDesc")}</MenuItem>
+        </Select>
+      </FormControl>
+    </Stack>
+  );
 
   return (
     <Stack spacing={2}>
@@ -190,24 +289,11 @@ export default function ClassesAdminClient({
       >
         <Stack spacing={1.5}>
           <Stack
-            direction={{ xs: "column", md: "row" }}
+            direction="row"
             justifyContent="space-between"
             alignItems={{ xs: "stretch", md: "center" }}
             gap={1.5}
           >
-            {/* <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-              <Chip
-                label={`${t("total")}: ${stats.total}`}
-                variant="outlined"
-              />
-              <Chip
-                label={`${t("active")}: ${stats.upcoming}`}
-                color="primary"
-                variant="outlined"
-              />
-              <Chip label={`${t("past")}: ${stats.past}`} variant="outlined" />
-              <Chip label={`${t("full")}: ${stats.full}`} variant="outlined" />
-            </Stack> */}
             <Tabs
               value={tab}
               onChange={(_, v) => {
@@ -245,6 +331,7 @@ export default function ClassesAdminClient({
                 sx={{ minHeight: 40 }}
               />
             </Tabs>
+
             <Stack
               direction="row"
               gap={1}
@@ -263,86 +350,26 @@ export default function ClassesAdminClient({
 
           <Divider />
 
-          <Stack
-            direction={{ xs: "column", lg: "row" }}
-            gap={1.5}
-            alignItems={{ xs: "stretch", lg: "center" }}
-          >
-            <TextField
-              size="small"
-              placeholder={t("searchPlaceholder")}
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              InputProps={{
-                startAdornment: (
-                  <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
-                    <SearchIcon fontSize="small" />
-                  </Box>
-                ),
+          {isMobile ? (
+            <Accordion
+              expanded={filtersOpen}
+              onChange={(_, expanded) => setFiltersOpen(expanded)}
+              elevation={0}
+              sx={{
+                border: "1px solid",
+                borderColor: "divider",
+                borderRadius: 2,
+                "&:before": { display: "none" },
               }}
-              sx={{ flex: 1, minWidth: 260 }}
-            />
-
-            <FormControl size="small" sx={{ minWidth: 180 }}>
-              <InputLabel>{t("type")}</InputLabel>
-              <Select
-                value={type}
-                label={t("type")}
-                onChange={(e) => setType(String(e.target.value))}
-              >
-                <MenuItem value="all">{t("all")}</MenuItem>
-                {allTypes.map((t) => (
-                  <MenuItem key={t} value={t}>
-                    {t}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-
-            <FormControl size="small" sx={{ minWidth: 200 }}>
-              <InputLabel>{t("capacity")}</InputLabel>
-              <Select
-                value={availability}
-                label={t("capacity")}
-                onChange={(e) => setAvailability(e.target.value as any)}
-              >
-                <MenuItem value="all">{t("all")}</MenuItem>
-                <MenuItem value="spots">{t("hasSpots")}</MenuItem>
-                <MenuItem value="full">{t("isFull")}</MenuItem>
-              </Select>
-            </FormControl>
-
-            <TextField
-              size="small"
-              label={t("from")}
-              type="date"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              InputLabelProps={{ shrink: true }}
-              sx={{ minWidth: 170 }}
-            />
-            <TextField
-              size="small"
-              label={t("to")}
-              type="date"
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-              InputLabelProps={{ shrink: true }}
-              sx={{ minWidth: 170 }}
-            />
-
-            <FormControl size="small" sx={{ minWidth: 200 }}>
-              <InputLabel>{t("sort")}</InputLabel>
-              <Select
-                value={sort}
-                label={t("sort")}
-                onChange={(e) => setSort(e.target.value as any)}
-              >
-                <MenuItem value="startsAsc">{t("sortAsc")}</MenuItem>
-                <MenuItem value="startsDesc">{t("sortDesc")}</MenuItem>
-              </Select>
-            </FormControl>
-          </Stack>
+            >
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography fontWeight={700}>{t("filters")}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>{FiltersContent}</AccordionDetails>
+            </Accordion>
+          ) : (
+            FiltersContent
+          )}
         </Stack>
       </Paper>
 
@@ -423,6 +450,7 @@ export default function ClassesAdminClient({
                         {t("view")}
                       </Button>
                     </Link>
+
                     <Link
                       href={`/bo/classes/${s.id}/edit`}
                       style={{ textDecoration: "none" }}
