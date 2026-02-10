@@ -2,11 +2,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { useActionState } from "react";
 import { useRouter, useParams } from "next/navigation";
-import { Alert, Box, Button, MenuItem, Stack, TextField } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Divider,
+  MenuItem,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+} from "@mui/material";
 import { createClassSession, type ClassActionState } from "../actions";
 import { useTranslations } from "next-intl";
 import BoPage from "../../../components/BoPage";
 import BoCard from "../../../components/BoCard";
+import ManageBookingsAdmin from "../components/ManageBookingsAdmin";
 
 const initialState: ClassActionState = { ok: true };
 
@@ -36,6 +47,8 @@ export default function NewClassPage() {
     initialState,
   );
 
+  const [tab, setTab] = useState(0);
+
   useEffect(() => {
     if (state.ok && state.classId) {
       router.push(`/${locale}/bo/classes/${state.classId}/edit`);
@@ -46,7 +59,18 @@ export default function NewClassPage() {
   return (
     <BoPage title={t("title")} backHref="/bo/classes" maxWidth={900}>
       <BoCard>
-        <Box component="form" action={formAction}>
+        <Tabs
+          value={tab}
+          onChange={(_, v) => setTab(v)}
+          aria-label="tabs nueva clase"
+          sx={{ px: 1 }}
+        >
+          <Tab label="Crear" />
+          <Tab label="Reservas" />
+        </Tabs>
+        <Divider sx={{ mb: 2 }} />
+
+        <Box component="form" action={formAction} hidden={tab !== 0}>
           <Stack spacing={2}>
             {state.ok === false && (state.formError || state.fieldErrors) && (
               <Alert severity="error">
@@ -202,6 +226,16 @@ export default function NewClassPage() {
               {isPending ? t("submit.pending") : t("submit.idle")}
             </Button>
           </Stack>
+        </Box>
+
+        <Box hidden={tab !== 1}>
+          <ManageBookingsAdmin
+            sessionId=""
+            capacity={0}
+            bookings={[]}
+            clients={[]}
+            disabled
+          />
         </Box>
       </BoCard>
     </BoPage>

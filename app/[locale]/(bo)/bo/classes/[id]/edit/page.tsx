@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { getTranslations } from "next-intl/server";
-import EditClassForm from "./EditClassForm";
+import EditClassTabsClient from "./EditClassTabsClient";
 import BoPage from "../../../../components/BoPage";
 
 type Params = { params: Promise<{ id: string }> };
@@ -21,14 +21,57 @@ export default async function EditClassPage({ params }: Params) {
       startsAt: true,
       endsAt: true,
       capacity: true,
+      bookings: {
+        where: { status: "ACTIVE" },
+        orderBy: { createdAt: "asc" },
+        select: {
+          id: true,
+          createdAt: true,
+          attended: true,
+          attendedAt: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+            },
+          },
+        },
+      },
     },
   });
 
   if (!session) return notFound();
 
+  const clients = await prisma.user.findMany({
+    where: {
+      role: "CLIENT",
+      deleted: false,
+      disabled: false,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      availableClasses: true,
+    },
+    orderBy: [{ availableClasses: "desc" }, { email: "asc" }],
+    take: 500,
+  });
+
   return (
     <BoPage title={t("title")} backHref="/bo/classes" maxWidth={900}>
-      <EditClassForm session={session} />
+      <EditClassTabsClient
+        session={session}
+        bookings={session.bookings.map((b) => ({
+          id: b.id,
+          createdAt: b.createdAt.toISOString(),
+          attended: b.attended,
+          attendedAt: b.attendedAt ? b.attendedAt.toISOString() : null,
+          user: b.user,
+        }))}
+        clients={clients}
+      />
     </BoPage>
   );
 }

@@ -402,3 +402,110 @@ export async function setBookingAttendance(
     select: { id: true },
   });
 }
+
+export type AdminBookState =
+  | { ok: true }
+  | { ok: false; error: string; details?: string };
+
+/**
+ * Reserva una clase en nombre de un cliente (ADMIN/SUPERADMIN).
+ * Aplica las mismas reglas que la reserva del propio cliente:
+ * - No reservar clases pasadas
+ * - Respetar aforo
+ * - Consumir 1 crédito (availableClasses) del cliente
+ * - Si la reserva existía cancelada, reactivarla (consumiendo 1 crédito)
+ */
+export async function createBookingAsAdmin(
+  locale: string,
+  sessionId: string,
+  userId: string,
+): Promise<AdminBookState> {
+  await requireBoUser(locale);
+
+  if (!sessionId || !userId) {
+    return { ok: false, error: "MISSING_PARAMS" };
+  }
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      const now = new Date();
+
+      const cs = await tx.classSession.findUnique({
+        where: { id: sessionId },
+        select: { id: true, capacity: true, startsAt: true },
+      });
+      if (!cs) throw new Error("NOT_FOUND");
+
+      // No se puede reservar una clase pasada.
+      if (cs.startsAt.getTime() <= now.getTime()) {
+        throw new Error("PAST_CLASS");
+      }
+
+      // Validamos que el usuario existe y es un cliente activo.
+      const user = await tx.user.findUnique({
+        where: { id: userId },
+        select: {
+          id: true,
+          role: true,
+          deleted: true,
+          disabled: true,
+          availableClasses: true,
+        },
+      });
+      if (!user) throw new Error("USER_NOT_FOUND");
+      if (user.role !== "CLIENT") throw new Error("USER_NOT_CLIENT");
+      if (user.deleted || user.disabled) throw new Error("USER_INACTIVE");
+
+      const bookedCount = await tx.booking.count({
+        where: { sessionId, status: "ACTIVE" },
+      });
+      if (bookedCount >= cs.capacity) throw new Error("FULL");
+
+      // Si ya existe una reserva para ese usuario/sesión:
+      // - Si está activa, no permitimos duplicar.
+      // - Si está cancelada, reactivar consume 1 crédito.
+      const existing = await tx.booking.findUnique({
+        where: { sessionId_userId: { sessionId, userId } },
+        select: { id: true, status: true },
+      });
+
+      if (existing) {
+        if (existing.status === "ACTIVE") throw new Error("ALREADY_BOOKED");
+
+        const dec = await tx.user.updateMany({
+          where: { id: userId, availableClasses: { gt: 0 } },
+          data: { availableClasses: { decrement: 1 } },
+        });
+        if (dec.count === 0) throw new Error("NO_CLASSES");
+
+        await tx.booking.update({
+          where: { id: existing.id },
+          data: {
+            status: "ACTIVE",
+            canceledAt: null,
+          },
+          select: { id: true },
+        });
+        return;
+      }
+
+      if ((user.availableClasses ?? 0) <= 0) throw new Error("NO_CLASSES");
+
+      const dec = await tx.user.updateMany({
+        where: { id: userId, availableClasses: { gt: 0 } },
+        data: { availableClasses: { decrement: 1 } },
+      });
+      if (dec.count === 0) throw new Error("NO_CLASSES");
+
+      await tx.booking.create({
+        data: { sessionId, userId },
+        select: { id: true },
+      });
+    });
+
+    return { ok: true };
+  } catch (e: any) {
+    const msg = typeof e?.message === "string" ? e.message : "BOOKING_FAILED";
+    return { ok: false, error: msg };
+  }
+}
