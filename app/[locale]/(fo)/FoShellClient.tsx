@@ -103,6 +103,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                       component={Link as any}
                       href="/home"
                       onClick={handleCloseMenu}
+                      disabled={isInactive("/home")}
                     >
                       {t("nav.home")}
                     </MenuItem>
@@ -129,6 +130,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                       component={Link as any}
                       href="/account/settings"
                       onClick={handleCloseMenu}
+                      disabled={isInactive("/account/settings")}
                     >
                       {t("nav.settings")}
                     </MenuItem>
@@ -178,6 +180,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                     component={Link as any}
                     href="/home"
                     sx={{ whiteSpace: "nowrap" }}
+                    disabled={isInactive("/home")}
                   >
                     {t("nav.home")}
                   </Button>
@@ -187,6 +190,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                     component={Link as any}
                     href="/classes"
                     sx={{ whiteSpace: "nowrap" }}
+                    disabled={isInactive("/classes")}
                   >
                     {t("nav.classes")}
                   </Button>
@@ -206,6 +210,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                     component={Link as any}
                     href="/account/settings"
                     sx={{ whiteSpace: "nowrap" }}
+                    disabled={isInactive("/account/settings")}
                   >
                     {t("nav.settings")}
                   </Button>

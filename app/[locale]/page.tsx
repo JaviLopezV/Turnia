@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/app/lib/auth";
+import { enforceFoPageStatus } from "@/app/lib/pages";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -23,6 +24,8 @@ export default async function Home({ params }: Props) {
   }
 
   // CLIENT (o cualquier otro caso)
+  // Home ahora se puede controlar desde BO (ACTIVE / UNDER_CONSTRUCTION / INACTIVE)
+  await enforceFoPageStatus({ locale, path: "/home" });
   redirect(`/${locale}/home`);
   // redirect(`/home`);
 }

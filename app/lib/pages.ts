@@ -9,6 +9,8 @@ export type PageStatus = "ACTIVE" | "UNDER_CONSTRUCTION" | "INACTIVE";
  * (Aquí defines “qué existe” en FO a efectos de administración.)
  */
 export const FO_PAGES: Array<{ path: string; name: string }> = [
+  // Home (FO)
+  { path: "/home", name: "Home" },
   { path: "/account/settings", name: "Account settings" },
   { path: "/classes", name: "Classes" },
   { path: "/account/bookings", name: "My bookings" },
@@ -64,6 +66,11 @@ export async function enforceFoPageStatus(opts: {
   // Si quieres bloquear acceso directo cuando está INACTIVE:
   if (status === "INACTIVE") {
     // opción A (suave): mandar a home
+    // ⚠️ Si la propia home está INACTIVE, evita bucle y manda a under-construction.
+    if (normalizeFoPath(opts.path) === "/home") {
+      redirect(`/${opts.locale}/under-construction`);
+    }
+
     redirect(`/${opts.locale}/home`);
 
     // opción B (más estricta): notFound()

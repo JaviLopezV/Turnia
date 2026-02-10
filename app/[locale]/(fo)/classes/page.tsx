@@ -1,8 +1,15 @@
 import { Stack, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import ClassesClient from "./ClassesClient";
+import { enforceFoPageStatus } from "@/app/lib/pages";
 
-export default async function ClassesPage() {
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function ClassesPage({ params }: Props) {
+  const { locale } = await params;
+  await enforceFoPageStatus({ locale, path: "/classes" });
   const t = await getTranslations("fo.classes");
 
   return (

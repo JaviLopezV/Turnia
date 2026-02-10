@@ -15,6 +15,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { authOptions } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/prisma";
+import { enforceFoPageStatus } from "@/app/lib/pages";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -40,6 +41,7 @@ function initials(name?: string | null) {
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
+  await enforceFoPageStatus({ locale, path: "/home" });
   const t = await getTranslations("fo.home");
 
   const session = await getServerSession(authOptions);
