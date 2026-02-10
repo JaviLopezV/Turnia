@@ -343,16 +343,46 @@ export async function deleteClassSession(locale: string, classId: string) {
 export async function cancelBookingAsAdmin(locale: string, bookingId: string) {
   await requireBoUser(locale);
 
-  await prisma.booking.update({
-    where: { id: bookingId },
-    data: {
-      status: "CANCELED",
-      canceledAt: new Date(),
-      // Si se cancela una reserva, limpiamos asistencia por coherencia.
-      attended: false,
-      attendedAt: null,
-    },
-    select: { id: true },
+  await prisma.$transaction(async (tx) => {
+    const now = new Date();
+
+    const b = await tx.booking.findUnique({
+      where: { id: bookingId },
+      select: {
+        id: true,
+        status: true,
+        userId: true,
+        session: { select: { startsAt: true } },
+      },
+    });
+    if (!b) throw new Error("NOT_FOUND");
+
+    // Regla: no se puede cancelar una clase pasada (ni siquiera admin).
+    if (b.session.startsAt.getTime() <= now.getTime()) {
+      throw new Error("PAST_CLASS");
+    }
+
+    // Si ya está cancelada, no hacemos nada (idempotente).
+    if (b.status === "CANCELED") return;
+
+    // Al cancelar, devolvemos 1 clase disponible.
+    await tx.user.update({
+      where: { id: b.userId },
+      data: { availableClasses: { increment: 1 } },
+      select: { id: true },
+    });
+
+    await tx.booking.update({
+      where: { id: bookingId },
+      data: {
+        status: "CANCELED",
+        canceledAt: now,
+        // Si se cancela una reserva, limpiamos asistencia por coherencia.
+        attended: false,
+        attendedAt: null,
+      },
+      select: { id: true },
+    });
   });
 }
 

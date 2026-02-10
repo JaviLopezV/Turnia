@@ -89,10 +89,20 @@ export default function BookingsClient() {
   }
 
   if (err) {
-    const error = `errors.UNAUTHORIZED`;
+    // Backend returns a short error code (e.g. "TOO_LATE_TO_CANCEL").
+    // Translate it if it exists; otherwise fall back to a generic message.
+    const errorKey = `errors.${err}`;
+    let message = "";
+    try {
+      message = t(errorKey as any);
+    } catch {
+      // Prefer more specific fallbacks when possible.
+      const fallback = err === "LOAD_FAILED" ? "errors.LOAD_FAILED" : "errors.CANCEL_FAILED";
+      message = t(fallback);
+    }
     return (
       <Stack spacing={2}>
-        <Alert severity="error">{t(error)}</Alert>
+        <Alert severity="error">{message}</Alert>
         <Button variant="contained" onClick={load}>
           {t("retry")}
         </Button>

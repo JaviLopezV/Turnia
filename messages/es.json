@@ -169,7 +169,13 @@
         "ALREADY_BOOKED": "Ya tienes una reserva en esta clase.",
         "LOAD_FAILED": "No se pudieron cargar las clases.",
         "BOOK_FAILED": "No se pudo reservar.",
-        "CANCEL_FAILED": "No se pudo cancelar."
+        "CANCEL_FAILED": "No se pudo cancelar.",
+        "NO_CLASSES": "No tienes clases disponibles para reservar. Compra un bono o plan.",
+        "PAST_CLASS": "No puedes reservar ni cancelar una clase pasada.",
+        "TOO_LATE_TO_CANCEL": "No puedes cancelar con menos de 24h de antelación.",
+        "NOT_FOUND": "No se encontró la reserva o la clase.",
+        "FORBIDDEN": "No tienes permisos para realizar esta acción.",
+        "MISSING_SESSION_ID": "Falta el identificador de la clase."
       }
     },
     "bookings": {
@@ -181,7 +187,11 @@
       "errors": {
         "UNAUTHORIZED": "Necesitas iniciar sesión.",
         "LOAD_FAILED": "No se pudieron cargar tus reservas.",
-        "CANCEL_FAILED": "No se pudo cancelar."
+        "CANCEL_FAILED": "No se pudo cancelar.",
+        "PAST_CLASS": "No puedes cancelar una clase pasada.",
+        "TOO_LATE_TO_CANCEL": "No puedes cancelar con menos de 24h de antelación.",
+        "NOT_FOUND": "No se encontró la reserva.",
+        "FORBIDDEN": "No tienes permisos para cancelar esta reserva."
       }
     },
     "home": {
@@ -250,11 +260,9 @@
         "past": "Pasadas",
         "full": "Completas",
         "reset": "Limpiar filtros",
-
         "tabActive": "Activas",
         "tabAll": "Todas",
         "tabPast": "Pasadas",
-
         "searchPlaceholder": "Buscar por título o tipo",
         "type": "Tipo",
         "capacity": "Aforo",
@@ -266,7 +274,6 @@
         "sort": "Orden",
         "sortAsc": "Fecha (próximas primero)",
         "sortDesc": "Fecha (recientes primero)",
-
         "statusPast": "Pasada",
         "statusActive": "Activa",
         "statusFull": "Completa",
@@ -360,7 +367,7 @@
       }
     },
     "boViewUser": {
-      "title": "Ver usuario",
+      "title": "Usuario",
       "nav": {
         "aria": "Navegación de usuario",
         "view": "Ver",
@@ -388,12 +395,12 @@
         "updatedAt": "Actualizado"
       },
       "history": {
-        "upcoming": "Próximas",
-        "past": "Pasadas",
-        "empty": "No hay clases reservadas.",
+        "upcoming": "Próximas (reservadas)",
+        "past": "Pasadas (reservadas)",
+        "empty": "No hay reservas para este usuario.",
         "instructor": "Instructor",
         "status": {
-          "active": "Reservada",
+          "active": "Activa",
           "canceled": "Cancelada"
         }
       }
@@ -455,45 +462,6 @@
       "submit": {
         "idle": "Guardar cambios",
         "pending": "Guardando…"
-      }
-    },
-    "boViewUser": {
-      "title": "Usuario",
-      "nav": {
-        "aria": "Navegación de usuario",
-        "view": "Ver",
-        "edit": "Editar"
-      },
-      "tabs": {
-        "aria": "Pestañas de usuario",
-        "details": "Detalle del usuario",
-        "history": "Histórico de clases"
-      },
-      "details": {
-        "id": "ID",
-        "email": "Email",
-        "name": "Nombre",
-        "noName": "(sin nombre)",
-        "notes": "Notas",
-        "noNotes": "(sin notas)",
-        "role": "Rol",
-        "access": "Acceso",
-        "enabled": "Activa",
-        "disabled": "Deshabilitada",
-        "availableClasses": "Clases disponibles",
-        "availableClassesValue": "{n}",
-        "createdAt": "Creado",
-        "updatedAt": "Actualizado"
-      },
-      "history": {
-        "upcoming": "Próximas (reservadas)",
-        "past": "Pasadas (reservadas)",
-        "empty": "No hay reservas para este usuario.",
-        "instructor": "Instructor",
-        "status": {
-          "active": "Activa",
-          "canceled": "Cancelada"
-        }
       }
     },
     "pages": {

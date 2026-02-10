@@ -169,7 +169,13 @@
         "ALREADY_BOOKED": "You already booked this class.",
         "LOAD_FAILED": "Could not load classes.",
         "BOOK_FAILED": "Could not book.",
-        "CANCEL_FAILED": "Could not cancel."
+        "CANCEL_FAILED": "Could not cancel.",
+        "NO_CLASSES": "You don’t have any classes available to book. Purchase a pack or plan.",
+        "PAST_CLASS": "You can’t book or cancel a past class.",
+        "TOO_LATE_TO_CANCEL": "You can’t cancel less than 24 hours before the class starts.",
+        "NOT_FOUND": "The booking or class was not found.",
+        "FORBIDDEN": "You don’t have permission to do that.",
+        "MISSING_SESSION_ID": "Missing class identifier."
       }
     },
     "bookings": {
@@ -181,7 +187,11 @@
       "errors": {
         "UNAUTHORIZED": "You need to log in.",
         "LOAD_FAILED": "Could not load bookings.",
-        "CANCEL_FAILED": "Could not cancel."
+        "CANCEL_FAILED": "Could not cancel.",
+        "PAST_CLASS": "You can’t cancel a past class.",
+        "TOO_LATE_TO_CANCEL": "You can’t cancel less than 24 hours before the class starts.",
+        "NOT_FOUND": "Booking not found.",
+        "FORBIDDEN": "You don’t have permission to cancel this booking."
       }
     },
     "home": {
