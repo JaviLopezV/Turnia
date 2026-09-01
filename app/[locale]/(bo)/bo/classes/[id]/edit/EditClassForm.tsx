@@ -1,8 +1,9 @@
 "use client";
 
+import { Alert, Button, Stack, TextField } from "@jlopvil/mui-kit";
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Alert, Box, Button, Stack, TextField } from "@mui/material";
+import { Box } from "@mui/material";
 import {
   deleteClassSession,
   updateClassSession,

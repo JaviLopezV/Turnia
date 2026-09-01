@@ -1,5 +1,7 @@
 "use client";
-import { Box, Stack, Typography } from "@mui/material";
+
+import { Stack, Typography } from "@jlopvil/mui-kit";
+import { Box } from "@mui/material";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useStore } from "@nanostores/react";

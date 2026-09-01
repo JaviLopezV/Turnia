@@ -1,16 +1,8 @@
 "use client";
 
+import { Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import {
-  Box,
-  Chip,
-  Divider,
-  Paper,
-  Stack,
-  Tab,
-  Tabs,
-  Typography,
-} from "@mui/material";
+import { Box, Chip, Divider, Paper, Tab, Tabs } from "@mui/material";
 import { useTranslations } from "next-intl";
 
 type UserDto = {

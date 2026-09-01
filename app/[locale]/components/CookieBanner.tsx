@@ -1,5 +1,7 @@
 "use client";
-import { Box, Button, Typography } from "@mui/material";
+
+import { Button, Typography } from "@jlopvil/mui-kit";
+import { Box } from "@mui/material";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";

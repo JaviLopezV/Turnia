@@ -1,7 +1,8 @@
 "use client";
 
+import { Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { dateKeyLocal, fmtDayHeader } from "../../utils/date";
 import { isSameDayLocal } from "../../utils/time";
 

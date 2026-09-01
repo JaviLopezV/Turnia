@@ -1,15 +1,8 @@
 "use client";
 
+import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, CircularProgress, Paper } from "@mui/material";
 import { useTranslations } from "next-intl";
 import { useWeekCalendar } from "./hooks/useWeekCalendar";
 import { useClassesWeek } from "./hooks/useClassesWeek";

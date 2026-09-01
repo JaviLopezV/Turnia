@@ -1,16 +1,8 @@
 "use client";
 
+import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Divider,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, CircularProgress, Divider, Paper } from "@mui/material";
 import { useTranslations } from "next-intl";
 
 type BookingDto = {
@@ -97,7 +89,8 @@ export default function BookingsClient() {
       message = t(errorKey as any);
     } catch {
       // Prefer more specific fallbacks when possible.
-      const fallback = err === "LOAD_FAILED" ? "errors.LOAD_FAILED" : "errors.CANCEL_FAILED";
+      const fallback =
+        err === "LOAD_FAILED" ? "errors.LOAD_FAILED" : "errors.CANCEL_FAILED";
       message = t(fallback);
     }
     return (

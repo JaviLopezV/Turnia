@@ -1,8 +1,9 @@
 "use client";
 
+import { Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Box, Button, Stack, Typography, IconButton } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import { Link } from "@/i18n/navigation";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { deleteClassSession } from "../actions";

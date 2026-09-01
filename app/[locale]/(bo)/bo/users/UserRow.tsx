@@ -1,18 +1,9 @@
 // app/[locale]/(bo)/bo/users/UserRow.tsx
 "use client";
 
+import { Button, Stack, Typography } from "@jlopvil/mui-kit";
 import { Link } from "@/i18n/navigation";
-import {
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  Divider,
-  MenuItem,
-  Select,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Avatar, Box, Chip, Divider, MenuItem, Select } from "@mui/material";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";

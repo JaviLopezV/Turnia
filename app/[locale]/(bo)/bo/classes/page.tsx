@@ -1,4 +1,5 @@
-import { Button } from "@mui/material";
+import { Button } from "@jlopvil/mui-kit";
+
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { getTranslations } from "next-intl/server";
@@ -28,15 +29,33 @@ export default async function ClassesAdminPage() {
   });
 
   // Server -> client: Dates must be serialized.
-  const items = sessions.map((s) => ({
-    id: s.id,
-    title: s.title,
-    type: s.type,
-    startsAt: s.startsAt.toISOString(),
-    endsAt: s.endsAt.toISOString(),
-    capacity: s.capacity,
-    bookedActive: s._count.bookings,
-  }));
+  const items: Array<{
+    id: string;
+    title: string;
+    type: string;
+    startsAt: string;
+    endsAt: string;
+    capacity: number;
+    bookedActive: number;
+  }> = sessions.map(
+    (s: {
+      id: string;
+      title: string;
+      type: string;
+      startsAt: Date;
+      endsAt: Date;
+      capacity: number;
+      _count: { bookings: number };
+    }) => ({
+      id: s.id,
+      title: s.title,
+      type: s.type,
+      startsAt: s.startsAt.toISOString(),
+      endsAt: s.endsAt.toISOString(),
+      capacity: s.capacity,
+      bookedActive: s._count.bookings,
+    }),
+  );
 
   return (
     <BoPage

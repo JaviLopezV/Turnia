@@ -1,5 +1,6 @@
 "use client";
 
+import { Button, Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -9,7 +10,6 @@ import {
   AccordionDetails,
   AccordionSummary,
   Box,
-  Button,
   Chip,
   Divider,
   FormControl,
@@ -18,12 +18,9 @@ import {
   MenuItem,
   Paper,
   Select,
-  Stack,
   Tab,
   Tabs,
-  TextField,
   Tooltip,
-  Typography,
   useMediaQuery,
 } from "@mui/material";
 import { useTheme } from "@mui/material/styles";

@@ -1,6 +1,7 @@
 // app/[locale]/(bo)/bo/users/UsersAdminClient.tsx
 "use client";
 
+import { Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import {
   Box,
@@ -8,12 +9,9 @@ import {
   Divider,
   IconButton,
   Paper,
-  Stack,
   Tab,
   Tabs,
-  TextField,
   Tooltip,
-  Typography,
   InputAdornment,
   useMediaQuery,
   useTheme,

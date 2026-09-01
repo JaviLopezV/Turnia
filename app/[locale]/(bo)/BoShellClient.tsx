@@ -1,12 +1,12 @@
 "use client";
 
+import { Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import {
   AppBar,
   Box,
   Drawer,
   Toolbar,
-  Typography,
   List,
   ListItemButton,
   ListItemText,

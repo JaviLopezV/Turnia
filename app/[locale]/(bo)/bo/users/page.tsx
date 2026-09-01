@@ -1,9 +1,9 @@
+import { Button } from "@jlopvil/mui-kit";
 import { prisma } from "@/app/lib/prisma";
 import { authOptions } from "@/app/lib/auth";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@mui/material";
 
 import BoPage from "../../components/BoPage";
 import UsersAdminClient from "./users-admin-client";
@@ -35,14 +35,23 @@ export default async function BoUsersPage({ params }: Props) {
     take: 500,
   });
 
-  const items: BoUserItem[] = users.map((u) => ({
-    id: u.id,
-    email: u.email,
-    name: u.name,
-    role: u.role as Role,
-    disabled: u.disabled,
-    availableClasses: u.availableClasses,
-  }));
+  const items: BoUserItem[] = users.map(
+    (u: {
+      id: string;
+      email: string;
+      name: string | null;
+      role: Role;
+      disabled: boolean;
+      availableClasses: number;
+    }) => ({
+      id: u.id,
+      email: u.email,
+      name: u.name,
+      role: u.role as Role,
+      disabled: u.disabled,
+      availableClasses: u.availableClasses,
+    }),
+  );
 
   return (
     <BoPage

@@ -1,7 +1,8 @@
 "use client";
 
+import { Button, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { Box, Button, Paper, Tooltip, Typography } from "@mui/material";
+import { Box, Paper, Tooltip } from "@mui/material";
 import type { ClassSessionDto } from "../../types/classes";
 import { fmtDayHeader, fmtTime } from "../../utils/date";
 import { minutesFromMidnight } from "../../utils/time";

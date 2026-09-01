@@ -1,16 +1,8 @@
 "use client";
 
+import { Alert, Button, Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import {
-  Alert,
-  Autocomplete,
-  Box,
-  Button,
-  Divider,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Autocomplete, Box, Divider } from "@mui/material";
 import { useParams, useRouter } from "next/navigation";
 import BookingsAdminClient from "../[id]/BookingsAdminClient";
 import { createBookingAsAdmin } from "../actions";

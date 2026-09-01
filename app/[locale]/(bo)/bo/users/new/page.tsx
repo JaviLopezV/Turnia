@@ -1,18 +1,10 @@
 "use client";
 
+import { Alert, Button, Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import { useEffect } from "react";
 import { useActionState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  Alert,
-  Box,
-  Button,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, MenuItem, Select } from "@mui/material";
 import { useTranslations } from "next-intl";
 import { createUser, type UserActionState } from "../actions";
 import BoPage from "../../../components/BoPage";

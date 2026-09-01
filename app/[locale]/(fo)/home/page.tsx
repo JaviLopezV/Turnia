@@ -1,14 +1,5 @@
-import {
-  Avatar,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Divider,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Button, Stack, Typography } from "@jlopvil/mui-kit";
+import { Avatar, Box, Card, CardContent, Chip, Divider } from "@mui/material";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -98,8 +89,16 @@ export default async function HomePage({ params }: Props) {
     }),
   ]);
 
-  const totalActive = totals.find((x) => x.status === "ACTIVE")?._count._all ?? 0;
-  const totalCanceled = totals.find((x) => x.status === "CANCELED")?._count._all ?? 0;
+  const totalActive =
+    totals.find(
+      (x: { status: string | null; _count: { _all: number } }) =>
+        x.status === "ACTIVE",
+    )?._count._all ?? 0;
+  const totalCanceled =
+    totals.find(
+      (x: { status: string | null; _count: { _all: number } }) =>
+        x.status === "CANCELED",
+    )?._count._all ?? 0;
 
   const next = upcoming[0]?.session;
 
@@ -115,7 +114,12 @@ export default async function HomePage({ params }: Props) {
           <Typography variant="h4" fontWeight={800}>
             {t("title")}
           </Typography>
-          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            flexWrap="wrap"
+          >
             <Chip size="small" label={t("chips.role", { role: user.role })} />
             {user.disabled ? (
               <Chip size="small" color="warning" label={t("chips.disabled")} />
@@ -161,7 +165,11 @@ export default async function HomePage({ params }: Props) {
                   <Divider />
 
                   <Stack spacing={0.75}>
-                    <Stack direction="row" justifyContent="space-between" spacing={2}>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      spacing={2}
+                    >
                       <Typography variant="body2" color="text.secondary">
                         {t("profile.memberSince")}
                       </Typography>
@@ -174,7 +182,11 @@ export default async function HomePage({ params }: Props) {
                       </Typography>
                     </Stack>
 
-                    <Stack direction="row" justifyContent="space-between" spacing={2}>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      spacing={2}
+                    >
                       <Typography variant="body2" color="text.secondary">
                         {t("profile.lastUpdate")}
                       </Typography>
@@ -187,7 +199,11 @@ export default async function HomePage({ params }: Props) {
                       </Typography>
                     </Stack>
 
-                    <Stack direction="row" justifyContent="space-between" spacing={2}>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      spacing={2}
+                    >
                       <Typography variant="body2" color="text.secondary">
                         {t("profile.totalBookings")}
                       </Typography>
@@ -218,7 +234,10 @@ export default async function HomePage({ params }: Props) {
                       {t("upcoming.title")}
                     </Typography>
 
-                    <Link href="/account/bookings" style={{ textDecoration: "none" }}>
+                    <Link
+                      href="/account/bookings"
+                      style={{ textDecoration: "none" }}
+                    >
                       <Button size="small" component="span">
                         {t("upcoming.viewAll")}
                       </Button>
@@ -257,43 +276,60 @@ export default async function HomePage({ params }: Props) {
 
                     {upcoming.length ? (
                       <Stack spacing={1}>
-                        {upcoming.map((b) => (
-                          <Box
-                            key={b.id}
-                            sx={{
-                              border: 1,
-                              borderColor: "divider",
-                              borderRadius: 2,
-                              p: 1.25,
-                            }}
-                          >
-                            <Stack
-                              direction={{ xs: "column", sm: "row" }}
-                              spacing={0.75}
-                              justifyContent="space-between"
-                              alignItems={{ xs: "flex-start", sm: "center" }}
+                        {upcoming.map(
+                          (b: {
+                            id: string;
+                            session: {
+                              id: string;
+                              title: string;
+                              type: string | null;
+                              startsAt: Date;
+                              instructor: string | null;
+                            };
+                          }) => (
+                            <Box
+                              key={b.id}
+                              sx={{
+                                border: 1,
+                                borderColor: "divider",
+                                borderRadius: 2,
+                                p: 1.25,
+                              }}
                             >
-                              <Box sx={{ minWidth: 0 }}>
-                                <Typography variant="body2" fontWeight={800} noWrap>
-                                  {b.session.title}
-                                </Typography>
-                                <Typography
-                                  variant="caption"
-                                  color="text.secondary"
-                                  noWrap
-                                >
-                                  {formatDateTime(locale, b.session.startsAt)}
-                                  {b.session.type ? ` · ${b.session.type}` : ""}
-                                </Typography>
-                              </Box>
-                              <Chip
-                                size="small"
-                                variant="outlined"
-                                label={t("upcoming.bookingActive")}
-                              />
-                            </Stack>
-                          </Box>
-                        ))}
+                              <Stack
+                                direction={{ xs: "column", sm: "row" }}
+                                spacing={0.75}
+                                justifyContent="space-between"
+                                alignItems={{ xs: "flex-start", sm: "center" }}
+                              >
+                                <Box sx={{ minWidth: 0 }}>
+                                  <Typography
+                                    variant="body2"
+                                    fontWeight={800}
+                                    noWrap
+                                  >
+                                    {b.session.title}
+                                  </Typography>
+                                  <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    noWrap
+                                  >
+                                    {formatDateTime(locale, b.session.startsAt)}
+                                    {b.session.type
+                                      ? ` · ${b.session.type}`
+                                      : ""}
+                                  </Typography>
+                                </Box>
+                                <Chip
+                                  size="small"
+                                  variant="outlined"
+                                  label={t("upcoming.bookingActive")}
+                                />
+                              </Stack>
+                            </Box>
+                          ),
+                        )}
                       </Stack>
                     ) : (
                       <Typography variant="body2" color="text.secondary">
@@ -346,7 +382,10 @@ export default async function HomePage({ params }: Props) {
                               {t("quick.cards.classes.body")}
                             </Typography>
                             <Box>
-                              <Link href="/classes" style={{ textDecoration: "none" }}>
+                              <Link
+                                href="/classes"
+                                style={{ textDecoration: "none" }}
+                              >
                                 <Button size="small" component="span">
                                   {t("quick.cards.classes.cta")}
                                 </Button>

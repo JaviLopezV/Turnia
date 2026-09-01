@@ -1,11 +1,10 @@
 "use client";
 
+import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
-  Alert,
-  Button,
   Card,
   CardContent,
   CircularProgress,
@@ -14,8 +13,6 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  Stack,
-  Typography,
 } from "@mui/material";
 import { useTranslations } from "next-intl";
 

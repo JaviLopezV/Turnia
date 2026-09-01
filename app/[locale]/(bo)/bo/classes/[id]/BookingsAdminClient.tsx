@@ -1,16 +1,9 @@
 "use client";
 
+import { Button, Checkbox, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  Box,
-  Button,
-  Checkbox,
-  CircularProgress,
-  FormControlLabel,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, CircularProgress, FormControlLabel } from "@mui/material";
 import { cancelBookingAsAdmin, setBookingAttendance } from "../actions";
 
 type BookingRow = {

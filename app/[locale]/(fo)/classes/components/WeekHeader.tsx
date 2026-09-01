@@ -1,7 +1,8 @@
 "use client";
 
+import { Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { Box, Button, Paper, Stack, Typography } from "@mui/material";
+import { Box, Paper } from "@mui/material";
 import { fmtWeekRange } from "../utils/date";
 
 type Props = {

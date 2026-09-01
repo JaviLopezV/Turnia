@@ -1,7 +1,8 @@
 "use client";
 
+import { Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { Box, Divider, Paper, Stack, Typography } from "@mui/material";
+import { Box, Divider, Paper } from "@mui/material";
 import type { ClassSessionDto } from "../types/classes";
 import { fmtDayHeader } from "../utils/date";
 import { ClassCard } from "./ClassCard";

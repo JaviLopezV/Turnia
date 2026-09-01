@@ -1,8 +1,9 @@
 "use client";
 
+import { Button } from "@jlopvil/mui-kit";
 import { signOut } from "next-auth/react";
 import { useParams } from "next/navigation";
-import { Button } from "@mui/material";
+
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import { useTranslations } from "next-intl";
 

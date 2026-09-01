@@ -1,18 +1,11 @@
 "use client";
+
+import { Button, Container, Stack, Typography } from "@jlopvil/mui-kit";
 import { useEffect } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Container,
-  Divider,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Card, CardContent, Divider } from "@mui/material";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import LocaleSwitcher from "../../components/LocaleSwitcher";

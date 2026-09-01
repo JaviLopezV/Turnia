@@ -1,23 +1,25 @@
 "use client";
 
+import {
+  Alert,
+  Button,
+  Checkbox,
+  Container,
+  Stack,
+  TextField,
+  Typography,
+} from "@jlopvil/mui-kit";
 import { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import {
-  Alert,
   Box,
-  Button,
   Card,
   CardContent,
   CircularProgress,
-  Container,
   Divider,
-  Stack,
-  TextField,
-  Typography,
   InputAdornment,
   FormControlLabel,
-  Checkbox,
 } from "@mui/material";
 import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";

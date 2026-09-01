@@ -1,8 +1,9 @@
 // app/[locale]/(bo)/bo/users/RoleFilters.tsx
 "use client";
 
+import { Typography } from "@jlopvil/mui-kit";
 import { useRouter } from "next/navigation";
-import { Box, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Paper, Tab, Tabs } from "@mui/material";
 import type { RoleFilter } from "./types";
 
 type Props = {

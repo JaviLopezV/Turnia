@@ -1,6 +1,7 @@
 "use client";
 
-import { Box, Container, Typography, Button } from "@mui/material";
+import { Button, Container, Typography } from "@jlopvil/mui-kit";
+import { Box } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

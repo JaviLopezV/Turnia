@@ -1,7 +1,8 @@
 "use client";
 
+import { Button, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import type { ClassSessionDto } from "../types/classes";
 import { fmtTime } from "../utils/date";
 
