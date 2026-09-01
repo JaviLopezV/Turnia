@@ -1,5 +1,5 @@
-import { Container, Typography } from "@jlopvil/mui-kit";
-import { Box } from "@mui/material";
+
+import { Box, Container, Typography } from "@mui/material";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import FoLayout from "../(fo)/FoShellClient";

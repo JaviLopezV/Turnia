@@ -1,6 +1,6 @@
-import { Stack, Typography } from "@jlopvil/mui-kit";
+
 import * as React from "react";
-import { Box, IconButton } from "@mui/material";
+import { Box, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { Link } from "@/i18n/navigation";
 

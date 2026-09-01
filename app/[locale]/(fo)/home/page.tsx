@@ -1,5 +1,5 @@
-import { Button, Stack, Typography } from "@jlopvil/mui-kit";
-import { Avatar, Box, Card, CardContent, Chip, Divider } from "@mui/material";
+
+import { Avatar, Box, Button, Card, CardContent, Chip, Divider, Stack, Typography } from "@mui/material";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";

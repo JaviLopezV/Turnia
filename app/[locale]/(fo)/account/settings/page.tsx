@@ -1,5 +1,5 @@
-import { Container } from "@jlopvil/mui-kit";
-import { Box } from "@mui/material";
+
+import { Box, Container } from "@mui/material";
 import DeleteAccountCard from "@/app/[locale]/components/DeleteAccountCard";
 import { enforceFoPageStatus } from "@/app/lib/pages";
 

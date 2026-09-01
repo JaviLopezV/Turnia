@@ -1,5 +1,4 @@
-import { Stack, Typography } from "@jlopvil/mui-kit";
-
+import { Stack, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import ClassesClient from "./ClassesClient";
 import { enforceFoPageStatus } from "@/app/lib/pages";

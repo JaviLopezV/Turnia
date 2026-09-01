@@ -1,5 +1,23 @@
 # @jlopvil/mui-kit gaps
 
+## Next.js React Server Components boundary
+
+### Current project requirement
+
+Next.js Server Components render shared typography, layout and buttons while fetching data and translations on the server.
+
+### Current library API
+
+The published root entrypoint eagerly imports a component chunk containing `React.createContext` for Dialog. The built files do not preserve a `"use client"` directive, so importing any root export from a Server Component evaluates client-only code under React Server.
+
+### Missing API
+
+React Server Components-safe entrypoints or preserved client boundaries in the published package.
+
+### Proposed solution
+
+Preserve `"use client"` in client component entrypoints and avoid an eager root barrel that evaluates every component. Verify the published package with a Next.js App Router server-component fixture. Until a corrected version is published, Server Components must retain direct MUI imports.
+
 ## Button polymorphic component typing
 
 ### Current project requirement

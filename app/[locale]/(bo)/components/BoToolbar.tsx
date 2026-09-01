@@ -1,6 +1,6 @@
-import { Stack, Typography } from "@jlopvil/mui-kit";
+
 import * as React from "react";
-import { Box } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 
 type Props = {
   title: React.ReactNode;

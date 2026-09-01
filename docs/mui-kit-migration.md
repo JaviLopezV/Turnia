@@ -43,7 +43,7 @@ Usage counts are JSX occurrences before the first migration. The table is ordere
 
 ## First migration
 
-The first batch changes imports for transparent reexports and compatible Button uses. The locale switcher's polymorphic navigation buttons remain on MUI because the library wrapper does not preserve their `component` and custom `locale` prop typing. The batch does not alter JSX, styling, theme/provider behavior, or business logic. IconButton, dialogs, selects and surfaces remain deferred because their library contracts require accessibility or composition review.
+The first batch changes imports for transparent reexports and compatible Button uses in Client Components. Server Components remain on direct MUI imports because the published root barrel eagerly imports client-only code without preserving a `"use client"` boundary. The locale switcher's polymorphic navigation buttons also remain on MUI because the library wrapper does not preserve their `component` and custom `locale` prop typing. The batch does not alter JSX, styling, theme/provider behavior, or business logic. IconButton, dialogs, selects and surfaces remain deferred because their library contracts require accessibility or composition review.
 
 No local component is removed in this phase.
 

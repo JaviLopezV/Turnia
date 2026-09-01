@@ -1,5 +1,4 @@
-import { Button } from "@jlopvil/mui-kit";
-
+import { Button } from "@mui/material";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { getTranslations } from "next-intl/server";
