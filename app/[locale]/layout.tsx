@@ -17,6 +17,25 @@ export const metadata: Metadata = {
   title: "Personal & Pilates",
   description: "Plataforma personal de Pilates",
   manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    title: "Personal & Pilates",
+    description: "Clases y reservas, en equilibrio.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Personal & Pilates: gestión de clases y reservas de Pilates",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Personal & Pilates",
+    description: "Clases y reservas, en equilibrio.",
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
