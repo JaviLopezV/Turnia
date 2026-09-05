@@ -10,7 +10,8 @@ import {
 } from "@jlopvil/mui-kit";
 import { useState, useEffect } from "react";
 import { signIn, getSession } from "next-auth/react";
-import { useRouter, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Link } from "@/i18n/navigation";
 import {
   Box,

@@ -3,7 +3,8 @@
 import { Alert, Button, Stack, TextField } from "@jlopvil/mui-kit";
 import { useEffect, useMemo, useState } from "react";
 import { useActionState } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Box, Divider, MenuItem, Tab, Tabs } from "@mui/material";
 import { createClassSession, type ClassActionState } from "../actions";
 import { useTranslations } from "next-intl";

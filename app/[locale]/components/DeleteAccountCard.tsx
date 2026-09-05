@@ -2,7 +2,8 @@
 
 import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import { useState } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { signOut } from "next-auth/react";
 import {
   Card,

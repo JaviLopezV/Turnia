@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 
-const redis = Redis.fromEnv();
+let redis: Redis | undefined;
+const localBuckets = new Map<string, { count: number; expiresAt: number }>();
+
+function getRedis() {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!url || !token) return null;
+  redis ??= new Redis({ url, token });
+  return redis;
+}
 
 function getIP(req: NextRequest) {
   const xff = req.headers.get("x-forwarded-for");
@@ -28,16 +37,46 @@ export async function rateLimitOr429(
   const windowId = Math.floor(now / (windowSec * 1000)); // bucket fijo
   const redisKey = `rl:${opts.key}:${ip}:${windowId}`;
 
-  // INCR + EXPIRE (TTL) para que se limpie solo
-  const count = await redis.incr(redisKey);
-  if (count === 1) {
-    await redis.expire(redisKey, windowSec);
+  let count: number;
+  let retryAfterSec = windowSec;
+  try {
+    const client = getRedis();
+    if (client) {
+      count = await client.incr(redisKey);
+      if (count === 1) await client.expire(redisKey, windowSec);
+      if (count > opts.limit) {
+        const ttl = await client.ttl(redisKey);
+        if (ttl > 0) retryAfterSec = ttl;
+      }
+    } else if (
+      process.env.NODE_ENV === "development" ||
+      process.env.NODE_ENV === "test"
+    ) {
+      // Solo para desarrollo: los contadores no se comparten entre procesos.
+      for (const [key, bucket] of localBuckets) {
+        if (bucket.expiresAt <= now) localBuckets.delete(key);
+      }
+      const bucket = localBuckets.get(redisKey) ?? {
+        count: 0,
+        expiresAt: (windowId + 1) * windowSec * 1000,
+      };
+      count = ++bucket.count;
+      localBuckets.set(redisKey, bucket);
+      retryAfterSec = Math.max(1, Math.ceil((bucket.expiresAt - now) / 1000));
+    } else {
+      throw new Error("Missing Redis configuration");
+    }
+  } catch {
+    console.error(
+      "[Rate limit] Redis unavailable. Check UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.",
+    );
+    return NextResponse.json(
+      { error: "RATE_LIMIT_UNAVAILABLE" },
+      { status: 503, headers: { "Retry-After": "60" } },
+    );
   }
 
   if (count > opts.limit) {
-    const ttl = await redis.ttl(redisKey);
-    const retryAfterSec = typeof ttl === "number" && ttl > 0 ? ttl : windowSec;
-
     return NextResponse.json(
       { error: "RATE_LIMITED", retryAfterSec },
       {

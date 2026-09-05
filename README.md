@@ -149,6 +149,21 @@ Modo: **soft delete**
 
 Implementado con **Upstash Redis**.
 
+En desarrollo (`npm run dev`), si faltan las credenciales de Redis, se usa un
+contador en memoria por proceso que se reinicia al reiniciar el servidor.
+En producción Redis es obligatorio: una configuración incompleta o un fallo de
+Redis devuelve `503 RATE_LIMIT_UNAVAILABLE` para mantener la protección.
+
+Para usar Redis, configura en `.env.local` (local) o en las variables del
+proveedor de hosting (producción) las credenciales REST de tu base de Upstash:
+
+```dotenv
+UPSTASH_REDIS_REST_URL=https://<tu-base>.upstash.io
+UPSTASH_REDIS_REST_TOKEN=<tu-token-rest>
+```
+
+Reinicia el servidor o vuelve a desplegar después de cambiar las variables.
+
 ---
 
 ## 🌍 Internacionalización

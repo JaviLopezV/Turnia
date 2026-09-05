@@ -2,7 +2,8 @@
 
 import { Alert, Button, Stack, TextField } from "@jlopvil/mui-kit";
 import { useActionState, useEffect, useMemo, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Box } from "@mui/material";
 import {
   deleteClassSession,

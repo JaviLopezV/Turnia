@@ -3,7 +3,8 @@
 import { Alert, Button, Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Autocomplete, Box, Divider } from "@mui/material";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import BookingsAdminClient from "../[id]/BookingsAdminClient";
 import { createBookingAsAdmin } from "../actions";
 

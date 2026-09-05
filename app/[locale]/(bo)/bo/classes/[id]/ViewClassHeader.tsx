@@ -2,7 +2,8 @@
 
 import { Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Box, IconButton } from "@mui/material";
 import { Link } from "@/i18n/navigation";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";

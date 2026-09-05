@@ -3,7 +3,7 @@
 import { Alert, Button, Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import { useEffect } from "react";
 import { useActionState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Box, MenuItem, Select } from "@mui/material";
 import { useTranslations } from "next-intl";
 import { updateUser, type UserActionState } from "../../actions";

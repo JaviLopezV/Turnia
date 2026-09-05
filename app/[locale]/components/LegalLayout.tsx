@@ -3,7 +3,7 @@
 import { Button, Container, Typography } from "@jlopvil/mui-kit";
 import { Box } from "@mui/material";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { useTranslations } from "next-intl";
 
 export default function LegalLayout({

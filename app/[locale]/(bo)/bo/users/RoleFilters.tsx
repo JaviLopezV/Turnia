@@ -2,7 +2,7 @@
 "use client";
 
 import { Typography } from "@jlopvil/mui-kit";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Box, Paper, Tab, Tabs } from "@mui/material";
 import type { RoleFilter } from "./types";
 

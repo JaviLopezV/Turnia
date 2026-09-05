@@ -2,7 +2,8 @@
 
 import { Button, Checkbox, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "@/app/use-loading-router";
 import { Box, CircularProgress, FormControlLabel } from "@mui/material";
 import { cancelBookingAsAdmin, setBookingAttendance } from "../actions";
 
