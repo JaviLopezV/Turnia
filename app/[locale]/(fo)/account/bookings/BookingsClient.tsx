@@ -1,11 +1,16 @@
 "use client";
 
+import { cancellationError } from "@/app/lib/booking-rules";
+import { useNowTickEveryMinute } from "../../classes/hooks/useNowTickEveryMinute";
+import { Tabs, Tab } from "@mui/material";
 import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box, CircularProgress, Divider, Paper } from "@mui/material";
 import { useTranslations } from "next-intl";
 
 type BookingDto = {
+  status: "ACTIVE" | "CANCELED";
+  cancellationBlockedReason: string | null;
   id: string;
   createdAt: string;
   session: {
@@ -30,6 +35,10 @@ function fmt(d: Date) {
 
 export default function BookingsClient() {
   const t = useTranslations("fo.bookings");
+  const now = useNowTickEveryMinute(1000);
+  const [tab, setTab] = React.useState("upcoming");
+  const [isAdmin, setIsAdmin] = React.useState(false);
+  const operationInProgress = React.useRef(false);
 
   const [loading, setLoading] = React.useState(true);
   const [err, setErr] = React.useState<string | null>(null);
@@ -44,6 +53,7 @@ export default function BookingsClient() {
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "LOAD_FAILED");
       setItems(data.bookings || []);
+      setIsAdmin(data.isAdmin);
     } catch (e: any) {
       setErr(e?.message || "LOAD_FAILED");
     } finally {
@@ -56,6 +66,8 @@ export default function BookingsClient() {
   }, []);
 
   async function cancel(bookingId: string) {
+    if (operationInProgress.current) return;
+    operationInProgress.current = true;
     setBusyId(bookingId);
     setErr(null);
     try {
@@ -68,6 +80,7 @@ export default function BookingsClient() {
     } catch (e: any) {
       setErr(e?.message || "CANCEL_FAILED");
     } finally {
+      operationInProgress.current = false;
       setBusyId(null);
     }
   }
@@ -80,54 +93,61 @@ export default function BookingsClient() {
     );
   }
 
-  if (err) {
-    // Backend returns a short error code (e.g. "TOO_LATE_TO_CANCEL").
-    // Translate it if it exists; otherwise fall back to a generic message.
-    const errorKey = `errors.${err}`;
-    let message = "";
-    try {
-      message = t(errorKey as any);
-    } catch {
-      // Prefer more specific fallbacks when possible.
-      const fallback =
-        err === "LOAD_FAILED" ? "errors.LOAD_FAILED" : "errors.CANCEL_FAILED";
-      message = t(fallback);
-    }
-    return (
-      <Stack spacing={2}>
-        <Alert severity="error">{message}</Alert>
-        <Button variant="contained" onClick={load}>
-          {t("retry")}
-        </Button>
-      </Stack>
+  const visible = items
+    .filter((b) =>
+      tab === "canceled"
+        ? b.status === "CANCELED"
+        : b.status === "ACTIVE" &&
+          (tab === "upcoming"
+            ? new Date(b.session.startsAt) > now
+            : new Date(b.session.startsAt) <= now),
+    )
+    .sort((a, b) =>
+      tab === "upcoming"
+        ? Date.parse(a.session.startsAt) - Date.parse(b.session.startsAt)
+        : Date.parse(b.session.startsAt) - Date.parse(a.session.startsAt),
     );
-  }
-
-  if (items.length === 0) {
-    return (
-      <Paper variant="outlined">
-        <Box p={3}>
-          <Typography color="text.secondary">{t("empty")}</Typography>
-        </Box>
-      </Paper>
-    );
-  }
 
   return (
     <Paper variant="outlined">
+      {err && (
+        <Box p={2}>
+          <Alert severity="error">
+            {t.has(`errors.${err}`)
+              ? t(`errors.${err}`)
+              : t("errors.CANCEL_FAILED")}
+          </Alert>
+          <Button onClick={load}>{t("retry")}</Button>
+        </Box>
+      )}
+      <Tabs
+        value={tab}
+        onChange={(_, value) => setTab(value)}
+        variant="fullWidth"
+      >
+        <Tab value="upcoming" label={t("upcoming")} />
+        <Tab value="past" label={t("past")} />
+        <Tab value="canceled" label={t("canceled")} />
+      </Tabs>
+      {!visible.length && (
+        <Box p={3}>
+          <Typography color="text.secondary">{t("emptySection")}</Typography>
+        </Box>
+      )}
       <Stack>
-        {items.map((b) => {
+        {visible.map((b) => {
           const s = b.session;
           const start = new Date(s.startsAt);
           const end = new Date(s.endsAt);
-          const isBusy: boolean = busyId !== null && busyId === b.id;
+          const isBusy = busyId !== null;
+          const blockedReason = cancellationError(start, now, isAdmin);
 
           return (
             <Box key={b.id} px={3} py={2}>
               <Typography fontWeight={900}>
                 {s.title}{" "}
                 <Typography component="span" color="text.secondary">
-                  · {s.type}
+                  · {t(`types.${s.type}`)}
                 </Typography>
               </Typography>
 
@@ -136,21 +156,28 @@ export default function BookingsClient() {
                 {s.instructor ? ` · ${t("instructor")}: ${s.instructor}` : ""}
               </Typography>
 
-              <Box sx={{ mt: 1 }}>
-                <Button
-                  variant="outlined"
-                  color="error"
-                  disabled={isBusy}
-                  onClick={() => cancel(b.id)}
-                  endIcon={
-                    isBusy ? (
-                      <CircularProgress size={18} color="inherit" />
-                    ) : undefined
-                  }
-                >
-                  {t("cancel")}
-                </Button>
-              </Box>
+              {tab === "upcoming" && (
+                <Box sx={{ mt: 1 }}>
+                  {blockedReason && (
+                    <Typography variant="body2" color="text.secondary">
+                      {t(`errors.${blockedReason}`)}
+                    </Typography>
+                  )}
+                  <Button
+                    variant="outlined"
+                    color="error"
+                    disabled={isBusy || !!blockedReason}
+                    onClick={() => cancel(b.id)}
+                    endIcon={
+                      isBusy ? (
+                        <CircularProgress size={18} color="inherit" />
+                      ) : undefined
+                    }
+                  >
+                    {t("cancel")}
+                  </Button>
+                </Box>
+              )}
 
               <Divider sx={{ mt: 2 }} />
             </Box>

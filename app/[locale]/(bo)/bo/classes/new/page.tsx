@@ -26,7 +26,7 @@ export default function NewClassPage() {
   const [startDate, setStartDate] = useState(today);
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("10:00");
-  const [type, setType] = useState<"COLECTIVA" | "PRIVADA">("COLECTIVA");
+  const [type, setType] = useState<"COMUN" | "PRIVADA">("COMUN");
   const [recurrence, setRecurrence] = useState<"3m" | "6m" | "9m" | "12m">(
     "3m",
   );
@@ -95,7 +95,7 @@ export default function NewClassPage() {
                   : t("fields.typeHelp")
               }
             >
-              <MenuItem value="COLECTIVA">
+              <MenuItem value="COMUN">
                 {t("fields.typeOptions.collective")}
               </MenuItem>
               <MenuItem value="PRIVADA">
@@ -103,7 +103,7 @@ export default function NewClassPage() {
               </MenuItem>
             </TextField>
 
-            {type === "COLECTIVA" ? (
+            {type === "COMUN" ? (
               <TextField
                 name="recurrence"
                 label={t("fields.recurrence")}
@@ -223,6 +223,7 @@ export default function NewClassPage() {
 
         <Box hidden={tab !== 1}>
           <ManageBookingsAdmin
+            classType={type}
             sessionId=""
             capacity={0}
             bookings={[]}

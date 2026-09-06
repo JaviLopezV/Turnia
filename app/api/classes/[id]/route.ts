@@ -1,3 +1,5 @@
+import type { ClassSession } from "@prisma/client";
+import { updateBookableClass } from "@/app/lib/bookings";
 import { NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
 import { getServerSession } from "next-auth";
@@ -31,9 +33,24 @@ export async function PATCH(req: Request, { params }: Params) {
   if (!body)
     return NextResponse.json({ error: "INVALID_BODY" }, { status: 400 });
 
-  const data: any = {};
+  const data: Partial<
+    Pick<
+      ClassSession,
+      | "title"
+      | "type"
+      | "instructor"
+      | "notes"
+      | "startsAt"
+      | "endsAt"
+      | "capacity"
+    >
+  > = {};
   if (typeof body.title === "string") data.title = body.title;
-  if (typeof body.type === "string") data.type = body.type;
+  if (body.type !== undefined) {
+    if (body.type !== "COMUN" && body.type !== "PRIVADA")
+      return NextResponse.json({ error: "INVALID_TYPE" }, { status: 400 });
+    data.type = body.type;
+  }
   if (typeof body.instructor === "string" || body.instructor === null)
     data.instructor = body.instructor;
   if (typeof body.notes === "string" || body.notes === null)
@@ -52,17 +69,34 @@ export async function PATCH(req: Request, { params }: Params) {
     data.endsAt = d;
   }
   if (body.capacity !== undefined) {
-    if (typeof body.capacity !== "number" || body.capacity < 1)
+    if (
+      typeof body.capacity !== "number" ||
+      !Number.isInteger(body.capacity) ||
+      body.capacity < 1
+    )
       return NextResponse.json({ error: "INVALID_CAPACITY" }, { status: 400 });
     data.capacity = body.capacity;
   }
 
-  const updated = await prisma.classSession.update({
-    where: { id },
-    data,
-  });
-
-  return NextResponse.json({ session: updated });
+  try {
+    const updated = await updateBookableClass(id, data);
+    return NextResponse.json({ session: updated });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    const statuses: Record<string, number> = {
+      NOT_FOUND: 404,
+      END_BEFORE_START: 400,
+      INVALID_CAPACITY: 400,
+      CAPACITY_BELOW_BOOKINGS: 409,
+      TYPE_HAS_BOOKINGS: 409,
+      OVERLAPPING_CLASS: 409,
+      RETRY_REQUIRED: 409,
+    };
+    return NextResponse.json(
+      { error: statuses[message] ? message : "UPDATE_FAILED" },
+      { status: statuses[message] ?? 500 },
+    );
+  }
 }
 
 export async function DELETE(_req: Request, { params }: Params) {

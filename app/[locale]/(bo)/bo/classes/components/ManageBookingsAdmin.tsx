@@ -13,6 +13,7 @@ export type ClientOption = {
   name: string | null;
   email: string;
   availableClasses: number;
+  availablePrivateClasses: number;
 };
 
 export type BookingRow = {
@@ -30,12 +31,14 @@ export type BookingRow = {
 export default function ManageBookingsAdmin({
   sessionId,
   capacity,
+  classType,
   bookings,
   clients,
   disabled,
 }: {
   sessionId: string;
   capacity: number;
+  classType: string;
   bookings: BookingRow[];
   clients: ClientOption[];
   disabled?: boolean;
@@ -49,18 +52,20 @@ export default function ManageBookingsAdmin({
     [bookings],
   );
 
+  const creditField =
+    classType === "PRIVADA" ? "availablePrivateClasses" : "availableClasses";
   const freeSpots = Math.max(0, capacity - bookings.length);
 
   const options = React.useMemo(() => {
     // Mostramos primero a quien tenga créditos.
     const sorted = [...clients].sort((a, b) => {
-      const ac = a.availableClasses ?? 0;
-      const bc = b.availableClasses ?? 0;
+      const ac = a[creditField] ?? 0;
+      const bc = b[creditField] ?? 0;
       if (ac === bc) return (a.email ?? "").localeCompare(b.email ?? "");
       return bc - ac;
     });
     return sorted;
-  }, [clients]);
+  }, [clients, creditField]);
 
   const [selected, setSelected] = React.useState<ClientOption | null>(null);
   const [busy, setBusy] = React.useState(false);
@@ -70,19 +75,23 @@ export default function ManageBookingsAdmin({
 
   function optionLabel(o: ClientOption) {
     const name = o.name?.trim() ? o.name.trim() : "(Sin nombre)";
-    const credits = o.availableClasses ?? 0;
-    return `${name} · ${o.email} · ${credits} crédito${credits === 1 ? "" : "s"}`;
+    const credits = o[creditField] ?? 0;
+    return `${name} · ${o.email} · ${credits} ${classType === "PRIVADA" ? "privadas" : "comunes"}`;
   }
 
   function optionDisabled(o: ClientOption) {
     if (bookedUserIds.has(o.id)) return true;
-    if ((o.availableClasses ?? 0) <= 0) return true;
+    if ((o[creditField] ?? 0) <= 0) return true;
     if (freeSpots <= 0) return true;
     return false;
   }
 
   function humanizeError(code: string) {
     switch (code) {
+      case "OVERLAPPING_CLASS":
+        return "El cliente ya tiene una reserva en ese horario.";
+      case "RETRY_REQUIRED":
+        return "Hay otras reservas en curso. Inténtalo de nuevo.";
       case "FULL":
         return "La clase está completa.";
       case "PAST_CLASS":

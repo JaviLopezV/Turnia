@@ -1,4 +1,5 @@
 "use client";
+import { MenuItem } from "@mui/material";
 
 import { Alert, Button, Stack, TextField } from "@jlopvil/mui-kit";
 import { useActionState, useEffect, useMemo, useState } from "react";
@@ -96,11 +97,19 @@ export default function EditClassForm({ session }: Props) {
           <TextField
             name="type"
             label={tNew("fields.type")}
+            select
             required
             defaultValue={session.type}
             error={state.ok === false && !!state.fieldErrors?.type}
             helperText={state.ok === false ? state.fieldErrors?.type?.[0] : ""}
-          />
+          >
+            <MenuItem value="COMUN">
+              {tNew("fields.typeOptions.collective")}
+            </MenuItem>
+            <MenuItem value="PRIVADA">
+              {tNew("fields.typeOptions.private")}
+            </MenuItem>
+          </TextField>
 
           <TextField
             name="instructor"

@@ -82,6 +82,7 @@ export default function ClassDetailTabsClient({
 
         <Box p={3} hidden={tab !== 1}>
           <ManageBookingsAdmin
+            classType={cs.type}
             sessionId={cs.id}
             capacity={cs.capacity}
             bookings={cs.bookings}

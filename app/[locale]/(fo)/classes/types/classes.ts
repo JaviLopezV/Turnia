@@ -1,4 +1,6 @@
 export type ClassSessionDto = {
+  bookingBlockedReason: string | null;
+  cancellationBlockedReason: string | null;
   id: string;
   title: string;
   type: string;

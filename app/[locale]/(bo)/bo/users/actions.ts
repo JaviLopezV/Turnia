@@ -71,6 +71,7 @@ const CreateUserSchema = z.object({
   role: RoleSchema,
   disabled: z.enum(["true", "false"]).default("false"),
   availableClasses: z.coerce.number().int().min(0).default(0),
+  availablePrivateClasses: z.coerce.number().int().min(0).default(0),
 });
 
 const UpdateUserSchema = z.object({
@@ -79,6 +80,7 @@ const UpdateUserSchema = z.object({
   role: RoleSchema.optional(),
   disabled: z.enum(["true", "false"]).optional(),
   availableClasses: z.coerce.number().int().min(0),
+  availablePrivateClasses: z.coerce.number().int().min(0),
 });
 
 export async function createUser(
@@ -95,6 +97,7 @@ export async function createUser(
     role: formData.get("role"),
     disabled: formData.get("disabled"),
     availableClasses: formData.get("availableClasses"),
+    availablePrivateClasses: formData.get("availablePrivateClasses"),
   });
 
   if (!parsed.success) {
@@ -120,6 +123,7 @@ export async function createUser(
       role: parsed.data.role as any,
       disabled: parsed.data.disabled === "true",
       availableClasses: parsed.data.availableClasses,
+      availablePrivateClasses: parsed.data.availablePrivateClasses,
     },
     select: { id: true },
   });
@@ -142,6 +146,7 @@ export async function updateUser(
     role: formData.get("role") || undefined,
     disabled: (formData.get("disabled") as any) || undefined,
     availableClasses: formData.get("availableClasses"),
+    availablePrivateClasses: formData.get("availablePrivateClasses"),
     password: formData.get("password"),
   });
 
@@ -167,6 +172,7 @@ export async function updateUser(
     name: parsed.data.name ? String(parsed.data.name).trim() : null,
     notes: parsed.data.notes ? String(parsed.data.notes).trim() : null,
     availableClasses: parsed.data.availableClasses,
+    availablePrivateClasses: parsed.data.availablePrivateClasses,
   };
 
   // Solo permitir cambiar rol/disabled si no es self

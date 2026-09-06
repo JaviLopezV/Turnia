@@ -31,6 +31,7 @@ export default async function BoUsersPage({ params }: Props) {
       role: true,
       disabled: true,
       availableClasses: true,
+      availablePrivateClasses: true,
     },
     take: 500,
   });
@@ -43,6 +44,7 @@ export default async function BoUsersPage({ params }: Props) {
       role: Role;
       disabled: boolean;
       availableClasses: number;
+      availablePrivateClasses: number;
     }) => ({
       id: u.id,
       email: u.email,
@@ -50,6 +52,7 @@ export default async function BoUsersPage({ params }: Props) {
       role: u.role as Role,
       disabled: u.disabled,
       availableClasses: u.availableClasses,
+      availablePrivateClasses: u.availablePrivateClasses,
     }),
   );
 

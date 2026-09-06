@@ -39,8 +39,7 @@ export function CalendarSessionBlock({
   const blockHeight = Math.max(86, rawHeight - 8);
   const compact = blockHeight < 110;
 
-  const isBusy =
-    busyId !== null && (busyId === s.id || busyId === s.myBookingId);
+  const isBusy = busyId !== null;
 
   const booked = Boolean(s.myBookingId);
   const full = Boolean(s.isFull);
@@ -54,8 +53,11 @@ export function CalendarSessionBlock({
   const widthPct = 100 / cols;
   const leftPct = col * widthPct;
 
+  const blockedReason = booked
+    ? s.cancellationBlockedReason
+    : s.bookingBlockedReason;
   const handleBlockClick = () => {
-    if (isBusy) return;
+    if (isBusy || blockedReason) return;
     if (booked) return onCancel(s.myBookingId!);
     if (full) return;
     onBook(s.id);
@@ -70,7 +72,7 @@ export function CalendarSessionBlock({
         {fmtDayHeader(start)} · {fmtTime(start)}–{fmtTime(end)}
       </Typography>
       <Typography variant="caption" sx={{ display: "block" }}>
-        {s.type}
+        {t(`types.${s.type}`)}
       </Typography>
       {s.instructor ? (
         <Typography variant="caption" sx={{ display: "block" }}>
@@ -78,7 +80,11 @@ export function CalendarSessionBlock({
         </Typography>
       ) : null}
       <Typography variant="caption" sx={{ display: "block", mt: 0.5 }}>
-        {booked ? t("cancel") : full ? "Full" : t("book")}
+        {blockedReason
+          ? t(`errors.${blockedReason}`)
+          : booked
+            ? t("cancel")
+            : t("book")}
       </Typography>
     </Box>
   );
@@ -90,6 +96,7 @@ export function CalendarSessionBlock({
         variant="outlined"
         onClick={handleBlockClick}
         role="button"
+        aria-disabled={isBusy || !!blockedReason}
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -108,7 +115,7 @@ export function CalendarSessionBlock({
           overflow: "hidden",
           cursor: isBusy
             ? "progress"
-            : full && !booked
+            : !!blockedReason
               ? "not-allowed"
               : "pointer",
           userSelect: "none",
@@ -182,9 +189,9 @@ export function CalendarSessionBlock({
             color="text.secondary"
             sx={{ fontWeight: 800 }}
             noWrap
-            title={`${s.type}${s.instructor ? ` · ${t("instructor")}: ${s.instructor}` : ""}`}
+            title={`${t(`types.${s.type}`)}${s.instructor ? ` · ${t("instructor")}: ${s.instructor}` : ""}`}
           >
-            {s.type}
+            {t(`types.${s.type}`)}
             {s.instructor ? ` · ${t("instructor")}: ${s.instructor}` : ""}
           </Typography>
 
@@ -196,7 +203,7 @@ export function CalendarSessionBlock({
               size="small"
               variant="outlined"
               color="error"
-              disabled={isBusy}
+              disabled={isBusy || !!s.cancellationBlockedReason}
               onClick={(e) => {
                 e.stopPropagation();
                 onCancel(s.myBookingId!);
@@ -216,10 +223,10 @@ export function CalendarSessionBlock({
               fullWidth
               size="small"
               variant="contained"
-              disabled={isBusy || full}
+              disabled={isBusy || !!s.bookingBlockedReason}
               onClick={(e) => {
                 e.stopPropagation();
-                if (!full) onBook(s.id);
+                if (!s.bookingBlockedReason) onBook(s.id);
               }}
               sx={{
                 fontWeight: 900,

@@ -47,6 +47,7 @@ export default function EditClassTabsClient({
 
       <Box hidden={tab !== 1}>
         <ManageBookingsAdmin
+          classType={session.type}
           sessionId={session.id}
           capacity={session.capacity}
           bookings={bookings}

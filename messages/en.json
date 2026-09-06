@@ -164,18 +164,27 @@
       "empty": "No classes scheduled for the next days.",
       "retry": "Retry",
       "errors": {
-        "UNAUTHORIZED": "You need to log in.",
+        "UNAUTHORIZED": "Sign in to book.",
         "FULL": "This class is full.",
         "ALREADY_BOOKED": "You already booked this class.",
         "LOAD_FAILED": "Could not load classes.",
         "BOOK_FAILED": "Could not book.",
         "CANCEL_FAILED": "Could not cancel.",
-        "NO_CLASSES": "You don’t have any classes available to book. Purchase a pack or plan.",
+        "NO_CLASSES": "You have no credits for this class type.",
         "PAST_CLASS": "You can’t book or cancel a past class.",
         "TOO_LATE_TO_CANCEL": "You can’t cancel less than 24 hours before the class starts.",
         "NOT_FOUND": "The booking or class was not found.",
         "FORBIDDEN": "You don’t have permission to do that.",
-        "MISSING_SESSION_ID": "Missing class identifier."
+        "MISSING_SESSION_ID": "Missing class identifier.",
+        "OVERLAPPING_CLASS": "You already have a booking at this time.",
+        "USER_INACTIVE": "Your account is inactive.",
+        "RETRY_REQUIRED": "Other bookings are being processed. Please try again."
+      },
+      "balances": "Credits: {common} common · {private} private",
+      "signIn": "Sign in",
+      "types": {
+        "COMUN": "Common",
+        "PRIVADA": "Private"
       }
     },
     "bookings": {
@@ -185,13 +194,25 @@
       "empty": "You have no active bookings.",
       "retry": "Retry",
       "errors": {
-        "UNAUTHORIZED": "You need to log in.",
+        "UNAUTHORIZED": "Sign in to book.",
         "LOAD_FAILED": "Could not load bookings.",
         "CANCEL_FAILED": "Could not cancel.",
         "PAST_CLASS": "You can’t cancel a past class.",
         "TOO_LATE_TO_CANCEL": "You can’t cancel less than 24 hours before the class starts.",
         "NOT_FOUND": "Booking not found.",
-        "FORBIDDEN": "You don’t have permission to cancel this booking."
+        "FORBIDDEN": "You don’t have permission to cancel this booking.",
+        "OVERLAPPING_CLASS": "You already have a booking at this time.",
+        "USER_INACTIVE": "Your account is inactive.",
+        "RETRY_REQUIRED": "Other bookings are being processed. Please try again.",
+        "NO_CLASSES": "You have no credits for this class type."
+      },
+      "upcoming": "Upcoming",
+      "past": "History",
+      "canceled": "Canceled",
+      "emptySection": "No bookings in this section.",
+      "types": {
+        "COMUN": "Common",
+        "PRIVADA": "Private"
       }
     },
     "home": {
@@ -200,7 +221,8 @@
         "role": "Role: {role}",
         "active": "Active",
         "disabled": "Disabled",
-        "credits": "Available classes: {count}"
+        "credits": "Common: {count}",
+        "privateCredits": "Private: {count}"
       },
       "actions": {
         "bookClass": "Book a class",
@@ -288,7 +310,7 @@
         "type": "Type",
         "typeHelp": "Private (single) or Group (repeats weekly).",
         "typeOptions": {
-          "collective": "Group",
+          "collective": "Common",
           "private": "Private"
         },
         "recurrence": "Recurrence",
@@ -334,7 +356,7 @@
       "subtitle": "Manage roles and login access (disabled accounts).",
       "empty": "No users for this filter.",
       "noName": "No name",
-      "availableClassesLabel": "Available classes: {n}",
+      "availableClassesLabel": "Common: {n}",
       "selfProtected": "You can't apply changes to yourself.",
       "filters": {
         "roleLabel": "Filter by role",
@@ -364,7 +386,8 @@
         "makeAdmin": "Make ADMIN",
         "removeAdmin": "Remove ADMIN",
         "saveRole": "Save role"
-      }
+      },
+      "availablePrivateClassesLabel": "Private: {n}"
     },
     "boNewUser": {
       "title": "Create user",
@@ -378,8 +401,9 @@
         "notesPlaceholder": "Write anything useful about this user…",
         "role": "Role",
         "disabled": "Access",
-        "availableClasses": "Available classes",
-        "password": "Password"
+        "availableClasses": "Available common classes",
+        "password": "Password",
+        "availablePrivateClasses": "Available private classes"
       },
       "roles": {
         "SUPERADMIN": "SUPERADMIN",
@@ -407,9 +431,10 @@
         "notesPlaceholder": "Write anything useful about this user…",
         "role": "Role",
         "disabled": "Access",
-        "availableClasses": "Available classes",
+        "availableClasses": "Available common classes",
         "passwordOptional": "New password (optional)",
-        "passwordOptionalPlaceholder": "Leave blank to keep current"
+        "passwordOptionalPlaceholder": "Leave blank to keep current",
+        "availablePrivateClasses": "Available private classes"
       },
       "roles": {
         "SUPERADMIN": "SUPERADMIN",
@@ -448,10 +473,11 @@
         "access": "Access",
         "enabled": "Enabled",
         "disabled": "Disabled",
-        "availableClasses": "Available classes",
+        "availableClasses": "Available common classes",
         "availableClassesValue": "{n}",
         "createdAt": "Created",
-        "updatedAt": "Updated"
+        "updatedAt": "Updated",
+        "availablePrivateClasses": "Available private classes"
       },
       "history": {
         "upcoming": "Upcoming (reserved)",

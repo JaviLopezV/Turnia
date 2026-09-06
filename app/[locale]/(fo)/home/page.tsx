@@ -1,5 +1,14 @@
-
-import { Avatar, Box, Button, Card, CardContent, Chip, Divider, Stack, Typography } from "@mui/material";
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -49,6 +58,7 @@ export default async function HomePage({ params }: Props) {
       email: true,
       role: true,
       availableClasses: true,
+      availablePrivateClasses: true,
       disabled: true,
       deleted: true,
       createdAt: true,
@@ -130,6 +140,13 @@ export default async function HomePage({ params }: Props) {
               size="small"
               variant="outlined"
               label={t("chips.credits", { count: user.availableClasses })}
+            />
+            <Chip
+              size="small"
+              variant="outlined"
+              label={t("chips.privateCredits", {
+                count: user.availablePrivateClasses,
+              })}
             />
           </Stack>
         </Stack>

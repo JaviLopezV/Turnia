@@ -72,7 +72,10 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
               {user.email}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              {t("availableClassesLabel", { n: user.availableClasses })}
+              {t("availableClassesLabel", { n: user.availableClasses })} ·{" "}
+              {t("availablePrivateClassesLabel", {
+                n: user.availablePrivateClasses,
+              })}
             </Typography>
           </Box>
         </Stack>

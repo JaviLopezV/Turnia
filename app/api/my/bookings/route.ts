@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cancellationError } from "@/app/lib/booking-rules";
 import { prisma } from "@/app/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
@@ -12,10 +13,12 @@ export async function GET() {
   }
 
   const bookings = await prisma.booking.findMany({
-    where: { userId, status: "ACTIVE" },
-    orderBy: { createdAt: "desc" },
+    where: { userId },
+    orderBy: { session: { startsAt: "desc" } },
     select: {
       id: true,
+      status: true,
+      canceledAt: true,
       createdAt: true,
       session: {
         select: {
@@ -30,5 +33,17 @@ export async function GET() {
     },
   });
 
-  return NextResponse.json({ bookings });
+  const role = (session.user as { role?: string }).role;
+  const isAdmin = role === "ADMIN" || role === "SUPERADMIN";
+  const now = new Date();
+  return NextResponse.json({
+    isAdmin,
+    bookings: bookings.map((b) => ({
+      ...b,
+      cancellationBlockedReason:
+        b.status === "CANCELED"
+          ? "CANCELED"
+          : cancellationError(b.session.startsAt, now, isAdmin),
+    })),
+  });
 }

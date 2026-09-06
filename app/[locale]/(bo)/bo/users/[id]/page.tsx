@@ -21,6 +21,7 @@ export default async function ViewUserPage({ params }: Params) {
       role: true,
       disabled: true,
       availableClasses: true,
+      availablePrivateClasses: true,
       createdAt: true,
       updatedAt: true,
     },

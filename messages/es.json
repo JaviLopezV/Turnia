@@ -164,18 +164,27 @@
       "empty": "No hay clases publicadas en los próximos días.",
       "retry": "Reintentar",
       "errors": {
-        "UNAUTHORIZED": "Necesitas iniciar sesión.",
+        "UNAUTHORIZED": "Inicia sesión para reservar.",
         "FULL": "La clase está completa.",
         "ALREADY_BOOKED": "Ya tienes una reserva en esta clase.",
         "LOAD_FAILED": "No se pudieron cargar las clases.",
         "BOOK_FAILED": "No se pudo reservar.",
         "CANCEL_FAILED": "No se pudo cancelar.",
-        "NO_CLASSES": "No tienes clases disponibles para reservar. Compra un bono o plan.",
+        "NO_CLASSES": "No tienes saldo para este tipo de clase.",
         "PAST_CLASS": "No puedes reservar ni cancelar una clase pasada.",
         "TOO_LATE_TO_CANCEL": "No puedes cancelar con menos de 24h de antelación.",
         "NOT_FOUND": "No se encontró la reserva o la clase.",
         "FORBIDDEN": "No tienes permisos para realizar esta acción.",
-        "MISSING_SESSION_ID": "Falta el identificador de la clase."
+        "MISSING_SESSION_ID": "Falta el identificador de la clase.",
+        "OVERLAPPING_CLASS": "Ya tienes otra reserva en ese horario.",
+        "USER_INACTIVE": "Tu cuenta no está activa.",
+        "RETRY_REQUIRED": "Hay cambios simultáneos. Vuelve a intentarlo."
+      },
+      "balances": "Saldo: {common} comunes · {private} privadas",
+      "signIn": "Iniciar sesión",
+      "types": {
+        "COMUN": "Común",
+        "PRIVADA": "Privada"
       }
     },
     "bookings": {
@@ -185,13 +194,25 @@
       "empty": "No tienes reservas activas.",
       "retry": "Reintentar",
       "errors": {
-        "UNAUTHORIZED": "Necesitas iniciar sesión.",
+        "UNAUTHORIZED": "Inicia sesión para reservar.",
         "LOAD_FAILED": "No se pudieron cargar tus reservas.",
         "CANCEL_FAILED": "No se pudo cancelar.",
         "PAST_CLASS": "No puedes cancelar una clase pasada.",
         "TOO_LATE_TO_CANCEL": "No puedes cancelar con menos de 24h de antelación.",
         "NOT_FOUND": "No se encontró la reserva.",
-        "FORBIDDEN": "No tienes permisos para cancelar esta reserva."
+        "FORBIDDEN": "No tienes permisos para cancelar esta reserva.",
+        "OVERLAPPING_CLASS": "Ya tienes otra reserva en ese horario.",
+        "USER_INACTIVE": "Tu cuenta no está activa.",
+        "RETRY_REQUIRED": "Hay cambios simultáneos. Vuelve a intentarlo.",
+        "NO_CLASSES": "No tienes saldo para este tipo de clase."
+      },
+      "upcoming": "Próximas",
+      "past": "Historial",
+      "canceled": "Canceladas",
+      "emptySection": "No hay reservas en esta sección.",
+      "types": {
+        "COMUN": "Común",
+        "PRIVADA": "Privada"
       }
     },
     "home": {
@@ -200,7 +221,8 @@
         "role": "Rol: {role}",
         "active": "Activa",
         "disabled": "Deshabilitada",
-        "credits": "Clases disponibles: {count}"
+        "credits": "Comunes: {count}",
+        "privateCredits": "Privadas: {count}"
       },
       "actions": {
         "bookClass": "Reservar clase",
@@ -286,9 +308,9 @@
       "fields": {
         "title": "Título",
         "type": "Tipo",
-        "typeHelp": "Privada (una sola) o Colectiva (se repite semanalmente).",
+        "typeHelp": "Privada (una sola) o Común (se repite semanalmente).",
         "typeOptions": {
-          "collective": "Colectiva",
+          "collective": "Común",
           "private": "Privada"
         },
         "recurrence": "Recurrencia",
@@ -334,7 +356,7 @@
       "subtitle": "Gestiona roles y acceso al login (cuentas deshabilitadas).",
       "empty": "No hay usuarios para este filtro.",
       "noName": "Sin nombre",
-      "availableClassesLabel": "Clases disponibles: {n}",
+      "availableClassesLabel": "Comunes: {n}",
       "selfProtected": "No puedes aplicarte cambios a ti mismo.",
       "filters": {
         "roleLabel": "Filtrar por rol",
@@ -364,7 +386,8 @@
         "makeAdmin": "Hacer ADMIN",
         "removeAdmin": "Quitar ADMIN",
         "saveRole": "Guardar rol"
-      }
+      },
+      "availablePrivateClassesLabel": "Privadas: {n}"
     },
     "boViewUser": {
       "title": "Usuario",
@@ -389,10 +412,11 @@
         "access": "Acceso",
         "enabled": "Activa",
         "disabled": "Deshabilitada",
-        "availableClasses": "Clases disponibles",
+        "availableClasses": "Clases comunes disponibles",
         "availableClassesValue": "{n}",
         "createdAt": "Creado",
-        "updatedAt": "Actualizado"
+        "updatedAt": "Actualizado",
+        "availablePrivateClasses": "Clases privadas disponibles"
       },
       "history": {
         "upcoming": "Próximas (reservadas)",
@@ -417,8 +441,9 @@
         "notesPlaceholder": "Apunta cualquier cosa útil sobre este usuario…",
         "role": "Rol",
         "disabled": "Acceso",
-        "availableClasses": "Clases disponibles",
-        "password": "Contraseña"
+        "availableClasses": "Clases comunes disponibles",
+        "password": "Contraseña",
+        "availablePrivateClasses": "Clases privadas disponibles"
       },
       "roles": {
         "SUPERADMIN": "SUPERADMIN",
@@ -446,9 +471,10 @@
         "notesPlaceholder": "Apunta cualquier cosa útil sobre este usuario…",
         "role": "Rol",
         "disabled": "Acceso",
-        "availableClasses": "Clases disponibles",
+        "availableClasses": "Clases comunes disponibles",
         "passwordOptional": "Nueva contraseña (opcional)",
-        "passwordOptionalPlaceholder": "Dejar en blanco para no cambiar"
+        "passwordOptionalPlaceholder": "Dejar en blanco para no cambiar",
+        "availablePrivateClasses": "Clases privadas disponibles"
       },
       "roles": {
         "SUPERADMIN": "SUPERADMIN",

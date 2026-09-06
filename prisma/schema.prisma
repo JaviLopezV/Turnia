@@ -25,7 +25,9 @@ model User {
   deleted   Boolean   @default(false)
   deletedAt DateTime?
   disabled  Boolean  @default(false)
+  /// Saldo de clases comunes (se conserva la columna histórica).
   availableClasses Int @default(0)
+  availablePrivateClasses Int @default(0)
 
   emailVerifiedAt DateTime?
   verifyTokenHash String?
@@ -69,12 +71,17 @@ enum BookingStatus {
   CANCELED
 }
 
+enum ClassType {
+  COMUN
+  PRIVADA
+}
+
 model ClassSession {
   id         String   @id @default(cuid())
 
   // Info visible
   title      String
-  type       String   // "Pilates suelo", "Reformer", etc.
+  type       ClassType @default(COMUN)
   instructor String?
   notes      String?
 
@@ -98,6 +105,8 @@ model Booking {
   status     BookingStatus @default(ACTIVE)
 
   /// Asistencia (BO): si el cliente asistió a la clase reservada.
+  /// Saldo consumido, independiente de posteriores cambios en la sesión.
+  creditType ClassType @default(COMUN)
   attended   Boolean       @default(true)
   attendedAt DateTime?
 

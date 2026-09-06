@@ -19,6 +19,7 @@ type Props = {
     role: "CLIENT" | "ADMIN" | "SUPERADMIN";
     disabled: boolean;
     availableClasses: number;
+    availablePrivateClasses: number;
   };
 };
 
@@ -105,6 +106,22 @@ export default function EditUserForm({ locale, user }: Props) {
             error={state.ok === false && !!state.fieldErrors?.availableClasses}
             helperText={
               state.ok === false ? state.fieldErrors?.availableClasses?.[0] : ""
+            }
+          />
+          <TextField
+            name="availablePrivateClasses"
+            label={t("fields.availablePrivateClasses")}
+            type="number"
+            defaultValue={user.availablePrivateClasses}
+            inputProps={{ min: 0 }}
+            required
+            error={
+              state.ok === false && !!state.fieldErrors?.availablePrivateClasses
+            }
+            helperText={
+              state.ok === false
+                ? state.fieldErrors?.availablePrivateClasses?.[0]
+                : ""
             }
           />
 

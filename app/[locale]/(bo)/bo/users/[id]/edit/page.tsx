@@ -21,6 +21,7 @@ export default async function EditUserPage({ params }: Params) {
       role: true,
       disabled: true,
       availableClasses: true,
+      availablePrivateClasses: true,
     },
   });
 

@@ -13,6 +13,7 @@ type UserDto = {
   role: string;
   disabled: boolean;
   availableClasses: number;
+  availablePrivateClasses: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -215,6 +216,12 @@ export default function ViewUserClient({
               label={t("details.availableClasses")}
               value={t("details.availableClassesValue", {
                 n: user.availableClasses,
+              })}
+            />
+            <Row
+              label={t("details.availablePrivateClasses")}
+              value={t("details.availableClassesValue", {
+                n: user.availablePrivateClasses,
               })}
             />
             <Divider />

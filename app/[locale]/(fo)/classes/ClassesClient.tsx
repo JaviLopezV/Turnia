@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "@/i18n/navigation";
 import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box, CircularProgress, Paper } from "@mui/material";
@@ -14,7 +15,7 @@ export default function ClassesClient() {
 
   const { weekOffset, setWeekOffset, weekStart, weekEnd, weekDays } =
     useWeekCalendar();
-  const { loading, err, items, busyId, byDay, reload, book, cancel } =
+  const { loading, err, items, balances, busyId, byDay, reload, book, cancel } =
     useClassesWeek(weekStart);
 
   const translateError = React.useCallback(
@@ -34,7 +35,7 @@ export default function ClassesClient() {
         title={t("calendarTitle")}
         weekStart={weekStart}
         weekEnd={weekEnd}
-        loading={loading}
+        loading={loading || busyId !== null}
         weekOffset={weekOffset}
         onPrev={() => setWeekOffset((w) => w - 1)}
         onThisWeek={() => setWeekOffset(0)}
@@ -43,6 +44,13 @@ export default function ClassesClient() {
         tThis={t("thisWeek")}
         tNext={t("nextWeek")}
       />
+
+      {!loading && !balances && (
+        <Button component={Link} href="/auth" variant="outlined">
+          {t("signIn")}
+        </Button>
+      )}
+      {balances && <Typography>{t("balances", balances)}</Typography>}
 
       {err ? (
         <Stack spacing={2}>
@@ -67,7 +75,7 @@ export default function ClassesClient() {
         </Paper>
       ) : null}
 
-      {!loading && !err ? (
+      {!loading ? (
         <WeekGrid
           weekDays={weekDays}
           byDay={byDay}

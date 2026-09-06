@@ -111,6 +111,23 @@ export default function NewUserPage() {
                   : ""
               }
             />
+            <TextField
+              name="availablePrivateClasses"
+              label={t("fields.availablePrivateClasses")}
+              type="number"
+              defaultValue={0}
+              inputProps={{ min: 0 }}
+              required
+              error={
+                state.ok === false &&
+                !!state.fieldErrors?.availablePrivateClasses
+              }
+              helperText={
+                state.ok === false
+                  ? state.fieldErrors?.availablePrivateClasses?.[0]
+                  : ""
+              }
+            />
 
             <Button
               type="submit"

@@ -51,6 +51,7 @@ export default async function BoClassDetailPage({ params }: Params) {
       name: true,
       email: true,
       availableClasses: true,
+      availablePrivateClasses: true,
     },
     orderBy: [{ availableClasses: "desc" }, { email: "asc" }],
     take: 500,

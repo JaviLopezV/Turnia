@@ -9,4 +9,5 @@ export type BoUserItem = {
   role: Role;
   disabled: boolean;
   availableClasses: number;
+  availablePrivateClasses: number;
 };
