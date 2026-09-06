@@ -19,7 +19,8 @@ export default function AuthLanding() {
   return (
     <Box
       sx={{
-        minHeight: "100vh",
+        minHeight: "100dvh",
+        py: { xs: 3, sm: 5 },
         display: "grid",
         placeItems: "center",
         px: 2,
@@ -35,7 +36,7 @@ export default function AuthLanding() {
           aria-hidden
           sx={{
             position: "absolute",
-            inset: -24,
+            inset: 0,
             zIndex: 0,
             filter: "blur(22px)",
             opacity: 0.6,
@@ -73,17 +74,19 @@ export default function AuthLanding() {
             },
           }}
         >
-          <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
+          <CardContent sx={{ p: { xs: 2, sm: 4 } }}>
             <Stack spacing={2.5}>
               <Stack
-                direction="row"
-                alignItems="center"
+                direction={{ xs: "column-reverse", sm: "row" }}
+                gap={2}
+                alignItems={{ xs: "flex-start", sm: "center" }}
                 justifyContent="space-between"
               >
                 <Stack direction="row" spacing={1.2} alignItems="center">
                   <Box
                     sx={{
                       width: 40,
+                      flexShrink: 0,
                       height: 40,
                       borderRadius: 2.5,
                       display: "grid",

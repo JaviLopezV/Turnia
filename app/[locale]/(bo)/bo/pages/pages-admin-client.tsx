@@ -187,8 +187,8 @@ export default function PagesAdminClient({ locale, pages }: Props) {
         {/* Header (solo desktop) */}
         <Box
           sx={{
-            display: { xs: "none", md: "grid" },
-            gridTemplateColumns: "minmax(260px, 1fr) 260px 160px",
+            display: { xs: "none", lg: "grid" },
+            gridTemplateColumns: "minmax(0, 1fr) 260px 160px",
             px: 3,
             py: 1.5,
             borderBottom: "1px solid",
@@ -230,8 +230,8 @@ export default function PagesAdminClient({ locale, pages }: Props) {
                       display: "grid",
                       gridTemplateColumns: {
                         xs: "1fr",
-                        sm: "1fr 220px",
-                        md: "minmax(260px, 1fr) 260px 160px",
+                        sm: "minmax(0, 1fr) 250px",
+                        lg: "minmax(0, 1fr) 260px 160px",
                       },
                       px: { xs: 2, sm: 2.5, md: 3 },
                       py: { xs: 2, md: 1.75 },
@@ -241,7 +241,12 @@ export default function PagesAdminClient({ locale, pages }: Props) {
                   >
                     {/* Page */}
                     <Box sx={{ minWidth: 0 }}>
-                      <Stack direction="row" spacing={1} alignItems="center">
+                      <Stack
+                        direction="row"
+                        gap={1}
+                        flexWrap="wrap"
+                        alignItems="center"
+                      >
                         <Typography fontWeight={800} noWrap>
                           {p.name ?? p.path}
                         </Typography>
@@ -265,7 +270,7 @@ export default function PagesAdminClient({ locale, pages }: Props) {
                       <Typography
                         variant="caption"
                         color="text.secondary"
-                        sx={{ display: { xs: "block", md: "none" }, mt: 0.5 }}
+                        sx={{ display: { xs: "block", lg: "none" }, mt: 0.5 }}
                       >
                         {t("columns.updated")}: {updatedLabel}
                       </Typography>
@@ -290,7 +295,8 @@ export default function PagesAdminClient({ locale, pages }: Props) {
                           handleChange(p.path, e.target.value as PageStatus)
                         }
                         sx={{
-                          width: { xs: "100%", sm: 220, md: 240 },
+                          width: "100%",
+                          minWidth: 0,
                         }}
                       >
                         <MenuItem value="ACTIVE">{t("status.ACTIVE")}</MenuItem>
@@ -315,7 +321,7 @@ export default function PagesAdminClient({ locale, pages }: Props) {
                       color="text.secondary"
                       sx={{
                         justifySelf: "end",
-                        display: { xs: "none", md: "block" },
+                        display: { xs: "none", lg: "block" },
                       }}
                     >
                       {updatedLabel}

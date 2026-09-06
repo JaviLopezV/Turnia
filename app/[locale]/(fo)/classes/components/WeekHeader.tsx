@@ -37,7 +37,7 @@ export function WeekHeader(props: Props) {
   return (
     <Paper variant="outlined">
       <Box
-        px={3}
+        px={{ xs: 2, sm: 3 }}
         py={2}
         sx={{
           display: "flex",
@@ -54,7 +54,20 @@ export function WeekHeader(props: Props) {
           </Typography>
         </Box>
 
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack
+          direction="row"
+          gap={1}
+          alignItems="center"
+          sx={{
+            display: { xs: "grid", sm: "flex" },
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            width: { xs: "100%", sm: "auto" },
+            "& > button:nth-of-type(2)": {
+              order: { xs: 3, sm: 0 },
+              gridColumn: "1 / -1",
+            },
+          }}
+        >
           <Button variant="outlined" onClick={onPrev} disabled={loading}>
             {tPrev}
           </Button>

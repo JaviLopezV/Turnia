@@ -6,7 +6,12 @@ type Props = PaperProps & {
   p?: number | { xs?: number; sm?: number; md?: number };
 };
 
-export default function BoCard({ p = 3, sx, children, ...rest }: Props) {
+export default function BoCard({
+  p = { xs: 2, sm: 3 },
+  sx,
+  children,
+  ...rest
+}: Props) {
   return (
     <Paper
       variant="outlined"

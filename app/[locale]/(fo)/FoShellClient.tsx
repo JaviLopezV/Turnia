@@ -37,7 +37,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
 
   const isInactive = (path: string) => pageStatuses?.[path] === "INACTIVE";
 
-  const isSmUp = useMediaQuery(theme.breakpoints.up("sm"));
+  const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
 
   const open = Boolean(anchorEl);
 
@@ -63,7 +63,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              flexWrap: "wrap",
+              flexWrap: "nowrap",
               py: { xs: 0.5, sm: 0 },
             }}
           >
@@ -73,14 +73,18 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                 display: "flex",
                 alignItems: "center",
                 gap: 1,
+                flex: 1,
                 minWidth: 0,
               }}
             >
-              {!isSmUp && (
+              {!isDesktop && (
                 <>
                   <IconButton
                     color="inherit"
                     aria-label={t("nav.openMenuAria")}
+                    aria-controls={open ? "fo-navigation" : undefined}
+                    aria-expanded={open}
+                    aria-haspopup="menu"
                     onClick={handleOpenMenu}
                     size="large"
                     sx={{ mr: 0.5 }}
@@ -89,6 +93,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                   </IconButton>
 
                   <Menu
+                    id="fo-navigation"
                     anchorEl={anchorEl}
                     open={open}
                     onClose={handleCloseMenu}
@@ -137,6 +142,9 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                         <LogoutButton />
                       </Box>
                     </MenuItem>
+                    <MenuItem component="div" disableRipple sx={{ py: 1 }}>
+                      <LocaleSwitcher />
+                    </MenuItem>
                   </Menu>
                 </>
               )}
@@ -170,7 +178,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                 gap: { xs: 1, sm: 1.5 },
               }}
             >
-              {isSmUp && (
+              {isDesktop && (
                 <Stack direction="row" spacing={1} alignItems="center">
                   <Button
                     color="inherit"
@@ -216,7 +224,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
                 </Stack>
               )}
 
-              <LocaleSwitcher />
+              {isDesktop && <LocaleSwitcher />}
             </Box>
           </Toolbar>
         </Container>

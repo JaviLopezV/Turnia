@@ -52,9 +52,9 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
   return (
     <Box sx={{ px: { xs: 2, md: 3 }, py: 2 }}>
       <Stack
-        direction={{ xs: "column", md: "row" }}
+        direction="column"
         spacing={{ xs: 1.5, md: 2 }}
-        alignItems={{ xs: "stretch", md: "center" }}
+        alignItems="stretch"
         justifyContent="space-between"
         sx={{ width: "100%", maxWidth: "100%" }}
       >
@@ -80,11 +80,11 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
         {/* Middle: meta */}
         <Stack
           direction="row"
-          spacing={1}
+          gap={1}
           alignItems="center"
           flexWrap="wrap"
-          justifyContent={{ xs: "flex-start", md: "center" }}
-          sx={{ minWidth: { md: 260 } }}
+          justifyContent="flex-start"
+          sx={{ minWidth: 0 }}
         >
           <Chip
             size="small"
@@ -112,7 +112,7 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
             gap={1}
             flexWrap="wrap"
             alignItems="center"
-            justifyContent={{ xs: "flex-start", md: "flex-end" }}
+            justifyContent="flex-start"
             sx={{ width: "100%" }}
           >
             <Box sx={{ width: { xs: "100%", sm: "auto" } }}>

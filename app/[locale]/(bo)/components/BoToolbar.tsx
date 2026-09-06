@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import { Box, Stack, Typography } from "@mui/material";
 
@@ -16,7 +15,7 @@ export default function BoToolbar({ title, subtitle, actions }: Props) {
       alignItems={{ xs: "flex-start", sm: "center" }}
       justifyContent="space-between"
     >
-      <Box>
+      <Box sx={{ minWidth: 0 }}>
         <Typography variant="h4" fontWeight={800}>
           {title}
         </Typography>
@@ -25,7 +24,17 @@ export default function BoToolbar({ title, subtitle, actions }: Props) {
         ) : null}
       </Box>
 
-      {actions ? <Box>{actions}</Box> : null}
+      {actions ? (
+        <Box
+          sx={{
+            width: { xs: "100%", sm: "auto" },
+            flexShrink: 0,
+            "& .MuiButton-root": { width: { xs: "100%", sm: "auto" } },
+          }}
+        >
+          {actions}
+        </Box>
+      ) : null}
     </Stack>
   );
 }

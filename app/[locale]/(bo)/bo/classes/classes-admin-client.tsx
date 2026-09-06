@@ -189,9 +189,11 @@ export default function ClassesAdminClient({
   // Filters block (reused for desktop and accordion)
   const FiltersContent = (
     <Stack
-      direction={{ xs: "column", lg: "row" }}
       gap={1.5}
-      alignItems={{ xs: "stretch", lg: "center" }}
+      sx={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+      }}
     >
       <TextField
         size="small"
@@ -205,10 +207,10 @@ export default function ClassesAdminClient({
             </Box>
           ),
         }}
-        sx={{ flex: 1, minWidth: 260 }}
+        sx={{ flex: 1, minWidth: 0 }}
       />
 
-      <FormControl size="small" sx={{ minWidth: 180 }}>
+      <FormControl size="small" sx={{ minWidth: 0 }}>
         <InputLabel>{t("type")}</InputLabel>
         <Select
           value={type}
@@ -224,7 +226,7 @@ export default function ClassesAdminClient({
         </Select>
       </FormControl>
 
-      <FormControl size="small" sx={{ minWidth: 200 }}>
+      <FormControl size="small" sx={{ minWidth: 0 }}>
         <InputLabel>{t("capacity")}</InputLabel>
         <Select
           value={availability}
@@ -244,7 +246,7 @@ export default function ClassesAdminClient({
         value={from}
         onChange={(e) => setFrom(e.target.value)}
         InputLabelProps={{ shrink: true }}
-        sx={{ minWidth: 170 }}
+        sx={{ minWidth: 0 }}
       />
 
       <TextField
@@ -254,10 +256,10 @@ export default function ClassesAdminClient({
         value={to}
         onChange={(e) => setTo(e.target.value)}
         InputLabelProps={{ shrink: true }}
-        sx={{ minWidth: 170 }}
+        sx={{ minWidth: 0 }}
       />
 
-      <FormControl size="small" sx={{ minWidth: 200 }}>
+      <FormControl size="small" sx={{ minWidth: 0 }}>
         <InputLabel>{t("sort")}</InputLabel>
         <Select
           value={sort}
@@ -277,8 +279,8 @@ export default function ClassesAdminClient({
         variant="outlined"
         sx={{
           p: 2,
-          position: "sticky",
-          top: 0,
+          position: { xs: "static", md: "sticky" },
+          top: 64,
           zIndex: 10,
           bgcolor: "background.paper",
           backdropFilter: "blur(8px)",

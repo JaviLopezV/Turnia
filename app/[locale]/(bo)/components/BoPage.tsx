@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -42,7 +41,7 @@ export default function BoPage({
             </Link>
           ) : null}
 
-          <Box>
+          <Box sx={{ minWidth: 0 }}>
             <Typography variant="h4" fontWeight={800}>
               {title}
             </Typography>
@@ -52,7 +51,17 @@ export default function BoPage({
           </Box>
         </Stack>
 
-        {actions ? <Box>{actions}</Box> : null}
+        {actions ? (
+          <Box
+            sx={{
+              width: { xs: "100%", sm: "auto" },
+              flexShrink: 0,
+              "& .MuiButton-root": { width: { xs: "100%", sm: "auto" } },
+            }}
+          >
+            {actions}
+          </Box>
+        ) : null}
       </Stack>
 
       {children}

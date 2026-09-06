@@ -121,8 +121,8 @@ export default function UsersAdminClient({
         variant="outlined"
         sx={{
           p: { xs: 1.5, sm: 2 },
-          position: "sticky",
-          top: 0,
+          position: { xs: "static", md: "sticky" },
+          top: 64,
           zIndex: 10,
           bgcolor: "background.paper",
           backdropFilter: "blur(8px)",

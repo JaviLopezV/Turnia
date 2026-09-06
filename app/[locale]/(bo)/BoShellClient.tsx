@@ -53,7 +53,7 @@ export default function BoShellClient({
 
         <List>
           <ListItemButton
-            onClick={!isDesktop && toggleDrawer}
+            onClick={!isDesktop ? toggleDrawer : undefined}
             component={Link as any}
             href="/bo/pages"
           >
@@ -61,7 +61,7 @@ export default function BoShellClient({
           </ListItemButton>
 
           <ListItemButton
-            onClick={!isDesktop && toggleDrawer}
+            onClick={!isDesktop ? toggleDrawer : undefined}
             component={Link as any}
             href="/bo/classes"
           >
@@ -69,7 +69,7 @@ export default function BoShellClient({
           </ListItemButton>
 
           <ListItemButton
-            onClick={!isDesktop && toggleDrawer}
+            onClick={!isDesktop ? toggleDrawer : undefined}
             component={Link as any}
             href="/bo/users"
           >
@@ -77,7 +77,7 @@ export default function BoShellClient({
           </ListItemButton>
 
           <ListItemButton
-            onClick={!isDesktop && toggleDrawer}
+            onClick={!isDesktop ? toggleDrawer : undefined}
             component={Link as any}
             href="/bo/account/settings"
           >
@@ -105,10 +105,11 @@ export default function BoShellClient({
         onClose={toggleDrawer}
         ModalProps={{ keepMounted: true }}
         sx={{
-          width: drawerWidth,
+          width: { xs: 0, md: drawerWidth },
           flexShrink: 0,
           [`& .MuiDrawer-paper`]: {
             width: drawerWidth,
+            maxWidth: "85vw",
             boxSizing: "border-box",
             borderRight: "1px solid rgba(15, 23, 42, 0.10)",
             backgroundColor: "rgba(255,255,255,0.85)",
@@ -120,7 +121,7 @@ export default function BoShellClient({
       </Drawer>
 
       {/* Main */}
-      <Box sx={{ flexGrow: 1 }}>
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
         <AppBar position="sticky" elevation={0}>
           <Toolbar>
             {!isDesktop && (

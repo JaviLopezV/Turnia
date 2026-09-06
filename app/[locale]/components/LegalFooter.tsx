@@ -2,7 +2,7 @@
 
 import { Stack, Typography } from "@jlopvil/mui-kit";
 import { Box } from "@mui/material";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useStore } from "@nanostores/react";
 import { $legalFooter } from "@/app/stores/sharedStore";
@@ -12,6 +12,8 @@ export default function LegalFooter({
 }: {
   hasSidebar?: boolean;
 }) {
+  const pathname = usePathname();
+  const withSidebar = hasSidebar || pathname.startsWith("/bo/");
   const t = useTranslations("legal.footer");
   const legalFooter = useStore($legalFooter);
   const year = new Date().getFullYear();
@@ -23,25 +25,29 @@ export default function LegalFooter({
       component="footer"
       sx={{
         textAlign: "center",
+        px: 2,
         py: { xs: 2, sm: 3 },
         mt: { xs: 4, sm: 6 },
         borderTop: "1px solid",
         borderColor: "divider",
         color: "text.secondary",
         backgroundColor: "background.paper",
-        ml: hasSidebar ? { md: `${drawerWidth}px`, xs: 0 } : 0,
-        width: hasSidebar
+        ml: withSidebar ? { md: `${drawerWidth}px`, xs: 0 } : 0,
+        width: withSidebar
           ? { md: `calc(100% - ${drawerWidth}px)`, xs: "100%" }
           : "100%",
       }}
     >
       <Stack
         direction="row"
-        spacing={2}
+        gap={{ xs: 0.5, sm: 2 }}
         justifyContent="center"
         flexWrap="wrap"
         sx={{
           "& a": {
+            display: "inline-flex",
+            alignItems: "center",
+            minHeight: 44,
             color: "inherit",
             textDecoration: "none",
             fontSize: 14,

@@ -75,7 +75,8 @@ export default function RegisterPage() {
   return (
     <Box
       sx={{
-        minHeight: "100vh",
+        minHeight: "100dvh",
+        py: { xs: 3, sm: 5 },
         display: "flex",
         alignItems: "center",
         background:
@@ -87,7 +88,7 @@ export default function RegisterPage() {
           elevation={0}
           sx={{ border: "1px solid", borderColor: "divider" }}
         >
-          <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
+          <CardContent sx={{ p: { xs: 2, sm: 4 } }}>
             <Stack spacing={2.5}>
               <Stack spacing={0.5}>
                 <Typography variant="h5" fontWeight={800}>

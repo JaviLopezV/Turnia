@@ -53,7 +53,12 @@ export default function ViewClassHeader({ cs }: { cs: ClassHeader }) {
   }
 
   return (
-    <Stack direction="row" justifyContent="space-between" alignItems="center">
+    <Stack
+      direction={{ xs: "column", lg: "row" }}
+      gap={2}
+      justifyContent="space-between"
+      alignItems={{ xs: "stretch", lg: "center" }}
+    >
       <Stack direction="row" alignItems="center" spacing={1}>
         <IconButton onClick={goBack} aria-label={"back"}>
           <ArrowBackIcon />
@@ -72,7 +77,15 @@ export default function ViewClassHeader({ cs }: { cs: ClassHeader }) {
         </Box>
       </Stack>
 
-      <Stack direction="row" spacing={1}>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          flexShrink: 0,
+          "& > *": { flex: { xs: 1, sm: "initial" } },
+          "& .MuiButton-root": { width: "100%" },
+        }}
+      >
         <Link
           href={`/bo/classes/${cs.id}/edit`}
           style={{ textDecoration: "none" }}

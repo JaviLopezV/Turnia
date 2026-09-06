@@ -25,8 +25,7 @@ let theme = createTheme({
   },
   shape: { borderRadius: 16 },
   typography: {
-    fontFamily:
-      "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif",
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif",
     h1: { fontWeight: 900, letterSpacing: -0.6 },
     h2: { fontWeight: 900, letterSpacing: -0.5 },
     h3: { fontWeight: 900, letterSpacing: -0.4 },
@@ -39,7 +38,7 @@ let theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
-        "html, body": { height: "100%" },
+        "html, body": { minHeight: "100%" },
         body: {
           backgroundImage:
             "radial-gradient(1200px circle at 12% 8%, rgba(219,39,119,0.10), transparent 55%), radial-gradient(1100px circle at 90% 18%, rgba(109,40,217,0.10), transparent 60%)",
@@ -130,6 +129,8 @@ let theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 14,
+          minWidth: 44,
+          minHeight: 44,
         },
       },
     },
@@ -158,6 +159,53 @@ let theme = createTheme({
         root: {
           borderRadius: 14,
           margin: "2px 6px",
+        },
+      },
+    },
+
+    MuiTypography: {
+      styleOverrides: { root: { overflowWrap: "anywhere" } },
+    },
+    MuiTabs: {
+      defaultProps: {
+        variant: "scrollable",
+        scrollButtons: "auto",
+        allowScrollButtonsMobile: true,
+      },
+      styleOverrides: { root: { minWidth: 0, maxWidth: "100%" } },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          "@media (max-width:599.95px)": {
+            margin: 16,
+            maxWidth: "calc(100% - 32px)",
+            width: "calc(100% - 32px)",
+            maxHeight: "calc(100dvh - 32px)",
+          },
+        },
+      },
+    },
+    MuiDialogActions: {
+      styleOverrides: {
+        root: {
+          flexWrap: "wrap",
+          gap: 8,
+          padding: 16,
+          "@media (max-width:599.95px)": {
+            flexDirection: "column-reverse",
+            alignItems: "stretch",
+            "& > :not(style) ~ :not(style)": { marginLeft: 0 },
+          },
+        },
+      },
+    },
+    MuiInputBase: {
+      styleOverrides: {
+        root: { minWidth: 0 },
+        input: {
+          minWidth: 0,
+          "@media (max-width:599.95px)": { fontSize: 16 },
         },
       },
     },

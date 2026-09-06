@@ -83,7 +83,11 @@ export default function BookingsAdminClient({
             key={b.id}
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "1fr 220px 200px 160px" },
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                sm: "repeat(2, minmax(0, 1fr))",
+                xl: "minmax(0, 1fr) 180px 130px 120px",
+              },
               gap: 2,
               py: 1,
               borderBottom: "1px solid",

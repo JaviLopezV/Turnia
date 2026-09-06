@@ -17,7 +17,7 @@ export default function LegalLayout({
   const router = useRouter();
 
   return (
-    <Container maxWidth="md" sx={{ py: 6 }}>
+    <Container maxWidth="md" sx={{ py: { xs: 3, sm: 6 } }}>
       <Button
         onClick={() => {
           if (window.history.length > 1) {

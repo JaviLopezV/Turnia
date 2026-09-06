@@ -130,7 +130,7 @@ export default function ManageBookingsAdmin({
 
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <Autocomplete
-          sx={{ flex: 1 }}
+          sx={{ flex: 1, minWidth: 0 }}
           options={options}
           value={selected}
           onChange={(_, v) => setSelected(v)}
@@ -151,7 +151,7 @@ export default function ManageBookingsAdmin({
           variant="contained"
           disabled={busy || isDisabled || !selected || optionDisabled(selected)}
           onClick={handleCreate}
-          sx={{ minWidth: 200 }}
+          sx={{ minWidth: { xs: 0, sm: 160 }, flexShrink: 0 }}
         >
           {busy ? "Reservando…" : "Reservar"}
         </Button>
