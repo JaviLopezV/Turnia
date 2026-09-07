@@ -301,6 +301,32 @@
         "statusFull": "Completa",
         "statusSpots": "Plazas",
         "view": "Ver"
+      },
+      "import": {
+        "button": "Importar JSON",
+        "title": "Importar clases desde JSON",
+        "description": "Selecciona un archivo .json con una lista de clases. Máximo 500 sesiones y 512 KB por archivo. Descarga el ejemplo y sustituye sus datos y fechas.",
+        "fields": "Campos obligatorios: title (texto de 1 a 200 caracteres), type (COMUN o PRIVADA), startsAt, endsAt y capacity (entero de 1 a 2147483647). Opcionales: instructor (hasta 200 caracteres) y notes (hasta 5000). No se admiten otros campos.",
+        "dates": "Fechas ISO 8601 con segundos y zona horaria: por ejemplo, 2030-10-07T09:00:00+02:00. Puedes usar Z para UTC. En Madrid se usa +02:00 en verano y +01:00 en invierno. El fin debe ser posterior al inicio y ambos deben caer en el mismo día de Madrid. No se admiten días anteriores al actual.",
+        "atomic": "Se valida todo antes de guardar. Si hay errores o clases duplicadas, no se crea ninguna. Una clase se considera duplicada si coincide en título, tipo, inicio y fin con otra del archivo o de la aplicación. Las clases existentes no se modifican.",
+        "sessions": "Cada objeto crea una sesión independiente, sin reservas. Para varias semanas, incluye un objeto por cada fecha; la importación no genera recurrencias automáticamente.",
+        "download": "Descargar JSON de ejemplo",
+        "file": "Archivo JSON",
+        "submit": "Importar clases",
+        "importing": "Importando…",
+        "close": "Cerrar",
+        "success": "Se han creado {count} clases.",
+        "errors": {
+          "unauthorized": "No tienes permisos para importar clases.",
+          "invalidFile": "Selecciona un archivo .json no vacío de hasta 512 KB.",
+          "invalidJson": "El archivo no contiene JSON válido. Revisa su sintaxis con el ejemplo.",
+          "invalidFields": "Revisa los campos y el formato de fechas. La lista debe contener entre 1 y 500 sesiones. Las posiciones indicadas empiezan en 1.",
+          "invalidSchedule": "El fin debe ser posterior al inicio y en el mismo día de Madrid. Revisa la sesión indicada.",
+          "pastDay": "La sesión indicada está en un día pasado en Madrid.",
+          "duplicates": "Hay sesiones repetidas en el archivo. No se ha creado ninguna clase. Revisa la posición indicada.",
+          "existing": "Estas clases ya existen. No se ha creado ninguna clase.",
+          "saveFailed": "No se ha podido completar la importación. Actualiza la lista y revisa si las clases ya existen antes de volver a intentarlo."
+        }
       }
     },
     "boNewClass": {

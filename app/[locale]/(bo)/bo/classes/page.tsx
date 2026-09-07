@@ -1,12 +1,23 @@
-import { Button } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/app/lib/prisma";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/lib/auth";
+import ImportClassesDialog from "./ImportClassesDialog";
 import { getTranslations } from "next-intl/server";
 
 import ClassesAdminClient from "./classes-admin-client";
 import BoPage from "../../components/BoPage";
 
-export default async function ClassesAdminPage() {
+export default async function ClassesAdminPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const session = await getServerSession(authOptions);
+  const actorRole =
+    (session?.user as { role?: string } | undefined)?.role ?? "CLIENT";
   const t = await getTranslations("bo.boClasses");
 
   const sessions = await prisma.classSession.findMany({
@@ -60,9 +71,12 @@ export default async function ClassesAdminPage() {
     <BoPage
       title={t("title")}
       actions={
-        <Link href="/bo/classes/new" style={{ textDecoration: "none" }}>
-          <Button variant="contained">{t("new")}</Button>
-        </Link>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+          <ImportClassesDialog locale={locale} actorRole={actorRole} />
+          <Link href="/bo/classes/new" style={{ textDecoration: "none" }}>
+            <Button variant="contained">{t("new")}</Button>
+          </Link>
+        </Stack>
       }
     >
       <ClassesAdminClient

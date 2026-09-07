@@ -10,6 +10,11 @@ import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import {
+  MAX_CLASS_IMPORT_BYTES,
+  parseClassImport,
+} from "@/app/lib/class-import";
 
 export type ClassActionState =
   | { ok: true; classId?: string }
@@ -397,5 +402,73 @@ export async function createBookingAsAdmin(
   } catch (e: any) {
     const msg = typeof e?.message === "string" ? e.message : "BOOKING_FAILED";
     return { ok: false, error: msg };
+  }
+}
+
+export async function importClasses(locale: string, formData: FormData) {
+  const session = await getServerSession(authOptions);
+  const id = (session?.user as { id?: string } | undefined)?.id;
+  const actor = id
+    ? await prisma.user.findUnique({
+        where: { id },
+        select: { role: true, disabled: true, deleted: true },
+      })
+    : null;
+  if (
+    !actor ||
+    actor.disabled ||
+    actor.deleted ||
+    !["ADMIN", "SUPERADMIN"].includes(actor.role)
+  ) {
+    return { ok: false as const, error: "unauthorized" as const };
+  }
+  const file = formData.get("file");
+  if (
+    !(file instanceof File) ||
+    !file.name.toLowerCase().endsWith(".json") ||
+    file.size === 0 ||
+    file.size > MAX_CLASS_IMPORT_BYTES
+  ) {
+    return { ok: false as const, error: "invalidFile" as const };
+  }
+  const parsed = parseClassImport(await file.text(), actor.role);
+  if (!parsed.ok) return parsed;
+  try {
+    const result = await prisma.$transaction(
+      async (tx) => {
+        const existing = await tx.classSession.findMany({
+          where: {
+            OR: parsed.sessions.map(({ title, type, startsAt, endsAt }) => ({
+              title,
+              type,
+              startsAt,
+              endsAt,
+            })),
+          },
+          select: { title: true, startsAt: true },
+          take: 10,
+        });
+        if (existing.length)
+          return {
+            ok: false as const,
+            error: "existing" as const,
+            details: existing
+              .map((s) => `${s.title} (${s.startsAt.toISOString()})`)
+              .join(", "),
+          };
+        const created = await tx.classSession.createMany({
+          data: parsed.sessions,
+        });
+        return { ok: true as const, count: created.count };
+      },
+      { isolationLevel: "Serializable" },
+    );
+    if (result.ok) {
+      revalidatePath(`/${locale}/bo/classes`);
+      revalidatePath(`/${locale}/classes`);
+    }
+    return result;
+  } catch {
+    return { ok: false as const, error: "saveFailed" as const };
   }
 }

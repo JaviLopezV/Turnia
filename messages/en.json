@@ -301,6 +301,32 @@
         "statusFull": "Full",
         "statusSpots": "Spots",
         "view": "View"
+      },
+      "import": {
+        "button": "Import JSON",
+        "title": "Import classes from JSON",
+        "description": "Select a .json file containing a list of classes. Maximum 500 sessions and 512 KB per file. Download the example and replace its data and dates.",
+        "fields": "Required fields: title (1 to 200 characters), type (COMUN or PRIVADA), startsAt, endsAt and capacity (integer from 1 to 2147483647). Optional: instructor (up to 200 characters) and notes (up to 5000). Other fields are not accepted.",
+        "dates": "Use ISO 8601 dates with seconds and a time zone, for example 2030-10-07T09:00:00+02:00. Z means UTC. Madrid uses +02:00 in summer and +01:00 in winter. The end must follow the start on the same Madrid calendar day. Past days are not allowed.",
+        "atomic": "The whole file is validated before saving. Errors or duplicate classes prevent the entire import. A duplicate has the same title, type, start and end as another entry or existing class. Existing classes are not modified.",
+        "sessions": "Each object creates one independent session without bookings. Include a separate object for each date to schedule multiple weeks; imports do not generate recurrences automatically.",
+        "download": "Download example JSON",
+        "file": "JSON file",
+        "submit": "Import classes",
+        "importing": "Importing…",
+        "close": "Close",
+        "success": "Created {count} classes.",
+        "errors": {
+          "unauthorized": "You do not have permission to import classes.",
+          "invalidFile": "Select a non-empty .json file up to 512 KB.",
+          "invalidJson": "The file is not valid JSON. Check its syntax against the example.",
+          "invalidFields": "Check the fields and date format. The list must contain 1 to 500 sessions. Reported positions start at 1.",
+          "invalidSchedule": "The end must follow the start on the same Madrid calendar day. Check the reported session.",
+          "pastDay": "The reported session falls on a past day in Madrid.",
+          "duplicates": "The file contains duplicate sessions. No classes were created. Check the reported position.",
+          "existing": "These classes already exist. No classes were created.",
+          "saveFailed": "The import could not be completed. Refresh the list and check whether the classes already exist before retrying."
+        }
       }
     },
     "boNewClass": {
