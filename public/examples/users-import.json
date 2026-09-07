@@ -1,0 +1,16 @@
+[
+  {
+    "email": "ana@example.com",
+    "name": "Ana García",
+    "notes": "Clases de mañana",
+    "role": "CLIENT",
+    "disabled": false,
+    "availableClasses": 8,
+    "availablePrivateClasses": 2
+  },
+  {
+    "email": "luis@example.com",
+    "name": "Luis Pérez",
+    "role": "CLIENT"
+  }
+]

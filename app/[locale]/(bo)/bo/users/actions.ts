@@ -2,7 +2,7 @@
 
 import { prisma } from "@/app/lib/prisma";
 import { z } from "zod";
-import bcrypt from "bcryptjs";
+import { MAX_IMPORT_BYTES, parseUserImport } from "@/app/lib/user-import";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
 import { redirect } from "next/navigation";
@@ -267,4 +267,59 @@ export async function setUserRole(
   });
 
   revalidatePath(`/${locale}/bo/users`);
+}
+
+export async function importUsers(locale: string, formData: FormData) {
+  const session = await getServerSession(authOptions);
+  const id = (session?.user as { id?: string } | undefined)?.id;
+  const actor = id
+    ? await prisma.user.findUnique({
+        where: { id },
+        select: { role: true, disabled: true, deleted: true },
+      })
+    : null;
+  if (
+    !actor ||
+    actor.disabled ||
+    actor.deleted ||
+    !["ADMIN", "SUPERADMIN"].includes(actor.role)
+  ) {
+    return { ok: false as const, error: "unauthorized" as const };
+  }
+  const file = formData.get("file");
+  if (
+    !(file instanceof File) ||
+    !file.name.toLowerCase().endsWith(".json") ||
+    file.size === 0 ||
+    file.size > MAX_IMPORT_BYTES
+  ) {
+    return { ok: false as const, error: "invalidFile" as const };
+  }
+  const parsed = parseUserImport(await file.text(), actor.role);
+  if (!parsed.ok) return parsed;
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const existing = await tx.user.findMany({
+        where: {
+          email: { in: parsed.users.map((u) => u.email), mode: "insensitive" },
+        },
+        select: { email: true },
+      });
+      if (existing.length)
+        return {
+          ok: false as const,
+          error: "existing" as const,
+          details: existing
+            .slice(0, 10)
+            .map((u) => u.email)
+            .join(", "),
+        };
+      const created = await tx.user.createMany({ data: parsed.users });
+      return { ok: true as const, count: created.count };
+    });
+    if (result.ok) revalidatePath(`/${locale}/bo/users`);
+    return result;
+  } catch {
+    return { ok: false as const, error: "saveFailed" as const };
+  }
 }

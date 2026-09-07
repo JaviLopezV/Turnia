@@ -387,7 +387,32 @@
         "removeAdmin": "Quitar ADMIN",
         "saveRole": "Guardar rol"
       },
-      "availablePrivateClassesLabel": "Privadas: {n}"
+      "availablePrivateClassesLabel": "Privadas: {n}",
+      "import": {
+        "button": "Importar JSON",
+        "title": "Importar usuarios desde JSON",
+        "description": "Selecciona un archivo .json con una lista de usuarios. Máximo 500 usuarios y 512 KB por archivo. Descarga el ejemplo y sustituye los datos por los de tus usuarios.",
+        "fields": "Cada objeto debe incluir email (obligatorio). Campos opcionales: name y notes (texto), role (CLIENT por defecto), disabled (true o false; false por defecto), availableClasses y availablePrivateClasses (enteros entre 0 y 2147483647; 0 por defecto). No se admiten otros campos. Nombre: máximo 200 caracteres; notas: 5000.",
+        "adminRoles": "Como ADMIN puedes crear usuarios CLIENT y ADMIN.",
+        "superadminRoles": "Como SUPERADMIN puedes crear usuarios CLIENT, ADMIN y SUPERADMIN.",
+        "atomic": "Se valida todo antes de guardar. Si hay errores, correos repetidos o usuarios que ya existen, no se crea ninguno. Los usuarios existentes no se modifican.",
+        "access": "Los usuarios se crean sin contraseña, igual que en el alta individual. Para acceder deberán establecerla mediante la opción de recuperar contraseña.",
+        "download": "Descargar JSON de ejemplo",
+        "file": "Archivo JSON",
+        "submit": "Importar usuarios",
+        "importing": "Importando…",
+        "close": "Cerrar",
+        "success": "Se han creado {count} usuarios.",
+        "errors": {
+          "unauthorized": "No tienes permisos para importar estos roles.",
+          "invalidFile": "Selecciona un archivo .json no vacío de hasta 512 KB.",
+          "invalidJson": "El archivo no contiene JSON válido. Revisa su sintaxis con el ejemplo.",
+          "invalidFields": "Revisa la lista y sus campos. Debe contener entre 1 y 500 usuarios. Las posiciones indicadas empiezan en 1.",
+          "duplicates": "Hay correos repetidos en el archivo. No se ha creado ningún usuario.",
+          "existing": "Estos correos ya existen. No se ha creado ningún usuario.",
+          "saveFailed": "No se ha podido completar la importación. Actualiza la lista y revisa si los correos ya existen antes de volver a intentarlo."
+        }
+      }
     },
     "boViewUser": {
       "title": "Usuario",

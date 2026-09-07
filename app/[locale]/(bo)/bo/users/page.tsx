@@ -1,4 +1,4 @@
-import { Button } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import { prisma } from "@/app/lib/prisma";
 import { authOptions } from "@/app/lib/auth";
 import { getServerSession } from "next-auth";
@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
 import BoPage from "../../components/BoPage";
+import ImportUsersDialog from "./ImportUsersDialog";
 import UsersAdminClient from "./users-admin-client";
 import type { BoUserItem, Role } from "./types";
 
@@ -61,9 +62,12 @@ export default async function BoUsersPage({ params }: Props) {
       title={t("title")}
       subtitle={t("subtitle")}
       actions={
-        <Link href="/bo/users/new" style={{ textDecoration: "none" }}>
-          <Button variant="contained">{t("actions.create")}</Button>
-        </Link>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+          <ImportUsersDialog locale={locale} actorRole={actorRole} />
+          <Link href="/bo/users/new" style={{ textDecoration: "none" }}>
+            <Button variant="contained">{t("actions.create")}</Button>
+          </Link>
+        </Stack>
       }
     >
       <UsersAdminClient

@@ -387,7 +387,32 @@
         "removeAdmin": "Remove ADMIN",
         "saveRole": "Save role"
       },
-      "availablePrivateClassesLabel": "Private: {n}"
+      "availablePrivateClassesLabel": "Private: {n}",
+      "import": {
+        "button": "Import JSON",
+        "title": "Import users from JSON",
+        "description": "Select a .json file containing a list of users. Maximum 500 users and 512 KB per file. Download the example and replace its data with your users.",
+        "fields": "Each object requires email. Optional fields: name and notes (text), role (defaults to CLIENT), disabled (true or false; defaults to false), availableClasses and availablePrivateClasses (integers from 0 to 2147483647; default 0). Other fields are not accepted. Name: up to 200 characters; notes: 5000.",
+        "adminRoles": "As ADMIN you can create CLIENT and ADMIN users.",
+        "superadminRoles": "As SUPERADMIN you can create CLIENT, ADMIN and SUPERADMIN users.",
+        "atomic": "The entire file is validated before saving. If there are errors, duplicate emails or existing users, no users are created. Existing users are not modified.",
+        "access": "Users are created without a password, as with individual creation. They must set one using the password reset option to sign in.",
+        "download": "Download example JSON",
+        "file": "JSON file",
+        "submit": "Import users",
+        "importing": "Importing…",
+        "close": "Close",
+        "success": "Created {count} users.",
+        "errors": {
+          "unauthorized": "You do not have permission to import these roles.",
+          "invalidFile": "Select a non-empty .json file up to 512 KB.",
+          "invalidJson": "The file is not valid JSON. Check its syntax against the example.",
+          "invalidFields": "Check the list and its fields. It must contain 1 to 500 users. Reported positions start at 1.",
+          "duplicates": "The file contains duplicate emails. No users were created.",
+          "existing": "These emails already exist. No users were created.",
+          "saveFailed": "The import could not be completed. Refresh the list and check whether the emails already exist before retrying."
+        }
+      }
     },
     "boNewUser": {
       "title": "Create user",
