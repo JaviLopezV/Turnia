@@ -17,6 +17,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { Link } from "@/i18n/navigation";
 import LogoutButton from "../components/LogoutButton";
 import LocaleSwitcher from "../components/LocaleSwitcher";
+import InstallApp from "../components/InstallApp";
 import { useTranslations } from "next-intl";
 import { showLegalFooter } from "@/app/stores/sharedStore";
 
@@ -225,6 +226,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
               )}
 
               {isDesktop && <LocaleSwitcher />}
+              <InstallApp />
             </Box>
           </Toolbar>
         </Container>

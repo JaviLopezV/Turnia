@@ -20,6 +20,7 @@ import { Link } from "@/i18n/navigation";
 
 import LogoutButton from "../components/LogoutButton";
 import LocaleSwitcher from "../components/LocaleSwitcher";
+import InstallApp from "../components/InstallApp";
 import { useTranslations } from "next-intl";
 import { showLegalFooter } from "@/app/stores/sharedStore";
 
@@ -135,9 +136,10 @@ export default function BoShellClient({
                 <MenuIcon />
               </IconButton>
             )}
-            <Typography variant="h6" sx={{ fontWeight: 800 }}>
+            <Typography variant="h6" noWrap sx={{ fontWeight: 800, flex: 1, minWidth: 0, mr: 1 }}>
               {t("drawerTitle")}
             </Typography>
+            <InstallApp />
           </Toolbar>
         </AppBar>
 

@@ -1,4 +1,13 @@
 {
+  "installApp": {
+    "shortButton": "Instalar",
+    "insecure": "Para instalar la aplicación, abre esta página con una conexión segura (HTTPS). Si estás accediendo desde el móvil mediante una IP local con HTTP, la instalación automática no está disponible.",
+    "button": "Instalar aplicación",
+    "title": "Instala Personal & Pilates",
+    "ios": "Abre esta página en Safari, pulsa Compartir y selecciona «Añadir a la pantalla de inicio». Si aparece «Abrir como app web», actívalo y pulsa «Añadir».",
+    "android": "Abre esta página en Chrome y busca «Instalar aplicación» o «Añadir a la pantalla de inicio» en el menú ⋮. Si no aparece, la instalación no está disponible en este navegador o la aplicación ya está instalada.",
+    "close": "Entendido"
+  },
   "auth": {
     "title": "Bienvenido",
     "subtitle": "Crea una cuenta o inicia sesión para empezar.",

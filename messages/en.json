@@ -1,4 +1,13 @@
 {
+  "installApp": {
+    "shortButton": "Install",
+    "insecure": "To install the app, open this page over a secure connection (HTTPS). Automatic installation is unavailable when accessing a local IP address over HTTP from your phone.",
+    "button": "Install app",
+    "title": "Install Personal & Pilates",
+    "ios": "Open this page in Safari, tap Share and select “Add to Home Screen”. If “Open as Web App” appears, enable it and tap “Add”.",
+    "android": "Open this page in Chrome and look for “Install app” or “Add to Home screen” in the ⋮ menu. If neither appears, installation is unavailable in this browser or the app is already installed.",
+    "close": "Got it"
+  },
   "auth": {
     "title": "Welcome",
     "subtitle": "Create an account or sign in to get started.",
