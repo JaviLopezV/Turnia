@@ -99,7 +99,8 @@
   },
   "common": {
     "logout": "Cerrar sesión",
-    "back": "Volver"
+    "back": "Volver",
+    "language": "Idioma"
   },
   "account": {
     "delete": {

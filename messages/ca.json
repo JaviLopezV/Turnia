@@ -1,0 +1,852 @@
+{
+  "installApp": {
+    "shortButton": "Instal·lar",
+    "insecure": "Per instal·lar l'aplicació, obre aquesta pàgina amb una connexió segura (HTTPS). Si hi accedeixes des del mòbil mitjançant una IP local amb HTTP, la instal·lació automàtica no està disponible.",
+    "button": "Instal·lar aplicació",
+    "title": "Instal·la Personal & Pilates",
+    "ios": "Obre aquesta pàgina a Safari, prem Compartir i selecciona «Afegir a la pantalla d'inici». Si apareix «Obrir com a app web», activa-ho i prem «Afegir».",
+    "android": "Obre aquesta pàgina a Chrome i busca «Instal·lar aplicació» o «Afegir a la pantalla d'inici» al menú ⋮. Si no apareix, la instal·lació no està disponible en aquest navegador o l'aplicació ja està instal·lada.",
+    "close": "Entesos"
+  },
+  "auth": {
+    "title": "Benvingut",
+    "subtitle": "Crea un compte o inicia sessió per començar.",
+    "register": "Crear compte",
+    "login": "Iniciar sessió",
+    "footnote": "En continuar acceptes les nostres polítiques (les afegirem més endavant)."
+  },
+  "forgotPassword": {
+    "title": "Has oblidat la contrasenya?",
+    "subtitle": "T'enviarem un codi per restablir-la.",
+    "email": "Correu electrònic",
+    "submitting": "Enviant…",
+    "submit": "Enviar codi",
+    "success": "Si el correu existeix, t'hem enviat un codi. Revisa la safata d'entrada.",
+    "errorGeneric": "No s'ha pogut enviar. Torna-ho a provar.",
+    "backToLogin": "Tornar a l'inici de sessió",
+    "haveCode": "Ja tinc un codi → Restablir"
+  },
+  "resetPassword": {
+    "title": "Restablir contrasenya",
+    "subtitle": "Introdueix el teu correu i el codi que t'hem enviat.",
+    "email": "Correu electrònic",
+    "code": "Codi",
+    "verify": "Verificar codi",
+    "verifying": "Verificant…",
+    "needCode": "No tinc codi → Sol·licitar",
+    "backToLogin": "Tornar a l'inici de sessió",
+    "codeOk": "Codi correcte. Ja pots canviar la contrasenya.",
+    "newPassword": "Nova contrasenya",
+    "repeatPassword": "Repetir contrasenya",
+    "passwordHelp": "Mínim 8 caràcters.",
+    "save": "Desar contrasenya",
+    "saving": "Desant…",
+    "successRedirect": "Contrasenya actualitzada. Redirigint a l'inici de sessió…",
+    "passwordsDontMatch": "Les contrasenyes no coincideixen",
+    "INVALID_CODE": "El codi no és vàlid",
+    "CODE_EXPIRED": "El codi ha caducat",
+    "errorGeneric": "S'ha produït un error"
+  },
+  "register": {
+    "title": "Crear compte",
+    "subtitle": "Crea el teu perfil.",
+    "nameOptional": "Nom (opcional)",
+    "email": "Correu electrònic",
+    "passwordMin": "Contrasenya (mín. 8)",
+    "passwordHelp": "Fes servir almenys 8 caràcters.",
+    "submitting": "Creant compte…",
+    "submit": "Registrar-me",
+    "successRedirect": "Compte creat. Redirigint a l'inici de sessió…",
+    "errorGeneric": "Error en registrar-se",
+    "toLogin": "Ja tinc compte → Iniciar sessió",
+    "footnote": "En registrar-te acceptes les nostres polítiques (les afegirem més endavant).",
+    "successVerifyRedirect": "Compte creat. T'hem enviat un codi per verificar el teu correu…"
+  },
+  "login": {
+    "title": "Iniciar sessió",
+    "subtitle": "Accedeix-hi per continuar.",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "submitting": "Entrant…",
+    "submit": "Entrar",
+    "invalidCredentials": "Credencials incorrectes",
+    "accountDisabled": "Compte deshabilitat o no verificat. Revisa el teu correu o contacta amb suport.",
+    "toRegister": "No tinc compte → Registrar-me",
+    "forgotPassword": "He oblidat la contrasenya →"
+  },
+  "verifyEmail": {
+    "title": "Verifica el teu correu",
+    "subtitle": "T'hem enviat un codi al correu. Escriu-lo aquí per habilitar el teu compte.",
+    "email": "Correu electrònic",
+    "code": "Codi",
+    "verifying": "Verificant…",
+    "verify": "Verificar",
+    "resend": "Reenviar codi",
+    "successRedirect": "Correu verificat. Redirigint a l'inici de sessió…",
+    "INVALID_CODE": "Codi invàlid.",
+    "CODE_EXPIRED": "El codi ha caducat. Torna a enviar-ne un de nou.",
+    "INVALID_BODY": "Sol·licitud invàlida.",
+    "errorGeneric": "S'ha produït un error. Torna-ho a provar.",
+    "backToLogin": "Tornar a l'inici de sessió"
+  },
+  "discover": {
+    "emptyTitle": "No hi ha més perfils 😢",
+    "emptySubtitle": "Torna més tard o ajusta els filtres (ho afegirem més endavant).",
+    "defaultUser": "Usuari",
+    "noBio": "Encara no hi ha biografia.",
+    "pass": "Passar",
+    "like": "M'agrada"
+  },
+  "common": {
+    "logout": "Tancar sessió",
+    "back": "Tornar",
+    "language": "Idioma"
+  },
+  "account": {
+    "delete": {
+      "title": "Eliminar compte",
+      "warning": "Aquesta acció és irreversible. S'eliminaran el teu compte i les teves dades d'accés.",
+      "cta": "Eliminar el meu compte",
+      "success": "Compte eliminat. Tancant sessió…",
+      "dialogTitle": "N'estàs segur?",
+      "dialogText": "Eliminaràs el teu compte. Aquesta acció és irreversible.",
+      "cancel": "Cancel·lar",
+      "confirm": "Sí, eliminar",
+      "confirmLoading": "Eliminant…",
+      "DELETE_FAILED": "DELETE_FAILED"
+    }
+  },
+  "cookies": {
+    "banner": {
+      "text": "Aquest lloc utilitza galetes tècniques necessàries per a l'autenticació i el funcionament dels comptes. Més informació a la Política de <link>Galetes</link>",
+      "accept": "Acceptar"
+    }
+  },
+  "legal": {
+    "footer": {
+      "legalNotice": "Avís legal",
+      "privacy": "Privacitat",
+      "cookies": "Galetes",
+      "useTerms": "Termes d'ús",
+      "termsAndConditions": "Termes i condicions",
+      "copyright": "© {year} Personal & Pilates — Javier López Villanueva"
+    }
+  },
+  "foLayout": {
+    "nav": {
+      "home": "Inici",
+      "blog": "Publicacions",
+      "settings": "Configuració",
+      "games": "Jocs",
+      "classes": "Classes",
+      "bookings": "Les meves reserves",
+      "openMenuAria": "Obrir el menú de navegació"
+    },
+    "brand": "Personal & Pilates"
+  },
+  "boLayout": {
+    "drawerTitle": "Personal & Pilates",
+    "nav": {
+      "users": "Usuaris",
+      "pages": "Pàgines",
+      "blogs": "Blogs",
+      "settings": "Configuració",
+      "classes": "Classes"
+    },
+    "topbarTitle": "Administració",
+    "openMenuAria": "Obrir el menú de navegació"
+  },
+  "fo": {
+    "classes": {
+      "calendarTitle": "Calendari de classes",
+      "prevWeek": "Setmana anterior",
+      "thisWeek": "Setmana actual",
+      "nextWeek": "Setmana següent",
+      "emptyWeek": "No hi ha classes aquesta setmana",
+      "noClasses": "Sense classes",
+      "title": "Classes",
+      "subtitle": "Consulta la disponibilitat i reserva la teva plaça.",
+      "spots": "lliures de",
+      "instructor": "Profe",
+      "book": "Reservar",
+      "cancel": "Cancel·lar",
+      "full": "Complet",
+      "empty": "No hi ha classes publicades per als pròxims dies.",
+      "retry": "Tornar-ho a provar",
+      "errors": {
+        "UNAUTHORIZED": "Inicia sessió per reservar.",
+        "FULL": "La classe està completa.",
+        "ALREADY_BOOKED": "Ja tens una reserva en aquesta classe.",
+        "LOAD_FAILED": "No s'han pogut carregar les classes.",
+        "BOOK_FAILED": "No s'ha pogut reservar.",
+        "CANCEL_FAILED": "No s'ha pogut cancel·lar.",
+        "NO_CLASSES": "No tens saldo per a aquest tipus de classe.",
+        "PAST_CLASS": "No pots reservar ni cancel·lar una classe passada.",
+        "TOO_LATE_TO_CANCEL": "No pots cancel·lar amb menys de 24 h d'antelació.",
+        "NOT_FOUND": "No s'ha trobat la reserva o la classe.",
+        "FORBIDDEN": "No tens permisos per fer aquesta acció.",
+        "MISSING_SESSION_ID": "Falta l'identificador de la classe.",
+        "OVERLAPPING_CLASS": "Ja tens una altra reserva en aquest horari.",
+        "USER_INACTIVE": "El teu compte no està actiu.",
+        "RETRY_REQUIRED": "Hi ha canvis simultanis. Torna-ho a provar."
+      },
+      "balances": "Saldo: {common} comunes · {private} privades",
+      "signIn": "Iniciar sessió",
+      "types": {
+        "COMUN": "Comuna",
+        "PRIVADA": "Privada"
+      }
+    },
+    "bookings": {
+      "title": "Les meves reserves",
+      "instructor": "Profe",
+      "cancel": "Cancel·lar",
+      "empty": "No tens reserves actives.",
+      "retry": "Tornar-ho a provar",
+      "errors": {
+        "UNAUTHORIZED": "Inicia sessió per reservar.",
+        "LOAD_FAILED": "No s'han pogut carregar les teves reserves.",
+        "CANCEL_FAILED": "No s'ha pogut cancel·lar.",
+        "PAST_CLASS": "No pots cancel·lar una classe passada.",
+        "TOO_LATE_TO_CANCEL": "No pots cancel·lar amb menys de 24 h d'antelació.",
+        "NOT_FOUND": "No s'ha trobat la reserva.",
+        "FORBIDDEN": "No tens permisos per cancel·lar aquesta reserva.",
+        "OVERLAPPING_CLASS": "Ja tens una altra reserva en aquest horari.",
+        "USER_INACTIVE": "El teu compte no està actiu.",
+        "RETRY_REQUIRED": "Hi ha canvis simultanis. Torna-ho a provar.",
+        "NO_CLASSES": "No tens saldo per a aquest tipus de classe."
+      },
+      "upcoming": "Pròximes",
+      "past": "Historial",
+      "canceled": "Cancel·lades",
+      "emptySection": "No hi ha reserves en aquesta secció.",
+      "types": {
+        "COMUN": "Comuna",
+        "PRIVADA": "Privada"
+      }
+    },
+    "home": {
+      "title": "Inici",
+      "chips": {
+        "role": "Rol: {role}",
+        "active": "Activa",
+        "disabled": "Deshabilitada",
+        "credits": "Comunes: {count}",
+        "privateCredits": "Privades: {count}"
+      },
+      "actions": {
+        "bookClass": "Reservar classe",
+        "settings": "Configuració"
+      },
+      "profile": {
+        "noName": "Sense nom",
+        "memberSince": "Alta",
+        "lastUpdate": "Última actualització",
+        "totalBookings": "Reserves",
+        "totalBookingsValue": "{active} actives · {canceled} cancel·lades"
+      },
+      "upcoming": {
+        "title": "Pròximes classes",
+        "viewAll": "Veure-les totes",
+        "nextLine": "{when} · {type}",
+        "instructor": "Profe: {name}",
+        "empty": "No tens classes pròximes.",
+        "listTitle": "Les teves pròximes 3 reserves",
+        "bookingActive": "Activa",
+        "emptyList": "Encara no has reservat cap classe."
+      },
+      "quick": {
+        "title": "Accessos ràpids",
+        "subtitle": "Fes-ho amb un clic",
+        "cards": {
+          "classes": {
+            "title": "Explorar classes",
+            "body": "Consulta el calendari i reserva la teva plaça.",
+            "cta": "Anar a classes"
+          },
+          "bookings": {
+            "title": "Gestionar reserves",
+            "body": "Revisa les teves pròximes classes o cancel·la si ho necessites.",
+            "cta": "Anar a les meves reserves"
+          }
+        }
+      }
+    },
+    "blog": {
+      "title": "Blog",
+      "subtitle": "Últimes publicacions",
+      "empty": "Encara no hi ha publicacions.",
+      "published": "Publicat"
+    }
+  },
+  "bo": {
+    "boClasses": {
+      "title": "Classes",
+      "new": "Nova classe",
+      "empty": "Encara no hi ha classes creades.",
+      "edit": "Editar",
+      "filters": {
+        "filters": "Filtres",
+        "total": "Total",
+        "active": "Actives",
+        "past": "Passades",
+        "full": "Completes",
+        "reset": "Netejar filtres",
+        "tabActive": "Actives",
+        "tabAll": "Totes",
+        "tabPast": "Passades",
+        "searchPlaceholder": "Cercar per títol o tipus",
+        "type": "Tipus",
+        "capacity": "Aforament",
+        "all": "Tots",
+        "hasSpots": "Amb places",
+        "isFull": "Completes",
+        "from": "Des de",
+        "to": "Fins a",
+        "sort": "Ordre",
+        "sortAsc": "Data (pròximes primer)",
+        "sortDesc": "Data (recents primer)",
+        "statusPast": "Passada",
+        "statusActive": "Activa",
+        "statusFull": "Completa",
+        "statusSpots": "Places",
+        "view": "Veure"
+      },
+      "import": {
+        "button": "Importar JSON",
+        "title": "Importar classes des de JSON",
+        "description": "Selecciona un fitxer .json amb una llista de classes. Màxim 500 sessions i 512 KB per fitxer. Descarrega l'exemple i substitueix-ne les dades i les dates.",
+        "fields": "Camps obligatoris: title (text d'1 a 200 caràcters), type (COMUN o PRIVADA), startsAt, endsAt i capacity (enter d'1 a 2147483647). Opcionals: instructor (fins a 200 caràcters) i notes (fins a 5000). No s'admeten altres camps.",
+        "dates": "Dates ISO 8601 amb segons i zona horària: per exemple, 2030-10-07T09:00:00+02:00. Pots utilitzar Z per a UTC. A Madrid s'utilitza +02:00 a l'estiu i +01:00 a l'hivern. El final ha de ser posterior a l'inici i tots dos han de caure en el mateix dia de Madrid. No s'admeten dies anteriors a l'actual.",
+        "atomic": "Es valida tot abans de desar. Si hi ha errors o classes duplicades, no se'n crea cap. Una classe es considera duplicada si coincideix en títol, tipus, inici i final amb una altra del fitxer o de l'aplicació. Les classes existents no es modifiquen.",
+        "sessions": "Cada objecte crea una sessió independent, sense reserves. Per a diverses setmanes, inclou un objecte per cada data; la importació no genera recurrències automàticament.",
+        "download": "Descarregar JSON d'exemple",
+        "file": "Fitxer JSON",
+        "submit": "Importar classes",
+        "importing": "Important…",
+        "close": "Tancar",
+        "success": "S'han creat {count} classes.",
+        "errors": {
+          "unauthorized": "No tens permisos per importar classes.",
+          "invalidFile": "Selecciona un fitxer .json no buit de fins a 512 KB.",
+          "invalidJson": "El fitxer no conté JSON vàlid. Revisa'n la sintaxi amb l'exemple.",
+          "invalidFields": "Revisa els camps i el format de les dates. La llista ha de contenir entre 1 i 500 sessions. Les posicions indicades comencen en 1.",
+          "invalidSchedule": "El final ha de ser posterior a l'inici i en el mateix dia de Madrid. Revisa la sessió indicada.",
+          "pastDay": "La sessió indicada és en un dia passat a Madrid.",
+          "duplicates": "Hi ha sessions repetides al fitxer. No s'ha creat cap classe. Revisa la posició indicada.",
+          "existing": "Aquestes classes ja existeixen. No s'ha creat cap classe.",
+          "saveFailed": "No s'ha pogut completar la importació. Actualitza la llista i revisa si les classes ja existeixen abans de tornar-ho a provar."
+        }
+      }
+    },
+    "boNewClass": {
+      "title": "Nova classe",
+      "fields": {
+        "title": "Títol",
+        "type": "Tipus",
+        "typeHelp": "Privada (una sola) o Comuna (es repeteix setmanalment).",
+        "typeOptions": {
+          "collective": "Comuna",
+          "private": "Privada"
+        },
+        "recurrence": "Recurrència",
+        "recurrenceHelp": "Crea automàticament una classe setmanal durant el període escollit.",
+        "recurrenceOptions": {
+          "m3": "3 mesos",
+          "m6": "6 mesos",
+          "m9": "9 mesos",
+          "y1": "1 any"
+        },
+        "instructor": "Instructor",
+        "notes": "Notes",
+        "startsAt": "Comença a les",
+        "endsAt": "Acaba a les",
+        "capacity": "Capacitat",
+        "startDate": "Data d'inici",
+        "startTime": "Hora d'inici",
+        "endDate": "Data de finalització",
+        "endTime": "Hora de finalització"
+      },
+      "submit": {
+        "idle": "Crear",
+        "pending": "Creant..."
+      },
+      "errors": {
+        "reviewFields": "Revisa els camps."
+      }
+    },
+    "boEditClass": {
+      "title": "Editar classe",
+      "submit": {
+        "idle": "Desar",
+        "pending": "Desant..."
+      },
+      "delete": {
+        "idle": "Eliminar",
+        "pending": "Eliminant..."
+      },
+      "deleted": "Eliminat."
+    },
+    "users": {
+      "title": "Usuaris",
+      "subtitle": "Gestiona els rols i l'accés a l'inici de sessió (comptes deshabilitats).",
+      "empty": "No hi ha usuaris per a aquest filtre.",
+      "noName": "Sense nom",
+      "availableClassesLabel": "Comunes: {n}",
+      "selfProtected": "No et pots aplicar canvis a tu mateix.",
+      "filters": {
+        "roleLabel": "Filtrar per rol",
+        "allRoles": "Tots",
+        "searchPlaceholder": "Cercar per nom o correu…",
+        "reset": "Restablir filtres",
+        "total": "Total",
+        "disabled": "Deshabilitats",
+        "user": "usuari",
+        "users": "usuaris"
+      },
+      "roles": {
+        "SUPERADMIN": "SUPERADMIN",
+        "ADMIN": "ADMIN",
+        "CLIENT": "CLIENT"
+      },
+      "status": {
+        "enabled": "Activa",
+        "disabled": "Deshabilitada"
+      },
+      "actions": {
+        "create": "Crear usuari",
+        "view": "Veure",
+        "edit": "Editar",
+        "disable": "Deshabilitar",
+        "enable": "Habilitar",
+        "makeAdmin": "Fer ADMIN",
+        "removeAdmin": "Treure ADMIN",
+        "saveRole": "Desar rol"
+      },
+      "availablePrivateClassesLabel": "Privades: {n}",
+      "import": {
+        "button": "Importar JSON",
+        "title": "Importar usuaris des de JSON",
+        "description": "Selecciona un fitxer .json amb una llista d'usuaris. Màxim 500 usuaris i 512 KB per fitxer. Descarrega l'exemple i substitueix les dades per les dels teus usuaris.",
+        "fields": "Cada objecte ha d'incloure email (obligatori). Camps opcionals: name i notes (text), role (CLIENT per defecte), disabled (true o false; false per defecte), availableClasses i availablePrivateClasses (enters entre 0 i 2147483647; 0 per defecte). No s'admeten altres camps. Nom: màxim 200 caràcters; notes: 5000.",
+        "adminRoles": "Com a ADMIN pots crear usuaris CLIENT i ADMIN.",
+        "superadminRoles": "Com a SUPERADMIN pots crear usuaris CLIENT, ADMIN i SUPERADMIN.",
+        "atomic": "Es valida tot abans de desar. Si hi ha errors, correus repetits o usuaris que ja existeixen, no se'n crea cap. Els usuaris existents no es modifiquen.",
+        "access": "Els usuaris es creen sense contrasenya, igual que en l'alta individual. Per accedir-hi hauran d'establir-la mitjançant l'opció de recuperar contrasenya.",
+        "download": "Descarregar JSON d'exemple",
+        "file": "Fitxer JSON",
+        "submit": "Importar usuaris",
+        "importing": "Important…",
+        "close": "Tancar",
+        "success": "S'han creat {count} usuaris.",
+        "errors": {
+          "unauthorized": "No tens permisos per importar aquests rols.",
+          "invalidFile": "Selecciona un fitxer .json no buit de fins a 512 KB.",
+          "invalidJson": "El fitxer no conté JSON vàlid. Revisa'n la sintaxi amb l'exemple.",
+          "invalidFields": "Revisa la llista i els seus camps. Ha de contenir entre 1 i 500 usuaris. Les posicions indicades comencen en 1.",
+          "duplicates": "Hi ha correus repetits al fitxer. No s'ha creat cap usuari.",
+          "existing": "Aquests correus ja existeixen. No s'ha creat cap usuari.",
+          "saveFailed": "No s'ha pogut completar la importació. Actualitza la llista i revisa si els correus ja existeixen abans de tornar-ho a provar."
+        }
+      }
+    },
+    "boViewUser": {
+      "title": "Usuari",
+      "nav": {
+        "aria": "Navegació d'usuari",
+        "view": "Veure",
+        "edit": "Editar"
+      },
+      "tabs": {
+        "aria": "Pestanyes d'usuari",
+        "details": "Detall de l'usuari",
+        "history": "Historial de classes"
+      },
+      "details": {
+        "id": "ID",
+        "email": "Correu electrònic",
+        "name": "Nom",
+        "noName": "(sense nom)",
+        "notes": "Notes",
+        "noNotes": "(sense notes)",
+        "role": "Rol",
+        "access": "Accés",
+        "enabled": "Activa",
+        "disabled": "Deshabilitada",
+        "availableClasses": "Classes comunes disponibles",
+        "availableClassesValue": "{n}",
+        "createdAt": "Creat",
+        "updatedAt": "Actualitzat",
+        "availablePrivateClasses": "Classes privades disponibles"
+      },
+      "history": {
+        "upcoming": "Pròximes (reservades)",
+        "past": "Passades (reservades)",
+        "empty": "No hi ha reserves per a aquest usuari.",
+        "instructor": "Instructor",
+        "status": {
+          "active": "Activa",
+          "canceled": "Cancel·lada"
+        }
+      }
+    },
+    "boNewUser": {
+      "title": "Crear usuari",
+      "errors": {
+        "reviewFields": "Revisa els camps."
+      },
+      "fields": {
+        "email": "Correu electrònic",
+        "name": "Nom",
+        "notes": "Notes",
+        "notesPlaceholder": "Anota qualsevol cosa útil sobre aquest usuari…",
+        "role": "Rol",
+        "disabled": "Accés",
+        "availableClasses": "Classes comunes disponibles",
+        "password": "Contrasenya",
+        "availablePrivateClasses": "Classes privades disponibles"
+      },
+      "roles": {
+        "SUPERADMIN": "SUPERADMIN",
+        "ADMIN": "ADMIN",
+        "CLIENT": "CLIENT"
+      },
+      "status": {
+        "enabled": "Activa",
+        "disabled": "Deshabilitada"
+      },
+      "submit": {
+        "idle": "Crear",
+        "pending": "Creant…"
+      }
+    },
+    "boEditUser": {
+      "title": "Editar usuari",
+      "errors": {
+        "reviewFields": "Revisa els camps."
+      },
+      "fields": {
+        "email": "Correu electrònic",
+        "name": "Nom",
+        "notes": "Notes",
+        "notesPlaceholder": "Anota qualsevol cosa útil sobre aquest usuari…",
+        "role": "Rol",
+        "disabled": "Accés",
+        "availableClasses": "Classes comunes disponibles",
+        "passwordOptional": "Nova contrasenya (opcional)",
+        "passwordOptionalPlaceholder": "Deixar en blanc per no canviar",
+        "availablePrivateClasses": "Classes privades disponibles"
+      },
+      "roles": {
+        "SUPERADMIN": "SUPERADMIN",
+        "ADMIN": "ADMIN",
+        "CLIENT": "CLIENT"
+      },
+      "status": {
+        "enabled": "Activa",
+        "disabled": "Deshabilitada"
+      },
+      "submit": {
+        "idle": "Desar canvis",
+        "pending": "Desant…"
+      }
+    },
+    "pages": {
+      "title": "Pàgines (FO)",
+      "save": "Desar",
+      "status": {
+        "ACTIVE": "Activa",
+        "UNDER_CONSTRUCTION": "En construcció",
+        "INACTIVE": "Inactiva"
+      },
+      "columns": {
+        "page": "Pàgina",
+        "status": "Estat",
+        "updated": "Actualitzada"
+      },
+      "search": {
+        "placeholder": "Cercar per nom o ruta…",
+        "clear": "Netejar",
+        "count": "{count} resultats",
+        "empty": "No hi ha pàgines coincidents."
+      },
+      "toast": {
+        "saved": "Desat",
+        "error": "No s'ha pogut desar"
+      }
+    },
+    "blogs": {
+      "title": "Blogs",
+      "new": "Nova publicació",
+      "empty": "Encara no hi ha publicacions creades.",
+      "edit": "Editar",
+      "status": {
+        "PUBLISHED": "Publicat",
+        "DRAFT": "Esborrany"
+      }
+    },
+    "editPost": {
+      "notFound": "No s'ha trobat la publicació.",
+      "title": "Editar publicació",
+      "meta": {
+        "status": "Estat: {status}",
+        "publishedAt": " · Publicat: {date}"
+      },
+      "errors": {
+        "reviewFields": "Revisa els camps."
+      },
+      "fields": {
+        "title": "Títol",
+        "slug": "Slug",
+        "excerpt": "Extracte",
+        "content": "Contingut",
+        "coverImage": "URL de la imatge de portada",
+        "status": "Estat"
+      },
+      "status": {
+        "DRAFT": "Esborrany",
+        "PUBLISHED": "Publicat"
+      },
+      "actions": {
+        "save": "Desar",
+        "saving": "Desant...",
+        "delete": "Esborrar"
+      }
+    },
+    "newPost": {
+      "title": "Nova publicació",
+      "errors": {
+        "reviewFields": "Revisa els camps."
+      },
+      "fields": {
+        "title": "Títol",
+        "slug": "Slug (opcional, si el deixes buit es genera)",
+        "excerpt": "Extracte",
+        "content": "Contingut",
+        "coverImage": "URL de la imatge de portada (opcional)",
+        "status": "Estat"
+      },
+      "status": {
+        "DRAFT": "Esborrany",
+        "PUBLISHED": "Publicat"
+      },
+      "submit": {
+        "idle": "Crear",
+        "pending": "Creant..."
+      }
+    }
+  },
+  "legalCookies": {
+    "title": "Política de galetes",
+    "p1": "Personal & Pilates utilitza únicament galetes tècniques necessàries per al funcionament de la plataforma i l'autenticació d'usuaris.",
+    "p2": "No s'utilitzen galetes d'anàlisi, publicitat ni seguiment de tercers.",
+    "p3": "Per aquest motiu, no cal mostrar un bàner de galetes d'acord amb la normativa vigent."
+  },
+  "legalNotice": {
+    "title": "Avís legal",
+    "owner": "<b>Titular:</b> Javier López Villanueva",
+    "email": "<b>Correu electrònic:</b> {email}",
+    "activity": "<b>Activitat:</b> Desenvolupament i manteniment de plataforma web personal",
+    "domain": "<b>Domini:</b> {domain}",
+    "p1": "Aquest Avís legal regula l'accés, la navegació i l'ús del lloc web Personal & Pilates, el titular del qual és Javier López Villanueva.",
+    "p2": "L'accés i l'ús del lloc impliquen l'acceptació expressa i sense reserves de totes les condicions aquí reflectides.",
+    "p3": "El titular no es responsabilitza de l'ús indegut de la informació publicada ni dels danys que es puguin derivar de l'ús del lloc web."
+  },
+  "legalPrivacy": {
+    "title": "Política de privacitat",
+    "owner": "<b>Responsable:</b> Javier López Villanueva",
+    "email": "<b>Correu electrònic:</b> arrow.apps.jlv@gmail.com",
+    "site": "<b>Lloc web:</b> https://personal-pilates.vercel.app",
+    "p1": "Aquesta política descriu com es recullen, s'utilitzen i es protegeixen les dades personals dels usuaris.",
+    "dataTitle": "<b>Dades tractades:</b>",
+    "data1": "Correu electrònic i nom (opcional).",
+    "data2": "Contrasenya xifrada mitjançant hash segur.",
+    "data3": "Dades tècniques mínimes necessàries per a la seguretat.",
+    "data4": "Galetes tècniques de sessió.",
+    "purposeTitle": "<b>Finalitats:</b>",
+    "purpose1": "Gestió de comptes d'usuari.",
+    "purpose2": "Autenticació i accés a la plataforma.",
+    "purpose3": "Seguretat i prevenció del frau.",
+    "p2": "Les dades no es venen ni se cedeixen a tercers.",
+    "p3": "Pots exercir els teus drets RGPD escrivint a arrow.apps.jlv@gmail.com."
+  },
+  "legalTermsAndConditions": {
+    "title": "Termes i condicions d'ús",
+    "intro": "Aquests Termes i condicions estableixen les regles aplicables a l'ús de Personal & Pilates. En accedir-hi, navegar-hi o registrar-t'hi, acceptes complir-les.",
+    "s1Title": "1. Objecte",
+    "s1Body": "Personal & Pilates és una plataforma web personal en desenvolupament que permet als usuaris crear un compte i utilitzar funcionalitats de l'aplicació.",
+    "s2Title": "2. Obligacions de l'usuari",
+    "s2Li1": "Utilitzar la plataforma de manera lícita i de bona fe.",
+    "s2Li2": "No vulnerar drets de tercers.",
+    "s2Li3": "No intentar trencar la seguretat o el funcionament del lloc.",
+    "s3Title": "3. Continguts i conducta",
+    "s3Body": "Si el servei permet publicar o introduir continguts (p. ex. perfil, biografia, etc.), l'usuari és responsable del que publica i garanteix que disposa dels drets necessaris.",
+    "s4Title": "4. Propietat intel·lectual",
+    "s4Body": "El codi, el disseny i els elements del lloc pertanyen al seu titular o s'utilitzen sota llicències que ho permeten. No està permès copiar o explotar el lloc amb finalitats comercials sense autorització.",
+    "s5Title": "5. Finalització",
+    "s5Body": "L'usuari pot deixar d'utilitzar el servei en qualsevol moment. El titular pot suspendre o tancar comptes per incompliments, per seguretat o per manteniment del servei.",
+    "s6Title": "6. Enllaços a tercers",
+    "s6Body": "El lloc pot incloure enllaços a tercers. El titular no controla aquests llocs ni assumeix responsabilitat pel seu contingut o les seves polítiques.",
+    "s7Title": "7. Modificacions",
+    "s7Body": "El titular pot modificar aquests termes per adaptar-los a canvis del servei o requisits legals. La versió vigent estarà disponible en aquesta pàgina.",
+    "s8Title": "8. Legislació aplicable",
+    "s8Body": "Aquests termes es regeixen per la legislació espanyola. En cas de disputa, les parts se sotmetran als jutjats i tribunals que corresponguin d'acord amb la normativa aplicable."
+  },
+  "legalUseTerms": {
+    "title": "Termes d'ús",
+    "intro": "Aquests Termes d'ús regulen l'accés i l'ús de Personal & Pilates. En accedir al lloc i utilitzar-lo, acceptes aquestes condicions.",
+    "s1Title": "1. Accés al servei",
+    "s1Body": "L'accés general al lloc és gratuït. Algunes funcionalitats poden requerir registre i inici de sessió. El titular podrà modificar, suspendre o interrompre el servei totalment o parcialment per motius tècnics, de seguretat o de manteniment.",
+    "s2Title": "2. Registre i compte",
+    "s2Li1": "Ets responsable de la veracitat de les dades facilitades i de mantenir-les actualitzades.",
+    "s2Li2": "Ets responsable de custodiar les teves credencials i de qualsevol ús que es faci des del teu compte.",
+    "s2Li3": "Si detectes un ús no autoritzat, ho has de comunicar tan aviat com sigui possible a <b>{email}</b>.",
+    "s3Title": "3. Ús permès",
+    "s3Intro": "Et compromets a utilitzar el lloc de manera lícita i d'acord amb:",
+    "s3Li1": "La legislació aplicable i aquests termes.",
+    "s3Li2": "La bona fe i el respecte a tercers.",
+    "s4Title": "4. Ús prohibit",
+    "s4Intro": "Queda prohibit, entre d'altres:",
+    "s4Li1": "Accedir o intentar accedir a àrees o dades sense autorització.",
+    "s4Li2": "Introduir programari maliciós, fer atacs, extracció abusiva de dades o accions que degradin el servei.",
+    "s4Li3": "Utilitzar el lloc amb finalitats il·lícites o que vulnerin drets de tercers.",
+    "s4Li4": "Suplantar identitats o crear comptes amb informació falsa de manera maliciosa.",
+    "s5Title": "5. Continguts de l'usuari",
+    "s5Body": "Si el lloc permet introduir informació (p. ex., perfil, nom, biografia o altres dades), l'usuari declara tenir dret a utilitzar-la i serà l'únic responsable del que publiqui o faciliti.",
+    "s6Title": "6. Propietat intel·lectual",
+    "s6Body": "Els continguts, el disseny, el codi i els elements del lloc pertanyen al seu titular o s'utilitzen sota llicència. No se'n permet la reproducció o explotació amb finalitats comercials sense autorització.",
+    "s7Title": "7. Exclusió de garanties i responsabilitat",
+    "s7Body": "El servei s'ofereix «tal qual». El titular no garanteix la disponibilitat ininterrompuda del lloc ni l'absència d'errors, tot i que s'adoptaran mesures raonables per mantenir-ne el funcionament i la seguretat.",
+    "s8Title": "8. Suspensió o finalització",
+    "s8Body": "El titular podrà suspendre o cancel·lar l'accés als usuaris que incompleixin aquests termes o suposin un risc per a la seguretat o la integritat del servei.",
+    "s9Title": "9. Enllaços a tercers",
+    "s9Body": "El lloc pot contenir enllaços a pàgines de tercers. El titular no controla ni es responsabilitza d'aquests llocs, dels seus continguts o de les seves polítiques.",
+    "s10Title": "10. Modificacions",
+    "s10Body": "Aquests Termes d'ús es poden actualitzar per reflectir canvis del servei o requisits legals. La versió vigent estarà disponible en aquesta pàgina.",
+    "s11Title": "11. Legislació aplicable",
+    "s11Body": "Aquests termes es regeixen per la legislació espanyola. En cas de disputa, les parts se sotmetran als jutjats i tribunals que corresponguin d'acord amb la normativa aplicable.",
+    "contact": "<b>Contacte:</b> Per a consultes, escriu a <b>{email}</b>."
+  },
+  "underConstruction": {
+    "title": "En construcció",
+    "subtitle": "Estem treballant per portar-te alguna cosa increïble. Torna aviat 🚀",
+    "back": "Tornar a l'inici"
+  },
+  "games": {
+    "title": "Jocs",
+    "description": "Tria un joc",
+    "languages": {
+      "title": "Idiomes",
+      "description": "Jocs per aprendre idiomes.",
+      "languageStep": "1) Idioma",
+      "gameStep": "2) Joc",
+      "en": "Anglès",
+      "es": "Espanyol",
+      "languageSelected": "Seleccionat: ",
+      "selectLanguage": "Selecciona un idioma",
+      "animals": {
+        "title": "Animals",
+        "description": "Aprèn els noms dels animals en diferents idiomes.",
+        "write": {
+          "title": "Escriu la paraula correcta",
+          "description": "Escriu la traducció correcta segons l'idioma escollit.",
+          "available": "Disponible"
+        },
+        "chooseImage": {
+          "title": "Selecciona la imatge correcta",
+          "description": "Tria la imatge correcta segons l'idioma escollit.",
+          "prompt": "Selecciona:",
+          "available": "Disponible"
+        }
+      }
+    }
+  },
+  "animalGame": {
+    "titleChooseImage": "Selecciona la imatge correcta",
+    "chooseImage": {
+      "prompt": "Selecciona:"
+    },
+    "title": "Animals",
+    "languageChosen": "Idioma escollit: ",
+    "writeIn": "Escriu en: ",
+    "writeWord": "Escriu la paraula en ",
+    "answerLabel": "Resposta: ",
+    "helperIdle": "Prem Retorn o el botó Comprovar",
+    "helperCorrect": "✅ Correcte",
+    "helperWrong": "❌ No és correcte",
+    "check": "Comprovar",
+    "skip": "Saltar",
+    "correctAnswer": "Resposta correcta: ",
+    "finish": {
+      "title": "Joc acabat!",
+      "correct": "Encerts",
+      "wrong": "Errors",
+      "accuracy": "Percentatge d'encert",
+      "playAgain": "Tornar a jugar",
+      "back": "Tornar a Jocs",
+      "feedback": {
+        "high": "Molt bé! Continua així.",
+        "medium": "Bé! Una mica més i ho claves.",
+        "low": "No passa res: repeteix i veuràs com puja el percentatge."
+      }
+    },
+    "difficulty": {
+      "label": "Dificultat",
+      "easy": "Fàcil",
+      "normal": "Normal",
+      "hard": "Difícil"
+    },
+    "speak": "Escoltar",
+    "speechNotSupported": "El teu navegador no admet àudio de veu"
+  },
+  "publicSite": {
+    "nav": {
+      "home": "Inici",
+      "services": "Serveis",
+      "about": "Sobre nosaltres",
+      "contact": "Contacte"
+    },
+    "navigation": "Navegació",
+    "openMenu": "Obrir menú",
+    "closeMenu": "Tancar menú",
+    "privacy": "Privacitat",
+    "terms": "Termes i condicions",
+    "home": {
+      "eyebrow": "Personal & Pilates",
+      "title": "Moviment, equilibri i temps per a tu.",
+      "body": "Descobreix les nostres classes de Pilates. Inicia sessió o crea el teu compte per consultar les teves reserves i organitzar la teva pràctica."
+    },
+    "services": {
+      "eyebrow": "Els nostres serveis",
+      "title": "La teva pràctica, al teu ritme.",
+      "body": "Coneix les opcions de classes i gestiona la teva activitat des del teu compte.",
+      "group": {
+        "title": "Classes de Pilates",
+        "body": "Consulta les sessions disponibles i troba un horari per a la teva pràctica."
+      },
+      "private": {
+        "title": "Classes privades",
+        "body": "Un espai per treballar de manera individual. Consulta la disponibilitat de sessions privades."
+      },
+      "booking": {
+        "title": "Reserves en línia",
+        "body": "Accedeix al teu compte per reservar classes, revisar les teves pròximes sessions i gestionar les teves reserves."
+      }
+    },
+    "about": {
+      "eyebrow": "Sobre nosaltres",
+      "title": "Un espai per al moviment.",
+      "body": "Personal & Pilates reuneix la teva pràctica i la gestió de les teves classes en un mateix lloc. Volem ajudar-te a dedicar temps al moviment i a mantenir la continuïtat de les teves sessions."
+    },
+    "contact": {
+      "eyebrow": "Parlem",
+      "title": "Som aquí per ajudar-te.",
+      "body": "Per a dubtes sobre la plataforma, el teu compte o les reserves, escriu-nos per correu electrònic."
+    },
+    "footer": {
+      "title": "La teva pròxima sessió comença aquí.",
+      "body": "Accedeix al teu compte o registra't per organitzar les teves classes de Pilates.",
+      "cta": "Anar a l'inici"
+    }
+  }
+}

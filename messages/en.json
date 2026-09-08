@@ -99,7 +99,8 @@
   },
   "common": {
     "logout": "Sign out",
-    "back": "Back"
+    "back": "Back",
+    "language": "Language"
   },
   "account": {
     "delete": {
