@@ -13,7 +13,7 @@ export default async function Home({ params }: Props) {
   const session = await getServerSession(authOptions);
 
   if (!session) {
-    redirect(`/${locale}/auth`);
+    redirect(`/${locale}/home`);
   }
 
   const role = (session.user as any)?.role;

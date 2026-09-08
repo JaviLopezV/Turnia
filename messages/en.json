@@ -797,5 +797,55 @@
     },
     "speak": "Listen",
     "speechNotSupported": "Your browser does not support text-to-speech"
+  },
+  "publicSite": {
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "about": "About us",
+      "contact": "Contact"
+    },
+    "navigation": "Navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "privacy": "Privacy",
+    "terms": "Terms and conditions",
+    "home": {
+      "eyebrow": "Personal & Pilates",
+      "title": "Movement, balance and time for you.",
+      "body": "Discover our Pilates classes. Sign in or create an account to view your bookings and organise your practice."
+    },
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Your practice, at your pace.",
+      "body": "Explore class options and manage your activity from your account.",
+      "group": {
+        "title": "Pilates classes",
+        "body": "Browse available sessions and find a time for your practice."
+      },
+      "private": {
+        "title": "Private classes",
+        "body": "Space to work individually. Check the availability of private sessions."
+      },
+      "booking": {
+        "title": "Online bookings",
+        "body": "Sign in to book classes, review upcoming sessions and manage your bookings."
+      }
+    },
+    "about": {
+      "eyebrow": "About us",
+      "title": "A space for movement.",
+      "body": "Personal & Pilates brings your practice and class management together. We want to help you make time for movement and keep up with your sessions."
+    },
+    "contact": {
+      "eyebrow": "Let’s talk",
+      "title": "We’re here to help.",
+      "body": "For questions about the platform, your account or bookings, contact us by email."
+    },
+    "footer": {
+      "title": "Your next session starts here.",
+      "body": "Sign in or create an account to organise your Pilates classes.",
+      "cta": "Go to Home"
+    }
   }
 }

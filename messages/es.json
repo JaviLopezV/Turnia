@@ -797,5 +797,55 @@
     },
     "speak": "Escuchar",
     "speechNotSupported": "Tu navegador no soporta audio por voz"
+  },
+  "publicSite": {
+    "nav": {
+      "home": "Home",
+      "services": "Servicios",
+      "about": "Sobre nosotros",
+      "contact": "Contacto"
+    },
+    "navigation": "Navegación",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "privacy": "Privacidad",
+    "terms": "Términos y condiciones",
+    "home": {
+      "eyebrow": "Personal & Pilates",
+      "title": "Movimiento, equilibrio y tiempo para ti.",
+      "body": "Descubre nuestras clases de Pilates. Inicia sesión o crea tu cuenta para consultar tus reservas y organizar tu práctica."
+    },
+    "services": {
+      "eyebrow": "Nuestros servicios",
+      "title": "Tu práctica, a tu ritmo.",
+      "body": "Conoce las opciones de clases y gestiona tu actividad desde tu cuenta.",
+      "group": {
+        "title": "Clases de Pilates",
+        "body": "Consulta las sesiones disponibles y encuentra un horario para tu práctica."
+      },
+      "private": {
+        "title": "Clases privadas",
+        "body": "Un espacio para trabajar de forma individual. Consulta la disponibilidad de sesiones privadas."
+      },
+      "booking": {
+        "title": "Reservas online",
+        "body": "Accede a tu cuenta para reservar clases, revisar tus próximas sesiones y gestionar tus reservas."
+      }
+    },
+    "about": {
+      "eyebrow": "Sobre nosotros",
+      "title": "Un espacio para el movimiento.",
+      "body": "Personal & Pilates reúne tu práctica y la gestión de tus clases en un mismo lugar. Queremos ayudarte a dedicar tiempo al movimiento y a mantener la continuidad de tus sesiones."
+    },
+    "contact": {
+      "eyebrow": "Hablemos",
+      "title": "Estamos para ayudarte.",
+      "body": "Para dudas sobre la plataforma, tu cuenta o las reservas, escríbenos por correo electrónico."
+    },
+    "footer": {
+      "title": "Tu próxima sesión empieza aquí.",
+      "body": "Accede a tu cuenta o regístrate para organizar tus clases de Pilates.",
+      "cta": "Ir a Home"
+    }
   }
 }

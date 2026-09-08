@@ -62,7 +62,10 @@ Implementado con **NextAuth (Credentials Provider)**
 
 ### Redirecciones
 
-- Sin sesión → `/[locale]/auth`
+- Sin sesión → `/[locale]/home`, con acceso a inicio de sesión y registro.
+- Navegación pública: `/home`, `/services`, `/about` y `/contact` (español e inglés).
+- `/auth` redirige a `/home`; `/privacy-policy` y `/terms` reutilizan las páginas legales existentes.
+- Home conserva el resumen de cuenta para usuarios con sesión. Las páginas públicas no dependen del estado de las páginas privadas en base de datos.
 - ADMIN/SUPERADMIN → `/[locale]/bo/classes`
 - CLIENT → sección Frontoffice
 
