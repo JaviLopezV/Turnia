@@ -59,7 +59,7 @@
     "successRedirect": "Account created. Redirecting to sign in…",
     "errorGeneric": "Registration error",
     "toLogin": "I already have an account → Sign in",
-    "footnote": "By signing up you accept our policies (we will add them later).",
+    "footnote": "By signing up you accept our <privacy>Privacy Policy</privacy>.",
     "successVerifyRedirect": "Account created. We sent you a code to verify your email…"
   },
   "login": {

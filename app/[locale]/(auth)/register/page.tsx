@@ -211,7 +211,11 @@ export default function RegisterPage() {
               </Box>
 
               <Typography variant="caption" color="text.secondary">
-                {t("footnote")}
+                {t.rich("footnote", {
+                  privacy: (chunks) => (
+                    <Link href="/legal/privacy">{chunks}</Link>
+                  ),
+                })}
               </Typography>
             </Stack>
           </CardContent>

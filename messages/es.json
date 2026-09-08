@@ -59,7 +59,7 @@
     "successRedirect": "Cuenta creada. Redirigiendo a iniciar sesión…",
     "errorGeneric": "Error registrando",
     "toLogin": "Ya tengo cuenta → Iniciar sesión",
-    "footnote": "Al registrarte aceptas nuestras políticas (luego las añadimos).",
+    "footnote": "Al registrarte aceptas nuestra <privacy>Política de Privacidad</privacy>.",
     "successVerifyRedirect": "Cuenta creada. Te hemos enviado un código para verificar tu correo…"
   },
   "login": {
