@@ -103,6 +103,24 @@
     "language": "Language"
   },
   "account": {
+    "password": {
+      "title": "Change password",
+      "description": "Update the password you use to access your account.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmation": "Confirm new password",
+      "requirements": "Use at least 8 characters.",
+      "cta": "Save password",
+      "saving": "Saving…",
+      "success": "Your password has been updated.",
+      "INVALID_BODY": "Use at least 8 characters. If your password is very long, try a shorter one.",
+      "MISMATCH": "The passwords do not match.",
+      "UNAUTHORIZED": "Sign in again to change your password.",
+      "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+      "RATE_LIMITED": "Too many attempts. Try again in a few minutes.",
+      "RATE_LIMIT_UNAVAILABLE": "The service is temporarily unavailable. Try again later.",
+      "CHANGE_FAILED": "Unable to change your password. Please try again."
+    },
     "delete": {
       "title": "Delete account",
       "warning": "This action is irreversible. Your account and access data will be deleted.",

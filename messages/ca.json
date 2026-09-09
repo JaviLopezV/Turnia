@@ -103,6 +103,24 @@
     "language": "Idioma"
   },
   "account": {
+    "password": {
+      "title": "Canviar contrasenya",
+      "description": "Actualitza la contrasenya amb què accedeixes al teu compte.",
+      "currentPassword": "Contrasenya actual",
+      "newPassword": "Nova contrasenya",
+      "confirmation": "Confirmar nova contrasenya",
+      "requirements": "Fes servir almenys 8 caràcters.",
+      "cta": "Desar contrasenya",
+      "saving": "Desant…",
+      "success": "La contrasenya s’ha actualitzat.",
+      "INVALID_BODY": "Fes servir almenys 8 caràcters. Si la contrasenya és molt llarga, prova’n una de més curta.",
+      "MISMATCH": "Les contrasenyes no coincideixen.",
+      "UNAUTHORIZED": "Torna a iniciar sessió per canviar la contrasenya.",
+      "INVALID_CURRENT_PASSWORD": "La contrasenya actual no és correcta.",
+      "RATE_LIMITED": "Massa intents. Torna-ho a provar d’aquí a uns minuts.",
+      "RATE_LIMIT_UNAVAILABLE": "El servei no està disponible temporalment. Torna-ho a provar més tard.",
+      "CHANGE_FAILED": "No s’ha pogut canviar la contrasenya. Torna-ho a provar."
+    },
     "delete": {
       "title": "Eliminar compte",
       "warning": "Aquesta acció és irreversible. S'eliminaran el teu compte i les teves dades d'accés.",

@@ -103,6 +103,24 @@
     "language": "Idioma"
   },
   "account": {
+    "password": {
+      "title": "Cambiar contraseña",
+      "description": "Actualiza la contraseña con la que accedes a tu cuenta.",
+      "currentPassword": "Contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "confirmation": "Confirmar nueva contraseña",
+      "requirements": "Usa al menos 8 caracteres.",
+      "cta": "Guardar contraseña",
+      "saving": "Guardando…",
+      "success": "Tu contraseña se ha actualizado.",
+      "INVALID_BODY": "Usa al menos 8 caracteres. Si tu contraseña es muy larga, prueba con una más corta.",
+      "MISMATCH": "Las contraseñas no coinciden.",
+      "UNAUTHORIZED": "Vuelve a iniciar sesión para cambiar tu contraseña.",
+      "INVALID_CURRENT_PASSWORD": "La contraseña actual no es correcta.",
+      "RATE_LIMITED": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+      "RATE_LIMIT_UNAVAILABLE": "El servicio no está disponible temporalmente. Inténtalo más tarde.",
+      "CHANGE_FAILED": "No se ha podido cambiar la contraseña. Inténtalo de nuevo."
+    },
     "delete": {
       "title": "Eliminar cuenta",
       "warning": "Esta acción es irreversible. Se eliminará tu cuenta y tus datos de acceso.",
