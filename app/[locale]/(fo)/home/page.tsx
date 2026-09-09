@@ -48,7 +48,7 @@ export default async function HomePage({ params }: Props) {
   if (!session) return <PublicHome />;
   await enforceFoPageStatus({ locale, path: "/home" });
 
-  const userId = (session.user as any)?.id as string | undefined;
+  const userId = (session.user as { id?: string } | undefined)?.id;
   if (!userId) redirect(`/${locale}/auth`);
 
   const user = await prisma.user.findUnique({
@@ -71,45 +71,44 @@ export default async function HomePage({ params }: Props) {
 
   const now = new Date();
 
-  const [upcoming, totals] = await Promise.all([
-    prisma.booking.findMany({
-      where: {
-        userId,
-        status: "ACTIVE",
-        session: { startsAt: { gte: now } },
-      },
-      include: {
-        session: {
-          select: {
-            id: true,
-            title: true,
-            type: true,
-            instructor: true,
-            startsAt: true,
-            endsAt: true,
+  const [upcoming, totalUpcoming, totalPast, totalCanceled] = await Promise.all(
+    [
+      prisma.booking.findMany({
+        where: {
+          userId,
+          status: "ACTIVE",
+          session: { startsAt: { gt: now } },
+        },
+        include: {
+          session: {
+            select: {
+              id: true,
+              title: true,
+              type: true,
+              instructor: true,
+              startsAt: true,
+              endsAt: true,
+            },
           },
         },
-      },
-      orderBy: { session: { startsAt: "asc" } },
-      take: 3,
-    }),
-    prisma.booking.groupBy({
-      by: ["status"],
-      where: { userId },
-      _count: { _all: true },
-    }),
-  ]);
-
-  const totalActive =
-    totals.find(
-      (x: { status: string | null; _count: { _all: number } }) =>
-        x.status === "ACTIVE",
-    )?._count._all ?? 0;
-  const totalCanceled =
-    totals.find(
-      (x: { status: string | null; _count: { _all: number } }) =>
-        x.status === "CANCELED",
-    )?._count._all ?? 0;
+        orderBy: { session: { startsAt: "asc" } },
+        take: 3,
+      }),
+      prisma.booking.count({
+        where: { userId, status: "ACTIVE", session: { startsAt: { gt: now } } },
+      }),
+      prisma.booking.count({
+        where: {
+          userId,
+          status: "ACTIVE",
+          session: { startsAt: { lte: now } },
+        },
+      }),
+      prisma.booking.count({
+        where: { userId, status: "CANCELED" },
+      }),
+    ],
+  );
 
   const next = upcoming[0]?.session;
 
@@ -227,7 +226,8 @@ export default async function HomePage({ params }: Props) {
                       </Typography>
                       <Typography variant="body2" fontWeight={700}>
                         {t("profile.totalBookingsValue", {
-                          active: totalActive,
+                          upcoming: totalUpcoming,
+                          past: totalPast,
                           canceled: totalCanceled,
                         })}
                       </Typography>
@@ -285,14 +285,13 @@ export default async function HomePage({ params }: Props) {
                     </Typography>
                   )}
 
-                  <Divider />
+                  {upcoming.length > 0 && (
+                    <Stack spacing={1}>
+                      <Divider />
+                      <Typography variant="subtitle2" color="text.secondary">
+                        {t("upcoming.listTitle", { count: upcoming.length })}
+                      </Typography>
 
-                  <Stack spacing={1}>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      {t("upcoming.listTitle")}
-                    </Typography>
-
-                    {upcoming.length ? (
                       <Stack spacing={1}>
                         {upcoming.map(
                           (b: {
@@ -349,12 +348,8 @@ export default async function HomePage({ params }: Props) {
                           ),
                         )}
                       </Stack>
-                    ) : (
-                      <Typography variant="body2" color="text.secondary">
-                        {t("upcoming.emptyList")}
-                      </Typography>
-                    )}
-                  </Stack>
+                    </Stack>
+                  )}
                 </Stack>
               </CardContent>
             </Card>

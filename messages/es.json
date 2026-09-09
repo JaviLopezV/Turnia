@@ -261,7 +261,7 @@
         "memberSince": "Alta",
         "lastUpdate": "Última actualización",
         "totalBookings": "Reservas",
-        "totalBookingsValue": "{active} activas · {canceled} canceladas"
+        "totalBookingsValue": "{upcoming} próximas · {past} pasadas · {canceled} canceladas"
       },
       "upcoming": {
         "title": "Próximas clases",
@@ -269,7 +269,7 @@
         "nextLine": "{when} · {type}",
         "instructor": "Profe: {name}",
         "empty": "No tienes clases próximas.",
-        "listTitle": "Tus próximas 3 reservas",
+        "listTitle": "{count, plural, one {Tu próxima reserva} other {Tus próximas # reservas}}",
         "bookingActive": "Activa",
         "emptyList": "Aún no has reservado ninguna clase."
       },

@@ -261,7 +261,7 @@
         "memberSince": "Member since",
         "lastUpdate": "Last update",
         "totalBookings": "Bookings",
-        "totalBookingsValue": "{active} active · {canceled} canceled"
+        "totalBookingsValue": "{upcoming} upcoming · {past} past · {canceled} canceled"
       },
       "upcoming": {
         "title": "Upcoming classes",
@@ -269,7 +269,7 @@
         "nextLine": "{when} · {type}",
         "instructor": "Instructor: {name}",
         "empty": "No upcoming classes.",
-        "listTitle": "Your next 3 bookings",
+        "listTitle": "{count, plural, one {Your next booking} other {Your next # bookings}}",
         "bookingActive": "Active",
         "emptyList": "You haven't booked any class yet."
       },

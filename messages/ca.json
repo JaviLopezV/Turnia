@@ -261,7 +261,7 @@
         "memberSince": "Alta",
         "lastUpdate": "Última actualització",
         "totalBookings": "Reserves",
-        "totalBookingsValue": "{active} actives · {canceled} cancel·lades"
+        "totalBookingsValue": "{upcoming} pròximes · {past} passades · {canceled} cancel·lades"
       },
       "upcoming": {
         "title": "Pròximes classes",
@@ -269,7 +269,7 @@
         "nextLine": "{when} · {type}",
         "instructor": "Profe: {name}",
         "empty": "No tens classes pròximes.",
-        "listTitle": "Les teves pròximes 3 reserves",
+        "listTitle": "{count, plural, one {La teva pròxima reserva} other {Les teves pròximes # reserves}}",
         "bookingActive": "Activa",
         "emptyList": "Encara no has reservat cap classe."
       },
