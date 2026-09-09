@@ -501,6 +501,7 @@
     "boEditUser": {
       "title": "Edit user",
       "errors": {
+        "passwordLength": "The password must contain at least 8 characters and no more than 72 bytes.",
         "reviewFields": "Please review the fields."
       },
       "fields": {

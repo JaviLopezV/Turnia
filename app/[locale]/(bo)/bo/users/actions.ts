@@ -2,6 +2,7 @@
 
 import { prisma } from "@/app/lib/prisma";
 import { z } from "zod";
+import bcrypt from "bcryptjs";
 import { MAX_IMPORT_BYTES, parseUserImport } from "@/app/lib/user-import";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
@@ -75,6 +76,15 @@ const CreateUserSchema = z.object({
 });
 
 const UpdateUserSchema = z.object({
+  password: z
+    .union([
+      z.literal(""),
+      z
+        .string()
+        .min(8)
+        .refine((value) => Buffer.byteLength(value, "utf8") <= 72),
+    ])
+    .optional(),
   name: z.string().trim().optional().or(z.literal("")),
   notes: z.string().trim().optional().or(z.literal("")),
   role: RoleSchema.optional(),
@@ -147,12 +157,29 @@ export async function updateUser(
     disabled: (formData.get("disabled") as any) || undefined,
     availableClasses: formData.get("availableClasses"),
     availablePrivateClasses: formData.get("availablePrivateClasses"),
-    password: formData.get("password"),
+    password: formData.get("password") ?? undefined,
   });
 
   if (!parsed.success) {
     const flat = parsed.error.flatten();
     return { ok: false, fieldErrors: flat.fieldErrors as any };
+  }
+
+  if (parsed.data.password) {
+    const actor = actorId
+      ? await prisma.user.findUnique({
+          where: { id: actorId },
+          select: { role: true, disabled: true, deleted: true },
+        })
+      : null;
+    if (
+      !actor ||
+      actor.role !== "SUPERADMIN" ||
+      actor.disabled ||
+      actor.deleted
+    ) {
+      return { ok: false, formError: "No autorizado." };
+    }
   }
 
   const target = await prisma.user.findUnique({
@@ -174,6 +201,12 @@ export async function updateUser(
     availableClasses: parsed.data.availableClasses,
     availablePrivateClasses: parsed.data.availablePrivateClasses,
   };
+
+  if (parsed.data.password) {
+    data.password = await bcrypt.hash(parsed.data.password, 10);
+    data.resetTokenHash = null;
+    data.resetTokenExp = null;
+  }
 
   // Solo permitir cambiar rol/disabled si no es self
   if (!isSelf) {

@@ -11,6 +11,7 @@ import BoCard from "../../../../components/BoCard";
 
 type Props = {
   locale: string;
+  canEditPassword: boolean;
   user: {
     id: string;
     email: string;
@@ -25,7 +26,7 @@ type Props = {
 
 const initialState: UserActionState = { ok: true };
 
-export default function EditUserForm({ locale, user }: Props) {
+export default function EditUserForm({ locale, user, canEditPassword }: Props) {
   const t = useTranslations("bo.boEditUser");
   const router = useRouter();
 
@@ -124,6 +125,23 @@ export default function EditUserForm({ locale, user }: Props) {
                 : ""
             }
           />
+
+          {canEditPassword && (
+            <TextField
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              label={t("fields.passwordOptional")}
+              placeholder={t("fields.passwordOptionalPlaceholder")}
+              inputProps={{ minLength: 8 }}
+              error={state.ok === false && !!state.fieldErrors?.password}
+              helperText={
+                state.ok === false && state.fieldErrors?.password
+                  ? t("errors.passwordLength")
+                  : t("fields.passwordOptionalPlaceholder")
+              }
+            />
+          )}
 
           <Button
             type="submit"

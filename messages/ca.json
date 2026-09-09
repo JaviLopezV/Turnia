@@ -541,6 +541,7 @@
     "boEditUser": {
       "title": "Editar usuari",
       "errors": {
+        "passwordLength": "La contrasenya ha de tenir almenys 8 caràcters i no superar els 72 bytes.",
         "reviewFields": "Revisa els camps."
       },
       "fields": {

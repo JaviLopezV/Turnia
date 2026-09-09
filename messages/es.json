@@ -541,6 +541,7 @@
     "boEditUser": {
       "title": "Editar usuario",
       "errors": {
+        "passwordLength": "La contraseña debe tener al menos 8 caracteres y no superar los 72 bytes.",
         "reviewFields": "Revisa los campos."
       },
       "fields": {
