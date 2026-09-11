@@ -98,6 +98,8 @@
     "like": "Like"
   },
   "common": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "logout": "Sign out",
     "back": "Back",
     "language": "Language"

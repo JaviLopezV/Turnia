@@ -1,5 +1,7 @@
 "use client";
 
+import PasswordField from "@/app/[locale]/components/PasswordField";
+
 import { Alert, Button, Stack, TextField, Typography } from "@jlopvil/mui-kit";
 import { useEffect } from "react";
 import { useActionState } from "react";
@@ -127,9 +129,8 @@ export default function EditUserForm({ locale, user, canEditPassword }: Props) {
           />
 
           {canEditPassword && (
-            <TextField
+            <PasswordField
               name="password"
-              type="password"
               autoComplete="new-password"
               label={t("fields.passwordOptional")}
               placeholder={t("fields.passwordOptionalPlaceholder")}

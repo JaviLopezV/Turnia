@@ -98,6 +98,8 @@
     "like": "M'agrada"
   },
   "common": {
+    "showPassword": "Mostra la contrasenya",
+    "hidePassword": "Amaga la contrasenya",
     "logout": "Tancar sessió",
     "back": "Tornar",
     "language": "Idioma"

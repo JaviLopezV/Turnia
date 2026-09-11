@@ -1,5 +1,7 @@
 "use client";
 
+import PasswordField from "@/app/[locale]/components/PasswordField";
+
 import {
   Alert,
   Button,
@@ -211,9 +213,8 @@ export default function ResetPasswordPage() {
                   <Stack spacing={2}>
                     <Alert severity="info">{t("codeOk")}</Alert>
 
-                    <TextField
+                    <PasswordField
                       label={t("newPassword")}
-                      type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
@@ -230,9 +231,8 @@ export default function ResetPasswordPage() {
                       }}
                     />
 
-                    <TextField
+                    <PasswordField
                       label={t("repeatPassword")}
-                      type="password"
                       value={password2}
                       onChange={(e) => setPassword2(e.target.value)}
                       required

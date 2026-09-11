@@ -1,5 +1,7 @@
 "use client";
 
+import PasswordField from "@/app/[locale]/components/PasswordField";
+
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import {
@@ -9,7 +11,6 @@ import {
   CardContent,
   CircularProgress,
   Stack,
-  TextField,
   Typography,
 } from "@mui/material";
 
@@ -84,9 +85,8 @@ export default function ChangePasswordCard() {
               {t("success")}
             </Alert>
           )}
-          <TextField
+          <PasswordField
             label={t("currentPassword")}
-            type="password"
             autoComplete="current-password"
             required
             fullWidth
@@ -97,9 +97,8 @@ export default function ChangePasswordCard() {
               setSuccess(false);
             }}
           />
-          <TextField
+          <PasswordField
             label={t("newPassword")}
-            type="password"
             autoComplete="new-password"
             required
             fullWidth
@@ -111,9 +110,8 @@ export default function ChangePasswordCard() {
               setSuccess(false);
             }}
           />
-          <TextField
+          <PasswordField
             label={t("confirmation")}
-            type="password"
             autoComplete="new-password"
             required
             fullWidth

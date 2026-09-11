@@ -1,5 +1,7 @@
 "use client";
 
+import PasswordField from "@/app/[locale]/components/PasswordField";
+
 import {
   Alert,
   Button,
@@ -129,9 +131,8 @@ export default function LoginPage() {
                     }}
                   />
 
-                  <TextField
+                  <PasswordField
                     label={t("password")}
-                    type="password"
                     value={form.password}
                     onChange={(e) =>
                       setForm({ ...form, password: e.target.value })
