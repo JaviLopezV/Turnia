@@ -162,7 +162,8 @@
       "bookings": "My bookings",
       "openMenuAria": "open navigation menu"
     },
-    "brand": "Personal & Pilates"
+    "brand": "Personal & Pilates",
+    "mobileNavigation": "Main navigation"
   },
   "boLayout": {
     "drawerTitle": "Personal & Pilates",
@@ -215,7 +216,9 @@
       "types": {
         "COMUN": "Common",
         "PRIVADA": "Private"
-      }
+      },
+      "chooseDay": "Choose a day to see available classes.",
+      "reserved": "Booking confirmed"
     },
     "bookings": {
       "title": "My bookings",
@@ -290,7 +293,8 @@
             "cta": "Go to my bookings"
           }
         }
-      }
+      },
+      "mobileIntro": "Choose what you would like to do. Your next class is just below."
     },
     "blog": {
       "title": "Blog",
@@ -869,5 +873,11 @@
       "body": "Sign in or create an account to organise your Pilates classes.",
       "cta": "Go to Home"
     }
+  },
+  "bookingConfirmation": {
+    "title": "Cancel your booking?",
+    "body": "Your place will become available to someone else.",
+    "keep": "Keep my booking",
+    "confirm": "Yes, cancel booking"
   }
 }

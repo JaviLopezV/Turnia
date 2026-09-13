@@ -32,6 +32,9 @@ let theme = createTheme({
     h4: { fontWeight: 900, letterSpacing: -0.3 },
     h5: { fontWeight: 800, letterSpacing: -0.2 },
     h6: { fontWeight: 800, letterSpacing: -0.1 },
+    body1: { fontSize: "1.0625rem", lineHeight: 1.6 },
+    body2: { fontSize: "1rem", lineHeight: 1.55 },
+    caption: { fontSize: "0.875rem", lineHeight: 1.5 },
     subtitle1: { fontWeight: 700 },
     button: { textTransform: "none", fontWeight: 800 },
   },
@@ -115,7 +118,8 @@ let theme = createTheme({
           borderRadius: 14,
           paddingLeft: 16,
           paddingRight: 16,
-          minHeight: 44,
+          fontSize: "1rem",
+          minHeight: 52,
           transition: "transform .12s ease, filter .12s ease",
         },
         contained: {
@@ -129,8 +133,8 @@ let theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 14,
-          minWidth: 44,
-          minHeight: 44,
+          minWidth: 48,
+          minHeight: 52,
         },
       },
     },
@@ -165,6 +169,19 @@ let theme = createTheme({
 
     MuiTypography: {
       styleOverrides: { root: { overflowWrap: "anywhere" } },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          minHeight: 56,
+          fontSize: "1rem",
+          textTransform: "none",
+          "@media (max-width:599.95px)": { minWidth: 0, padding: "12px 8px" },
+        },
+      },
+    },
+    MuiMenuItem: {
+      styleOverrides: { root: { minHeight: 52, whiteSpace: "normal" } },
     },
     MuiTabs: {
       defaultProps: {

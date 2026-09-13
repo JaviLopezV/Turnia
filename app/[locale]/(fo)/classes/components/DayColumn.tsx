@@ -4,7 +4,7 @@ import { Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box, Divider, Paper } from "@mui/material";
 import type { ClassSessionDto } from "../types/classes";
-import { fmtDayHeader } from "../utils/date";
+import { useLocale } from "next-intl";
 import { ClassCard } from "./ClassCard";
 
 type Props = {
@@ -24,6 +24,7 @@ export function DayColumn({
   onCancel,
   t,
 }: Props) {
+  const locale = useLocale();
   const sorted = React.useMemo(
     () =>
       sessions
@@ -36,7 +37,11 @@ export function DayColumn({
     <Paper variant="outlined" sx={{ overflow: "hidden" }}>
       <Box px={2} py={1.5}>
         <Typography fontWeight={900} sx={{ textTransform: "capitalize" }}>
-          {fmtDayHeader(day)}
+          {new Intl.DateTimeFormat(locale, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          }).format(day)}
         </Typography>
       </Box>
       <Divider />

@@ -162,7 +162,8 @@
       "bookings": "Les meves reserves",
       "openMenuAria": "Obrir el menú de navegació"
     },
-    "brand": "Personal & Pilates"
+    "brand": "Personal & Pilates",
+    "mobileNavigation": "Navegació principal"
   },
   "boLayout": {
     "drawerTitle": "Personal & Pilates",
@@ -215,7 +216,9 @@
       "types": {
         "COMUN": "Comuna",
         "PRIVADA": "Privada"
-      }
+      },
+      "chooseDay": "Tria un dia per veure les classes disponibles.",
+      "reserved": "Reserva confirmada"
     },
     "bookings": {
       "title": "Les meves reserves",
@@ -290,7 +293,8 @@
             "cta": "Anar a les meves reserves"
           }
         }
-      }
+      },
+      "mobileIntro": "Tria què vols fer. La teva propera classe és aquí sota."
     },
     "blog": {
       "title": "Blog",
@@ -869,5 +873,11 @@
       "body": "Accedeix al teu compte o registra't per organitzar les teves classes de Pilates.",
       "cta": "Anar a l'inici"
     }
+  },
+  "bookingConfirmation": {
+    "title": "Vols cancel·lar la reserva?",
+    "body": "La teva plaça quedarà disponible per a una altra persona.",
+    "keep": "Mantenir la reserva",
+    "confirm": "Sí, cancel·lar reserva"
   }
 }

@@ -4,6 +4,9 @@ import { Button, Container, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import {
   AppBar,
+  BottomNavigation,
+  BottomNavigationAction,
+  Paper,
   Box,
   Toolbar,
   IconButton,
@@ -12,9 +15,13 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import EventAvailableOutlined from "@mui/icons-material/EventAvailableOutlined";
+import PersonOutline from "@mui/icons-material/PersonOutline";
 import MenuIcon from "@mui/icons-material/Menu";
 
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import LogoutButton from "../components/LogoutButton";
 import LocaleSwitcher from "../components/LocaleSwitcher";
 import InstallApp from "../components/InstallApp";
@@ -32,6 +39,25 @@ export default function FoLayout({ children, pageStatuses }: Props) {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const t = useTranslations("foLayout");
   const theme = useTheme();
+  const pathname = usePathname();
+  const mobileLinks = [
+    { path: "/home", label: t("nav.home"), icon: <HomeOutlined /> },
+    {
+      path: "/classes",
+      label: t("nav.classes"),
+      icon: <CalendarMonthOutlined />,
+    },
+    {
+      path: "/account/bookings",
+      label: t("nav.bookings"),
+      icon: <EventAvailableOutlined />,
+    },
+    {
+      path: "/account/settings",
+      label: t("nav.settings"),
+      icon: <PersonOutline />,
+    },
+  ];
   React.useEffect(() => {
     showLegalFooter();
   }, []);
@@ -242,6 +268,56 @@ export default function FoLayout({ children, pageStatuses }: Props) {
           {children}
         </Container>
       </Box>
+      <Paper
+        component="nav"
+        data-mobile-navigation
+        aria-label={t("mobileNavigation")}
+        square
+        elevation={0}
+        sx={{
+          display: { xs: "block", lg: "none" },
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: theme.zIndex.appBar,
+          borderTop: 1,
+          borderColor: "divider",
+          pb: "env(safe-area-inset-bottom)",
+          boxShadow: "0 -4px 20px rgba(15,23,42,0.06)",
+        }}
+      >
+        <BottomNavigation
+          showLabels
+          value={pathname}
+          sx={{ height: "auto", minHeight: 80, alignItems: "stretch" }}
+        >
+          {mobileLinks.map(({ path, label, icon }) => (
+            <BottomNavigationAction
+              key={path}
+              component={Link}
+              href={path}
+              value={path}
+              label={label}
+              icon={icon}
+              disabled={isInactive(path)}
+              aria-current={pathname === path ? "page" : undefined}
+              sx={{
+                minWidth: 0,
+                maxWidth: "none",
+                px: 0.5,
+                py: 1.5,
+                gap: 0.5,
+                color: "text.secondary",
+                "&.Mui-selected": { bgcolor: "rgba(109,40,217,0.08)" },
+                "& .MuiBottomNavigationAction-label, & .MuiBottomNavigationAction-label.Mui-selected":
+                  { fontSize: "0.875rem", fontWeight: 700 },
+                "& svg": { fontSize: 28 },
+              }}
+            />
+          ))}
+        </BottomNavigation>
+      </Paper>
     </Box>
   );
 }

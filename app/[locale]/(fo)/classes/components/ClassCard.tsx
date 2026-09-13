@@ -2,7 +2,7 @@
 
 import { Button, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
-import { Box, CircularProgress } from "@mui/material";
+import { Box, Chip, CircularProgress } from "@mui/material";
 import type { ClassSessionDto } from "../types/classes";
 import { fmtTime } from "../utils/date";
 
@@ -21,7 +21,15 @@ export function ClassCard({ s, busyId, onBook, onCancel, t }: Props) {
   const isBusy = busyId !== null;
 
   return (
-    <Box px={2} py={1.5}>
+    <Box px={2} py={2.5}>
+      {s.myBookingId && (
+        <Chip
+          color="success"
+          variant="outlined"
+          label={t("reserved")}
+          sx={{ mb: 1, fontSize: "1rem", height: "auto", py: 0.5 }}
+        />
+      )}
       <Typography fontWeight={800}>
         {fmtTime(start)}–{fmtTime(end)}
       </Typography>
@@ -48,7 +56,7 @@ export function ClassCard({ s, busyId, onBook, onCancel, t }: Props) {
         ? s.cancellationBlockedReason
         : s.bookingBlockedReason) && (
         <Typography
-          variant="caption"
+          variant="body2"
           color="text.secondary"
           sx={{ display: "block", mt: 1 }}
         >
@@ -62,11 +70,12 @@ export function ClassCard({ s, busyId, onBook, onCancel, t }: Props) {
           <Button
             variant="outlined"
             color="error"
-            size="small"
+            size="large"
+            fullWidth
             disabled={isBusy || !!s.cancellationBlockedReason}
             onClick={() => onCancel(s.myBookingId!)}
             endIcon={
-              isBusy ? (
+              busyId === s.id || busyId === s.myBookingId ? (
                 <CircularProgress size={16} color="inherit" />
               ) : undefined
             }
@@ -76,11 +85,12 @@ export function ClassCard({ s, busyId, onBook, onCancel, t }: Props) {
         ) : (
           <Button
             variant="contained"
-            size="small"
+            size="large"
+            fullWidth
             disabled={isBusy || !!s.bookingBlockedReason}
             onClick={() => onBook(s.id)}
             endIcon={
-              isBusy ? (
+              busyId === s.id || busyId === s.myBookingId ? (
                 <CircularProgress size={16} color="inherit" />
               ) : undefined
             }

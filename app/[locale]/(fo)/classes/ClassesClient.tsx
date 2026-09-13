@@ -1,10 +1,11 @@
 "use client";
 
+import CancelBookingDialog from "../../components/CancelBookingDialog";
 import { Link } from "@/i18n/navigation";
 import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box, CircularProgress, Paper } from "@mui/material";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useWeekCalendar } from "./hooks/useWeekCalendar";
 import { useClassesWeek } from "./hooks/useClassesWeek";
 import { WeekHeader } from "./components/WeekHeader";
@@ -12,6 +13,8 @@ import { WeekGrid } from "./components/WeekGrid";
 
 export default function ClassesClient() {
   const t = useTranslations("fo.classes");
+  const locale = useLocale();
+  const [cancelId, setCancelId] = React.useState<string | null>(null);
 
   const { weekOffset, setWeekOffset, weekStart, weekEnd, weekDays } =
     useWeekCalendar();
@@ -28,6 +31,8 @@ export default function ClassesClient() {
     },
     [t],
   );
+
+  const cancelSession = items.find((item) => item.myBookingId === cancelId);
 
   return (
     <Stack spacing={2}>
@@ -75,16 +80,29 @@ export default function ClassesClient() {
         </Paper>
       ) : null}
 
-      {!loading ? (
+      <Box sx={{ display: loading ? "none" : "block" }}>
         <WeekGrid
           weekDays={weekDays}
           byDay={byDay}
           busyId={busyId}
           onBook={book}
-          onCancel={cancel}
+          onCancel={setCancelId}
           t={(k) => t(k as any)}
         />
-      ) : null}
+      </Box>
+      <CancelBookingDialog
+        open={cancelId !== null}
+        detail={
+          cancelSession
+            ? `${cancelSession.title} · ${new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short" }).format(new Date(cancelSession.startsAt))}`
+            : ""
+        }
+        onClose={() => setCancelId(null)}
+        onConfirm={() => {
+          if (cancelId) void cancel(cancelId);
+          setCancelId(null);
+        }}
+      />
     </Stack>
   );
 }

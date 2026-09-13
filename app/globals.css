@@ -23,10 +23,19 @@ canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Reserve space for the app navigation, including the footer and device inset. */
+@media (max-width: 1199.95px) {
+  body:has([data-mobile-navigation]) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }

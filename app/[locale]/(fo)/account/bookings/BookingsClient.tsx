@@ -1,5 +1,6 @@
 "use client";
 
+import CancelBookingDialog from "../../../components/CancelBookingDialog";
 import { cancellationError } from "@/app/lib/booking-rules";
 import { useNowTickEveryMinute } from "../../classes/hooks/useNowTickEveryMinute";
 import { Tabs, Tab } from "@mui/material";
@@ -36,6 +37,7 @@ function fmt(d: Date) {
 export default function BookingsClient() {
   const t = useTranslations("fo.bookings");
   const now = useNowTickEveryMinute(1000);
+  const [cancelId, setCancelId] = React.useState<string | null>(null);
   const [tab, setTab] = React.useState("upcoming");
   const [isAdmin, setIsAdmin] = React.useState(false);
   const operationInProgress = React.useRef(false);
@@ -92,6 +94,8 @@ export default function BookingsClient() {
       </Stack>
     );
   }
+
+  const cancelSession = items.find((item) => item.id === cancelId)?.session;
 
   const visible = items
     .filter((b) =>
@@ -167,7 +171,8 @@ export default function BookingsClient() {
                     variant="outlined"
                     color="error"
                     disabled={isBusy || !!blockedReason}
-                    onClick={() => cancel(b.id)}
+                    onClick={() => setCancelId(b.id)}
+                    fullWidth
                     endIcon={
                       isBusy ? (
                         <CircularProgress size={18} color="inherit" />
@@ -184,6 +189,19 @@ export default function BookingsClient() {
           );
         })}
       </Stack>
+      <CancelBookingDialog
+        open={cancelId !== null}
+        detail={
+          cancelSession
+            ? `${cancelSession.title} · ${fmt(new Date(cancelSession.startsAt))}`
+            : ""
+        }
+        onClose={() => setCancelId(null)}
+        onConfirm={() => {
+          if (cancelId) void cancel(cancelId);
+          setCancelId(null);
+        }}
+      />
     </Paper>
   );
 }

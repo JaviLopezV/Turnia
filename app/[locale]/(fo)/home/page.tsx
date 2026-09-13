@@ -130,7 +130,11 @@ export default async function HomePage({ params }: Props) {
             alignItems="center"
             flexWrap="wrap"
           >
-            <Chip size="small" label={t("chips.role", { role: user.role })} />
+            <Chip
+              sx={{ display: { xs: "none", md: "inline-flex" } }}
+              size="small"
+              label={t("chips.role", { role: user.role })}
+            />
             {user.disabled ? (
               <Chip size="small" color="warning" label={t("chips.disabled")} />
             ) : (
@@ -152,6 +156,27 @@ export default async function HomePage({ params }: Props) {
         </Stack>
       </Stack>
 
+      <Stack spacing={1.5} sx={{ display: { xs: "flex", md: "none" } }}>
+        <Typography color="text.secondary">{t("mobileIntro")}</Typography>
+        <Button
+          component={Link}
+          href="/classes"
+          variant="contained"
+          size="large"
+          fullWidth
+        >
+          {t("quick.cards.classes.cta")}
+        </Button>
+        <Button
+          component={Link}
+          href="/account/bookings"
+          variant="outlined"
+          size="large"
+          fullWidth
+        >
+          {t("quick.cards.bookings.cta")}
+        </Button>
+      </Stack>
       {/* Main layout (no Grid) */}
       <Stack spacing={2}>
         {/* Top row: Profile + Upcoming */}
@@ -161,7 +186,13 @@ export default async function HomePage({ params }: Props) {
           alignItems="stretch"
         >
           {/* Profile (md ~ 5/12) */}
-          <Box sx={{ flex: { md: 5 }, minWidth: 0 }}>
+          <Box
+            sx={{
+              flex: { md: 5 },
+              minWidth: 0,
+              display: { xs: "none", md: "block" },
+            }}
+          >
             <Card variant="outlined">
               <CardContent>
                 <Stack spacing={1.5}>
@@ -285,15 +316,17 @@ export default async function HomePage({ params }: Props) {
                     </Typography>
                   )}
 
-                  {upcoming.length > 0 && (
+                  {upcoming.length > 1 && (
                     <Stack spacing={1}>
                       <Divider />
                       <Typography variant="subtitle2" color="text.secondary">
-                        {t("upcoming.listTitle", { count: upcoming.length })}
+                        {t("upcoming.listTitle", {
+                          count: upcoming.length - 1,
+                        })}
                       </Typography>
 
                       <Stack spacing={1}>
-                        {upcoming.map(
+                        {upcoming.slice(1).map(
                           (b: {
                             id: string;
                             session: {
@@ -320,17 +353,12 @@ export default async function HomePage({ params }: Props) {
                                 alignItems={{ xs: "flex-start", sm: "center" }}
                               >
                                 <Box sx={{ minWidth: 0 }}>
-                                  <Typography
-                                    variant="body2"
-                                    fontWeight={800}
-                                    noWrap
-                                  >
+                                  <Typography variant="body2" fontWeight={800}>
                                     {b.session.title}
                                   </Typography>
                                   <Typography
                                     variant="caption"
                                     color="text.secondary"
-                                    noWrap
                                   >
                                     {formatDateTime(locale, b.session.startsAt)}
                                     {b.session.type
@@ -357,7 +385,7 @@ export default async function HomePage({ params }: Props) {
         </Stack>
 
         {/* Quick actions (no Grid) */}
-        <Box sx={{ minWidth: 0 }}>
+        <Box sx={{ minWidth: 0, display: { xs: "none", md: "block" } }}>
           <Card variant="outlined">
             <CardContent>
               <Stack
