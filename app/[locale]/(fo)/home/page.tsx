@@ -158,24 +158,16 @@ export default async function HomePage({ params }: Props) {
 
       <Stack spacing={1.5} sx={{ display: { xs: "flex", md: "none" } }}>
         <Typography color="text.secondary">{t("mobileIntro")}</Typography>
-        <Button
-          component={Link}
-          href="/classes"
-          variant="contained"
-          size="large"
-          fullWidth
-        >
-          {t("quick.cards.classes.cta")}
-        </Button>
-        <Button
-          component={Link}
-          href="/account/bookings"
-          variant="outlined"
-          size="large"
-          fullWidth
-        >
-          {t("quick.cards.bookings.cta")}
-        </Button>
+        <Link href="/classes" style={{ textDecoration: "none" }}>
+          <Button component="span" variant="contained" size="large" fullWidth>
+            {t("quick.cards.classes.cta")}
+          </Button>
+        </Link>
+        <Link href="/account/bookings" style={{ textDecoration: "none" }}>
+          <Button component="span" variant="outlined" size="large" fullWidth>
+            {t("quick.cards.bookings.cta")}
+          </Button>
+        </Link>
       </Stack>
       {/* Main layout (no Grid) */}
       <Stack spacing={2}>
