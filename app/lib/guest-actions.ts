@@ -1,0 +1,106 @@
+"use server";
+import { cookies, headers } from "next/headers";
+import { NextRequest } from "next/server";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { prisma } from "./prisma";
+import { book, change, challenge, hash, verify } from "./protection";
+import { mail, notifyReservation } from "./guest-mail";
+import { rateLimitOr429 } from "./rateLimit";
+
+export async function guestAction(form: FormData) {
+  const data = Object.fromEntries(form);
+  const slug = z
+    .string()
+    .regex(/^[a-z0-9-]{1,60}$/)
+    .parse(data.slug);
+  const b = await prisma.business.findUniqueOrThrow({
+    where: { slug },
+    select: { id: true },
+  });
+  const path = "/es/reservar/" + slug;
+  const out = (msg: string): never => redirect(path + "?msg=" + msg);
+  const jar = await cookies();
+  const options = {
+    path: "/",
+    sameSite: "lax" as const,
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+  };
+  const key = "visit-" + b.id;
+  const session = jar.get(key)?.value || "";
+  const nonce = jar.get(key + "-code")?.value || "";
+  const { intent } = data;
+  if (intent === "logout") {
+    await prisma.guestAccess.deleteMany({
+      where: { businessId: b.id, sessionHash: hash(session) },
+    });
+    jar.delete(key);
+    jar.delete(key + "-code");
+    redirect(path);
+  }
+  if (intent === "reset") {
+    jar.delete(key + "-code");
+    redirect(path);
+  }
+  if (
+    await rateLimitOr429(
+      new NextRequest("https://agenda.local", { headers: await headers() }),
+      {
+        key: intent === "send" ? "guest-code" : "guest-actions",
+        limit: intent === "send" ? 8 : 30,
+        windowMs: 600000,
+      },
+    )
+  )
+    return out("limit");
+  if (intent === "send") {
+    const email = z
+      .string()
+      .trim()
+      .email()
+      .max(254)
+      .toLowerCase()
+      .safeParse(data.email);
+    if (!email.success || data.website) return out("fields");
+    const request = await challenge(b.id, email.data);
+    if (!request) return out("throttle");
+    try {
+      await mail(
+        email.data,
+        "Turnia · Verifica tu correo",
+        `Código para acceder a la agenda /${slug}: ${request.code}. Caduca en 10 minutos. No lo compartas. Si no lo solicitaste, ignora el mensaje.`,
+      );
+    } catch {
+      await prisma.guestAccess.deleteMany({
+        where: { id: hash(request.nonce) },
+      });
+      return out("mail");
+    }
+    jar.set(key + "-code", request.nonce, { ...options, maxAge: 600 });
+    return out("sent");
+  }
+  if (intent === "verify") {
+    const token = nonce && (await verify(b.id, nonce, String(data.code)));
+    if (!token) return out("wrong");
+    jar.set(key, token, { ...options, maxAge: 3600 });
+    jar.delete(key + "-code");
+    redirect(path);
+  }
+  if (!session) return out("expired");
+  const id = String(data.id);
+  let r;
+  if (intent === "cancel") r = await change(b.id, id, "CANCELED", session);
+  else if (intent === "reserve") {
+    const name = z.string().trim().min(2).max(90).safeParse(data.name);
+    if (!name.success || data.accept !== "yes") return out("fields");
+    r = await book(b.id, session, id, name.data, Number(data.revision));
+  } else return out("fields");
+  if (!r) return out("denied");
+  try {
+    await notifyReservation(r.id);
+  } catch {
+    return out("saved");
+  }
+  redirect(path);
+}

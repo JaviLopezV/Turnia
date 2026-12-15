@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Frame } from "./empresa/ui";
+import { Landing } from "./landing";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/app/lib/auth";
@@ -14,48 +13,7 @@ export default async function Home({ params }: Props) {
 
   const session = await getServerSession(authOptions);
 
-  if (!session) {
-    return (
-      <Frame>
-        <div className="hero">
-          <div>
-            <small>Reservas para profesionales</small>
-            <h1>Tu agenda, abierta a tus clientes.</h1>
-            <p>
-              Publica citas o clases, fija tus tarifas y comparte un enlace para
-              que tus clientes elijan su horario.
-            </p>
-            <Link className="cta" href="/es/empresa#alta">
-              Crear mi agenda →
-            </Link>
-            <p>
-              <Link href={`/${locale}/home`}>Acceder al portal de clases</Link>
-            </p>
-          </div>
-          <section>
-            <small>Agenda de ejemplo</small>
-            <h2>Martes, 15 de diciembre</h2>
-            {[
-              ["09:00", "Consulta dental", "30 min · 1 plaza"],
-              ["11:00", "Pilates en grupo", "55 min · 8 plazas"],
-              ["16:30", "Clase de piano", "45 min · 1 plaza"],
-              ["18:00", "Entrenamiento funcional", "60 min · 12 plazas"],
-            ].map(([time, title, info]) => (
-              <div key={time} className="sample">
-                <strong>{time}</strong>
-                <div>
-                  <b>{title}</b>
-                  <br />
-                  {info}
-                </div>
-              </div>
-            ))}
-          </section>
-        </div>
-        <p>¿Quieres reservar? Abre el enlace que te ha facilitado tu centro.</p>
-      </Frame>
-    );
-  }
+  if (!session) return <Landing locale={locale} />;
 
   const role = (session.user as { role?: string })?.role;
 

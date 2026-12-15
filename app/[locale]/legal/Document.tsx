@@ -1,0 +1,50 @@
+import { getTranslations } from "next-intl/server";
+import { platform } from "@/app/lib/platform";
+export default async function Document({
+  topic,
+}: {
+  topic: "notice" | "privacy" | "cookies" | "usage" | "booking";
+}) {
+  const t = await getTranslations("legalDocs");
+  const rows = t.raw(topic) as [string, string][];
+  const owner = platform.owner === "[Titular]" ? null : platform.owner;
+  const email =
+    platform.email === "contacto@example.com" ? null : platform.email;
+  return (
+    <>
+      <h1>{t(topic + "Title")}</h1>
+      <p className="notice">{t("draft")}</p>
+      {(topic === "notice" || topic === "privacy") && (
+        <>
+          <h2>{t("operator")}</h2>
+          <p>
+            {owner || t("pending")}
+            <br />
+            {email ? <a href={"mailto:" + email}>{email}</a> : t("noEmail")}
+          </p>
+        </>
+      )}
+      {rows.map(([title, text]) => (
+        <div key={title}>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </div>
+      ))}
+      {topic === "privacy" && (
+        <a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion">
+          Agencia Española de Protección de Datos ↗
+        </a>
+      )}
+      {topic === "notice" && (
+        <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10">
+          Ley 34/2002 · Art. 10 ↗
+        </a>
+      )}
+      {topic === "booking" && (
+        <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a85">
+          Real Decreto Legislativo 1/2007 · Art. 85 ↗
+        </a>
+      )}
+    </>
+  );
+}

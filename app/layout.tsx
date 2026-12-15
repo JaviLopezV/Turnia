@@ -1,4 +1,5 @@
 import SiteLoader from "./site-loader";
+import "./palette.css";
 import "./site-loader.css";
 
 export default function RootLayout({

@@ -18,7 +18,7 @@ export default function LegalFooter({
   const legalFooter = useStore($legalFooter);
   const year = new Date().getFullYear();
 
-  if (!legalFooter.active) return;
+  if (!legalFooter.active || pathname === "/") return null;
 
   return (
     <Box

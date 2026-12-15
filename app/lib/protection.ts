@@ -1,0 +1,331 @@
+import { prisma } from "./prisma";
+import type { Business, Prisma } from "@prisma/client";
+import { price, when } from "./agenda";
+import { createHash, randomBytes, randomInt, createHmac } from "node:crypto";
+export const hash = (s: string) => createHash("sha256").update(s).digest("hex");
+const token = () => randomBytes(32).toString("hex");
+const mac = (nonce: string, code: string) =>
+  createHmac("sha256", nonce).update(code).digest("hex");
+export const riskNotice =
+  "Entiendo que verificar el correo no garantiza la asistencia. Mi negocio define las condiciones de reserva, gestiona cobros y devoluciones y decide si acepta reservas sin anticipo.";
+export const hour = 3600000;
+export const active = ["REQUESTED", "CONFIRMED"];
+export const labels: Record<string, string> = {
+  REQUESTED: "Pendiente de aprobación",
+  CONFIRMED: "Confirmada",
+  CANCELED: "Cancelada",
+  LATE: "Cancelación tardía",
+  ATTENDED: "Asistió",
+  ABSENT: "No se presentó",
+  DECLINED: "Rechazada",
+  BLOCK: "Bloqueo",
+  UNBLOCK: "Desbloqueo",
+  POLICY: "Cambio de normas",
+  PAID: "Cobro validado",
+  UNPAID: "Validación retirada",
+};
+export function rules(
+  b: Pick<
+    Business,
+    | "revision"
+    | "maxActive"
+    | "maxDaily"
+    | "cancelHours"
+    | "leadHours"
+    | "review"
+    | "reviewAfter"
+    | "terms"
+  >,
+) {
+  return [
+    `Normas v${b.revision} · Máximo de ${b.maxActive} reservas o solicitudes activas y ${b.maxDaily} por día. Antelación mínima de ${b.leadHours} h. Las cancelaciones a menos de ${b.cancelHours} h se registran como tardías.`,
+    b.review
+      ? "Todas las solicitudes requieren aprobación."
+      : `Tras ${b.reviewAfter} ausencias registradas se requiere aprobación.`,
+    "Una solicitud pendiente no garantiza plaza. El centro gestiona los pagos directamente.",
+    b.terms,
+  ]
+    .join(" ")
+    .trim();
+}
+export async function challenge(businessId: string, email: string) {
+  const nonce = token();
+  const code = randomInt(100000, 1000000).toString();
+  const created = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtext(${email}))) AS locked`;
+    const now = Date.now();
+    await tx.guestAccess.deleteMany({
+      where: { expires: { lt: new Date(now - hour) } },
+    });
+    const recent = await tx.guestAccess.findMany({
+      where: { email, createdAt: { gt: new Date(now - 600000) } },
+      select: { createdAt: true },
+    });
+    if (recent.length >= 3 || recent.some((r) => +r.createdAt > now - 60000))
+      return false;
+    await tx.guestAccess.create({
+      data: {
+        id: hash(nonce),
+        businessId,
+        email,
+        codeHash: mac(nonce, code),
+        expires: new Date(now + 600000),
+      },
+    });
+    return true;
+  });
+  return created ? { nonce, code } : null;
+}
+export async function verify(businessId: string, nonce: string, code: string) {
+  const id = hash(nonce);
+  return prisma.$transaction(async (tx) => {
+    const tried = await tx.guestAccess.updateMany({
+      where: {
+        id,
+        businessId,
+        expires: { gt: new Date() },
+        attempts: { lt: 5 },
+        codeHash: { not: null },
+      },
+      data: { attempts: { increment: 1 } },
+    });
+    if (!tried.count) return null;
+    const session = token();
+    const valid = await tx.guestAccess.updateMany({
+      where: { id, codeHash: mac(nonce, code) },
+      data: {
+        codeHash: null,
+        sessionHash: hash(session),
+        expires: new Date(Date.now() + hour),
+      },
+    });
+    return valid.count ? session : null;
+  });
+}
+export function guest(
+  businessId: string,
+  session: string,
+  tx: Prisma.TransactionClient = prisma,
+) {
+  return tx.guestAccess.findFirst({
+    where: {
+      businessId,
+      sessionHash: hash(session),
+      expires: { gt: new Date() },
+    },
+    select: { email: true },
+  });
+}
+type Tx = Prisma.TransactionClient;
+export async function lock(tx: Tx, businessId: string) {
+  await tx.$queryRaw`SELECT id FROM "Business" WHERE id=${businessId} FOR UPDATE`;
+}
+export function audit(
+  tx: Tx,
+  businessId: string,
+  action: string,
+  detail: string,
+  reservationId?: string,
+  actor = "Empresa",
+) {
+  return tx.agendaEvent.create({
+    data: { businessId, actor, action, detail, reservationId },
+  });
+}
+const day = (date: Date) =>
+  date.toLocaleDateString("es-ES", { timeZone: "Europe/Madrid" });
+export async function book(
+  businessId: string,
+  session: string,
+  id: string,
+  name: string,
+  revision: number,
+) {
+  return prisma.$transaction(async (tx) => {
+    await lock(tx, businessId);
+    const client = await guest(businessId, session, tx);
+    if (!client) return null;
+    const { email } = client;
+    const b = await tx.business.findUniqueOrThrow({
+      where: { id: businessId },
+    });
+    if (
+      b.revision !== revision ||
+      (await tx.guestBlock.findUnique({
+        where: { businessId_email: { businessId, email } },
+      }))
+    )
+      return null;
+    await tx.$queryRaw`SELECT id FROM "Slot" WHERE id=${id} AND "businessId"=${businessId} FOR UPDATE`;
+    const now = new Date();
+    const s = await tx.slot.findFirst({
+      where: {
+        id,
+        businessId,
+        open: true,
+        start: { gt: new Date(+now + b.leadHours * hour) },
+      },
+      include: {
+        service: true,
+        reservations: { where: { state: { in: active } } },
+      },
+    });
+    if (
+      !s ||
+      s.reservations.filter((r) => r.state === "CONFIRMED").length >=
+        s.service.capacity ||
+      s.reservations.length >= s.service.capacity * 3
+    )
+      return null;
+    // Count repeated cancellations too, so one verified address cannot churn the same slot.
+    if (
+      (await tx.reservation.count({
+        where: { email, slotId: id, createdAt: { gt: new Date(+now - hour) } },
+      })) >= 3
+    )
+      return null;
+    const current = await tx.reservation.findMany({
+      where: {
+        email,
+        OR: [
+          { state: { in: active }, slot: { businessId, end: { gt: now } } },
+          {
+            state: { in: ["ATTENDED", "ABSENT", "CONFIRMED"] },
+            slot: {
+              businessId,
+              end: { lte: now },
+              start: { gt: new Date(+now - 26 * hour) },
+            },
+          },
+        ],
+      },
+      select: { slot: { select: { start: true, end: true } } },
+    });
+    if (
+      current.filter((r) => r.slot.end > now).length >= b.maxActive ||
+      current.filter((r) => day(r.slot.start) === day(s.start)).length >=
+        b.maxDaily ||
+      current.some((r) => r.slot.start < s.end && r.slot.end > s.start)
+    )
+      return null;
+    const missed = await tx.reservation.count({
+      where: { email, slot: { businessId }, state: "ABSENT" },
+    });
+    const state =
+      b.review || missed >= b.reviewAfter ? "REQUESTED" : "CONFIRMED";
+    const conditions = [
+      rules(b),
+      s.service.title,
+      when(s.start),
+      price(s.service),
+    ].join(" · ");
+    const r = await tx.reservation.create({
+      data: {
+        slotId: id,
+        name,
+        email,
+        state,
+        acceptedAt: now,
+        conditions,
+        cancelHours: b.cancelHours,
+      },
+    });
+    await audit(tx, businessId, state, conditions, r.id, "Cliente");
+    return r;
+  });
+}
+export async function change(
+  businessId: string,
+  id: string,
+  action: string,
+  session?: string,
+) {
+  return prisma.$transaction(async (tx) => {
+    await lock(tx, businessId);
+    const r = await tx.reservation.findFirst({
+      where: { id, slot: { businessId } },
+      include: { slot: { include: { service: true } } },
+    });
+    if (!r) return null;
+    const s = r.slot;
+    const now = Date.now();
+    const email = r.email;
+    if (
+      session !== undefined &&
+      (action !== "CANCELED" ||
+        (await guest(businessId, session, tx))?.email !== email)
+    )
+      return null;
+    let state = action;
+    switch (action) {
+      case "BLOCK":
+      case "UNBLOCK": {
+        const where = { businessId_email: { businessId, email } };
+        if (action === "BLOCK")
+          await tx.guestBlock.upsert({
+            where,
+            create: { businessId, email },
+            update: {},
+          });
+        else await tx.guestBlock.deleteMany({ where: { businessId, email } });
+        await audit(tx, businessId, action, email, id);
+        return r;
+      }
+      case "PAID":
+      case "UNPAID": {
+        if (!["CONFIRMED", "ABSENT", "ATTENDED"].includes(r.state)) return null;
+        await audit(tx, businessId, action, email, id);
+        return tx.reservation.update({
+          where: { id },
+          data: { paid: action === "PAID" },
+        });
+      }
+      case "CANCELED":
+        if (!active.includes(r.state) || +s.start <= now) return null;
+        if (
+          session !== undefined &&
+          r.state === "CONFIRMED" &&
+          +s.start - now < r.cancelHours * hour
+        )
+          state = "LATE";
+        break;
+      case "CONFIRMED":
+        if (
+          r.state !== "REQUESTED" ||
+          +s.start <= now ||
+          !s.open ||
+          (await tx.guestBlock.findFirst({ where: { businessId, email } }))
+        )
+          return null;
+        if (
+          (await tx.reservation.count({
+            where: { slotId: s.id, state: "CONFIRMED" },
+          })) >= s.service.capacity
+        )
+          return null;
+        break;
+      case "DECLINED":
+        if (r.state !== "REQUESTED") return null;
+        break;
+      case "ATTENDED":
+      case "ABSENT":
+        if (
+          +s.end > now ||
+          !["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state)
+        )
+          return null;
+        break;
+      default:
+        return null;
+    }
+    await audit(
+      tx,
+      businessId,
+      state,
+      r.state,
+      id,
+      session === undefined ? "Empresa" : "Cliente",
+    );
+    return tx.reservation.update({ where: { id }, data: { state } });
+  });
+}

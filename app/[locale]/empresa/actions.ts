@@ -8,7 +8,9 @@ import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
 import { digest, owner } from "@/app/lib/owner";
 import { rateLimitOr429 } from "@/app/lib/rateLimit";
-import { book, publish, sectors, methods } from "@/app/lib/agenda";
+import { audit, change, lock, rules, riskNotice } from "@/app/lib/protection";
+import { notifyReservation } from "@/app/lib/guest-mail";
+import { publish, sectors, methods } from "@/app/lib/agenda";
 
 const panel = "/es/empresa";
 const label = z.string().trim().min(2).max(90);
@@ -37,9 +39,10 @@ async function limited(key: string) {
 }
 export async function access(form: FormData) {
   const data = Object.fromEntries(form);
+  const formPath = panel + (data.intent === "signup" ? "/registro" : "/acceso");
   const parsed = login.safeParse(data);
-  if (await limited("empresa")) redirect(panel + "?msg=limit");
-  if (!parsed.success) redirect(panel + "?msg=invalid");
+  if (await limited("empresa")) redirect(formPath + "?msg=limit");
+  if (!parsed.success) redirect(formPath + "?msg=fields");
   const { email, password } = parsed.data;
   const token = randomBytes(32).toString("hex");
   const maxAge = 7 * 86400;
@@ -49,23 +52,28 @@ export async function access(form: FormData) {
   };
   if (data.intent === "signup") {
     const account = profile.extend({ slug }).safeParse(data);
-    if (!account.success) redirect(panel + "?msg=invalid");
-    const result = await prisma.business.createMany({
-      data: [
-        {
-          ...account.data,
-          email,
-          password: await bcrypt.hash(password, 12),
-          ...session,
-        },
-      ],
-      skipDuplicates: true,
+    if (!account.success || data.risk !== "yes")
+      redirect(formPath + "?msg=fields");
+    const passwordHash = await bcrypt.hash(password, 12);
+    const result = await prisma.$transaction(async (tx) => {
+      const created = await tx.business.createManyAndReturn({
+        data: [{ ...account.data, email, password: passwordHash, ...session }],
+        skipDuplicates: true,
+      });
+      if (created.length)
+        await audit(
+          tx,
+          created[0].id,
+          "POLICY",
+          rules(created[0]) + " " + riskNotice,
+        );
+      return { count: created.length };
     });
-    if (!result.count) redirect(panel + "?msg=taken");
+    if (!result.count) redirect(formPath + "?msg=taken");
   } else {
     const business = await prisma.business.findUnique({ where: { email } });
     if (!business || !(await bcrypt.compare(password, business.password)))
-      redirect(panel + "?msg=login");
+      redirect(formPath + "?msg=login");
     await prisma.business.update({ where: { id: business.id }, data: session });
   }
   (await cookies()).set("agenda-owner", token, {
@@ -156,42 +164,70 @@ export async function manage(form: FormData) {
         where: { businessId, id, open: false, reservations: { none: {} } },
       });
       break;
-    case "cancel":
-      await prisma.reservation.deleteMany({
-        where: { id, slot: { businessId } },
+    case "policy": {
+      const int = (min: number, max: number) =>
+        z.coerce.number().int().min(min).max(max);
+      const result = z
+        .object({
+          maxActive: int(1, 50),
+          maxDaily: int(1, 20),
+          leadHours: int(0, 168),
+          cancelHours: int(0, 168),
+          reviewAfter: int(1, 20),
+          terms: z.string().trim().max(500),
+          ack: z.literal("yes"),
+        })
+        .safeParse(data);
+      if (!result.success) redirect(invalid);
+      const {
+        maxActive,
+        maxDaily,
+        leadHours,
+        cancelHours,
+        reviewAfter,
+        terms,
+      } = result.data;
+      await prisma.$transaction(async (tx) => {
+        await lock(tx, businessId);
+        const updated = await tx.business.update({
+          where: { id: businessId },
+          data: {
+            maxActive,
+            maxDaily,
+            leadHours,
+            cancelHours,
+            reviewAfter,
+            terms,
+            review: data.review === "yes",
+            reminders: data.reminders === "yes",
+            revision: { increment: 1 },
+          },
+        });
+        await audit(
+          tx,
+          businessId,
+          "POLICY",
+          rules(updated) +
+            " Recordatorios: " +
+            (updated.reminders ? "sí" : "no") +
+            ". Riesgo de inasistencia aceptado.",
+        );
       });
       break;
-    case "paid":
-    case "pending":
-      await prisma.reservation.updateMany({
-        where: { id, slot: { businessId } },
-        data: { paid: data.intent === "paid" },
-      });
-      break;
-    default:
-      redirect(invalid);
+    }
+    default: {
+      const action = String(data.intent);
+      const r = await change(businessId, id, action);
+      if (!r) redirect(panel + "?msg=conflict");
+      if (["CONFIRMED", "DECLINED", "CANCELED"].includes(action)) {
+        try {
+          await notifyReservation(id);
+        } catch {
+          redirect(panel + "?msg=saved");
+        }
+      }
+      if (data.history === "1") redirect(panel + "?history=1&msg=ok");
+    }
   }
   redirect(panel + "?msg=ok");
-}
-export async function reserve(form: FormData) {
-  const p = z
-    .object({ slug, id: label, name: label, email })
-    .safeParse(Object.fromEntries(form));
-  if (!p.success) redirect("/es");
-  const data = p.data;
-  const path = "/es/reservar/" + data.slug;
-  if (await limited("guest")) redirect(path + "?msg=limit");
-  const success = await book(data.slug, data.id, data.name, data.email);
-  if (success)
-    (await cookies()).set("agenda-receipt", data.id, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      maxAge: 300,
-      path,
-    });
-  redirect(
-    path +
-      (success ? "?confirmed=" + encodeURIComponent(data.id) : "?msg=full"),
-  );
 }

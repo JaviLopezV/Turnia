@@ -14,26 +14,12 @@ export function LoaderVisual({ visible = true }: { visible?: boolean }) {
       aria-hidden={!visible}
     >
       <div className="site-loader__content">
-        <div className="site-loader__mark" aria-hidden="true">
-          <svg
-            viewBox="0 0 40 40"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="20" cy="9" r="3" />
-            <path d="M8 17q12 8 24 0M20 20v7M20 27l-10 6M20 27l10 6M7 36h26" />
-          </svg>
+        <div className="site-loader__brand">
+          <span className="site-loader__mark" aria-hidden="true" />
+          {platform.name}
         </div>
-        <span className="site-loader__brand">{platform.name.toUpperCase()}</span>
-        <span className="site-loader__track" aria-hidden="true">
-          <span />
-        </span>
-        <span className="site-loader__label">
-          <span lang="es">Cargando</span> / <span lang="en">Loading</span>
-        </span>
+        <span className="site-loader__track" aria-hidden="true" />
+        <span className="site-loader__label">Cargando…</span>
       </div>
     </div>
   );

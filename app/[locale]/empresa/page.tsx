@@ -1,8 +1,12 @@
+import Welcome from "./Welcome";
+import Policies from "./Policies";
+import { labels, active } from "@/app/lib/protection";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/app/lib/prisma";
 import { owner } from "@/app/lib/owner";
 import { methods, price, when } from "@/app/lib/agenda";
-import { Action, Frame, Profile, Credentials, Notice } from "./ui";
+import { Action, Frame, Profile, Notice } from "./ui";
 import { manage } from "./actions";
 
 export default async function Panel({
@@ -12,23 +16,7 @@ export default async function Panel({
 }) {
   const { msg, history } = await searchParams;
   const b = await owner();
-  if (!b)
-    return (
-      <Frame>
-        <h1>Tu espacio de trabajo</h1>
-        <Notice msg={msg} />
-        <div className="split">
-          <section id="alta">
-            <h2>Registrar empresa</h2>
-            <Credentials signup />
-          </section>
-          <section id="entrar">
-            <h2>Ya tengo una agenda</h2>
-            <Credentials />
-          </section>
-        </div>
-      </Frame>
-    );
+  if (!b) redirect("/es/empresa/acceso");
   const businessId = b.id;
   const services = await prisma.service.findMany({
     where: { businessId },
@@ -42,16 +30,36 @@ export default async function Panel({
     include: { service: true, reservations: true },
     orderBy: { start: history ? "desc" : "asc" },
   });
+  const blocks = await prisma.guestBlock.findMany({ where: { businessId } });
+  const misses = await prisma.reservation.groupBy({
+    by: ["email"],
+    where: { slot: { businessId }, state: "ABSENT" },
+    _count: true,
+  });
+  const [policy, firstSlot] = await Promise.all([
+    prisma.business.findUniqueOrThrow({
+      where: { id: businessId },
+      select: { revision: true },
+    }),
+    prisma.slot.findFirst({ where: { businessId }, select: { id: true } }),
+  ]);
+  const now = new Date();
   const dental = b.sector === "Clínica dental";
   return (
     <Frame logged>
       <small>{b.sector}</small>
       <h1>{b.name}</h1>
-      <Link href={"/es/reservar/" + b.slug}>
-        Ver y compartir agenda pública · /es/reservar/{b.slug} ↗
-      </Link>
       <Notice msg={msg} />
-      <details>
+      {!history && (
+        <Welcome
+          slug={b.slug}
+          hasServices={services.length > 0}
+          reviewed={policy.revision > 1}
+          published={!!firstSlot}
+        />
+      )}
+      <Policies businessId={businessId} />
+      <details id="perfil">
         <summary>Editar perfil y contacto</summary>
         <form action={manage} className="stack">
           <Profile b={b} />
@@ -61,7 +69,7 @@ export default async function Panel({
         </form>
       </details>
       <div className="split">
-        <section>
+        <section id="servicios">
           <h2>1. Servicios y tarifas</h2>
           {services.map((s) => (
             <p key={s.id}>
@@ -131,7 +139,9 @@ export default async function Panel({
               </label>
               <small>
                 Para bono, cuota o gratis se ignora el precio. Los pagos y
-                saldos se gestionan fuera de la plataforma.
+                saldos se gestionan fuera de la plataforma. Para cambiar el
+                precio, crea otro servicio. Los turnos anteriores mantienen su
+                tarifa.
               </small>
               <button name="intent" value="service">
                 Añadir servicio
@@ -139,7 +149,7 @@ export default async function Panel({
             </form>
           </details>
         </section>
-        <section>
+        <section id="horarios">
           <h2>2. Disponibilidad</h2>
           {services.length ? (
             <form action={manage} className="stack">
@@ -183,7 +193,8 @@ export default async function Panel({
               </div>
               <small>
                 Se repite el mismo día y a la misma hora cada semana. Una agenda
-                admite un servicio a la vez.
+                admite un servicio a la vez. Si un turno ya ha pasado o se
+                solapa, no se publica la serie.
               </small>
               <button name="intent" value="publish">
                 Publicar horarios
@@ -209,8 +220,13 @@ export default async function Panel({
                 {when(s.start)} · {s.service.minutes} min
               </small>
               <h3>
-                {s.service.title} · {s.reservations.length}/{s.service.capacity}{" "}
-                · {price(s.service)}
+                {s.service.title} ·{" "}
+                {
+                  s.reservations.filter((r) =>
+                    ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
+                  ).length
+                }
+                /{s.service.capacity} · {price(s.service)}
               </h3>
             </div>
             {!history && (
@@ -226,26 +242,78 @@ export default async function Panel({
               </>
             )}
           </div>
-          {s.reservations.map((r) => (
-            <div key={r.id} className="row">
-              <div>
-                {r.name} · {r.email}
-              </div>
-              {s.service.payment !== "Gratis" && (
-                <Action id={r.id} intent={r.paid ? "pending" : "paid"}>
-                  {r.paid ? "✓ Validado · deshacer" : "Validar cobro o saldo"}
-                </Action>
-              )}
-              {!history && (
+          {s.reservations.map((r) => {
+            const blocked = blocks.some((x) => x.email === r.email);
+            const pending = r.state === "REQUESTED";
+            const action = (intent: string, title: string) => (
+              <Action id={r.id} intent={intent} history={!!history}>
+                {title}
+              </Action>
+            );
+            return (
+              <div key={r.id} className="reservation">
+                <strong>
+                  {pending && s.start <= now
+                    ? "Solicitud vencida"
+                    : labels[r.state]}{" "}
+                  {r.paid && "· Cobro validado"}
+                </strong>
+                <p>
+                  {r.name} · {r.email} ·{" "}
+                  {misses.find((x) => x.email === r.email)?._count || 0}{" "}
+                  ausencias · Ref. {r.id.slice(-6)}
+                </p>
+                <div className="row">
+                  {pending &&
+                    s.start > now &&
+                    !blocked &&
+                    s.open &&
+                    action("CONFIRMED", "Aprobar")}
+                  {pending && action("DECLINED", "Rechazar")}
+                  {s.end <= now &&
+                    ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state) && (
+                      <>
+                        {r.state !== "ATTENDED" &&
+                          action("ATTENDED", "Asistió")}
+                        {r.state !== "ABSENT" &&
+                          action("ABSENT", "No se presentó")}
+                      </>
+                    )}
+                  {s.service.payment !== "Gratis" &&
+                    ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state) &&
+                    action(
+                      r.paid ? "UNPAID" : "PAID",
+                      r.paid ? "Retirar validación" : "Validar cobro o saldo",
+                    )}
+                </div>
                 <details>
-                  <summary>Cancelar</summary>
-                  <Action id={r.id} intent="cancel">
-                    Confirmar cancelación
-                  </Action>
+                  <summary>Condiciones y gestión del cliente</summary>
+                  <p>
+                    {r.acceptedAt
+                      ? when(r.acceptedAt)
+                      : "Reserva anterior a la verificación"}{" "}
+                    · {r.conditions}
+                  </p>
+                  <p>
+                    El bloqueo impide nuevas reservas en este negocio. Las citas
+                    ya confirmadas se mantienen.
+                  </p>
+                  <div className="row">
+                    {action(
+                      blocked ? "UNBLOCK" : "BLOCK",
+                      blocked ? "Desbloquear cliente" : "Bloquear cliente",
+                    )}
+                    {active.includes(r.state) && s.start > now && (
+                      <details>
+                        <summary>Cancelar</summary>
+                        {action("CANCELED", "Confirmar cancelación")}
+                      </details>
+                    )}
+                  </div>
                 </details>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </section>
       ))}
     </Frame>

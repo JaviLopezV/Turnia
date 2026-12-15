@@ -1,8 +1,43 @@
-import PublicShell from "../components/public/PublicShell";
-export default function LegalPagesLayout({
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { platform } from "@/app/lib/platform";
+import "../empresa/agenda.css";
+export default async function LegalPagesLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  return <PublicShell>{children}</PublicShell>;
+  const { locale } = await params;
+  const t = await getTranslations("legalDocs");
+  const f = await getTranslations("legal.footer");
+  const root = "/" + locale;
+  return (
+    <div className="agenda">
+      <header>
+        <Link className="mark" href={root}>
+          <i />
+          {platform.name}
+        </Link>
+        <Link href={root + "/ayuda"}>{t("help")}</Link>
+      </header>
+      <main className="legalCopy">
+        <nav className="row">
+          {[
+            ["legal-notice", "legalNotice"],
+            ["privacy", "privacy"],
+            ["cookies", "cookies"],
+            ["use-terms", "useTerms"],
+            ["terms-and-conditions", "termsAndConditions"],
+          ].map(([path, label]) => (
+            <Link key={path} href={root + "/legal/" + path}>
+              {f(label)}
+            </Link>
+          ))}
+        </nav>
+        <section>{children}</section>
+      </main>
+    </div>
+  );
 }

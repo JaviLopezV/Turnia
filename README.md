@@ -1,17 +1,25 @@
 # Turnia · plantilla de reservas
 
-La portada está en `/es`. Las empresas se registran en `/es/empresa` y comparten `/es/reservar/{identificador}`. Los clientes reservan sin cuenta. Los propietarios gestionan disponibilidad, cancelaciones y validaciones de cobro. No se envían correos de confirmación.
+La portada está en `/es`. Las empresas se registran en `/es/empresa/registro` y comparten `/es/reservar/{identificador}`. Los clientes reservan sin cuenta. Los propietarios gestionan disponibilidad, cancelaciones y validaciones de cobro. Cada cliente verifica su correo antes de reservar.
 
 ## Instalación del módulo multiempresa
 
 1. Instala con `npm ci`. Configura DATABASE_URL para PostgreSQL, NEXTAUTH_SECRET y NEXTAUTH_URL. En producción se requieren HTTPS y UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN para limitar intentos.
 2. Personaliza NEXT_PUBLIC_PLATFORM_NAME, NEXT_PUBLIC_CONTACT_EMAIL, NEXT_PUBLIC_LEGAL_OWNER y NEXT_PUBLIC_SITE_URL antes de compilar. Sustituye los iconos y revisa los textos legales y el tratamiento de datos antes de admitir clientes.
 3. En una base nueva o con las migraciones anteriores aplicadas, ejecuta `npx prisma migrate deploy`, `npx prisma generate` y `npm run dev`. No hace falta ejecutar el seed. Usa `npm test` para probar con PostgreSQL temporal.
-4. Registra una empresa, crea un servicio y publica turnos. Para cambiar una tarifa crea otro servicio. Cierra los turnos antiguos y elimina solo los que estén vacíos. Cancelar elimina la reserva sin notificar al cliente.
+4. Registra una empresa, crea un servicio y publica turnos. Para cambiar una tarifa crea otro servicio. Cierra los turnos antiguos y elimina solo los que estén vacíos. La cancelación conserva el historial y libera la plaza.
+
+## Verificación y prevención de ausencias
+
+En desarrollo sin SMTP, consulta el buzón local con `tail -f .local/mail.jsonl`. Es privado y contiene códigos y datos de prueba. No lo compartas. El acceso dura una hora y solo sirve en el negocio verificado. El código caduca en diez minutos o tras cinco intentos. Para enviar mensajes reales configura SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS y SMTP_FROM. Si no hay SMTP fuera de desarrollo, se rechaza el envío del código.
+
+En el panel, abre **Protección de reservas** para definir límites, plazos y aprobación manual. Las solicitudes pendientes no ocupan plaza y vencen al empezar el turno. Una dirección puede crear hasta tres reservas por turno y hora aunque cancele. El historial permite corregir la asistencia y bloquear nuevas reservas por correo en ese negocio. No se garantiza la asistencia ni se procesan cobros. Las reservas previas a la migración no tienen aceptación registrada.
+
+Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En producción hay que programar explícitamente la función `reminders()` de `app/lib/guest-mail.ts` y revisar SMTP, protección del proxy, conservación de datos y textos legales antes del lanzamiento.
 
 ## Alcance
 
-Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. España peninsular, euros e interfaz nueva en castellano. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación, recuperación de contraseñas de empresa ni verificación de correos del módulo nuevo. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
+Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. España peninsular, euros e interfaz nueva en castellano. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación, recuperación de contraseñas de empresa ni verificación de identidad empresarial. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
 
 El portal anterior en `/es/home` y su administración conservan sus propios usuarios, clases y saldos. No se asignan a ninguna de las empresas nuevas. Las instrucciones siguientes corresponden al portal anterior.
 

@@ -82,24 +82,3 @@ export async function publish(
     return true;
   });
 }
-export async function book(
-  slug: string,
-  id: string,
-  name: string,
-  email: string,
-) {
-  return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM "Slot" WHERE id=${id} FOR UPDATE`;
-    const slot = await tx.slot.findFirst({
-      where: { id, business: { slug }, open: true, start: { gt: new Date() } },
-      include: { service: true, _count: { select: { reservations: true } } },
-    });
-    if (!slot || slot._count.reservations >= slot.service.capacity)
-      return false;
-    const result = await tx.reservation.createMany({
-      data: [{ slotId: id, name, email }],
-      skipDuplicates: true,
-    });
-    return result.count === 1;
-  });
-}

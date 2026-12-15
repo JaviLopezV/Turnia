@@ -1,3 +1,4 @@
+import { riskNotice } from "@/app/lib/protection";
 import { platform } from "@/app/lib/platform";
 import Link from "next/link";
 import { sectors } from "@/app/lib/agenda";
@@ -6,9 +7,11 @@ import "./agenda.css";
 export function Frame({
   children,
   logged = false,
+  back = false,
 }: {
   children: React.ReactNode;
   logged?: boolean;
+  back?: boolean;
 }) {
   return (
     <div className="agenda">
@@ -17,8 +20,16 @@ export function Frame({
           <i />
           {platform.name}
         </Link>
+        <Link
+          className="helpLink"
+          href={logged || back ? "/es/ayuda#negocios" : "/es/ayuda#clientes"}
+        >
+          Ayuda
+        </Link>
         {logged ? (
           <Action intent="logout">Cerrar sesión</Action>
+        ) : back ? (
+          <Link href="/es">Volver al inicio</Link>
         ) : (
           <Link href="/es/empresa">Área de empresas ↗</Link>
         )}
@@ -30,14 +41,17 @@ export function Frame({
 export function Action({
   id,
   intent,
+  history = false,
   children,
 }: {
   id?: string;
   intent: string;
+  history?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <form action={manage}>
+      {history && <input type="hidden" name="history" value="1" />}
       <input type="hidden" name="id" value={id} />
       <button className="light" name="intent" value={intent}>
         {children}
@@ -84,17 +98,30 @@ export function Profile({
     </>
   );
 }
-export function Credentials({ signup = false }: { signup?: boolean }) {
+export function Credentials({
+  signup = false,
+  initialSlug = "",
+}: {
+  signup?: boolean;
+  initialSlug?: string;
+}) {
   return (
     <form className="stack" action={access}>
       {signup && (
         <>
+          <small>
+            El contacto será visible en tu agenda. Usaremos el correo de acceso
+            para identificar tu cuenta. Consulta la{" "}
+            <Link href="/es/legal/privacy">privacidad</Link> y las{" "}
+            <Link href="/es/legal/use-terms">condiciones de uso</Link>.
+          </small>
           <Profile />
           <label>
             Identificador del enlace público
             <input
               required
               name="slug"
+              defaultValue={initialSlug}
               placeholder="clinica-norte"
               maxLength={60}
               pattern="[a-z0-9]+(-[a-z0-9]+)*"
@@ -120,6 +147,12 @@ export function Credentials({ signup = false }: { signup?: boolean }) {
           placeholder="Mínimo 10 caracteres"
         />
       </label>
+      {signup && (
+        <label className="check">
+          <input type="checkbox" name="risk" value="yes" required />
+          {riskNotice}
+        </label>
+      )}
       <button name="intent" value={signup ? "signup" : "login"}>
         {signup ? "Crear mi agenda" : "Entrar"}
       </button>
@@ -127,6 +160,18 @@ export function Credentials({ signup = false }: { signup?: boolean }) {
   );
 }
 const messages: Record<string, string> = {
+  fields: "Revisa los datos de acceso y el formato de los campos.",
+  conflict:
+    "No se pudo aplicar. Revisa las plazas, la hora, el bloqueo y el estado actual.",
+  sent: "Código enviado. Todavía no has reservado ninguna plaza.",
+  wrong: "Código incorrecto, agotado o caducado. Puedes solicitar otro.",
+  expired: "Vuelve a verificar tu correo.",
+  throttle:
+    "Espera al menos un minuto. Se permiten tres códigos por correo cada diez minutos.",
+  mail: "No se pudo enviar el código. Inténtalo más tarde.",
+  saved: "Cambio guardado. No se pudo enviar el aviso por correo.",
+  denied:
+    "No se pudo completar. Revisa la disponibilidad, los límites y las condiciones o contacta con el centro.",
   limit: "Acceso temporalmente limitado. Vuelve a intentarlo en unos minutos.",
   invalid:
     "Revisa los campos. Los servicios de pago requieren un importe positivo.",

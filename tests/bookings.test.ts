@@ -72,8 +72,8 @@ test(
     });
     await t.test(
       "business isolation, weekly schedules and concurrent last seat",
-      async () => {
-        const { book, publish } = await import("../app/lib/agenda");
+      async (scenario) => {
+        const { publish } = await import("../app/lib/agenda");
         const [a, b] = await Promise.all(
           ["a", "b"].map((slug) =>
             prisma.business.create({
@@ -106,13 +106,126 @@ test(
         assert.equal(slots.length, 4);
         assert.equal(slots[0].start.getUTCHours(), 8);
         const id = slots[0].id;
-        assert.equal(await book(b.slug, id, "Bob", "bob@test.local"), false);
+        const { book, challenge, verify, change, guest, hash } =
+          await import("../app/lib/protection");
+        const sessions = await Promise.all(
+          ["bob", "ana"].map(async (name) => {
+            const ch = await challenge(a.id, name + "@test.local");
+            assert(ch);
+            assert.equal(await verify(b.id, ch.nonce, ch.code), null);
+            const token = await verify(a.id, ch.nonce, ch.code);
+            assert(token);
+            assert.equal(await verify(a.id, ch.nonce, ch.code), null);
+            return token;
+          }),
+        );
+        assert.equal(await book(b.id, sessions[0], id, "Bob", 1), null);
+        assert.equal(await book(a.id, "fake", id, "Bob", 1), null);
         const results = await Promise.all(
-          ["bob", "ana"].map((name) =>
-            book(a.slug, id, name, name + "@test.local"),
-          ),
+          sessions.map((session) => book(a.id, session, id, "Test", 1)),
         );
         assert.equal(results.filter(Boolean).length, 1);
+        const winner = results.findIndex(Boolean);
+        const client = sessions[winner];
+        const r = results[winner]!;
+        assert(r.conditions);
+        assert.equal(await book(a.id, client, slots[1].id, "Test", 1), null);
+        assert.equal(await change(b.id, r.id, "CANCELED"), null);
+        assert.equal(await change(a.id, r.id, "ABSENT"), null);
+        assert.equal(
+          await change(a.id, r.id, "CANCELED", sessions[1 - winner]),
+          null,
+        );
+        assert.equal(
+          (await change(a.id, r.id, "CANCELED", client))?.state,
+          "CANCELED",
+        );
+        await change(a.id, r.id, "BLOCK");
+        assert.equal(await book(a.id, client, id, "Test", 1), null);
+        await change(a.id, r.id, "UNBLOCK");
+        await prisma.business.update({
+          where: { id: a.id },
+          data: { review: true, revision: 2 },
+        });
+        assert.equal(await book(a.id, client, id, "Test", 1), null);
+        const requests = await Promise.all(
+          sessions.map((session) => book(a.id, session, id, "Test", 2)),
+        );
+        assert(requests.every((x) => x?.state === "REQUESTED"));
+        const approvals = await Promise.all(
+          requests.map((x) => change(a.id, x!.id, "CONFIRMED")),
+        );
+        assert.equal(approvals.filter(Boolean).length, 1);
+        await scenario.test(
+          "absence triggers review and correcting attendance restores automatic confirmation",
+          async () => {
+            const i = approvals.findIndex(Boolean);
+            const approved = approvals[i]!;
+            await prisma.slot.update({
+              where: { id },
+              data: {
+                start: new Date(Date.now() - 7200000),
+                end: new Date(Date.now() - 3600000),
+              },
+            });
+            await prisma.business.update({
+              where: { id: a.id },
+              data: { review: false, reviewAfter: 1, revision: 3 },
+            });
+            assert.equal(
+              (await change(a.id, approved.id, "ABSENT"))?.state,
+              "ABSENT",
+            );
+            const pending = await book(
+              a.id,
+              sessions[i],
+              slots[2].id,
+              "Test",
+              3,
+            );
+            assert.equal(pending?.state, "REQUESTED");
+            await change(a.id, pending!.id, "DECLINED");
+            await change(a.id, approved.id, "ATTENDED");
+            const confirmed = await book(
+              a.id,
+              sessions[i],
+              slots[2].id,
+              "Test",
+              3,
+            );
+            assert.equal(confirmed?.state, "CONFIRMED");
+            await prisma.slot.update({
+              where: { id: slots[2].id },
+              data: {
+                start: new Date(Date.now() + 3600000),
+                end: new Date(Date.now() + 7200000),
+              },
+            });
+            await prisma.business.update({
+              where: { id: a.id },
+              data: { cancelHours: 0 },
+            });
+            assert.equal(
+              (await change(a.id, confirmed!.id, "CANCELED", sessions[i]))
+                ?.state,
+              "LATE",
+            );
+          },
+        );
+        const ch = await challenge(a.id, "fifth@test.local");
+        assert(ch);
+        for (let i = 0; i < 5; i++)
+          assert.equal(await verify(a.id, ch.nonce, "000000"), null);
+        assert.equal(await verify(a.id, ch.nonce, ch.code), null);
+        await prisma.guestAccess.update({
+          where: { sessionHash: hash(client) },
+          data: { expires: new Date(0) },
+        });
+        assert.equal(await guest(a.id, client), null);
+        assert(
+          (await prisma.agendaEvent.count({ where: { businessId: a.id } })) >=
+            6,
+        );
       },
     );
     const future = new Date(Date.now() + 7 * 86400000);

@@ -2,19 +2,27 @@
 
 import { Button, Typography } from "@jlopvil/mui-kit";
 import { Box } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
+const key = "turnia-notice-v2";
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+function needsNotice() {
+  try {
+    return !localStorage.getItem(key);
+  } catch {
+    return true;
+  }
+}
 export default function CookieBanner() {
   const t = useTranslations("cookies.banner");
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!localStorage.getItem("cookiesAccepted")) setOpen(true);
-  }, []);
-
-  if (!open) return null;
+  const [dismissed, setDismissed] = useState(false);
+  const open = useSyncExternalStore(subscribe, needsNotice, () => false);
+  if (!open || dismissed) return null;
 
   return (
     <Box
@@ -30,7 +38,7 @@ export default function CookieBanner() {
         overflowY: "auto",
         width: "100%",
         color: "white",
-        bgcolor: "black",
+        bgcolor: "var(--turnia-navy)",
         borderTop: "1px solid",
         borderColor: "divider",
         p: 2,
@@ -53,11 +61,21 @@ export default function CookieBanner() {
 
       <Button
         size="small"
-        sx={{ flexShrink: 0, alignSelf: { xs: "stretch", sm: "center" } }}
+        sx={{
+          bgcolor: "var(--turnia-lavender)",
+          color: "var(--turnia-navy)",
+          "&:hover": { bgcolor: "#fff" },
+          flexShrink: 0,
+          alignSelf: { xs: "stretch", sm: "center" },
+        }}
         variant="contained"
         onClick={() => {
-          localStorage.setItem("cookiesAccepted", "true");
-          setOpen(false);
+          try {
+            localStorage.setItem(key, "true");
+          } catch {
+            /* Storage is optional. */
+          }
+          setDismissed(true);
         }}
       >
         {t("accept")}

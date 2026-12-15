@@ -134,6 +134,15 @@ model Business {
   password String
   sessionHash String? @unique
   expires DateTime?
+  maxActive Int @default(3)
+  maxDaily Int @default(1)
+  leadHours Int @default(1)
+  cancelHours Int @default(24)
+  review Boolean @default(false)
+  reviewAfter Int @default(2)
+  terms String @default("")
+  revision Int @default(1)
+  reminders Boolean @default(true)
   services Service[]
   slots Slot[]
 }
@@ -171,5 +180,43 @@ model Reservation {
   name String
   email String
   paid Boolean @default(false)
-  @@unique([slotId,email])
+  state String @default("CONFIRMED")
+  createdAt DateTime @default(now())
+  acceptedAt DateTime?
+  conditions String?
+  cancelHours Int @default(0)
+  remindedAt DateTime?
+  @@index([slotId,state])
+  @@index([email,state])
+}
+
+model GuestAccess {
+  id String @id @default(cuid())
+  businessId String
+  email String
+  codeHash String?
+  attempts Int @default(0)
+  expires DateTime
+  sessionHash String? @unique
+  createdAt DateTime @default(now())
+  @@index([email,createdAt])
+  @@index([expires])
+}
+
+model GuestBlock {
+  businessId String
+  email String
+  createdAt DateTime @default(now())
+  @@id([businessId,email])
+}
+
+model AgendaEvent {
+  id String @id @default(cuid())
+  businessId String
+  reservationId String?
+  actor String
+  action String
+  detail String
+  createdAt DateTime @default(now())
+  @@index([businessId,createdAt])
 }

@@ -13,7 +13,7 @@
     "subtitle": "Crea un compte o inicia sessió per començar.",
     "register": "Crear compte",
     "login": "Iniciar sessió",
-    "footnote": "En continuar acceptes les nostres polítiques (les afegirem més endavant)."
+    "footnote": "Consulta les condicions d’ús i la política de privacitat."
   },
   "forgotPassword": {
     "title": "Has oblidat la contrasenya?",
@@ -138,8 +138,8 @@
   },
   "cookies": {
     "banner": {
-      "text": "Aquest lloc utilitza galetes tècniques necessàries per a l'autenticació i el funcionament dels comptes. Més informació a la Política de <link>Galetes</link>",
-      "accept": "Acceptar"
+      "text": "Utilitzem galetes tècniques per verificar l’accés i emmagatzematge local per recordar aquest avís. <link>Més informació</link>",
+      "accept": "Entesos"
     }
   },
   "legal": {
@@ -661,96 +661,99 @@
       }
     }
   },
-  "legalCookies": {
-    "title": "Política de galetes",
-    "p1": "Turnia utilitza únicament galetes tècniques necessàries per al funcionament de la plataforma i l'autenticació d'usuaris.",
-    "p2": "No s'utilitzen galetes d'anàlisi, publicitat ni seguiment de tercers.",
-    "p3": "Per aquest motiu, no cal mostrar un bàner de galetes d'acord amb la normativa vigent."
-  },
-  "legalNotice": {
-    "title": "Avís legal",
-    "owner": "<b>Titular:</b> [Titular]",
-    "email": "<b>Correu electrònic:</b> {email}",
-    "activity": "<b>Activitat:</b> Desenvolupament i manteniment de plataforma web personal",
-    "domain": "<b>Domini:</b> {domain}",
-    "p1": "Aquest Avís legal regula l'accés, la navegació i l'ús del lloc web Turnia, el titular del qual és [Titular].",
-    "p2": "L'accés i l'ús del lloc impliquen l'acceptació expressa i sense reserves de totes les condicions aquí reflectides.",
-    "p3": "El titular no es responsabilitza de l'ús indegut de la informació publicada ni dels danys que es puguin derivar de l'ús del lloc web."
-  },
-  "legalPrivacy": {
-    "title": "Política de privacitat",
-    "owner": "<b>Responsable:</b> [Titular]",
-    "email": "<b>Correu electrònic:</b> contacto@example.com",
-    "site": "<b>Lloc web:</b> https://example.com",
-    "p1": "Aquesta política descriu com es recullen, s'utilitzen i es protegeixen les dades personals dels usuaris.",
-    "dataTitle": "<b>Dades tractades:</b>",
-    "data1": "Correu electrònic i nom (opcional).",
-    "data2": "Contrasenya xifrada mitjançant hash segur.",
-    "data3": "Dades tècniques mínimes necessàries per a la seguretat.",
-    "data4": "Galetes tècniques de sessió.",
-    "purposeTitle": "<b>Finalitats:</b>",
-    "purpose1": "Gestió de comptes d'usuari.",
-    "purpose2": "Autenticació i accés a la plataforma.",
-    "purpose3": "Seguretat i prevenció del frau.",
-    "p2": "Les dades no es venen ni se cedeixen a tercers.",
-    "p3": "Pots exercir els teus drets RGPD escrivint a contacto@example.com."
-  },
-  "legalTermsAndConditions": {
-    "title": "Termes i condicions d'ús",
-    "intro": "Aquests Termes i condicions estableixen les regles aplicables a l'ús de Turnia. En accedir-hi, navegar-hi o registrar-t'hi, acceptes complir-les.",
-    "s1Title": "1. Objecte",
-    "s1Body": "Turnia és una plataforma web personal en desenvolupament que permet als usuaris crear un compte i utilitzar funcionalitats de l'aplicació.",
-    "s2Title": "2. Obligacions de l'usuari",
-    "s2Li1": "Utilitzar la plataforma de manera lícita i de bona fe.",
-    "s2Li2": "No vulnerar drets de tercers.",
-    "s2Li3": "No intentar trencar la seguretat o el funcionament del lloc.",
-    "s3Title": "3. Continguts i conducta",
-    "s3Body": "Si el servei permet publicar o introduir continguts (p. ex. perfil, biografia, etc.), l'usuari és responsable del que publica i garanteix que disposa dels drets necessaris.",
-    "s4Title": "4. Propietat intel·lectual",
-    "s4Body": "El codi, el disseny i els elements del lloc pertanyen al seu titular o s'utilitzen sota llicències que ho permeten. No està permès copiar o explotar el lloc amb finalitats comercials sense autorització.",
-    "s5Title": "5. Finalització",
-    "s5Body": "L'usuari pot deixar d'utilitzar el servei en qualsevol moment. El titular pot suspendre o tancar comptes per incompliments, per seguretat o per manteniment del servei.",
-    "s6Title": "6. Enllaços a tercers",
-    "s6Body": "El lloc pot incloure enllaços a tercers. El titular no controla aquests llocs ni assumeix responsabilitat pel seu contingut o les seves polítiques.",
-    "s7Title": "7. Modificacions",
-    "s7Body": "El titular pot modificar aquests termes per adaptar-los a canvis del servei o requisits legals. La versió vigent estarà disponible en aquesta pàgina.",
-    "s8Title": "8. Legislació aplicable",
-    "s8Body": "Aquests termes es regeixen per la legislació espanyola. En cas de disputa, les parts se sotmetran als jutjats i tribunals que corresponguin d'acord amb la normativa aplicable."
-  },
-  "legalUseTerms": {
-    "title": "Termes d'ús",
-    "intro": "Aquests Termes d'ús regulen l'accés i l'ús de Turnia. En accedir al lloc i utilitzar-lo, acceptes aquestes condicions.",
-    "s1Title": "1. Accés al servei",
-    "s1Body": "L'accés general al lloc és gratuït. Algunes funcionalitats poden requerir registre i inici de sessió. El titular podrà modificar, suspendre o interrompre el servei totalment o parcialment per motius tècnics, de seguretat o de manteniment.",
-    "s2Title": "2. Registre i compte",
-    "s2Li1": "Ets responsable de la veracitat de les dades facilitades i de mantenir-les actualitzades.",
-    "s2Li2": "Ets responsable de custodiar les teves credencials i de qualsevol ús que es faci des del teu compte.",
-    "s2Li3": "Si detectes un ús no autoritzat, ho has de comunicar tan aviat com sigui possible a <b>{email}</b>.",
-    "s3Title": "3. Ús permès",
-    "s3Intro": "Et compromets a utilitzar el lloc de manera lícita i d'acord amb:",
-    "s3Li1": "La legislació aplicable i aquests termes.",
-    "s3Li2": "La bona fe i el respecte a tercers.",
-    "s4Title": "4. Ús prohibit",
-    "s4Intro": "Queda prohibit, entre d'altres:",
-    "s4Li1": "Accedir o intentar accedir a àrees o dades sense autorització.",
-    "s4Li2": "Introduir programari maliciós, fer atacs, extracció abusiva de dades o accions que degradin el servei.",
-    "s4Li3": "Utilitzar el lloc amb finalitats il·lícites o que vulnerin drets de tercers.",
-    "s4Li4": "Suplantar identitats o crear comptes amb informació falsa de manera maliciosa.",
-    "s5Title": "5. Continguts de l'usuari",
-    "s5Body": "Si el lloc permet introduir informació (p. ex., perfil, nom, biografia o altres dades), l'usuari declara tenir dret a utilitzar-la i serà l'únic responsable del que publiqui o faciliti.",
-    "s6Title": "6. Propietat intel·lectual",
-    "s6Body": "Els continguts, el disseny, el codi i els elements del lloc pertanyen al seu titular o s'utilitzen sota llicència. No se'n permet la reproducció o explotació amb finalitats comercials sense autorització.",
-    "s7Title": "7. Exclusió de garanties i responsabilitat",
-    "s7Body": "El servei s'ofereix «tal qual». El titular no garanteix la disponibilitat ininterrompuda del lloc ni l'absència d'errors, tot i que s'adoptaran mesures raonables per mantenir-ne el funcionament i la seguretat.",
-    "s8Title": "8. Suspensió o finalització",
-    "s8Body": "El titular podrà suspendre o cancel·lar l'accés als usuaris que incompleixin aquests termes o suposin un risc per a la seguretat o la integritat del servei.",
-    "s9Title": "9. Enllaços a tercers",
-    "s9Body": "El lloc pot contenir enllaços a pàgines de tercers. El titular no controla ni es responsabilitza d'aquests llocs, dels seus continguts o de les seves polítiques.",
-    "s10Title": "10. Modificacions",
-    "s10Body": "Aquests Termes d'ús es poden actualitzar per reflectir canvis del servei o requisits legals. La versió vigent estarà disponible en aquesta pàgina.",
-    "s11Title": "11. Legislació aplicable",
-    "s11Body": "Aquests termes es regeixen per la legislació espanyola. En cas de disputa, les parts se sotmetran als jutjats i tribunals que corresponguin d'acord amb la normativa aplicable.",
-    "contact": "<b>Contacte:</b> Per a consultes, escriu a <b>{email}</b>."
+  "legalDocs": {
+    "help": "Ajuda",
+    "draft": "Esborrany per a proves locals. Fes servir dades fictícies. Cal identificar el prestador i revisar les condicions i la privacitat abans d’obrir el servei al públic.",
+    "operator": "Titular i contacte de la plataforma",
+    "pending": "Titular pendent d’identificar",
+    "noEmail": "Correu de contacte pendent",
+    "noticeTitle": "Avís legal",
+    "privacyTitle": "Política de privacitat",
+    "cookiesTitle": "Galetes i emmagatzematge local",
+    "usageTitle": "Condicions d’ús",
+    "bookingTitle": "Condicions de reserva",
+    "notice": [
+      [
+        "Què ofereix Turnia",
+        "Els negocis publiquen horaris, gestionen sol·licituds i registren assistència i pagaments validats. Cada centre presta els serveis i publica el seu contacte. El portal de classes funciona per separat."
+      ],
+      [
+        "Identificació pendent",
+        "Abans de publicar cal completar el domicili, la identificació fiscal, el contacte i les dades registrals o professionals que pertoquin."
+      ],
+      [
+        "Incidències",
+        "Per canvis, absències o cobraments, contacta amb el centre. Per errors tècnics, indica la pàgina, la data i l’hora al suport de la plataforma. No enviïs codis ni contrasenyes."
+      ]
+    ],
+    "privacy": [
+      [
+        "Qui utilitza les dades",
+        "Cada negoci gestiona les dades de la seva agenda. Turnia gestiona l’accés i el funcionament tècnic. Cal concretar responsables, encarregats i bases jurídiques abans de publicar."
+      ],
+      [
+        "Compte i reserves",
+        "Desem el nom, l’activitat, l’enllaç, el contacte públic, el correu d’accés i un resum criptogràfic de la contrasenya del negoci. Demanem el correu per verificar el client i el nom per reservar. El centre veu el torn, l’estat, les condicions acceptades, l’assistència, les cancel·lacions, els bloquejos i la validació del pagament. No hi incloguis dades clíniques. El portal de classes gestiona comptes, saldos i reserves per separat."
+      ],
+      [
+        "Seguretat",
+        "Els identificadors de sessió, els intents, els límits per IP i el registre d’activitat ajuden a reduir abusos. Les absències poden activar la revisió manual. Pots demanar al centre que corregeixi errors."
+      ],
+      [
+        "Conservació i proveïdors",
+        "En desenvolupament sense servidor de correu, els codis i avisos es desen en un fitxer local. Cancel·lar no esborra l’historial. Cal definir els terminis de conservació, els proveïdors d’allotjament, correu i control d’abusos i les possibles transferències internacionals."
+      ],
+      [
+        "Drets",
+        "Pots demanar accés, rectificació, supressió, limitació, oposició o portabilitat quan pertoqui. Contacta amb el centre per a les reserves i amb el titular per a les dades de plataforma. Pots reclamar davant l’AEPD."
+      ]
+    ],
+    "cookies": [
+      [
+        "Accés",
+        "agenda-owner manté la sessió del negoci fins a set dies. Les galetes visit- de cada centre vinculen el codi al navegador durant deu minuts i la sessió verificada durant una hora. El portal de classes usa galetes pròpies d’autenticació i seguretat. També es pot desar l’idioma."
+      ],
+      [
+        "Preferències i memòria cau",
+        "turnia-notice-v2 recorda l’avís fins que esborris les dades del lloc. L’aplicació instal·lada pot desar pàgines i recursos per a l’accés sense connexió."
+      ],
+      [
+        "Gestió",
+        "Pots bloquejar galetes o esborrar dades al navegador. Si bloqueges les tècniques, pot fallar l’accés. En equips compartits, tanca la sessió i esborra les dades."
+      ]
+    ],
+    "usage": [
+      [
+        "Compte del negoci",
+        "Utilitza dades certes i un contacte públic. Protegeix la contrasenya. Una sessió nova substitueix l’anterior. El portal de classes té comptes independents."
+      ],
+      [
+        "Ús responsable",
+        "No suplantis altres persones, creïs reserves falses, automatitzis sol·licituds abusives ni eludeixis els límits. No comparteixis codis ni dades mèdiques."
+      ],
+      [
+        "Funcions del centre",
+        "El negoci fixa tarifes, aforament, horaris i normes, revisa sol·licituds i corregeix l’assistència. Verificar el correu no acredita la identitat ni garanteix l’assistència. El centre gestiona pagaments, abonaments i devolucions. Es mantenen els drets reconeguts per la llei."
+      ]
+    ],
+    "booking": [
+      [
+        "Abans de reservar",
+        "Revisa el servei, el preu per plaça, l’hora peninsular espanyola i les normes. Es desa la versió acceptada. Els canvis no substitueixen les condicions anteriors."
+      ],
+      [
+        "Confirmació",
+        "Verificar el correu no reserva plaça. Només les reserves confirmades ocupen plaça. Les sol·licituds pendents compten per als límits, es poden rebutjar i vencen quan comença el torn. Consulta l’estat a les teves reserves."
+      ],
+      [
+        "Cancel·lacions i absències",
+        "Cancel·la abans de l’inici amb el mateix correu. Si avises fora de termini, queda registrat. El centre pot registrar absències, revisar o bloquejar noves reserves del correu. Pots demanar una revisió."
+      ],
+      [
+        "Cobraments",
+        "El centre gestiona cobraments i devolucions. Turnia no cobra penalitzacions automàtiques. Les normes han de respectar els drets aplicables i evitar indemnitzacions desproporcionades."
+      ]
+    ]
   },
   "underConstruction": {
     "title": "En construcció",
@@ -838,13 +841,13 @@
     "terms": "Termes i condicions",
     "home": {
       "eyebrow": "Turnia",
-      "title": "Moviment, equilibri i temps per a tu.",
-      "body": "Descobreix les nostres classes. Inicia sessió o crea el teu compte per consultar les teves reserves i organitzar la teva pràctica."
+      "title": "Portal de classes",
+      "body": "Aquest portal té comptes i saldos propis. Per reservar amb un negoci de Turnia, obre l’enllaç que t’ha enviat el centre."
     },
     "services": {
       "eyebrow": "Els nostres serveis",
-      "title": "La teva pràctica, al teu ritme.",
-      "body": "Coneix les opcions de classes i gestiona la teva activitat des del teu compte.",
+      "title": "Classes i reserves",
+      "body": "Consulta sessions individuals i de grup al portal de classes.",
       "group": {
         "title": "Classes",
         "body": "Consulta les sessions disponibles i troba un horari per a la teva pràctica."
@@ -860,18 +863,18 @@
     },
     "about": {
       "eyebrow": "Sobre nosaltres",
-      "title": "Un espai per al moviment.",
-      "body": "Turnia reuneix la teva pràctica i la gestió de les teves classes en un mateix lloc. Volem ajudar-te a dedicar temps al moviment i a mantenir la continuïtat de les teves sessions."
+      "title": "Sobre Turnia",
+      "body": "Turnia permet publicar horaris i gestionar reserves. Cada negoci té un enllaç propi i una agenda independent del portal de classes."
     },
     "contact": {
       "eyebrow": "Parlem",
       "title": "Som aquí per ajudar-te.",
-      "body": "Per a dubtes sobre la plataforma, el teu compte o les reserves, escriu-nos per correu electrònic."
+      "body": "Per a una cita, contacta amb el centre des de la seva agenda. Consulta les guies per a dubtes d’ús."
     },
     "footer": {
       "title": "La teva pròxima sessió comença aquí.",
       "body": "Accedeix al teu compte o registra't per organitzar les teves classes.",
-      "cta": "Anar a l'inici"
+      "cta": "Ves al portal de classes"
     }
   },
   "bookingConfirmation": {

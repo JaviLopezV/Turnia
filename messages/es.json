@@ -13,7 +13,7 @@
     "subtitle": "Crea una cuenta o inicia sesión para empezar.",
     "register": "Crear cuenta",
     "login": "Iniciar sesión",
-    "footnote": "Al continuar aceptas nuestras políticas (luego las añadimos)."
+    "footnote": "Consulta las condiciones de uso y la política de privacidad."
   },
   "forgotPassword": {
     "title": "¿Olvidaste tu contraseña?",
@@ -138,8 +138,8 @@
   },
   "cookies": {
     "banner": {
-      "text": "Este sitio usa cookies técnicas necesarias para la autenticación y funcionamiento de cuentas. Más información en la Política de <link>Cookies</link>",
-      "accept": "Aceptar"
+      "text": "Usamos cookies técnicas para verificar tu acceso y almacenamiento local para recordar este aviso. <link>Más información</link>",
+      "accept": "Entendido"
     }
   },
   "legal": {
@@ -661,96 +661,107 @@
       }
     }
   },
-  "legalCookies": {
-    "title": "Política de Cookies",
-    "p1": "Turnia utiliza únicamente cookies técnicas necesarias para el funcionamiento de la plataforma y la autenticación de usuarios.",
-    "p2": "No se utilizan cookies de análisis, publicidad ni seguimiento de terceros.",
-    "p3": "Por este motivo, no es necesario mostrar banner de cookies conforme a la normativa vigente."
-  },
-  "legalNotice": {
-    "title": "Aviso Legal",
-    "owner": "<b>Titular:</b> [Titular]",
-    "email": "<b>Email:</b> {email}",
-    "activity": "<b>Actividad:</b> Desarrollo y mantenimiento de plataforma web personal",
-    "domain": "<b>Dominio:</b> {domain}",
-    "p1": "El presente Aviso Legal regula el acceso, navegación y uso del sitio web Turnia, cuyo titular es [Titular].",
-    "p2": "El acceso y uso del sitio implica la aceptación expresa y sin reservas de todas las condiciones aquí reflejadas.",
-    "p3": "El titular no se responsabiliza del uso indebido de la información publicada ni de los daños que pudieran derivarse del uso del sitio web."
-  },
-  "legalPrivacy": {
-    "title": "Política de Privacidad",
-    "owner": "<b>Responsable:</b> [Titular]",
-    "email": "<b>Email:</b> contacto@example.com",
-    "site": "<b>Sitio web:</b> https://example.com",
-    "p1": "Esta política describe cómo se recogen, utilizan y protegen los datos personales de los usuarios.",
-    "dataTitle": "<b>Datos tratados:</b>",
-    "data1": "Email y nombre (opcional).",
-    "data2": "Contraseña cifrada mediante hash seguro.",
-    "data3": "Datos técnicos mínimos necesarios para seguridad.",
-    "data4": "Cookies técnicas de sesión.",
-    "purposeTitle": "<b>Finalidades:</b>",
-    "purpose1": "Gestión de cuentas de usuario.",
-    "purpose2": "Autenticación y acceso a la plataforma.",
-    "purpose3": "Seguridad y prevención de fraude.",
-    "p2": "Los datos no se venden ni se ceden a terceros.",
-    "p3": "Puedes ejercer tus derechos RGPD escribiendo a contacto@example.com."
-  },
-  "legalTermsAndConditions": {
-    "title": "Términos y Condiciones de Uso",
-    "intro": "Estos Términos y Condiciones establecen las reglas aplicables al uso de Turnia. Al acceder, navegar o registrarte, aceptas cumplirlas.",
-    "s1Title": "1. Objeto",
-    "s1Body": "Turnia es una plataforma web personal en desarrollo que permite a usuarios crear una cuenta y utilizar funcionalidades de la aplicación.",
-    "s2Title": "2. Obligaciones del usuario",
-    "s2Li1": "Usar la plataforma de forma lícita y de buena fe.",
-    "s2Li2": "No vulnerar derechos de terceros.",
-    "s2Li3": "No intentar romper la seguridad o el funcionamiento del sitio.",
-    "s3Title": "3. Contenidos y conducta",
-    "s3Body": "Si el servicio permite publicar o introducir contenidos (p. ej. perfil, bio, etc.), el usuario es responsable de lo que publica y garantiza que dispone de los derechos necesarios.",
-    "s4Title": "4. Propiedad intelectual",
-    "s4Body": "El código, diseño y elementos del sitio pertenecen a su titular o se usan bajo licencias que lo permiten. No está permitido copiar o explotar el sitio con fines comerciales sin autorización.",
-    "s5Title": "5. Terminación",
-    "s5Body": "El usuario puede dejar de usar el servicio en cualquier momento. El titular puede suspender o cerrar cuentas ante incumplimientos, por seguridad o por mantenimiento del servicio.",
-    "s6Title": "6. Enlaces a terceros",
-    "s6Body": "El sitio puede incluir enlaces a terceros. El titular no controla dichos sitios ni asume responsabilidad por su contenido o políticas.",
-    "s7Title": "7. Modificaciones",
-    "s7Body": "El titular puede modificar estos términos para adaptarlos a cambios del servicio o requisitos legales. La versión vigente estará disponible en esta página.",
-    "s8Title": "8. Legislación aplicable",
-    "s8Body": "Estos términos se rigen por la legislación española. En caso de disputa, las partes se someterán a los juzgados y tribunales que correspondan conforme a la normativa aplicable."
-  },
-  "legalUseTerms": {
-    "title": "Términos de uso",
-    "intro": "Estos Términos de Uso regulan el acceso y uso de Turnia. Al acceder y utilizar el sitio, aceptas estas condiciones.",
-    "s1Title": "1. Acceso al servicio",
-    "s1Body": "El acceso general al sitio es gratuito. Algunas funcionalidades pueden requerir registro e inicio de sesión. El titular podrá modificar, suspender o interrumpir el servicio total o parcialmente por motivos técnicos, de seguridad o mantenimiento.",
-    "s2Title": "2. Registro y cuenta",
-    "s2Li1": "Eres responsable de la veracidad de los datos facilitados y de mantenerlos actualizados.",
-    "s2Li2": "Eres responsable de custodiar tus credenciales y de cualquier uso que se haga desde tu cuenta.",
-    "s2Li3": "Si detectas un uso no autorizado, debes comunicarlo lo antes posible a <b>{email}</b>.",
-    "s3Title": "3. Uso permitido",
-    "s3Intro": "Te comprometes a utilizar el sitio de forma lícita y conforme a:",
-    "s3Li1": "La legislación aplicable y estos términos.",
-    "s3Li2": "La buena fe y el respeto a terceros.",
-    "s4Title": "4. Uso prohibido",
-    "s4Intro": "Queda prohibido, entre otros:",
-    "s4Li1": "Acceder o intentar acceder a áreas o datos sin autorización.",
-    "s4Li2": "Introducir malware, realizar ataques, scraping abusivo o acciones que degraden el servicio.",
-    "s4Li3": "Usar el sitio para fines ilícitos o que vulneren derechos de terceros.",
-    "s4Li4": "Suplantar identidades o crear cuentas con información falsa de forma maliciosa.",
-    "s5Title": "5. Contenidos del usuario",
-    "s5Body": "Si el sitio permite introducir información (p. ej., perfil, nombre, bio u otros datos), el usuario declara tener derecho a usarla y será el único responsable de lo que publique o facilite.",
-    "s6Title": "6. Propiedad intelectual",
-    "s6Body": "Los contenidos, diseño, código y elementos del sitio pertenecen a su titular o se utilizan bajo licencia. No se permite su reproducción o explotación con fines comerciales sin autorización.",
-    "s7Title": "7. Exclusión de garantías y responsabilidad",
-    "s7Body": "El servicio se ofrece “tal cual”. El titular no garantiza la disponibilidad ininterrumpida del sitio ni la ausencia de errores, aunque se adoptarán medidas razonables para mantener su funcionamiento y seguridad.",
-    "s8Title": "8. Suspensión o terminación",
-    "s8Body": "El titular podrá suspender o cancelar el acceso a usuarios que incumplan estos términos o supongan un riesgo para la seguridad o integridad del servicio.",
-    "s9Title": "9. Enlaces a terceros",
-    "s9Body": "El sitio puede contener enlaces a páginas de terceros. El titular no controla ni se responsabiliza de dichos sitios, sus contenidos o sus políticas.",
-    "s10Title": "10. Modificaciones",
-    "s10Body": "Estos Términos de Uso pueden actualizarse para reflejar cambios del servicio o requisitos legales. La versión vigente estará disponible en esta página.",
-    "s11Title": "11. Legislación aplicable",
-    "s11Body": "Estos términos se rigen por la legislación española. En caso de disputa, las partes se someterán a los juzgados y tribunales que correspondan conforme a la normativa aplicable.",
-    "contact": "<b>Contacto:</b> Para consultas, escribe a <b>{email}</b>."
+  "legalDocs": {
+    "help": "Ayuda",
+    "draft": "Borrador para pruebas locales. Utiliza datos ficticios. Falta completar la identificación del prestador y revisar las condiciones y la privacidad antes de abrir el servicio al público.",
+    "operator": "Titular y contacto de la plataforma",
+    "pending": "Titular pendiente de identificar",
+    "noEmail": "Correo de contacto pendiente",
+    "noticeTitle": "Aviso legal",
+    "privacyTitle": "Política de privacidad",
+    "cookiesTitle": "Cookies y almacenamiento local",
+    "usageTitle": "Términos de uso",
+    "bookingTitle": "Condiciones de reserva",
+    "notice": [
+      [
+        "Qué ofrece Turnia",
+        "Turnia permite a negocios publicar horarios, gestionar solicitudes y registrar asistencia y pagos validados. Cada centro presta sus servicios y publica su propio contacto. El portal de clases funciona por separado."
+      ],
+      [
+        "Identificación pendiente",
+        "Antes de publicar deben completarse el domicilio, la identificación fiscal, el contacto y los datos registrales o profesionales que correspondan."
+      ],
+      [
+        "Incidencias",
+        "Para cambiar una cita, corregir una ausencia o resolver un cobro, contacta con el centro. Para errores técnicos, indica al soporte de la plataforma la página, fecha y hora del fallo. Nunca envíes códigos ni contraseñas."
+      ]
+    ],
+    "privacy": [
+      [
+        "Quién utiliza tus datos",
+        "El negocio gestiona los datos de sus clientes en su propia agenda. Turnia gestiona el acceso y el funcionamiento técnico. Antes de abrir el servicio deben concretarse los responsables, los encargados y las bases jurídicas de cada tratamiento."
+      ],
+      [
+        "Datos del negocio",
+        "Se guardan el nombre, la actividad, el enlace, el contacto público, el correo de acceso y un hash de la contraseña. El contacto público se muestra en la agenda."
+      ],
+      [
+        "Datos de clientes",
+        "Solicitamos el correo para verificar el acceso y el nombre para reservar. El centro puede consultar el turno, el estado, las condiciones aceptadas, la asistencia, las cancelaciones, los bloqueos y la validación del pago. No introduzcas datos clínicos. El portal de clases gestiona por separado cuentas, saldos y reservas."
+      ],
+      [
+        "Seguridad y revisión humana",
+        "Usamos identificadores de sesión, intentos, límites por IP y registros de actividad para reducir abusos. Según las ausencias registradas, el centro puede tener que revisar una solicitud. Pídele que revise cualquier error."
+      ],
+      [
+        "Proveedores y conservación",
+        "En desarrollo sin servidor de correo, los códigos y avisos quedan en un archivo local. Cancelar no borra el historial. Quedan por definir los plazos de conservación, la base jurídica, los proveedores de alojamiento, correo y control de abusos, y las posibles transferencias internacionales."
+      ],
+      [
+        "Tus derechos",
+        "Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda. Para datos de reservas, contacta con el centro indicado en tu agenda. Para datos de plataforma, utiliza el contacto del titular. Puedes reclamar ante la AEPD."
+      ]
+    ],
+    "cookies": [
+      [
+        "Acceso técnico",
+        "La cookie agenda-owner mantiene la sesión del negocio hasta siete días. Las cookies visit- de cada centro vinculan el código al navegador durante diez minutos y la sesión verificada durante una hora. El portal de clases usa sus propias cookies de autenticación y seguridad. Puede guardarse también la preferencia de idioma."
+      ],
+      [
+        "Preferencias y caché",
+        "El navegador guarda turnia-notice-v2 para recordar que has visto este aviso hasta que borres los datos del sitio. La aplicación instalada puede almacenar recursos y páginas para facilitar la carga sin conexión."
+      ],
+      [
+        "Cómo gestionarlas",
+        "Puedes borrar los datos del sitio o bloquear cookies desde el navegador. Si bloqueas las técnicas, el acceso o la verificación pueden fallar. En equipos compartidos, cierra sesión y borra los datos del sitio."
+      ]
+    ],
+    "usage": [
+      [
+        "Cuenta empresarial",
+        "Utiliza datos veraces y un contacto que puedas hacer público. Protege tu contraseña. Iniciar una sesión de empresa sustituye la anterior. La cuenta del portal de clases es independiente."
+      ],
+      [
+        "Uso responsable",
+        "No suplantes a terceros, generes reservas falsas, automatices solicitudes abusivas ni intentes eludir límites. No compartas códigos de acceso ni introduzcas información médica."
+      ],
+      [
+        "Funciones del centro",
+        "El negocio configura precios, aforo, horarios y normas, revisa solicitudes y corrige errores de asistencia. La verificación del correo no acredita la identidad personal ni garantiza que alguien asista."
+      ],
+      [
+        "Alcance",
+        "Turnia registra operaciones de agenda. Los pagos, bonos y devoluciones se gestionan directamente con el centro. Estas condiciones no limitan los derechos que reconozca la legislación aplicable."
+      ]
+    ],
+    "booking": [
+      [
+        "Antes de reservar",
+        "Revisa el servicio, precio por plaza, horario peninsular español y normas del centro. Al solicitar una reserva se guarda la versión aceptada. Las reglas nuevas no sustituyen las condiciones registradas de reservas anteriores."
+      ],
+      [
+        "Solicitud o confirmación",
+        "Verificar el correo no reserva plaza. Solo una reserva confirmada ocupa plaza. Una solicitud pendiente cuenta para los límites, puede rechazarse y vence al empezar el turno. Comprueba el estado en Mis reservas."
+      ],
+      [
+        "Cancelaciones y ausencias",
+        "Puedes cancelar antes del inicio con el mismo correo. Si avisas con menos antelación que la acordada, se registra como tardía. El centro puede registrar ausencias, revisar solicitudes futuras o bloquear nuevas reservas de ese correo. Puedes pedir una revisión."
+      ],
+      [
+        "Cobros",
+        "El centro gestiona los cobros y devoluciones. Turnia no cobra penalizaciones automáticas. Las condiciones del negocio deben respetar los derechos aplicables y no imponer indemnizaciones desproporcionadas."
+      ]
+    ]
   },
   "underConstruction": {
     "title": "En construcción",
@@ -838,13 +849,13 @@
     "terms": "Términos y condiciones",
     "home": {
       "eyebrow": "Turnia",
-      "title": "Movimiento, equilibrio y tiempo para ti.",
-      "body": "Descubre nuestras clases. Inicia sesión o crea tu cuenta para consultar tus reservas y organizar tu práctica."
+      "title": "Portal de clases",
+      "body": "Este portal tiene cuentas y saldos propios. Para reservar con un negocio de Turnia, abre el enlace que te envió el centro."
     },
     "services": {
       "eyebrow": "Nuestros servicios",
-      "title": "Tu práctica, a tu ritmo.",
-      "body": "Conoce las opciones de clases y gestiona tu actividad desde tu cuenta.",
+      "title": "Clases y reservas",
+      "body": "Consulta sesiones individuales y de grupo en el portal de clases.",
       "group": {
         "title": "Clases",
         "body": "Consulta las sesiones disponibles y encuentra un horario para tu práctica."
@@ -860,18 +871,18 @@
     },
     "about": {
       "eyebrow": "Sobre nosotros",
-      "title": "Un espacio para el movimiento.",
-      "body": "Turnia reúne tu práctica y la gestión de tus clases en un mismo lugar. Queremos ayudarte a dedicar tiempo al movimiento y a mantener la continuidad de tus sesiones."
+      "title": "Sobre Turnia",
+      "body": "Turnia permite publicar horarios y gestionar reservas. Las agendas de empresa se abren desde el enlace de cada negocio y funcionan de forma independiente del portal de clases."
     },
     "contact": {
       "eyebrow": "Hablemos",
       "title": "Estamos para ayudarte.",
-      "body": "Para dudas sobre la plataforma, tu cuenta o las reservas, escríbenos por correo electrónico."
+      "body": "Para una cita, utiliza el contacto de la agenda del centro. Para dudas de uso, consulta las guías de ayuda."
     },
     "footer": {
       "title": "Tu próxima sesión empieza aquí.",
       "body": "Accede a tu cuenta o regístrate para organizar tus clases.",
-      "cta": "Ir a Home"
+      "cta": "Ir al portal de clases"
     }
   },
   "bookingConfirmation": {
