@@ -3,7 +3,7 @@
     "shortButton": "Instal·lar",
     "insecure": "Per instal·lar l'aplicació, obre aquesta pàgina amb una connexió segura (HTTPS). Si hi accedeixes des del mòbil mitjançant una IP local amb HTTP, la instal·lació automàtica no està disponible.",
     "button": "Instal·lar aplicació",
-    "title": "Instal·la Personal & Pilates",
+    "title": "Instal·la Turnia",
     "ios": "Obre aquesta pàgina a Safari, prem Compartir i selecciona «Afegir a la pantalla d'inici». Si apareix «Obrir com a app web», activa-ho i prem «Afegir».",
     "android": "Obre aquesta pàgina a Chrome i busca «Instal·lar aplicació» o «Afegir a la pantalla d'inici» al menú ⋮. Si no apareix, la instal·lació no està disponible en aquest navegador o l'aplicació ja està instal·lada.",
     "close": "Entesos"
@@ -149,7 +149,7 @@
       "cookies": "Galetes",
       "useTerms": "Termes d'ús",
       "termsAndConditions": "Termes i condicions",
-      "copyright": "© {year} Personal & Pilates — Javier López Villanueva"
+      "copyright": "© {year} Turnia"
     }
   },
   "foLayout": {
@@ -162,11 +162,11 @@
       "bookings": "Les meves reserves",
       "openMenuAria": "Obrir el menú de navegació"
     },
-    "brand": "Personal & Pilates",
+    "brand": "Turnia",
     "mobileNavigation": "Navegació principal"
   },
   "boLayout": {
-    "drawerTitle": "Personal & Pilates",
+    "drawerTitle": "Turnia",
     "nav": {
       "users": "Usuaris",
       "pages": "Pàgines",
@@ -663,25 +663,25 @@
   },
   "legalCookies": {
     "title": "Política de galetes",
-    "p1": "Personal & Pilates utilitza únicament galetes tècniques necessàries per al funcionament de la plataforma i l'autenticació d'usuaris.",
+    "p1": "Turnia utilitza únicament galetes tècniques necessàries per al funcionament de la plataforma i l'autenticació d'usuaris.",
     "p2": "No s'utilitzen galetes d'anàlisi, publicitat ni seguiment de tercers.",
     "p3": "Per aquest motiu, no cal mostrar un bàner de galetes d'acord amb la normativa vigent."
   },
   "legalNotice": {
     "title": "Avís legal",
-    "owner": "<b>Titular:</b> Javier López Villanueva",
+    "owner": "<b>Titular:</b> [Titular]",
     "email": "<b>Correu electrònic:</b> {email}",
     "activity": "<b>Activitat:</b> Desenvolupament i manteniment de plataforma web personal",
     "domain": "<b>Domini:</b> {domain}",
-    "p1": "Aquest Avís legal regula l'accés, la navegació i l'ús del lloc web Personal & Pilates, el titular del qual és Javier López Villanueva.",
+    "p1": "Aquest Avís legal regula l'accés, la navegació i l'ús del lloc web Turnia, el titular del qual és [Titular].",
     "p2": "L'accés i l'ús del lloc impliquen l'acceptació expressa i sense reserves de totes les condicions aquí reflectides.",
     "p3": "El titular no es responsabilitza de l'ús indegut de la informació publicada ni dels danys que es puguin derivar de l'ús del lloc web."
   },
   "legalPrivacy": {
     "title": "Política de privacitat",
-    "owner": "<b>Responsable:</b> Javier López Villanueva",
-    "email": "<b>Correu electrònic:</b> arrow.apps.jlv@gmail.com",
-    "site": "<b>Lloc web:</b> https://personal-pilates.vercel.app",
+    "owner": "<b>Responsable:</b> [Titular]",
+    "email": "<b>Correu electrònic:</b> contacto@example.com",
+    "site": "<b>Lloc web:</b> https://example.com",
     "p1": "Aquesta política descriu com es recullen, s'utilitzen i es protegeixen les dades personals dels usuaris.",
     "dataTitle": "<b>Dades tractades:</b>",
     "data1": "Correu electrònic i nom (opcional).",
@@ -693,13 +693,13 @@
     "purpose2": "Autenticació i accés a la plataforma.",
     "purpose3": "Seguretat i prevenció del frau.",
     "p2": "Les dades no es venen ni se cedeixen a tercers.",
-    "p3": "Pots exercir els teus drets RGPD escrivint a arrow.apps.jlv@gmail.com."
+    "p3": "Pots exercir els teus drets RGPD escrivint a contacto@example.com."
   },
   "legalTermsAndConditions": {
     "title": "Termes i condicions d'ús",
-    "intro": "Aquests Termes i condicions estableixen les regles aplicables a l'ús de Personal & Pilates. En accedir-hi, navegar-hi o registrar-t'hi, acceptes complir-les.",
+    "intro": "Aquests Termes i condicions estableixen les regles aplicables a l'ús de Turnia. En accedir-hi, navegar-hi o registrar-t'hi, acceptes complir-les.",
     "s1Title": "1. Objecte",
-    "s1Body": "Personal & Pilates és una plataforma web personal en desenvolupament que permet als usuaris crear un compte i utilitzar funcionalitats de l'aplicació.",
+    "s1Body": "Turnia és una plataforma web personal en desenvolupament que permet als usuaris crear un compte i utilitzar funcionalitats de l'aplicació.",
     "s2Title": "2. Obligacions de l'usuari",
     "s2Li1": "Utilitzar la plataforma de manera lícita i de bona fe.",
     "s2Li2": "No vulnerar drets de tercers.",
@@ -719,7 +719,7 @@
   },
   "legalUseTerms": {
     "title": "Termes d'ús",
-    "intro": "Aquests Termes d'ús regulen l'accés i l'ús de Personal & Pilates. En accedir al lloc i utilitzar-lo, acceptes aquestes condicions.",
+    "intro": "Aquests Termes d'ús regulen l'accés i l'ús de Turnia. En accedir al lloc i utilitzar-lo, acceptes aquestes condicions.",
     "s1Title": "1. Accés al servei",
     "s1Body": "L'accés general al lloc és gratuït. Algunes funcionalitats poden requerir registre i inici de sessió. El titular podrà modificar, suspendre o interrompre el servei totalment o parcialment per motius tècnics, de seguretat o de manteniment.",
     "s2Title": "2. Registre i compte",
@@ -837,16 +837,16 @@
     "privacy": "Privacitat",
     "terms": "Termes i condicions",
     "home": {
-      "eyebrow": "Personal & Pilates",
+      "eyebrow": "Turnia",
       "title": "Moviment, equilibri i temps per a tu.",
-      "body": "Descobreix les nostres classes de Pilates. Inicia sessió o crea el teu compte per consultar les teves reserves i organitzar la teva pràctica."
+      "body": "Descobreix les nostres classes. Inicia sessió o crea el teu compte per consultar les teves reserves i organitzar la teva pràctica."
     },
     "services": {
       "eyebrow": "Els nostres serveis",
       "title": "La teva pràctica, al teu ritme.",
       "body": "Coneix les opcions de classes i gestiona la teva activitat des del teu compte.",
       "group": {
-        "title": "Classes de Pilates",
+        "title": "Classes",
         "body": "Consulta les sessions disponibles i troba un horari per a la teva pràctica."
       },
       "private": {
@@ -861,7 +861,7 @@
     "about": {
       "eyebrow": "Sobre nosaltres",
       "title": "Un espai per al moviment.",
-      "body": "Personal & Pilates reuneix la teva pràctica i la gestió de les teves classes en un mateix lloc. Volem ajudar-te a dedicar temps al moviment i a mantenir la continuïtat de les teves sessions."
+      "body": "Turnia reuneix la teva pràctica i la gestió de les teves classes en un mateix lloc. Volem ajudar-te a dedicar temps al moviment i a mantenir la continuïtat de les teves sessions."
     },
     "contact": {
       "eyebrow": "Parlem",
@@ -870,7 +870,7 @@
     },
     "footer": {
       "title": "La teva pròxima sessió comença aquí.",
-      "body": "Accedeix al teu compte o registra't per organitzar les teves classes de Pilates.",
+      "body": "Accedeix al teu compte o registra't per organitzar les teves classes.",
       "cta": "Anar a l'inici"
     }
   },

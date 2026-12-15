@@ -1,5 +1,6 @@
 "use client";
 
+import { platform } from "@/app/lib/platform";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
@@ -26,7 +27,7 @@ export function LoaderVisual({ visible = true }: { visible?: boolean }) {
             <path d="M8 17q12 8 24 0M20 20v7M20 27l-10 6M20 27l10 6M7 36h26" />
           </svg>
         </div>
-        <span className="site-loader__brand">PERSONAL &amp; PILATES</span>
+        <span className="site-loader__brand">{platform.name.toUpperCase()}</span>
         <span className="site-loader__track" aria-hidden="true">
           <span />
         </span>

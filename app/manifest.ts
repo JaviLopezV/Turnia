@@ -1,10 +1,11 @@
+import { platform } from "@/app/lib/platform";
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Personal & Pilates",
-    short_name: "P&P",
-    description: "Plataforma personal de Pilates",
+    name: platform.name,
+    short_name: platform.name,
+    description: "Gestión de citas, clases y reservas",
     start_url: "/es",
     display: "standalone",
     background_color: "#0b1220",

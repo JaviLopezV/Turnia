@@ -46,19 +46,22 @@ test(
     const migrations = (await readdir("prisma/migrations"))
       .filter((n) => /^\d/.test(n))
       .sort();
-    for (const name of migrations.slice(0, -1))
+    for (const name of migrations.slice(
+      0,
+      migrations.indexOf("20260906120000_typed_booking_credits"),
+    ))
       await client.query(
         await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"),
       );
     await client.query(`INSERT INTO "User" (id,email,"updatedAt","availableClasses") VALUES ('legacy','legacy@test.local',now(),5);
     INSERT INTO "ClassSession" (id,title,type,"startsAt","endsAt","updatedAt") VALUES ('legacy','Legacy private','PRIVADA',now() + interval '7 days',now() + interval '7 days 1 hour',now());
     INSERT INTO "Booking" (id,"sessionId","userId") VALUES ('legacy','legacy','legacy');`);
-    await client.query(
-      await readFile(
-        `prisma/migrations/${migrations.at(-1)}/migration.sql`,
-        "utf8",
-      ),
-    );
+    for (const name of migrations.slice(
+      migrations.indexOf("20260906120000_typed_booking_credits"),
+    ))
+      await client.query(
+        await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"),
+      );
     const { prisma } = await import("../app/lib/prisma");
     const { db } = await import("../app/lib/db");
     const { reserveClass, cancelReservation, updateBookableClass } =
@@ -67,6 +70,51 @@ test(
       await prisma.$disconnect();
       await db.end();
     });
+    await t.test(
+      "business isolation, weekly schedules and concurrent last seat",
+      async () => {
+        const { book, publish } = await import("../app/lib/agenda");
+        const [a, b] = await Promise.all(
+          ["a", "b"].map((slug) =>
+            prisma.business.create({
+              data: {
+                name: slug,
+                contact: "office",
+                slug,
+                email: slug + "@test.local",
+                password: "test",
+                sector: "Otro",
+              },
+            }),
+          ),
+        );
+        const service = await prisma.service.create({
+          data: {
+            businessId: a.id,
+            title: "Consulta",
+            capacity: 1,
+            cents: 1500,
+            payment: "En el centro",
+            minutes: 30,
+          },
+        });
+        const local = "2090-05-01T10:00";
+        assert.equal(await publish(b.id, service.id, local, 1, 1), false);
+        assert.equal(await publish(a.id, service.id, local, 2, 2), true);
+        assert.equal(await publish(a.id, service.id, local, 1, 1), false);
+        const slots = await prisma.slot.findMany({ orderBy: { start: "asc" } });
+        assert.equal(slots.length, 4);
+        assert.equal(slots[0].start.getUTCHours(), 8);
+        const id = slots[0].id;
+        assert.equal(await book(b.slug, id, "Bob", "bob@test.local"), false);
+        const results = await Promise.all(
+          ["bob", "ana"].map((name) =>
+            book(a.slug, id, name, name + "@test.local"),
+          ),
+        );
+        assert.equal(results.filter(Boolean).length, 1);
+      },
+    );
     const future = new Date(Date.now() + 7 * 86400000);
     let index = 0;
     const user = (common = 5, privateCredits = 5) =>

@@ -123,3 +123,53 @@ model Booking {
   @@index([userId, status])
   @@index([sessionId, status])
 }
+
+model Business {
+  id String @id @default(cuid())
+  slug String @unique
+  name String
+  sector String
+  contact String
+  email String @unique
+  password String
+  sessionHash String? @unique
+  expires DateTime?
+  services Service[]
+  slots Slot[]
+}
+
+model Service {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId],references:[id])
+  title String
+  minutes Int
+  capacity Int
+  cents Int
+  payment String
+  slots Slot[]
+  @@unique([businessId,id])
+}
+
+model Slot {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId],references:[id])
+  serviceId String
+  service Service @relation(fields:[businessId,serviceId],references:[businessId,id])
+  start DateTime
+  end DateTime
+  open Boolean @default(true)
+  reservations Reservation[]
+  @@unique([businessId,start])
+}
+
+model Reservation {
+  id String @id @default(cuid())
+  slotId String
+  slot Slot @relation(fields:[slotId],references:[id])
+  name String
+  email String
+  paid Boolean @default(false)
+  @@unique([slotId,email])
+}

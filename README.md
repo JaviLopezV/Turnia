@@ -1,10 +1,19 @@
-# Personal & Pilates (Private)
+# Turnia · plantilla de reservas
 
-**Personal & Pilates** es una aplicación web privada para una empresa de pilates: gestión de **clases**, **reservas**, clientes y administración interna. Está construida con **Next.js (App Router)** e incluye autenticación con roles, backoffice, internacionalización, PWA/offline, rate limiting y persistencia en **PostgreSQL**.
+La portada está en `/es`. Las empresas se registran en `/es/empresa` y comparten `/es/reservar/{identificador}`. Los clientes reservan sin cuenta. Los propietarios gestionan disponibilidad, cancelaciones y validaciones de cobro. No se envían correos de confirmación.
 
-> Este repositorio es **privado** y está pensado para uso interno de la empresa.
+## Instalación del módulo multiempresa
 
----
+1. Instala con `npm ci`. Configura DATABASE_URL para PostgreSQL, NEXTAUTH_SECRET y NEXTAUTH_URL. En producción se requieren HTTPS y UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN para limitar intentos.
+2. Personaliza NEXT_PUBLIC_PLATFORM_NAME, NEXT_PUBLIC_CONTACT_EMAIL, NEXT_PUBLIC_LEGAL_OWNER y NEXT_PUBLIC_SITE_URL antes de compilar. Sustituye los iconos y revisa los textos legales y el tratamiento de datos antes de admitir clientes.
+3. En una base nueva o con las migraciones anteriores aplicadas, ejecuta `npx prisma migrate deploy`, `npx prisma generate` y `npm run dev`. No hace falta ejecutar el seed. Usa `npm test` para probar con PostgreSQL temporal.
+4. Registra una empresa, crea un servicio y publica turnos. Para cambiar una tarifa crea otro servicio. Cierra los turnos antiguos y elimina solo los que estén vacíos. Cancelar elimina la reserva sin notificar al cliente.
+
+## Alcance
+
+Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. España peninsular, euros e interfaz nueva en castellano. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación, recuperación de contraseñas de empresa ni verificación de correos del módulo nuevo. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
+
+El portal anterior en `/es/home` y su administración conservan sus propios usuarios, clases y saldos. No se asignan a ninguna de las empresas nuevas. Las instrucciones siguientes corresponden al portal anterior.
 
 ## 🧱 Stack Tecnológico
 
@@ -241,6 +250,6 @@ npm run dev
 ## ✅ Estado
 
 ✔ Proyecto privado  
-✔ Enfocado a gestión de pilates  
+✔ Enfocado a gestión de clases
 ✔ Sin módulo de blog/posts  
 ✔ Listo para producción

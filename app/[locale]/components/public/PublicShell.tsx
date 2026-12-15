@@ -1,5 +1,6 @@
 "use client";
 
+import { platform } from "@/app/lib/platform";
 import { useEffect, useState } from "react";
 import {
   AppBar,
@@ -64,7 +65,7 @@ export default function PublicShell({
               fontWeight={800}
               sx={{ color: "inherit", textDecoration: "none", mr: "auto" }}
             >
-              Personal & Pilates
+              {platform.name}
             </Typography>
             <Stack
               component="nav"

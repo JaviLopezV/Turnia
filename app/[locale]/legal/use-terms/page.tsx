@@ -1,9 +1,10 @@
+import { platform } from "@/app/lib/platform";
 import LegalLayout from "../../components/LegalLayout";
 import { getTranslations } from "next-intl/server";
 
 export default async function Page() {
   const t = await getTranslations("legalUseTerms");
-  const email = "arrow.apps.jlv@gmail.com";
+  const email = platform.email;
 
   return (
     <LegalLayout title={t("title")}>

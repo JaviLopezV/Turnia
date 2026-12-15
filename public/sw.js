@@ -1,7 +1,7 @@
 /* eslint-disable no-restricted-globals */
 
 // Cambia versión cuando quieras invalidar caché
-const VERSION = "v4.0.0";
+const VERSION = "v5.0.0";
 
 const STATIC_CACHE = `static-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
@@ -43,6 +43,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
+  if (/\/(empresa|reservar)(\/|$)/.test(url.pathname)) return;
 
   // ✅ NO cachear ni interceptar métodos que no sean GET
   // (Cache.put no soporta POST y revienta: "Request method 'POST' is unsupported")

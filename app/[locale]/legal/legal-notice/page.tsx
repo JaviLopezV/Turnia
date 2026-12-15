@@ -1,11 +1,12 @@
+import { platform } from "@/app/lib/platform";
 import LegalLayout from "../../components/LegalLayout";
 import { getTranslations } from "next-intl/server";
 
 export default async function Page() {
   const t = await getTranslations("legalNotice");
 
-  const email = "arrow.apps.jlv@gmail.com";
-  const domain = "https://personal-pilates.vercel.app";
+  const email = platform.email;
+  const domain = platform.url;
 
   const Bold = (chunks: React.ReactNode) => <b>{chunks}</b>;
 

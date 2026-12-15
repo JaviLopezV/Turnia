@@ -1,4 +1,5 @@
 "use client";
+import { platform } from "@/app/lib/platform";
 import { useTranslations } from "next-intl";
 import PageIntro from "../../components/public/PageIntro";
 import { Button, Container } from "@mui/material";
@@ -11,10 +12,10 @@ export default function Page() {
       <Container maxWidth="lg" sx={{ pb: 8 }}>
         <Button
           component="a"
-          href="mailto:arrow.apps.jlv@gmail.com"
+          href={`mailto:${platform.email}`}
           variant="contained"
         >
-          arrow.apps.jlv@gmail.com
+          {platform.email}
         </Button>
       </Container>
     </>
