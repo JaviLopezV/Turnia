@@ -15,7 +15,7 @@ En desarrollo sin SMTP, consulta el buzón local con `tail -f .local/mail.jsonl`
 
 En el panel, abre **Protección de reservas** para definir límites, plazos y aprobación manual. Las solicitudes pendientes no ocupan plaza y vencen al empezar el turno. Una dirección puede crear hasta tres reservas por turno y hora aunque cancele. El historial permite corregir la asistencia y bloquear nuevas reservas por correo en ese negocio. No se garantiza la asistencia ni se procesan cobros. Las reservas previas a la migración no tienen aceptación registrada.
 
-Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En producción hay que programar explícitamente la función `reminders()` de `app/lib/guest-mail.ts` y revisar SMTP, protección del proxy, conservación de datos y textos legales antes del lanzamiento.
+Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En Vercel Pro se programa la misma comprobación cada cinco minutos. Consulta la [guía de despliegue](docs/vercel.md).
 
 ## Alcance
 
@@ -25,7 +25,7 @@ El portal anterior en `/es/home` y su administración conservan sus propios usua
 
 ## 🧱 Stack Tecnológico
 
-- **Next.js** 16.1.1 (App Router)
+- **Next.js** 16.5.2 (App Router)
 - **React** 19
 - **TypeScript**
 - **MUI v7** + Emotion
@@ -252,12 +252,3 @@ npx prisma db push
 npx prisma db seed
 npm run dev
 ```
-
----
-
-## ✅ Estado
-
-✔ Proyecto privado  
-✔ Enfocado a gestión de clases
-✔ Sin módulo de blog/posts  
-✔ Listo para producción

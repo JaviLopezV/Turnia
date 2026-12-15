@@ -62,7 +62,8 @@ export async function notifyReservation(id: string, reminder = false) {
     ].join("\n"),
   );
 }
-export async function reminders() {
+export async function reminders(deadline = Infinity) {
+  let failed = 0, processed = 0;
   const now = new Date();
   const due = await prisma.reservation.findMany({
     where: {
@@ -74,9 +75,12 @@ export async function reminders() {
         start: { gt: now, lte: new Date(+now + 24 * hour) },
       },
     },
+    select: { id: true },
+    orderBy: { slot: { start: "asc" } },
     take: 50,
   });
   for (const { id } of due) {
+    if (Date.now() >= deadline) break;
     const claimed = await prisma.reservation.updateMany({
       where: { id, remindedAt: null, state: "CONFIRMED" },
       data: { remindedAt: now },
@@ -84,12 +88,15 @@ export async function reminders() {
     if (!claimed.count) continue;
     try {
       await notifyReservation(id, true);
+      processed++;
     } catch {
       await prisma.reservation.updateMany({
         where: { id, remindedAt: now },
         data: { remindedAt: null },
       });
+      failed++;
       console.error("No se pudo enviar un recordatorio");
     }
   }
+  return { processed, failed, pending: due.length - processed - failed };
 }
