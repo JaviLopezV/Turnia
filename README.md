@@ -15,7 +15,7 @@ En desarrollo sin SMTP, consulta el buzón local con `tail -f .local/mail.jsonl`
 
 En el panel, abre **Protección de reservas** para definir límites, plazos y aprobación manual. Las solicitudes pendientes no ocupan plaza y vencen al empezar el turno. Una dirección puede crear hasta tres reservas por turno y hora aunque cancele. El historial permite corregir la asistencia y bloquear nuevas reservas por correo en ese negocio. No se garantiza la asistencia ni se procesan cobros. Las reservas previas a la migración no tienen aceptación registrada.
 
-Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En Vercel Pro se programa la misma comprobación cada cinco minutos. Consulta la [guía de despliegue](docs/vercel.md).
+Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En un despliegue hay que programar la comprobación cada cinco minutos con cron-job.org. Consulta la [guía de despliegue](docs/vercel.md).
 
 ## Alcance
 

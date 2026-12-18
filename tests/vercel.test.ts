@@ -29,3 +29,34 @@ test("production validation rejects missing secrets and test senders without log
     assert.ok(!result.stderr.includes(config.NEXTAUTH_SECRET));
   }
 });
+
+test("external scheduler authenticates and defers late reservations", async (t) => {
+  const { prisma } = await import("../app/lib/prisma");
+  const original = process.env.CRON_SECRET;
+  t.after(() => {
+    if (original === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = original;
+  });
+  process.env.CRON_SECRET = "test-only";
+  const request = (token: string) =>
+    new Request("https://test.invalid/api/cron/reminders", {
+      headers: { Authorization: "Bearer " + token },
+    });
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  const query = t.mock.fn(async () => {
+    t.mock.timers.tick(10_000);
+    return [{ id: "late" }];
+  });
+  const claim = t.mock.fn(async () => ({ count: 0 }));
+  const { findMany, updateMany } = prisma.reservation;
+  t.after(() => {
+    Object.assign(prisma.reservation, { findMany, updateMany });
+  });
+  Object.assign(prisma.reservation, { findMany: query, updateMany: claim });
+  assert.equal((await GET(request("wrong"))).status, 401);
+  assert.equal(query.mock.callCount(), 0);
+  const response = await GET(request("test-only"));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { processed: 0, failed: 0, pending: 1 });
+  assert.equal(claim.mock.callCount(), 0);
+});

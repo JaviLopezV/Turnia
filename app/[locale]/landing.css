@@ -51,19 +51,12 @@
 .turnia .heroLinks,
 .turnia .demoHead,
 .turnia .sectors,
-.turnia .setup,
-.turnia .setup button,
-.turnia .viewTitle,
-.turnia .weekTitle,
-.turnia .legend,
-.turnia .result,
 .turnia footer {
   display: flex;
   align-items: center;
 }
 .turnia header,
-.turnia .demoHead,
-.turnia .weekTitle {
+.turnia .demoHead {
   justify-content: space-between;
 }
 .turnia header {
@@ -163,8 +156,7 @@
 .turnia .pitch .kicker i {
   background: var(--turnia-lavender);
 }
-.turnia .kicker,
-.turnia .viewTitle {
+.turnia .kicker {
   font-size: 12px;
   line-height: 1.35;
   letter-spacing: 0.13em;
@@ -262,193 +254,167 @@
   box-shadow: 0 18px 48px -28px #191c4650;
   overflow: hidden;
 }
-.turnia .setup {
+.turnia .tourSteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   background: var(--turnia-navy);
-  color: white;
-  padding: 19px 3%;
-  gap: 2.5vw;
+  padding: 10px;
+  gap: 4px;
 }
-.turnia .setup label,
-.turnia .setup button {
+.turnia .tourSteps button,
+.turnia .tourSummary button,
+.turnia .tourSummary .kicker,
+.turnia .tourActions {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.turnia .setup select {
-  appearance: auto;
-  min-width: 0;
-  background: #ffffff14;
-  font: inherit;
-  color: white;
-  border: 1px solid #ffffff3d;
-  border-radius: 10px;
-  padding: 10px;
-  cursor: pointer;
-}
-.turnia .setup option {
-  background: white;
-  color: var(--turnia-navy);
-}
-.turnia .setup button {
-  margin-left: auto;
-  color: var(--turnia-lavender);
-}
-.turnia .views {
-  display: grid;
-  grid-template-columns: 36% 64%;
-}
-.turnia .clientSide,
-.turnia .businessSide {
-  min-width: 0;
-  padding: clamp(22px, 2.65vw, 44px);
-}
-.turnia .clientSide {
-  border-right: 1px solid var(--turnia-line);
-}
-.turnia .viewTitle {
-  gap: 8px;
-  font-size: 11px;
-  margin-bottom: 22px;
-}
-.turnia .viewTitle svg {
-  width: 21px;
-}
-.turnia .views h3 {
-  font-size: clamp(22px, 2vw, 30px);
-  letter-spacing: -0.04em;
-}
-.turnia .clientSide p,
-.turnia .weekTitle span {
-  color: var(--turnia-muted);
-  font-size: 15px;
-  margin-top: 5px;
-}
-.turnia .dayChoices,
-.turnia .hourChoices {
-  display: grid;
-  gap: 7px;
-  grid-template-columns: repeat(5, 1fr);
-  margin: 22px 0 14px;
-}
-.turnia .dayChoices button,
-.turnia .hourChoices button {
-  border-radius: 12px;
-  background: #f2f3fb;
-  font-size: 14px;
-  padding: 9px 0;
-}
-.turnia .dayChoices b {
-  display: block;
-  font-size: 19px;
-}
-.turnia .hourChoices {
-  grid-template-columns: repeat(2, 1fr);
-  margin: 0;
-}
-.turnia .hourChoices button {
-  font-weight: 600;
-  background: white;
-  border: 1px solid var(--turnia-line);
-}
-.turnia .dayChoices [aria-pressed="true"],
-.turnia .hourChoices [aria-pressed="true"] {
-  background: var(--turnia-navy);
-  color: white;
-}
-.turnia .demo button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-.turnia .result {
-  font-size: 14px;
-  gap: 6px;
-  margin: 16px 0;
-  color: var(--turnia-violet);
-  min-height: 24px;
-  font-weight: 600;
-}
-.turnia .clientSide .solid {
-  width: 100%;
-  padding: 14px 8px;
   gap: 10px;
 }
-.turnia .weekGrid {
-  display: grid;
-  grid-template-columns: 52px repeat(5, 1fr);
-  gap: 8px;
-  margin: 24px 0 19px;
-  align-items: center;
-  text-align: center;
-  font-size: 14px;
-}
-.turnia .weekRow {
-  display: contents;
-}
-.turnia .weekGrid strong {
-  font-weight: 600;
-  padding: 6px 0;
-}
-.turnia .weekGrid time {
-  color: var(--turnia-muted);
-  text-align: left;
-}
-.turnia .weekGrid .today {
-  color: var(--turnia-violet);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.turnia .weekGrid button {
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
+.turnia .tourSteps button {
   justify-content: center;
-  gap: 3px;
-  background: var(--turnia-blue);
-  color: var(--turnia-deep);
+  color: white;
+  padding: 13px 0;
+  border-radius: 17px;
   font-weight: 600;
-  min-height: 54px;
 }
-.turnia .weekGrid button.full {
-  background: #fae8db;
-  color: #8c4723;
+.turnia .tourSteps b {
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  width: 30px;
+  line-height: 28px;
 }
-.turnia .weekGrid button.added {
+.turnia .tourSteps [aria-current] {
   background: var(--turnia-lavender);
   color: var(--turnia-navy);
-  animation: arrive 0.42s both;
 }
-.turnia .weekGrid svg {
-  font-size: 17px;
+.turnia .tourSteps [aria-current] b {
+  background: var(--turnia-navy);
+  color: white;
 }
-.turnia .weekGrid [aria-pressed="true"] {
-  box-shadow: inset 0 0 0 2px var(--turnia-violet);
+.turnia .tourBody {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 4vw;
+  padding: clamp(20px, 3vw, 48px);
 }
-.turnia .demo button:not(:disabled):hover {
-  box-shadow: inset 0 0 0 2px #9381d7;
+.turnia .tourEditor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-.turnia .legend {
-  gap: 18px;
-  font-size: 13px;
+.turnia .tourBody h3 {
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 14px 0 8px;
+}
+.turnia .tourBody p {
   color: var(--turnia-muted);
+  font-size: 16px;
+}
+.turnia .tourFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 26px 0;
+}
+.turnia .tourFields label {
+  flex: 1 1 140px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.turnia .tourFields label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-basis: 100%;
+}
+.turnia .tourFields input[type="checkbox"] {
+  min-width: 18px;
+  height: 18px;
+  accent-color: var(--turnia-violet);
+}
+.turnia .tourFields input[type="text"],
+.turnia .tourFields select,
+.turnia .tourFields button {
+  border: 1px solid var(--turnia-line);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--turnia-navy);
+  font: inherit;
+  background: white;
+  cursor: pointer;
+}
+.turnia .tourFields input[type="text"],
+.turnia .tourFields select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.turnia .tourFields button {
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--turnia-soft);
+}
+.turnia .tourFields p,
+.turnia .tourFields strong {
+  flex-basis: 100%;
+}
+.turnia .tourActions {
+  margin-top: auto;
+  gap: 20px;
   flex-wrap: wrap;
 }
-.turnia .legend span:before {
-  display: inline-block;
-  content: "";
-  width: 10px;
-  height: 10px;
-  background: #b9c9fa;
-  border-radius: 3px;
-  margin-right: 6px;
+.turnia .tourSummary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--turnia-soft);
+  border-radius: 20px;
+  padding: clamp(18px, 2.4vw, 36px);
+  align-self: start;
 }
-.turnia .legend span:nth-child(2):before {
-  background: #f4c5a4;
+.turnia .tourSummary dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 6px;
+  font-size: 14px;
+  border-block: 1px solid var(--turnia-line);
+  padding: 20px 0;
+  margin: 20px 0;
 }
-.turnia .legend span:last-child:before {
-  background: #b09af8;
+.turnia .tourSummary dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 650;
+}
+.turnia .tourSummary button {
+  color: var(--turnia-violet);
+  font-weight: 600;
+  font-size: 14px;
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .turnia .tourFields {
+    animation: arrive 0.25s both;
+  }
+}
+@media (max-width: 850px) {
+  .turnia .tourBody {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .turnia .tourSteps span {
+    display: none;
+  }
+  .turnia .tourSteps button {
+    padding: 7px 0;
+  }
+  .turnia .tourActions .solid {
+    font-size: 14px;
+    padding: 12px 16px;
+    gap: 6px;
+  }
+  .turnia .tourSummary dl {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .turnia .disclaimer {
   display: block;
@@ -558,21 +524,6 @@
   .turnia {
     --edge: 4vw;
   }
-  .turnia .setup label {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .turnia .views {
-    grid-template-columns: 40% 60%;
-  }
-  .turnia .weekGrid {
-    gap: 5px;
-    grid-template-columns: 44px repeat(5, 1fr);
-    font-size: 13px;
-  }
-  .turnia .weekGrid svg {
-    display: none;
-  }
   .turnia header {
     font-size: 14px;
   }
@@ -606,16 +557,11 @@
   .turnia .demoHead p {
     width: auto;
   }
-  .turnia .legend {
-    gap: 8px;
-    font-size: 12px;
-  }
 }
 @media (max-width: 760px) {
   .turnia {
     --edge: 5vw;
   }
-  .turnia .views,
   .turnia #preguntas {
     grid-template-columns: 100%;
   }
@@ -644,34 +590,6 @@
   }
   .turnia .heroLinks {
     margin-top: 23px;
-  }
-  .turnia .clientSide {
-    border-right: none;
-    border-bottom: 1px solid var(--turnia-line);
-  }
-  .turnia .weekGrid button {
-    min-height: 42px;
-  }
-  .turnia .setup {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 12px;
-    padding: 20px;
-  }
-  .turnia .setup label {
-    min-width: 0;
-    gap: 4px;
-  }
-  .turnia .setup select {
-    width: 100%;
-  }
-  .turnia .setup button {
-    margin: auto;
-    align-self: end;
-    height: 40px;
-  }
-  .turnia .viewTitle {
-    margin-bottom: 13px;
   }
   .turnia header {
     font-size: 13px;
@@ -709,23 +627,11 @@
   .turnia h2 {
     font-size: clamp(34px, 9vw, 50px);
   }
-  .turnia .businessSide,
-  .turnia .clientSide {
-    padding: 20px 16px;
-  }
-  .turnia .weekGrid {
-    font-size: 12px;
-    gap: 4px;
-    grid-template-columns: 34px repeat(5, 1fr);
-  }
-  .turnia .weekGrid strong {
-    font-size: 11px;
-  }
-  .turnia .weekTitle span {
-    font-size: 13px;
-  }
 }
 @media (max-width: 400px) {
+  .turnia .sectors button:last-child {
+    grid-column: 1 / -1;
+  }
   .turnia .sectors {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -741,13 +647,6 @@
     padding: 13px;
     gap: 5px;
   }
-  .turnia .setup {
-    padding: 16px;
-  }
-  .turnia .setup select {
-    padding: 9px 4px;
-    font-size: 13px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .turnia .solid {
@@ -755,18 +654,5 @@
   }
   .turnia .solid:hover {
     transform: none;
-  }
-}
-
-.turnia .jumpCalendar {
-  display: none;
-}
-@media (max-width: 760px) {
-  .turnia .jumpCalendar {
-    display: block;
-    text-align: center;
-    padding-top: 16px;
-    font-weight: 600;
-    color: var(--turnia-violet);
   }
 }

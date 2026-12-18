@@ -10,7 +10,8 @@ import { digest, owner } from "@/app/lib/owner";
 import { rateLimitOr429 } from "@/app/lib/rateLimit";
 import { audit, change, lock, rules, riskNotice } from "@/app/lib/protection";
 import { notifyReservation } from "@/app/lib/guest-mail";
-import { publish, sectors, methods } from "@/app/lib/agenda";
+import { profile } from "@/app/lib/business-profile";
+import { publish, methods } from "@/app/lib/agenda";
 
 const panel = "/es/empresa";
 const label = z.string().trim().min(2).max(90);
@@ -19,11 +20,6 @@ const slug = z
   .string()
   .max(60)
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-const profile = z.object({
-  name: label,
-  sector: z.enum(sectors),
-  contact: label,
-});
 const login = z.object({
   email,
   password: z
@@ -51,7 +47,7 @@ export async function access(form: FormData) {
     expires: new Date(Date.now() + maxAge * 1000),
   };
   if (data.intent === "signup") {
-    const account = profile.extend({ slug }).safeParse(data);
+    const account = profile.and(z.object({ slug })).safeParse(data);
     if (!account.success || data.risk !== "yes")
       redirect(formPath + "?msg=fields");
     const passwordHash = await bcrypt.hash(password, 12);

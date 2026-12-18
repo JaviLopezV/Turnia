@@ -1,7 +1,7 @@
 import { riskNotice } from "@/app/lib/protection";
 import { platform } from "@/app/lib/platform";
 import Link from "next/link";
-import { sectors } from "@/app/lib/agenda";
+import Activity from "./Activity";
 import { access, manage } from "./actions";
 import "./agenda.css";
 export function Frame({
@@ -76,14 +76,7 @@ export function Profile({
           defaultValue={b?.name}
         />
       </label>
-      <label>
-        Actividad
-        <select name="sector" defaultValue={b?.sector}>
-          {sectors.map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
-      </label>
+      <Activity current={b?.sector} />
       <label>
         Contacto público
         <input

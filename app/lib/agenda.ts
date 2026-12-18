@@ -1,12 +1,5 @@
 import { prisma } from "./prisma";
 
-export const sectors = [
-  "Clínica dental",
-  "Gimnasio",
-  "Escuela de música",
-  "Estudio de pilates",
-  "Otro",
-] as const;
 export const methods = [
   "En el centro",
   "Transferencia",

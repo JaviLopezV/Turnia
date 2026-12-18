@@ -71,7 +71,7 @@ export async function Landing({ locale }: { locale: string }) {
         </div>
       </div>
       <main>
-        <Preview />
+        <Preview signup={signup} />
         <section id="funcionalidades">
           <span className="kicker">Funcionalidades</span>
           <h2>Tu agenda, tus reglas.</h2>

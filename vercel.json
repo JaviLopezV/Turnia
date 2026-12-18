@@ -1,5 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/check-env.mjs && npm run build",
-  "crons": [{ "path": "/api/cron/reminders", "schedule": "*/5 * * * *" }]
+  "buildCommand": "node scripts/check-env.mjs && npm run build"
 }
