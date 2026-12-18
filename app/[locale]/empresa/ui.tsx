@@ -29,23 +29,25 @@ export function Frame({
           {platform.name}
         </Link>
         <LocaleSwitcher />
-        <Link
-          className="helpLink"
-          href={
-            logged || back
-              ? `/${locale}/ayuda#negocios`
-              : `/${locale}/ayuda#clientes`
-          }
-        >
-          {t("Ayuda")}
-        </Link>
-        {logged ? (
-          <Action intent="logout">{t("Cerrar sesión")}</Action>
-        ) : back ? (
-          <Link href={`/${locale}`}>{t("Volver al inicio")}</Link>
-        ) : (
-          <Link href={`/${locale}/empresa`}>{t("Área de empresas ↗")}</Link>
-        )}
+        <div className="agendaLinks">
+          <Link
+            className="helpLink"
+            href={
+              logged || back
+                ? `/${locale}/ayuda#negocios`
+                : `/${locale}/ayuda#clientes`
+            }
+          >
+            {t("Ayuda")}
+          </Link>
+          {logged ? (
+            <Action intent="logout">{t("Cerrar sesión")}</Action>
+          ) : back ? (
+            <Link href={`/${locale}`}>{t("Volver al inicio")}</Link>
+          ) : (
+            <Link href={`/${locale}/empresa`}>{t("Área de empresas ↗")}</Link>
+          )}
+        </div>
       </header>
       <main>{children}</main>
     </div>

@@ -165,6 +165,11 @@
   ],
   "Inicio": ["Home", "Inici"],
   "Turnos": ["Slots", "Torns"],
+  "Citas activas": ["Active bookings", "Cites actives"],
+  "Últimas 20 citas y cancelaciones": [
+    "Last 20 appointments and cancellations",
+    "Últimes 20 cites i cancel·lacions"
+  ],
   "Historial": ["History", "Historial"],
   "Servicios": ["Services", "Serveis"],
   "Horarios": ["Schedule", "Horaris"],
@@ -979,38 +984,14 @@
     "I understand that email verification does not guarantee attendance. My business sets booking terms, handles payments and refunds and decides whether to accept bookings without a deposit.",
     "Entenc que verificar el correu no garanteix l’assistència. El meu negoci defineix les condicions de reserva, gestiona cobraments i devolucions i decideix si accepta reserves sense bestreta."
   ],
-  "Peluquería": [
-    "Hair salon",
-    "Perruqueria"
-  ],
-  "Barbería": [
-    "Barbershop",
-    "Barberia"
-  ],
-  "Academia": [
-    "Academy",
-    "Acadèmia"
-  ],
-  "Fotografía": [
-    "Photography",
-    "Fotografia"
-  ],
-  "Taller": [
-    "Workshop",
-    "Taller"
-  ],
-  "Yoga": [
-    "Yoga",
-    "Ioga"
-  ],
-  "Corte": [
-    "Haircut",
-    "Tall"
-  ],
-  "Peinado": [
-    "Styling",
-    "Pentinat"
-  ],
+  "Peluquería": ["Hair salon", "Perruqueria"],
+  "Barbería": ["Barbershop", "Barberia"],
+  "Academia": ["Academy", "Acadèmia"],
+  "Fotografía": ["Photography", "Fotografia"],
+  "Taller": ["Workshop", "Taller"],
+  "Yoga": ["Yoga", "Ioga"],
+  "Corte": ["Haircut", "Tall"],
+  "Peinado": ["Styling", "Pentinat"],
   "Elige tu sector y prueba el panel con datos de ejemplo.": [
     "Choose a sector and try the dashboard with sample data.",
     "Tria un sector i prova el tauler amb dades d’exemple."
@@ -1035,12 +1016,6 @@
     "Only listed non-healthcare businesses are eligible. Correct any misclassification in Profile.",
     "Només s’admeten negocis no sanitaris de la llista. Corregeix classificacions errònies al perfil."
   ],
-  "Aceptar acuerdos": [
-    "Accept agreements",
-    "Accepta els acords"
-  ],
-  "Acuerdos aceptados": [
-    "Accepted agreements",
-    "Acords acceptats"
-  ]
+  "Aceptar acuerdos": ["Accept agreements", "Accepta els acords"],
+  "Acuerdos aceptados": ["Accepted agreements", "Acords acceptats"]
 }

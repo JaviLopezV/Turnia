@@ -10,7 +10,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
-import { price, when } from "@/app/lib/agenda";
+import { price } from "@/app/lib/agenda";
 import { guest, hour, labels, rules, active } from "@/app/lib/protection";
 import { localInbox } from "@/app/lib/guest-mail";
 import { guestAction } from "@/app/lib/guest-actions";
@@ -70,17 +70,96 @@ export default async function Agenda({
         nonMedical(s.service.title) &&
         s.service.capacity > s._count.reservations),
   );
-  const mine = user
-    ? await prisma.reservation.findMany({
-        where: { email: user.email, slot: { businessId, end: { gt: now } } },
-        include: { slot: { include: { service: true } } },
-        orderBy: { slot: { start: "asc" } },
-      })
-    : [];
+  const include = { slot: { include: { service: true } } };
+  const [mine, history] = user
+    ? await Promise.all([
+        prisma.reservation.findMany({
+          where: {
+            email: user.email,
+            state: { in: active },
+            slot: { businessId, end: { gt: now } },
+          },
+          include,
+          orderBy: { slot: { start: "asc" } },
+        }),
+        prisma.reservation.findMany({
+          where: {
+            email: user.email,
+            slot: { businessId },
+            OR: [{ state: { notIn: active } }, { slot: { end: { lte: now } } }],
+          },
+          include,
+          orderBy: { slot: { start: "desc" } },
+          take: 20,
+        }),
+      ])
+    : [[], []];
+  const dateOptions = { timeZone: "Europe/Madrid" } as const;
+  const month = new Intl.DateTimeFormat(locale, {
+    ...dateOptions,
+    month: "short",
+  });
+  const weekday = new Intl.DateTimeFormat(locale, {
+    ...dateOptions,
+    weekday: "long",
+  });
   const hidden = <input type="hidden" name="slug" value={slug} />;
-  const booked = new Set(
-    mine.filter((r) => active.includes(r.state)).map((r) => r.slotId),
-  );
+  const booked = new Set(mine.map((r) => r.slotId));
+  function appointment(r: (typeof mine)[number]) {
+    const { start, end, service } = r.slot;
+    return (
+      <article key={r.id} className="visitCard">
+        <time className="visitDate" dateTime={start.toISOString()}>
+          <span>{month.format(start).replace(".", "")}</span>
+          <b>{localSlot(start).date.slice(-2)}</b>
+        </time>
+        <div className="visitInfo">
+          <h3>{service.title}</h3>
+          <span>
+            <b>
+              {localSlot(start).time} – {localSlot(end).time}
+            </b>{" "}
+            · {weekday.format(start)} · {localSlot(start).date.slice(0, 4)}
+          </span>
+        </div>
+        <span className="visitStatus" data-state={r.state}>
+          {t(labels[r.state])}
+        </span>
+        <div className="visitActions">
+          {r.conditions && (
+            <details>
+              <summary>{t("Condiciones aceptadas")}</summary>
+              <p className="policyText">{r.conditions}</p>
+            </details>
+          )}
+          {active.includes(r.state) && r.slot.start > now && (
+            <details className="visitCancel">
+              <summary>
+                {r.state === "REQUESTED"
+                  ? t("Retirar solicitud")
+                  : t("Cancelar reserva")}
+              </summary>
+              {r.state === "CONFIRMED" &&
+                +r.slot.start - +now < r.cancelHours * hour && (
+                  <p>
+                    {t(
+                      "Se registrará como cancelación tardía. Consulta al centro sobre los pagos.",
+                    )}
+                  </p>
+                )}
+              <form action={guestAction}>
+                {hidden}
+                <input type="hidden" name="id" value={r.id} />
+                <SubmitButton value="cancel">
+                  {t("Confirmar cancelación")}
+                </SubmitButton>
+              </form>
+            </details>
+          )}
+        </div>
+      </article>
+    );
+  }
   return (
     <Frame>
       <div className="bookingIntro">
@@ -149,19 +228,13 @@ export default async function Agenda({
         }))}
       >
         <section id="acceso" inert={isOwner}>
-          <p>
-            {t(
-              "Usamos tu correo para verificar el acceso y gestionar tus reservas.",
-            )}{" "}
-            <Link href={`/${locale}/legal/privacy`}>{t("Privacidad")}</Link> ·{" "}
-            <Link href={`/${locale}/ayuda#clientes`}>
-              {t("Ayuda para reservar")}
-            </Link>
-          </p>
           {user ? (
             <>
               <div className="row">
-                <h2>{t("Mis reservas")}</h2>
+                <h2>
+                  {t("Citas activas")}{" "}
+                  <span className="visitCount">{mine.length}</span>
+                </h2>
                 <form action={guestAction}>
                   {hidden}
                   <SubmitButton className="light" value="logout">
@@ -172,47 +245,21 @@ export default async function Agenda({
               <p>
                 {user.email} {t("· Acceso temporal de una hora")}
               </p>
-              {!mine.length && (
-                <p>{t("No tienes reservas próximas en este centro.")}</p>
+              <div className="visitList">
+                {mine.length ? (
+                  mine.map(appointment)
+                ) : (
+                  <p>{t("No tienes reservas próximas en este centro.")}</p>
+                )}
+              </div>
+              {!!history.length && (
+                <details className="visitHistory" open={!mine.length}>
+                  <summary>
+                    {t("Historial")} · {t("Últimas 20 citas y cancelaciones")}
+                  </summary>
+                  <div className="visitList">{history.map(appointment)}</div>
+                </details>
               )}
-              {mine.map((r) => (
-                <div key={r.id} className="reservation">
-                  <strong>{t(labels[r.state])}</strong>
-                  <h3>
-                    {r.slot.service.title} · {when(r.slot.start, locale)}
-                  </h3>
-                  {r.conditions && (
-                    <details>
-                      <summary>{t("Condiciones aceptadas")}</summary>
-                      <p className="policyText">{r.conditions}</p>
-                    </details>
-                  )}
-                  {active.includes(r.state) && r.slot.start > now && (
-                    <details>
-                      <summary>
-                        {r.state === "REQUESTED"
-                          ? t("Retirar solicitud")
-                          : t("Cancelar reserva")}
-                      </summary>
-                      {r.state === "CONFIRMED" &&
-                        +r.slot.start - +now < r.cancelHours * hour && (
-                          <p>
-                            {t(
-                              "Se registrará como cancelación tardía. Consulta al centro sobre los pagos.",
-                            )}
-                          </p>
-                        )}
-                      <form action={guestAction}>
-                        {hidden}
-                        <input type="hidden" name="id" value={r.id} />
-                        <SubmitButton value="cancel">
-                          {t("Confirmar cancelación")}
-                        </SubmitButton>
-                      </form>
-                    </details>
-                  )}
-                </div>
-              ))}
             </>
           ) : (
             <>
@@ -271,6 +318,15 @@ export default async function Agenda({
               )}
             </>
           )}
+          <p className="accessNote">
+            {t(
+              "Usamos tu correo para verificar el acceso y gestionar tus reservas.",
+            )}{" "}
+            <Link href={`/${locale}/legal/privacy`}>{t("Privacidad")}</Link> ·{" "}
+            <Link href={`/${locale}/ayuda#clientes`}>
+              {t("Ayuda para reservar")}
+            </Link>
+          </p>
         </section>
       </Calendar>
     </Frame>

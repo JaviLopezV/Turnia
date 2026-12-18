@@ -226,3 +226,176 @@
   text-decoration: none;
   border-radius: 12px;
 }
+
+.agenda .visitCount {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #392b89;
+  background: #eeecff;
+}
+.visitList {
+  display: grid;
+  gap: 12px;
+}
+.agenda .visitCard {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid #dfe2f3;
+  border-radius: 16px;
+}
+.visitDate {
+  grid-row: 1/3;
+  align-self: start;
+  display: grid;
+  text-align: center;
+  padding: 10px 0;
+  color: #392b89;
+  background: #f0efff;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.visitDate b {
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.agenda .visitInfo h3 {
+  margin: 0 0 3px;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.visitInfo span {
+  font-size: 14px;
+  color: #535b7a;
+}
+.visitInfo b {
+  color: #191e40;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.visitStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: end;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #555e76;
+  background: #eef0f6;
+}
+.visitStatus::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.visitStatus:is([data-state="CONFIRMED"], [data-state="ATTENDED"]) {
+  background: #e2f7ef;
+  color: #116249;
+}
+.visitStatus[data-state="REQUESTED"] {
+  color: #884900;
+  background: #fff2d6;
+}
+.visitStatus:is(
+  [data-state="LATE"],
+  [data-state="ABSENT"],
+  [data-state="DECLINED"]
+) {
+  color: #923742;
+  background: #ffedf1;
+}
+.visitActions {
+  grid-column: 2/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+}
+.agenda .visitActions details {
+  margin: 0;
+  min-width: 0;
+}
+.agenda .visitActions details[open] {
+  flex-basis: 100%;
+}
+.agenda .visitActions summary,
+.agenda .visitHistory > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 7px 0;
+  list-style: none;
+}
+.agenda #acceso summary::-webkit-details-marker {
+  display: none;
+}
+.agenda #acceso summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+.agenda #acceso details[open] > summary::after {
+  transform: rotate(225deg);
+  margin: 3px 0 0;
+}
+.agenda .visitCancel summary {
+  color: #a63248;
+}
+.agenda .visitCancel button {
+  width: auto;
+  background: #a63248;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.agenda .visitHistory > summary {
+  margin-bottom: 10px;
+}
+.agenda #acceso .accessNote {
+  border-top: 1px solid #dfe2f3;
+  padding-top: 16px;
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .agenda .visitCard {
+    grid-template-columns: 50px minmax(0, 1fr);
+    padding: 14px;
+    gap: 8px 12px;
+  }
+  .visitStatus {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    font-size: 12px;
+  }
+  .visitInfo {
+    grid-column: 2;
+  }
+  .visitActions {
+    grid-column: 1/-1;
+    border-top: 1px solid #eeeefa;
+    padding-top: 5px;
+  }
+  .agenda .visitActions summary {
+    min-height: 40px;
+  }
+}

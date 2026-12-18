@@ -13,6 +13,38 @@ export default function LocaleSwitcher() {
   const [isPending, startTransition] = useTransition();
   return (
     <LanguageSelector
+      className="turniaLocale"
+      sx={{
+        "&&&": {
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "max-content",
+          minHeight: 40,
+          padding: "0 14px",
+          border: "1px solid #dcdcf1",
+          borderRadius: "999px",
+          backgroundColor: "#fff",
+          color: "#392b8c",
+          fontSize: "0.875rem",
+          fontWeight: 650,
+          letterSpacing: "0.025em",
+          lineHeight: 1,
+          whiteSpace: "nowrap",
+          "&:hover, &[aria-expanded=true]": {
+            backgroundColor: "#eeedff",
+            borderColor: "#b9b3ed",
+          },
+          "&:focus-visible": { outline: "2px solid #6352c6", outlineOffset: 3 },
+          "& .MuiButton-endIcon": { transition: "transform 160ms ease" },
+          "&[aria-expanded=true] .MuiButton-endIcon": {
+            transform: "rotate(180deg)",
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "& .MuiButton-endIcon": { transition: "none" },
+          },
+        },
+      }}
       value={locale}
       label={t("language")}
       disabled={isPending}

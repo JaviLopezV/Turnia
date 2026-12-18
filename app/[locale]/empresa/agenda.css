@@ -294,8 +294,21 @@
 .agenda .welcome h2 {
   margin: 0;
 }
-.agenda .helpLink {
+.agenda header .turniaLocale {
   margin-left: auto;
+}
+.agenda .agendaLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-left: 0;
+}
+@media (max-width: 600px) {
+  .agenda .agendaLinks {
+    flex-basis: 100%;
+  }
 }
 .agenda .legalCopy {
   max-width: 780px;
