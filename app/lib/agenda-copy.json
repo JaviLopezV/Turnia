@@ -1017,5 +1017,81 @@
     "Només s’admeten negocis no sanitaris de la llista. Corregeix classificacions errònies al perfil."
   ],
   "Aceptar acuerdos": ["Accept agreements", "Accepta els acords"],
-  "Acuerdos aceptados": ["Accepted agreements", "Acords acceptats"]
+  "Acuerdos aceptados": ["Accepted agreements", "Acords acceptats"],
+  "Comparte un enlace para que tus clientes elijan día y hora. Gestiona servicios, plazas y cancelaciones desde tu panel.": [
+    "Share one link so clients can choose a date and time. Manage services, places and cancellations from your dashboard.",
+    "Comparteix un enllaç perquè els clients triïn dia i hora. Gestiona serveis, places i cancel·lacions des del tauler."
+  ],
+  "Reservas online para negocios no sanitarios": [
+    "Online booking for non-healthcare businesses",
+    "Reserves en línia per a negocis no sanitaris"
+  ],
+  "Organiza citas y clases en pestañas. Publica hasta 12 semanas y consulta la disponibilidad por día, semana o mes.": [
+    "Manage appointments and classes in tabs. Publish up to 12 weeks and check availability by day, week or month.",
+    "Organitza cites i classes en pestanyes. Publica fins a 12 setmanes i consulta la disponibilitat per dia, setmana o mes."
+  ],
+  "Copia tu enlace, envíalo por WhatsApp o añádelo a tu Perfil de Empresa en Google si admite enlaces de reserva.": [
+    "Copy your link, send it via WhatsApp or add it to your Google Business Profile if it supports booking links.",
+    "Copia l’enllaç, envia’l per WhatsApp o afegeix-lo al Perfil d’Empresa de Google si admet enllaços de reserva."
+  ],
+  "Tus clientes verifican su correo con un código. Limita las reservas por día y decide qué solicitudes revisar.": [
+    "Clients verify their email with a code. Set daily limits and choose which requests to review.",
+    "Els clients verifiquen el correu amb un codi. Limita les reserves per dia i decideix quines sol·licituds vols revisar."
+  ],
+  "Activa los recordatorios por correo para avisar a tus clientes durante las 24 horas previas a su cita.": [
+    "Enable email reminders to notify clients within 24 hours of their appointment.",
+    "Activa els recordatoris per correu per avisar els clients durant les 24 hores prèvies a la cita."
+  ],
+  "¿Cómo empiezo como negocio?": [
+    "How do I get started as a business?",
+    "Com començo com a negoci?"
+  ],
+  "Registra tu negocio, revisa y acepta las condiciones y el contrato de encargo del tratamiento. Verifica tu correo con el código que recibirás y configura tu primer servicio y horario.": [
+    "Register your business, review and accept the terms and data processing agreement, then verify your email with the code we send you. Set up your first service and time slot.",
+    "Registra el negoci, revisa i accepta les condicions i el contracte d’encàrrec del tractament. Verifica el correu amb el codi que rebràs i configura el primer servei i horari."
+  ],
+  "¿Cómo consulto o cancelo una cita?": [
+    "How do I view or cancel a booking?",
+    "Com consulto o cancel·lo una cita?"
+  ],
+  "Abre el enlace del negocio y entra en «Mis reservas». Verifica tu correo para acceder durante una hora. Verás tus citas activas y hasta 20 citas o cancelaciones en el historial. Antes de cancelar, revisa las condiciones y confirma la acción.": [
+    "Open the business link and select My bookings. Verify your email for one hour of access. You can see active bookings and up to 20 past appointments or cancellations. Check the terms before confirming a cancellation.",
+    "Obre l’enllaç del negoci i entra a «Les meves reserves». Verifica el correu per accedir-hi durant una hora. Hi veuràs les cites actives i fins a 20 cites o cancel·lacions a l’historial. Abans de cancel·lar, revisa les condicions i confirma l’acció."
+  ],
+  "¿Puedo usar Turnia para citas sanitarias?": [
+    "Can I use Turnia for healthcare appointments?",
+    "Puc fer servir Turnia per a cites sanitàries?"
+  ],
+  "Actualmente solo se admiten las actividades no sanitarias disponibles en el registro. No incluyas información médica en los servicios, las reservas ni los mensajes.": [
+    "Only the non-healthcare activities listed at registration are supported. Do not include medical information in services, bookings or messages.",
+    "Actualment només s’admeten les activitats no sanitàries disponibles al registre. No incloguis informació mèdica als serveis, les reserves ni els missatges."
+  ],
+  "Encargo del tratamiento": [
+    "Data processing agreement",
+    "Encàrrec del tractament"
+  ],
+  "Prueba el panel del negocio o reserva como cliente. Cambia entre español, catalán e inglés desde la cabecera.": [
+    "Try the business dashboard or book as a client. Switch between Spanish, Catalan and English in the header.",
+    "Prova el tauler del negoci o reserva com a client. Canvia entre castellà, català i anglès a la capçalera."
+  ],
+  "Reserva como cliente.": [
+    "Book as a client.",
+    "Reserva com a client."
+  ],
+  "Vista de cliente": [
+    "Client view",
+    "Vista de client"
+  ],
+  "Simular reserva": [
+    "Simulate booking",
+    "Simula una reserva"
+  ],
+  "Demo sin correos ni reservas reales.": [
+    "Demo only. No emails or real bookings.",
+    "Demo sense correus ni reserves reals."
+  ],
+  "Volver al calendario": [
+    "Back to calendar",
+    "Torna al calendari"
+  ]
 }

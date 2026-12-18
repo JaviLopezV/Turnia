@@ -55,7 +55,7 @@ export async function Landing({ locale }: { locale: string }) {
         <div className="hero">
           <div className="pitch">
             <span className="kicker">
-              <i /> {t("Agenda online para profesionales")}
+              <i /> {t("Reservas online para negocios no sanitarios")}
             </span>
             <h1>
               {t("Más tiempo")}
@@ -64,7 +64,7 @@ export async function Landing({ locale }: { locale: string }) {
             </h1>
             <p>
               {t(
-                "Que tus clientes elijan cuándo venir. Tú decides qué servicios ofreces, cuántas plazas hay y cómo se reserva.",
+                "Comparte un enlace para que tus clientes elijan día y hora. Gestiona servicios, plazas y cancelaciones desde tu panel.",
               )}
             </p>
             <div className="heroLinks">
@@ -77,7 +77,7 @@ export async function Landing({ locale }: { locale: string }) {
         </div>
       </div>
       <main>
-        <Preview signup={signup} />
+        <Preview signup={target} logged={!!logged} />
         <section id="funcionalidades">
           <span className="kicker">{t("Funcionalidades")}</span>
           <h2>{t("Tu agenda, tus reglas.")}</h2>
@@ -86,25 +86,25 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("Agenda online"),
                 t(
-                  "Ofrece citas individuales o clases en grupo. Repite los horarios hasta 12 semanas.",
+                  "Organiza citas y clases en pestañas. Publica hasta 12 semanas y consulta la disponibilidad por día, semana o mes.",
                 ),
               ],
               [
                 t("Enlace propio"),
                 t(
-                  "Comparte una página con tus servicios, plazas disponibles y contacto público.",
+                  "Copia tu enlace, envíalo por WhatsApp o añádelo a tu Perfil de Empresa en Google si admite enlaces de reserva.",
                 ),
               ],
               [
                 t("Control de reservas"),
                 t(
-                  "Exige un código por correo y limita las solicitudes por cliente y día.",
+                  "Tus clientes verifican su correo con un código. Limita las reservas por día y decide qué solicitudes revisar.",
                 ),
               ],
               [
                 t("Avisos y recordatorios"),
                 t(
-                  "Configura un recordatorio en las 24 horas previas. El envío requiere correo y programación activos.",
+                  "Activa los recordatorios por correo para avisar a tus clientes durante las 24 horas previas a su cita.",
                 ),
               ],
               [
@@ -141,6 +141,24 @@ export async function Landing({ locale }: { locale: string }) {
           </div>
           <div>
             {[
+              [
+                t("¿Cómo empiezo como negocio?"),
+                t(
+                  "Registra tu negocio, revisa y acepta las condiciones y el contrato de encargo del tratamiento. Verifica tu correo con el código que recibirás y configura tu primer servicio y horario.",
+                ),
+              ],
+              [
+                t("¿Cómo consulto o cancelo una cita?"),
+                t(
+                  "Abre el enlace del negocio y entra en «Mis reservas». Verifica tu correo para acceder durante una hora. Verás tus citas activas y hasta 20 citas o cancelaciones en el historial. Antes de cancelar, revisa las condiciones y confirma la acción.",
+                ),
+              ],
+              [
+                t("¿Puedo usar Turnia para citas sanitarias?"),
+                t(
+                  "Actualmente solo se admiten las actividades no sanitarias disponibles en el registro. No incluyas información médica en los servicios, las reservas ni los mensajes.",
+                ),
+              ],
               [
                 t("¿Mis clientes necesitan una cuenta?"),
                 t(
@@ -197,6 +215,9 @@ export async function Landing({ locale }: { locale: string }) {
         <Link href={root + "/legal/cookies"}>{t("Cookies")}</Link>
         <Link href={root + "/legal/use-terms"}>{t("Uso")}</Link>
         <Link href={root + "/legal/terms-and-conditions"}>{t("Reservas")}</Link>
+        <Link href={root + "/legal/processing"}>
+          {t("Encargo del tratamiento")}
+        </Link>
         <a href="#">{t("Volver arriba ↑")}</a>
       </footer>
     </div>

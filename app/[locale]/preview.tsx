@@ -1,6 +1,9 @@
 "use client";
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
+import BookingCalendar from "./reservar/[slug]/Calendar";
+import { localSlot, shift } from "@/app/lib/booking-calendar";
+import "./empresa/agenda.css";
 import { useState } from "react";
 import Calendar from "@mui/icons-material/CalendarMonthOutlined";
 import Reset from "@mui/icons-material/RestartAltRounded";
@@ -92,10 +95,17 @@ function Choice({
   );
 }
 
-export default function Preview({ signup }: { signup: string }) {
+export default function Preview({
+  signup,
+  logged,
+}: {
+  signup: string;
+  logged: boolean;
+}) {
   const locale = useLocale();
   const t = agendaText(locale);
 
+  const [client, setClient] = useState(false);
   const [sector, setSector] = useState(0);
   const [restart, reset] = useState(0);
   return (
@@ -105,9 +115,25 @@ export default function Preview({ signup }: { signup: string }) {
           <span className="kicker">
             {t("Cómo funciona · Demo interactiva")}
           </span>
-          <h2>{t("Tu negocio en cinco pasos.")}</h2>
+          <h2>
+            {client
+              ? t("Reserva como cliente.")
+              : t("Tu negocio en cinco pasos.")}
+          </h2>
         </div>
-        <p>{t("Elige tu sector y prueba el panel con datos de ejemplo.")}</p>
+        <p>
+          {t(
+            "Prueba el panel del negocio o reserva como cliente. Cambia entre español, catalán e inglés desde la cabecera.",
+          )}
+        </p>
+      </div>
+      <div className="demoModes">
+        <button aria-pressed={!client} onClick={() => setClient(false)}>
+          {t("Panel del negocio")}
+        </button>
+        <button aria-pressed={client} onClick={() => setClient(true)}>
+          {t("Vista de cliente")}
+        </button>
       </div>
       <div className="sectors" role="group" aria-label={t("Tipo de negocio")}>
         {examples.map((item, i) => (
@@ -120,12 +146,16 @@ export default function Preview({ signup }: { signup: string }) {
           </button>
         ))}
       </div>
-      <Simulator
-        key={sector + "-" + restart}
-        business={examples[sector]}
-        signup={signup}
-        reset={() => reset(restart + 1)}
-      />
+      <div hidden={client}>
+        <Simulator
+          logged={logged}
+          key={sector + "-" + restart}
+          business={examples[sector]}
+          signup={signup}
+          reset={() => reset(restart + 1)}
+        />
+      </div>
+      {client && <ClientDemo key={sector} business={examples[sector]} />}
       <small className="disclaimer">
         {t(
           "Simulación sin registro. Al reiniciar, cambiar de sector o salir de la página se borran los cambios.",
@@ -138,10 +168,12 @@ export default function Preview({ signup }: { signup: string }) {
 function Simulator({
   business,
   signup,
+  logged,
   reset,
 }: {
   business: (typeof examples)[number];
   signup: string;
+  logged: boolean;
   reset: () => void;
 }) {
   const locale = useLocale();
@@ -383,7 +415,8 @@ function Simulator({
             )}
             {last ? (
               <a className="solid" href={signup}>
-                {t("Registrar mi negocio")} <East />
+                {logged ? t("Ir a mi agenda") : t("Registrar mi negocio")}{" "}
+                <East />
               </a>
             ) : (
               <button className="solid" onClick={() => go(step + 1)}>
@@ -435,6 +468,96 @@ function Simulator({
           </button>
         </aside>
       </div>
+    </div>
+  );
+}
+
+function ClientDemo({ business }: { business: (typeof examples)[number] }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+  const [today] = useState(() => localSlot(new Date()).date);
+  const [booking, setBooking] = useState<string>();
+  const [cancelled, setCancelled] = useState(false);
+
+  const slots = Array.from({ length: 28 }, (_, index) =>
+    business.services.map((service, i) => ({
+      id: index + "-" + i,
+      date: shift(today, index + 1),
+      time: i ? "17:00" : "10:30",
+      title: t(service),
+      service,
+      minutes: business.minutes,
+      price: "25 € · " + t("En el centro"),
+      free:
+        business.capacity - Number(booking === index + "-" + i && !cancelled),
+      mine: booking === index + "-" + i && !cancelled,
+      closed: false,
+    })),
+  ).flat();
+  const selected = slots.find((slot) => slot.id === booking);
+  return (
+    <div className="agenda clientDemo">
+      <div className="row">
+        <strong>{t(business.name)}</strong>
+        <small>{t("Demo sin correos ni reservas reales.")}</small>
+      </div>
+      <BookingCalendar
+        slots={slots}
+        today={today}
+        managing={false}
+        verified={true}
+        slug=""
+        revision={0}
+        policy=""
+        startOnBookings={false}
+        demoAction={(id, openBookings) =>
+          selected && !cancelled ? (
+            <button onClick={openBookings}>
+              {t("Mis reservas")} · {selected.title} · {selected.time}
+            </button>
+          ) : (
+            <button
+              onClick={() => {
+                setBooking(id);
+                setCancelled(false);
+                openBookings();
+              }}
+            >
+              {t("Simular reserva")}
+            </button>
+          )
+        }
+      >
+        <section>
+          {selected ? (
+            <div className="row">
+              <div>
+                <strong>{selected.title}</strong>
+                <p>
+                  {new Date(selected.date).toLocaleDateString(locale, {
+                    dateStyle: "long",
+                    timeZone: "UTC",
+                  })}{" "}
+                  · {selected.time} · {selected.minutes} min
+                </p>
+              </div>
+              <span
+                className="visitStatus"
+                data-state={cancelled ? "CANCELED" : "CONFIRMED"}
+              >
+                {t(cancelled ? "Cancelada" : "Confirmada")}
+              </span>
+              {!cancelled && (
+                <button className="light" onClick={() => setCancelled(true)}>
+                  {t("Cancelar reserva")}
+                </button>
+              )}
+            </div>
+          ) : (
+            <p>{t("No tienes reservas próximas en este centro.")}</p>
+          )}
+        </section>
+      </BookingCalendar>
     </div>
   );
 }

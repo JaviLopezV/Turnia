@@ -31,6 +31,7 @@ export default function Calendar({
   verified,
   managing,
   startOnBookings,
+  demoAction,
   policy,
   revision,
   initial,
@@ -42,6 +43,7 @@ export default function Calendar({
   verified: boolean;
   managing: boolean;
   startOnBookings: boolean;
+  demoAction?: (id: string, openBookings: () => void) => ReactNode;
   policy: string;
   revision: number;
   initial?: string;
@@ -349,7 +351,9 @@ export default function Calendar({
               <p>
                 {selected.minutes} min · {selected.price}
               </p>
-              {managing ? (
+              {demoAction ? (
+                demoAction(selected.id, openBookings)
+              ) : managing ? (
                 <Link
                   className="manageSlot"
                   href={`/${locale}/empresa?tab=turnos#turno-${selected.id}`}
@@ -428,12 +432,14 @@ export default function Calendar({
               )}
             </section>
           )}
-          {!managing && (!verified || !selected || selected.mine) && (
-            <details>
-              <summary>{t("Normas de reserva y cancelación")}</summary>
-              <p className="policyText">{policy}</p>
-            </details>
-          )}
+          {!demoAction &&
+            !managing &&
+            (!verified || !selected || selected.mine) && (
+              <details>
+                <summary>{t("Normas de reserva y cancelación")}</summary>
+                <p className="policyText">{policy}</p>
+              </details>
+            )}
         </div>
       </div>
       {!managing && (

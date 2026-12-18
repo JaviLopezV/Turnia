@@ -660,3 +660,65 @@
     transform: none;
   }
 }
+
+.turnia .demoModes {
+  display: inline-flex;
+  margin-top: 28px;
+  padding: 4px;
+  border-radius: 18px;
+  background: #e4e4f8;
+}
+.turnia .demoModes button {
+  flex: 1 1 auto;
+  padding: 12px clamp(12px, 2vw, 24px);
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 650;
+  border-radius: 14px;
+}
+.turnia .demoModes button[aria-pressed="true"] {
+  background: white;
+  color: var(--turnia-violet);
+  box-shadow: 0 2px 6px #211d5715;
+}
+.turnia .demoModes + .sectors {
+  margin-top: 16px;
+}
+.turnia .clientDemo {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+.turnia .clientDemo > .row {
+  border-radius: 18px 18px 0 0;
+  background: var(--turnia-navy);
+  color: white;
+  padding: 16px 22px;
+  gap: 4px 16px;
+}
+.turnia .clientDemo > .bookingTabs {
+  background: white;
+}
+.turnia .clientDemo .picker h2 {
+  max-width: none;
+}
+@media (max-width: 540px) {
+  .turnia header .access {
+    display: contents;
+  }
+  .turnia header .brand {
+    margin-right: auto;
+  }
+  .turnia header .access a {
+    order: 2;
+  }
+  .turnia header .access a:first-of-type:not(.solid) {
+    margin-right: auto;
+  }
+  .turnia header nav {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .turnia .demoModes {
+    display: flex;
+  }
+}
