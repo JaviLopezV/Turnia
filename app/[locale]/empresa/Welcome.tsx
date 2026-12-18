@@ -1,6 +1,5 @@
-"use client";
 import Link from "next/link";
-import { useState } from "react";
+import Share from "./Share";
 
 export default function Welcome({
   slug,
@@ -13,8 +12,6 @@ export default function Welcome({
   reviewed: boolean;
   published: boolean;
 }) {
-  const path = "/es/reservar/" + slug;
-  const [result, setResult] = useState("");
   const steps = [
     { title: "Cuenta y contacto público", href: "?tab=perfil", done: true },
     {
@@ -30,19 +27,6 @@ export default function Welcome({
     { title: "Publicar un turno", href: "?tab=horarios", done: published },
   ];
   const done = steps.filter((s) => s.done).length;
-  async function copy() {
-    const url = new URL(path, window.location.origin);
-    try {
-      await navigator.clipboard.writeText(url.href);
-      setResult(
-        ["localhost", "127.0.0.1"].includes(url.hostname)
-          ? "Enlace copiado. Solo se puede abrir en este equipo."
-          : "Enlace copiado. Ya puedes compartirlo con tus clientes.",
-      );
-    } catch {
-      setResult("Copia manualmente el enlace " + url.href);
-    }
-  }
   return (
     <section className="welcome">
       <div className="row">
@@ -75,13 +59,7 @@ export default function Welcome({
           ? "Comprueba qué horarios ven tus clientes antes de compartir el enlace."
           : "El enlace ya funciona. Los clientes verán turnos cuando publiques horarios con plazas y suficiente antelación."}
       </p>
-      <div className="row">
-        <Link href={path}>Ver agenda pública ↗</Link>
-        <button className="light" type="button" onClick={copy}>
-          Copiar enlace
-        </button>
-      </div>
-      <small role="status">{result}</small>
+      <Share slug={slug} />
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import SubmitButton from "@/app/SubmitButton";
+import Share from "./Share";
 import Welcome from "./Welcome";
 import Policies from "./Policies";
 import { labels, active } from "@/app/lib/protection";
@@ -38,6 +39,7 @@ export default async function Panel({
     ["horarios", "Horarios"],
     ["politicas", "Políticas"],
     ["perfil", "Perfil"],
+    ["compartir", "Compartir con"],
   ];
   const current =
     past === "1"
@@ -93,6 +95,12 @@ export default async function Panel({
           reviewed={policy.revision > 1}
           published={!!firstSlot}
         />
+      )}
+      {current === "compartir" && (
+        <section>
+          <h2>Comparte tu agenda</h2>
+          <Share slug={b.slug} name={b.name} />
+        </section>
       )}
       {current === "politicas" && <Policies businessId={businessId} />}
       {current === "perfil" && (
