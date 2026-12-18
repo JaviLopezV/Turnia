@@ -5,9 +5,9 @@ Usa un proyecto nuevo en Vercel (Hobby solo para pruebas personales sin uso come
 ## Antes del primer despliegue
 
 1. Prepara un dominio, un PostgreSQL vacío dedicado a Turnia con copias de seguridad y una base Redis de Upstash. Elige regiones cercanas entre sí. Para las funciones usa la conexión PostgreSQL con pool y TLS en DATABASE_URL.
-2. En [Resend](https://resend.com/domains) verifica el dominio del remitente mediante DNS y crea una clave con permiso de envío. Usa los valores SMTP de [.env.example](../.env.example), con la clave en SMTP_PASS y tu remitente verificado en SMTP_FROM. En Vercel introduce el valor sin comillas exteriores. No uses onboarding@resend.dev para clientes.
+2. Para Gmail activa la verificación en dos pasos y genera una [contraseña de aplicación](https://myaccount.google.com/apppasswords) para Turnia. Usa smtp.gmail.com, puerto 465 y SMTP_SECURE=true. En SMTP_USER escribe la dirección completa y en SMTP_FROM usa el formato `Turnia <usuario@gmail.com>` con esa misma dirección. Guarda la contraseña de aplicación sin espacios en SMTP_PASS. Nunca uses la contraseña habitual. En Vercel introduce los valores sin comillas exteriores.
 3. Genera NEXTAUTH*SECRET y CRON_SECRET por separado ejecutando dos veces `openssl rand -hex 32`. Configura las tres URL públicas con el mismo origen HTTPS sin barra final. Completa el titular y correo de contacto reales y revisa los textos legales. Solo las variables NEXT_PUBLIC* son públicas.
-4. Prepara un archivo privado .env.production.local a partir del ejemplo. Para migrar incluye DIRECT_URL con la conexión directa a la base de destino. Desde una copia limpia con Node 24 ejecuta tras verificar el destino y disponer de copia de seguridad
+4. Prepara un archivo privado .env.production.local completando las variables de .env.example sin sobrescribir las existentes. Para migrar incluye DIRECT_URL con la conexión directa a la base de destino. Desde una copia limpia con Node 24 ejecuta tras verificar el destino y disponer de copia de seguridad
 
 ```sh
 npm ci
@@ -22,7 +22,7 @@ Detente si algún paso falla. No ejecutes seed ni db push. Repite las migracione
 
 Importa la raíz con Next.js, Node 24 y npm ci. En Production configura las variables del ejemplo salvo DIRECT_URL. El comando de vercel.json comprueba la configuración antes de compilar. Para Preview usa otra base migrada, Redis separado, otras claves, un dominio de pruebas estable y SMTP de pruebas. Si faltan valores, la compilación se detiene.
 
-Comprueba registro y acceso de empresa, creación de servicio y horario, código de reserva, confirmación y cancelación con datos de prueba. Verifica los envíos en Resend. Antes de abrir al público revisa también las rutas del portal antiguo y la política de conservación de datos.
+Comprueba registro y acceso de empresa, creación de servicio y horario, código de reserva, confirmación y cancelación con datos de prueba. Comprueba la recepción en el buzón de prueba. Antes de abrir al público revisa también las rutas del portal antiguo y la política de conservación de datos.
 
 Para revertir la aplicación recupera el despliegue anterior compatible con el esquema. La restauración de la base se gestiona por separado.
 
@@ -35,4 +35,4 @@ El despliegue no crea tareas automáticas. Configura una sola tarea por entorno 
 3. Activa los avisos de error. Prueba primero con datos de prueba. Una ejecución autenticada puede enviar correos reales. Espera HTTP 200 con processed, failed y pending. Un 401 indica que falta autorización y un 503 indica fallos de envío.
 4. Comprueba el historial tras cinco minutos. Si desactivas el entorno, pausa también la tarea.
 
-Cada ejecución consulta hasta 50 reservas por orden de inicio. Durante los primeros 10 segundos puede iniciar envíos. El margen restante permite terminar el último antes del [límite de 30 segundos](https://cron-job.org/en/faq/). Si la base de datos o SMTP tardan demasiado, la petición aún puede superar ese límite. Comprueba la entrega en Resend antes de reenviar manualmente. Las reservas pendientes y los envíos fallidos se vuelven a evaluar en el siguiente ciclo mientras sigan vigentes.
+Cada ejecución consulta hasta 50 reservas por orden de inicio. Durante los primeros 10 segundos puede iniciar envíos. El margen restante permite terminar el último antes del [límite de 30 segundos](https://cron-job.org/en/faq/). Si la base de datos o SMTP tardan demasiado, la petición aún puede superar ese límite. Comprueba la entrega en el buzón de destino antes de reenviar manualmente. Las reservas pendientes y los envíos fallidos se vuelven a evaluar en el siguiente ciclo mientras sigan vigentes.

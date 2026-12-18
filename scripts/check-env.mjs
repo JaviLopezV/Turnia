@@ -5,7 +5,7 @@ const https = z.url({ protocol: /^https$/ });
 const origin = https.refine(value => new URL(value).origin === value);
 const schema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }).refine(value =>
-    !["localhost", "127.0.0.1", "[::1]"].includes(new URL(value).hostname)),
+    URL.canParse(value) && !["localhost", "127.0.0.1", "[::1]"].includes(new URL(value).hostname)),
   NEXTAUTH_SECRET: required.min(32),
   CRON_SECRET: required.min(32),
   APP_URL: origin,
