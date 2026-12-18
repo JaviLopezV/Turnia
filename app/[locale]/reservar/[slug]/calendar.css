@@ -5,14 +5,27 @@
 .agenda .bookingIntro p {
   margin: 6px 0 18px;
 }
-.bookingLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr);
-  gap: 22px;
-  align-items: start;
+.bookingLayout[hidden] {
+  display: none;
 }
-.bookingLayout .bookingSide {
-  min-width: 0;
+.agenda .bookingTabs {
+  display: flex;
+  border-bottom: 1px solid #dce0f4;
+  margin-bottom: 20px;
+}
+.agenda .bookingTabs button {
+  background: transparent;
+  color: #535b7a;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 14px clamp(10px, 3vw, 28px);
+  font-size: clamp(14px, 2vw, 17px);
+  width: auto;
+}
+.agenda .bookingTabs button[aria-selected="true"] {
+  color: #392b89;
+  border-color: currentColor;
 }
 .agenda .bookingLayout section {
   padding: clamp(16px, 2.1vw, 28px);
@@ -96,8 +109,8 @@
   position: relative;
   background: var(--turnia-blue);
   padding: 6px 0 13px;
-  font-size: 16px;
-  min-height: 48px;
+  font-size: 19px;
+  min-height: 68px;
 }
 .dateGrid i {
   position: absolute;
@@ -163,9 +176,6 @@
   color: white;
 }
 @media (max-width: 940px) {
-  .bookingLayout {
-    display: block;
-  }
   .agenda .picker .row {
     gap: 10px;
   }

@@ -13,29 +13,15 @@ import { manage } from "./actions";
 export default async function Panel({
   searchParams,
 }: {
-  searchParams: Promise<{ msg?: string; history?: string }>;
+  searchParams: Promise<{ msg?: string; history?: string; tab?: string }>;
 }) {
-  const { msg, history } = await searchParams;
+  const { msg, history: past, tab } = await searchParams;
   const b = await owner();
   if (!b) redirect("/es/empresa/acceso");
   const businessId = b.id;
   const services = await prisma.service.findMany({
     where: { businessId },
     orderBy: { title: "asc" },
-  });
-  const slots = await prisma.slot.findMany({
-    where: {
-      businessId,
-      end: history ? { lt: new Date() } : { gte: new Date() },
-    },
-    include: { service: true, reservations: true },
-    orderBy: { start: history ? "desc" : "asc" },
-  });
-  const blocks = await prisma.guestBlock.findMany({ where: { businessId } });
-  const misses = await prisma.reservation.groupBy({
-    by: ["email"],
-    where: { slot: { businessId }, state: "ABSENT" },
-    _count: true,
   });
   const [policy, firstSlot] = await Promise.all([
     prisma.business.findUniqueOrThrow({
@@ -44,14 +30,63 @@ export default async function Panel({
     }),
     prisma.slot.findFirst({ where: { businessId }, select: { id: true } }),
   ]);
+  const tabs = [
+    ["inicio", "Inicio"],
+    ["turnos", "Turnos"],
+    ["historial", "Historial"],
+    ["servicios", "Servicios"],
+    ["horarios", "Horarios"],
+    ["politicas", "Políticas"],
+    ["perfil", "Perfil"],
+  ];
+  const current =
+    past === "1"
+      ? "historial"
+      : (tabs.find(([key]) => key === tab)?.[0] ??
+        (firstSlot ? "turnos" : "inicio"));
+  const history = current === "historial";
+  const showSlots = current === "turnos" || history;
+  const slots = showSlots
+    ? await prisma.slot.findMany({
+        where: {
+          businessId,
+          end: history ? { lt: new Date() } : { gte: new Date() },
+        },
+        include: { service: true, reservations: true },
+        orderBy: { start: history ? "desc" : "asc" },
+      })
+    : [];
+  const blocks = showSlots
+    ? await prisma.guestBlock.findMany({ where: { businessId } })
+    : [];
+  const misses = showSlots
+    ? await prisma.reservation.groupBy({
+        by: ["email"],
+        where: { slot: { businessId }, state: "ABSENT" },
+        _count: true,
+      })
+    : [];
   const now = new Date();
   const dental = b.sector === "Clínica dental";
   return (
     <Frame logged>
-      <small>{b.sector}</small>
-      <h1>{b.name}</h1>
+      <div className="businessHeading">
+        <small>{b.sector}</small>
+        <h1>{b.name}</h1>
+      </div>
+      <nav className="businessTabs" aria-label="Panel del negocio">
+        {tabs.map(([key, label]) => (
+          <Link
+            key={key}
+            href={`?tab=${key}`}
+            aria-current={current === key ? "page" : undefined}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
       <Notice msg={msg} />
-      {!history && (
+      {current === "inicio" && (
         <Welcome
           slug={b.slug}
           hasServices={services.length > 0}
@@ -59,17 +94,19 @@ export default async function Panel({
           published={!!firstSlot}
         />
       )}
-      <Policies businessId={businessId} />
-      <details id="perfil">
-        <summary>Editar perfil y contacto</summary>
-        <form action={manage} className="stack">
-          <Profile b={b} />
-          <SubmitButton value="profile">Guardar perfil</SubmitButton>
-        </form>
-      </details>
-      <div className="split">
+      {current === "politicas" && <Policies businessId={businessId} />}
+      {current === "perfil" && (
+        <section id="perfil">
+          <h2>Perfil y contacto</h2>
+          <form action={manage} className="stack">
+            <Profile b={b} />
+            <SubmitButton value="profile">Guardar perfil</SubmitButton>
+          </form>
+        </section>
+      )}
+      {current === "servicios" && (
         <section id="servicios">
-          <h2>1. Servicios y tarifas</h2>
+          <h2>Servicios y tarifas</h2>
           {services.map((s) => (
             <p key={s.id}>
               <strong>{s.title}</strong> · {s.minutes} min · {s.capacity} plazas
@@ -146,8 +183,10 @@ export default async function Panel({
             </form>
           </details>
         </section>
+      )}
+      {current === "horarios" && (
         <section id="horarios">
-          <h2>2. Disponibilidad</h2>
+          <h2>Disponibilidad</h2>
           {services.length ? (
             <form action={manage} className="stack">
               <label>
@@ -196,121 +235,130 @@ export default async function Panel({
               <SubmitButton value="publish">Publicar horarios</SubmitButton>
             </form>
           ) : (
-            <p>Añade tu primer servicio para publicar horarios.</p>
+            <p>
+              <Link href="?tab=servicios">Añade tu primer servicio</Link> para
+              publicar horarios.
+            </p>
           )}
         </section>
-      </div>
-      <div className="row">
-        <h2>{history ? "Historial" : "Próximos turnos"}</h2>
-        <Link href={history ? "/es/empresa" : "/es/empresa?history=1"}>
-          {history ? "Ver próximos" : "Ver historial"}
-        </Link>
-      </div>
-      {!slots.length && <p>No hay turnos en esta vista.</p>}
-      {slots.map((s) => (
-        <section key={s.id} id={`turno-${s.id}`} tabIndex={-1}>
+      )}
+      {showSlots && (
+        <>
           <div className="row">
-            <div>
-              <small>
-                {when(s.start)} · {s.service.minutes} min
-              </small>
-              <h3>
-                {s.service.title} ·{" "}
-                {
-                  s.reservations.filter((r) =>
-                    ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
-                  ).length
-                }
-                /{s.service.capacity} · {price(s.service)}
-              </h3>
-            </div>
-            {!history && (
-              <>
-                <Action id={s.id} intent={s.open ? "close" : "open"}>
-                  {s.open ? "Cerrar reservas" : "Reabrir reservas"}
-                </Action>
-                {!s.open && !s.reservations.length && (
-                  <Action id={s.id} intent="remove">
-                    Eliminar turno
-                  </Action>
-                )}
-              </>
-            )}
+            <h2>{history ? "Historial" : "Próximos turnos"}</h2>
+            {!history && <Link href="?tab=horarios">Publicar horarios</Link>}
           </div>
-          {s.reservations.map((r) => {
-            const blocked = blocks.some((x) => x.email === r.email);
-            const pending = r.state === "REQUESTED";
-            const action = (intent: string, title: string) => (
-              <Action id={r.id} intent={intent} history={!!history}>
-                {title}
-              </Action>
-            );
-            return (
-              <div key={r.id} className="reservation">
-                <strong>
-                  {pending && s.start <= now
-                    ? "Solicitud vencida"
-                    : labels[r.state]}{" "}
-                  {r.paid && "· Cobro validado"}
-                </strong>
-                <p>
-                  {r.name} · {r.email} ·{" "}
-                  {misses.find((x) => x.email === r.email)?._count || 0}{" "}
-                  ausencias · Ref. {r.id.slice(-6)}
-                </p>
-                <div className="row">
-                  {pending &&
-                    s.start > now &&
-                    !blocked &&
-                    s.open &&
-                    action("CONFIRMED", "Aprobar")}
-                  {pending && action("DECLINED", "Rechazar")}
-                  {s.end <= now &&
-                    ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state) && (
-                      <>
-                        {r.state !== "ATTENDED" &&
-                          action("ATTENDED", "Asistió")}
-                        {r.state !== "ABSENT" &&
-                          action("ABSENT", "No se presentó")}
-                      </>
-                    )}
-                  {s.service.payment !== "Gratis" &&
-                    ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state) &&
-                    action(
-                      r.paid ? "UNPAID" : "PAID",
-                      r.paid ? "Retirar validación" : "Validar cobro o saldo",
-                    )}
+          {!slots.length && <p>No hay turnos en esta vista.</p>}
+          {slots.map((s) => (
+            <section key={s.id} id={`turno-${s.id}`} tabIndex={-1}>
+              <div className="row">
+                <div>
+                  <small>
+                    {when(s.start)} · {s.service.minutes} min
+                  </small>
+                  <h3>
+                    {s.service.title} ·{" "}
+                    {
+                      s.reservations.filter((r) =>
+                        ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
+                      ).length
+                    }
+                    /{s.service.capacity} · {price(s.service)}
+                  </h3>
                 </div>
-                <details>
-                  <summary>Condiciones y gestión del cliente</summary>
-                  <p>
-                    {r.acceptedAt
-                      ? when(r.acceptedAt)
-                      : "Reserva anterior a la verificación"}{" "}
-                    · {r.conditions}
-                  </p>
-                  <p>
-                    El bloqueo impide nuevas reservas en este negocio. Las citas
-                    ya confirmadas se mantienen.
-                  </p>
-                  <div className="row">
-                    {action(
-                      blocked ? "UNBLOCK" : "BLOCK",
-                      blocked ? "Desbloquear cliente" : "Bloquear cliente",
+                {!history && (
+                  <>
+                    <Action id={s.id} intent={s.open ? "close" : "open"}>
+                      {s.open ? "Cerrar reservas" : "Reabrir reservas"}
+                    </Action>
+                    {!s.open && !s.reservations.length && (
+                      <Action id={s.id} intent="remove">
+                        Eliminar turno
+                      </Action>
                     )}
-                    {active.includes(r.state) && s.start > now && (
-                      <details>
-                        <summary>Cancelar</summary>
-                        {action("CANCELED", "Confirmar cancelación")}
-                      </details>
-                    )}
-                  </div>
-                </details>
+                  </>
+                )}
               </div>
-            );
-          })}
-        </section>
-      ))}
+              {s.reservations.map((r) => {
+                const blocked = blocks.some((x) => x.email === r.email);
+                const pending = r.state === "REQUESTED";
+                const action = (intent: string, title: string) => (
+                  <Action id={r.id} intent={intent} history={!!history}>
+                    {title}
+                  </Action>
+                );
+                return (
+                  <div key={r.id} className="reservation">
+                    <strong>
+                      {pending && s.start <= now
+                        ? "Solicitud vencida"
+                        : labels[r.state]}{" "}
+                      {r.paid && "· Cobro validado"}
+                    </strong>
+                    <p>
+                      {r.name} · {r.email} ·{" "}
+                      {misses.find((x) => x.email === r.email)?._count || 0}{" "}
+                      ausencias · Ref. {r.id.slice(-6)}
+                    </p>
+                    <div className="row">
+                      {pending &&
+                        s.start > now &&
+                        !blocked &&
+                        s.open &&
+                        action("CONFIRMED", "Aprobar")}
+                      {pending && action("DECLINED", "Rechazar")}
+                      {s.end <= now &&
+                        ["CONFIRMED", "ATTENDED", "ABSENT"].includes(
+                          r.state,
+                        ) && (
+                          <>
+                            {r.state !== "ATTENDED" &&
+                              action("ATTENDED", "Asistió")}
+                            {r.state !== "ABSENT" &&
+                              action("ABSENT", "No se presentó")}
+                          </>
+                        )}
+                      {s.service.payment !== "Gratis" &&
+                        ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state) &&
+                        action(
+                          r.paid ? "UNPAID" : "PAID",
+                          r.paid
+                            ? "Retirar validación"
+                            : "Validar cobro o saldo",
+                        )}
+                    </div>
+                    <details>
+                      <summary>Condiciones y gestión del cliente</summary>
+                      <p>
+                        {r.acceptedAt
+                          ? when(r.acceptedAt)
+                          : "Reserva anterior a la verificación"}{" "}
+                        · {r.conditions}
+                      </p>
+                      <p>
+                        El bloqueo impide nuevas reservas en este negocio. Las
+                        citas ya confirmadas se mantienen.
+                      </p>
+                      <div className="row">
+                        {action(
+                          blocked ? "UNBLOCK" : "BLOCK",
+                          blocked ? "Desbloquear cliente" : "Bloquear cliente",
+                        )}
+                        {active.includes(r.state) && s.start > now && (
+                          <details>
+                            <summary>Cancelar</summary>
+                            {action("CANCELED", "Confirmar cancelación")}
+                          </details>
+                        )}
+                      </div>
+                    </details>
+                  </div>
+                );
+              })}
+            </section>
+          ))}
+        </>
+      )}
     </Frame>
   );
 }

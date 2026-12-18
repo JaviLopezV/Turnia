@@ -32,6 +32,7 @@ export async function guestAction(form: FormData) {
       path +
         "?msg=" +
         msg +
+        (data.intent === "reserve" && msg !== "saved" ? "" : "&tab=reservas") +
         (selected ? "&slot=" + selected : "") +
         (msg === "sent" ? "#acceso" : ""),
     );
@@ -56,7 +57,7 @@ export async function guestAction(form: FormData) {
   }
   if (intent === "reset") {
     jar.delete(key + "-code");
-    redirect(path);
+    redirect(path + "?tab=reservas");
   }
   if (
     await rateLimitOr429(
@@ -100,7 +101,11 @@ export async function guestAction(form: FormData) {
     if (!token) return out("wrong");
     jar.set(key, token, { ...options, maxAge: 3600 });
     jar.delete(key + "-code");
-    redirect(selected ? path + "?slot=" + selected + "#confirmar" : path);
+    redirect(
+      selected
+        ? path + "?slot=" + selected + "#confirmar"
+        : path + "?tab=reservas",
+    );
   }
   if (!session) return out("expired");
   const id = String(data.id);
@@ -117,5 +122,5 @@ export async function guestAction(form: FormData) {
   } catch {
     return out("saved");
   }
-  redirect(path);
+  redirect(path + "?tab=reservas");
 }

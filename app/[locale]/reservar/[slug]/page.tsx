@@ -17,10 +17,15 @@ export default async function Agenda({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ msg?: string; slot?: string; preview?: string }>;
+  searchParams: Promise<{
+    msg?: string;
+    slot?: string;
+    preview?: string;
+    tab?: string;
+  }>;
 }) {
   const { slug } = await params;
-  const { msg, slot, preview } = await searchParams;
+  const { msg, slot, preview, tab } = await searchParams;
   const b = await prisma.business.findUnique({ where: { slug } });
   if (!b) notFound();
   const jar = await cookies();
@@ -87,7 +92,16 @@ export default async function Agenda({
       )}
       <Calendar
         managing={managing}
-        key={String(managing) + slug + ":" + (slot || "") + ":" + Boolean(user)}
+        startOnBookings={tab === "reservas"}
+        key={
+          String(tab) +
+          String(managing) +
+          slug +
+          ":" +
+          (slot || "") +
+          ":" +
+          Boolean(user)
+        }
         slug={slug}
         verified={!!user}
         initial={slot}

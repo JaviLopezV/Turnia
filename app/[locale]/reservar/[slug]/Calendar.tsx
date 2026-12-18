@@ -42,6 +42,7 @@ export default function Calendar({
   slug,
   verified,
   managing,
+  startOnBookings,
   policy,
   revision,
   initial,
@@ -52,12 +53,18 @@ export default function Calendar({
   slug: string;
   verified: boolean;
   managing: boolean;
+  startOnBookings: boolean;
   policy: string;
   revision: number;
   initial?: string;
   today: string;
   children: ReactNode;
 }) {
+  const [bookings, setBookings] = useState(!managing && startOnBookings);
+  function openBookings() {
+    setBookings(true);
+    document.getElementById("tab-reservas")?.focus();
+  }
   const saved = slots.find((s) => s.id === initial);
   const [view, setView] = useState<View>("Semana");
   const [date, setDate] = useState(saved?.date ?? slots[0]?.date ?? today);
@@ -103,7 +110,54 @@ export default function Calendar({
           format(dates[6], { day: "numeric", month: "short", year: "numeric" });
   return (
     <>
-      <div className="bookingLayout">
+      {!managing && (
+        <div className="bookingTabs" role="tablist" aria-label="Agenda">
+          {["Calendario", "Mis reservas"].map((label, index) => {
+            const mine = index === 1;
+            const panel = mine ? "reservas" : "calendario";
+            return (
+              <button
+                key={panel}
+                type="button"
+                role="tab"
+                id={"tab-" + panel}
+                aria-controls={panel}
+                aria-selected={bookings === mine}
+                tabIndex={bookings === mine ? 0 : -1}
+                onClick={() => setBookings(mine)}
+                onKeyDown={(event) => {
+                  if (
+                    !["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                      event.key,
+                    )
+                  )
+                    return;
+                  event.preventDefault();
+                  const next =
+                    event.key === "Home"
+                      ? false
+                      : event.key === "End"
+                        ? true
+                        : !mine;
+                  setBookings(next);
+                  document
+                    .getElementById(next ? "tab-reservas" : "tab-calendario")
+                    ?.focus();
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div
+        className="bookingLayout"
+        id="calendario"
+        hidden={bookings}
+        role={managing ? undefined : "tabpanel"}
+        aria-labelledby={managing ? undefined : "tab-calendario"}
+      >
         <section className="picker" aria-label="Disponibilidad">
           <div className="row">
             <h2>{managing ? "Gestionar turnos" : "Elige tu horario"}</h2>
@@ -283,7 +337,7 @@ export default function Calendar({
               {managing ? (
                 <Link
                   className="manageSlot"
-                  href={`/es/empresa#turno-${selected.id}`}
+                  href={`/es/empresa?tab=turnos#turno-${selected.id}`}
                 >
                   Gestionar turno →
                 </Link>
@@ -295,10 +349,14 @@ export default function Calendar({
                     type="hidden"
                     value={selected.id}
                   />
-                  <a href="#acceso">Verifica tu correo para continuar ↓</a>
+                  <button type="button" onClick={openBookings}>
+                    Verifica tu correo para continuar
+                  </button>
                 </>
               ) : selected.mine ? (
-                <a href="#acceso">Ver mi reserva ↓</a>
+                <button type="button" onClick={openBookings}>
+                  Ver mi reserva
+                </button>
               ) : (
                 <>
                   <p className="policyText">{policy}</p>
@@ -345,14 +403,12 @@ export default function Calendar({
               )}
             </section>
           )}
-          {managing
-            ? !selected && (
-                <section>
-                  Selecciona un turno para consultar asistentes y gestionar
-                  reservas.
-                </section>
-              )
-            : children}
+          {managing && !selected && (
+            <section>
+              Selecciona un turno para consultar asistentes y gestionar
+              reservas.
+            </section>
+          )}
           {!managing && (!verified || !selected || selected.mine) && (
             <details>
               <summary>Normas de reserva y cancelación</summary>
@@ -361,6 +417,17 @@ export default function Calendar({
           )}
         </div>
       </div>
+      {!managing && (
+        <div
+          className="bookingLayout"
+          role="tabpanel"
+          id="reservas"
+          aria-labelledby="tab-reservas"
+          hidden={!bookings}
+        >
+          {children}
+        </div>
+      )}
     </>
   );
 }

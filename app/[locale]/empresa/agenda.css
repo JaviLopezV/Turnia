@@ -311,3 +311,39 @@
   justify-content: flex-start;
   font-size: 14px;
 }
+
+.agenda .businessHeading h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 4px 0 18px;
+}
+.agenda .businessTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: white;
+  border: 1px solid var(--turnia-line);
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.agenda .businessTabs a {
+  flex: 1 0 auto;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 12px;
+  border-radius: 11px;
+  color: var(--turnia-navy);
+}
+.agenda .businessTabs a:hover {
+  background: var(--turnia-mist);
+}
+.agenda .businessTabs a[aria-current] {
+  background: var(--turnia-violet);
+  color: white;
+}
+@media (max-width: 640px) {
+  .agenda .businessTabs a {
+    padding: 10px 7px;
+    font-size: 14px;
+  }
+}

@@ -16,18 +16,18 @@ export default function Welcome({
   const path = "/es/reservar/" + slug;
   const [result, setResult] = useState("");
   const steps = [
-    { title: "Cuenta y contacto público", href: "#perfil", done: true },
+    { title: "Cuenta y contacto público", href: "?tab=perfil", done: true },
     {
       title: "Añadir un servicio y su tarifa",
-      href: "#servicios",
+      href: "?tab=servicios",
       done: hasServices,
     },
     {
       title: "Revisar y guardar las políticas",
-      href: "#politicas",
+      href: "?tab=politicas",
       done: reviewed,
     },
-    { title: "Publicar un turno", href: "#horarios", done: published },
+    { title: "Publicar un turno", href: "?tab=horarios", done: published },
   ];
   const done = steps.filter((s) => s.done).length;
   async function copy() {
@@ -65,7 +65,7 @@ export default function Welcome({
               <span aria-label={s.done ? "Completado" : "Pendiente"}>
                 {s.done ? "✓" : "○"}
               </span>
-              <a href={s.href}>{s.title}</a>
+              <Link href={s.href}>{s.title}</Link>
             </li>
           ))}
         </ol>

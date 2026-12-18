@@ -205,7 +205,16 @@ export async function manage(form: FormData) {
   const businessId = b.id;
   const data = Object.fromEntries(form);
   const id = String(data.id);
-  const invalid = panel + "?msg=invalid";
+  const tab =
+    new Map([
+      ["profile", "perfil"],
+      ["service", "servicios"],
+      ["publish", "horarios"],
+      ["policy", "politicas"],
+    ]).get(String(data.intent)) ??
+    (data.history === "1" ? "historial" : "turnos");
+  const resultPath = panel + "?tab=" + tab + "&msg=";
+  const invalid = resultPath + "invalid";
   switch (data.intent) {
     case "logout":
       await prisma.business.update({
@@ -263,7 +272,7 @@ export async function manage(form: FormData) {
           p.data.count,
         ))
       )
-        redirect(panel + "?msg=overlap");
+        redirect(resultPath + "overlap");
       break;
     }
     case "close":
@@ -332,16 +341,15 @@ export async function manage(form: FormData) {
     default: {
       const action = String(data.intent);
       const r = await change(businessId, id, action);
-      if (!r) redirect(panel + "?msg=conflict");
+      if (!r) redirect(resultPath + "conflict");
       if (["CONFIRMED", "DECLINED", "CANCELED"].includes(action)) {
         try {
           await notifyReservation(id);
         } catch {
-          redirect(panel + "?msg=saved");
+          redirect(resultPath + "saved");
         }
       }
-      if (data.history === "1") redirect(panel + "?history=1&msg=ok");
     }
   }
-  redirect(panel + "?msg=ok");
+  redirect(resultPath + "ok");
 }
