@@ -1,3 +1,5 @@
+import { agendaText } from "@/app/lib/agenda-language";
+import { getLocale } from "next-intl/server";
 import { owner } from "@/app/lib/owner";
 import SubmitButton from "@/app/SubmitButton";
 import Calendar from "./Calendar";
@@ -24,6 +26,9 @@ export default async function Agenda({
     tab?: string;
   }>;
 }) {
+  const locale = await getLocale();
+  const t = agendaText(locale);
+
   const { slug } = await params;
   const { msg, slot, preview, tab } = await searchParams;
   const b = await prisma.business.findUnique({ where: { slug } });
@@ -66,28 +71,31 @@ export default async function Agenda({
   return (
     <Frame>
       <div className="bookingIntro">
-        <small>{b.sector}</small>
+        <small>{t(b.sector)}</small>
         <h1>{b.name}</h1>
-        <p>Contacto del centro · {b.contact}</p>
+        <p>
+          {t("Contacto del centro ·")} {b.contact}
+        </p>
       </div>
       <Notice msg={msg} />
       {localInbox && (
         <small>
-          Modo local · Los mensajes se guardan en .local/mail.jsonl en el Mac.
-          No se envían correos reales.
+          {t(
+            "Modo local · Los mensajes se guardan en .local/mail.jsonl en el Mac. No se envían correos reales.",
+          )}
         </small>
       )}
       {isOwner && (
         <div className="row ownerBar">
           <strong>
             {managing
-              ? "Vista de propietario"
-              : "Vista previa de cliente · Solo lectura"}
+              ? t("Vista de propietario")
+              : t("Vista previa de cliente · Solo lectura")}
           </strong>
           <Link href={managing ? "?preview=1" : "?preview=0"}>
-            {managing ? "Vista previa como cliente" : "Volver a gestión"}
+            {managing ? t("Vista previa como cliente") : t("Volver a gestión")}
           </Link>
-          <Link href="/es/empresa">Panel del negocio</Link>
+          <Link href={`/${locale}/empresa`}>{t("Panel del negocio")}</Link>
         </div>
       )}
       <Calendar
@@ -106,14 +114,14 @@ export default async function Agenda({
         verified={!!user}
         initial={slot}
         revision={b.revision}
-        policy={rules(b)}
+        policy={rules(b, locale)}
         today={localSlot(now).date}
         slots={available.map((s) => ({
           id: s.id,
           service: s.serviceId,
           title: s.service.title,
           minutes: s.service.minutes,
-          price: price(s.service),
+          price: price(s.service, locale),
           closed: !s.open,
           free: s.service.capacity - s._count.reservations,
           mine: booked.has(s.id),
@@ -122,34 +130,40 @@ export default async function Agenda({
       >
         <section id="acceso" inert={isOwner}>
           <p>
-            Usamos tu correo para verificar el acceso y gestionar tus reservas.{" "}
-            <Link href="/es/legal/privacy">Privacidad</Link> ·{" "}
-            <Link href="/es/ayuda#clientes">Ayuda para reservar</Link>
+            {t(
+              "Usamos tu correo para verificar el acceso y gestionar tus reservas.",
+            )}{" "}
+            <Link href={`/${locale}/legal/privacy`}>{t("Privacidad")}</Link> ·{" "}
+            <Link href={`/${locale}/ayuda#clientes`}>
+              {t("Ayuda para reservar")}
+            </Link>
           </p>
           {user ? (
             <>
               <div className="row">
-                <h2>Mis reservas</h2>
+                <h2>{t("Mis reservas")}</h2>
                 <form action={guestAction}>
                   {hidden}
                   <SubmitButton className="light" value="logout">
-                    Cerrar sesión
+                    {t("Cerrar sesión")}
                   </SubmitButton>
                 </form>
               </div>
-              <p>{user.email} · Acceso temporal de una hora</p>
+              <p>
+                {user.email} {t("· Acceso temporal de una hora")}
+              </p>
               {!mine.length && (
-                <p>No tienes reservas próximas en este centro.</p>
+                <p>{t("No tienes reservas próximas en este centro.")}</p>
               )}
               {mine.map((r) => (
                 <div key={r.id} className="reservation">
-                  <strong>{labels[r.state]}</strong>
+                  <strong>{t(labels[r.state])}</strong>
                   <h3>
-                    {r.slot.service.title} · {when(r.slot.start)}
+                    {r.slot.service.title} · {when(r.slot.start, locale)}
                   </h3>
                   {r.conditions && (
                     <details>
-                      <summary>Condiciones aceptadas</summary>
+                      <summary>{t("Condiciones aceptadas")}</summary>
                       <p className="policyText">{r.conditions}</p>
                     </details>
                   )}
@@ -157,21 +171,22 @@ export default async function Agenda({
                     <details>
                       <summary>
                         {r.state === "REQUESTED"
-                          ? "Retirar solicitud"
-                          : "Cancelar reserva"}
+                          ? t("Retirar solicitud")
+                          : t("Cancelar reserva")}
                       </summary>
                       {r.state === "CONFIRMED" &&
                         +r.slot.start - +now < r.cancelHours * hour && (
                           <p>
-                            Se registrará como cancelación tardía. Consulta al
-                            centro sobre los pagos.
+                            {t(
+                              "Se registrará como cancelación tardía. Consulta al centro sobre los pagos.",
+                            )}
                           </p>
                         )}
                       <form action={guestAction}>
                         {hidden}
                         <input type="hidden" name="id" value={r.id} />
                         <SubmitButton value="cancel">
-                          Confirmar cancelación
+                          {t("Confirmar cancelación")}
                         </SubmitButton>
                       </form>
                     </details>
@@ -181,17 +196,21 @@ export default async function Agenda({
             </>
           ) : (
             <>
-              <h2>{sent ? "Introduce el código" : "Verifica tu correo"}</h2>
+              <h2>
+                {sent ? t("Introduce el código") : t("Verifica tu correo")}
+              </h2>
               <p>
                 {sent
-                  ? "El código caduca en 10 minutos. Tienes cinco intentos."
-                  : "Necesitas un código para reservar o consultar tus citas. No necesitas crear una cuenta."}
+                  ? t("El código caduca en 10 minutos. Tienes cinco intentos.")
+                  : t(
+                      "Necesitas un código para reservar o consultar tus citas. No necesitas crear una cuenta.",
+                    )}
               </p>
               <form id="guestAccess" action={guestAction} className="stack">
                 {hidden}
                 {sent ? (
                   <label>
-                    Código de seis cifras
+                    {t("Código de seis cifras")}
                     <input
                       name="code"
                       autoComplete="one-time-code"
@@ -203,7 +222,7 @@ export default async function Agenda({
                 ) : (
                   <>
                     <label>
-                      Correo electrónico
+                      {t("Correo electrónico")}
                       <input
                         type="email"
                         name="email"
@@ -213,20 +232,20 @@ export default async function Agenda({
                       />
                     </label>
                     <label className="trap" aria-hidden="true">
-                      Dejar vacío
+                      {t("Dejar vacío")}
                       <input name="website" tabIndex={-1} autoComplete="off" />
                     </label>
                   </>
                 )}
                 <SubmitButton value={sent ? "verify" : "send"}>
-                  {sent ? "Verificar código" : "Enviar código"}
+                  {sent ? t("Verificar código") : t("Enviar código")}
                 </SubmitButton>
               </form>
               {sent && (
                 <form action={guestAction}>
                   {hidden}
                   <SubmitButton value="reset" className="light">
-                    Cambiar correo o solicitar otro código
+                    {t("Cambiar correo o solicitar otro código")}
                   </SubmitButton>
                 </form>
               )}

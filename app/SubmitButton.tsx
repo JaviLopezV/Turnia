@@ -1,4 +1,6 @@
 "use client";
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
@@ -48,8 +50,11 @@ export default function SubmitButton({
   className?: string;
   children: ReactNode;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   const { pending } = useFormStatus();
-  const label = messages[value] ?? "Guardando cambios…";
+  const label = t(messages[value] ?? "Guardando cambios…");
   return (
     <>
       <button

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { NextIntlClientProvider } from "next-intl";
 
 export default function IntlProvider({
@@ -8,9 +9,12 @@ export default function IntlProvider({
   children,
 }: {
   locale: string;
-  messages: any;
+  messages: React.ComponentProps<typeof NextIntlClientProvider>["messages"];
   children: React.ReactNode;
 }) {
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   return (
     <NextIntlClientProvider
       locale={locale}

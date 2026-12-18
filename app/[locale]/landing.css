@@ -59,6 +59,10 @@
 .turnia .demoHead {
   justify-content: space-between;
 }
+.turnia .access,
+.turnia header {
+  flex-wrap: wrap;
+}
 .turnia header {
   margin: 0 var(--edge);
   padding: 21px 0;

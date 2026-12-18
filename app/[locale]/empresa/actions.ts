@@ -14,7 +14,7 @@ import { mail, notifyReservation } from "@/app/lib/guest-mail";
 import { profile } from "@/app/lib/business-profile";
 import { publish, methods } from "@/app/lib/agenda";
 
-const panel = "/es/empresa";
+import { getLocale } from "next-intl/server";
 const label = z.string().trim().min(2).max(90);
 const email = z.string().trim().email().max(254).toLowerCase();
 const slug = z
@@ -32,11 +32,16 @@ const options = {
   path: "/",
 };
 const maxAge = 7 * 86400;
-const routes = {
-  signup: panel + "/verificar",
-  recover: panel + "/restablecer",
-};
-const start = { signup: panel + "/registro", recover: panel + "/recuperar" };
+async function paths() {
+  const locale = await getLocale();
+  const panel = "/" + locale + "/empresa";
+  const routes = {
+    signup: panel + "/verificar",
+    recover: panel + "/restablecer",
+  };
+  const start = { signup: panel + "/registro", recover: panel + "/recuperar" };
+  return { locale, panel, routes, start };
+}
 async function limited(key: string) {
   return rateLimitOr429(
     new NextRequest("https://agenda.local", { headers: await headers() }),
@@ -49,6 +54,7 @@ async function sendCode(
   payload: Parameters<typeof issueCode>[1],
   previous?: string,
 ): Promise<never> {
+  const { locale, routes, start } = await paths();
   const purpose = payload.purpose;
   const target = routes[purpose];
   const issued = await issueCode(address, payload);
@@ -57,13 +63,26 @@ async function sendCode(
   const signup = purpose === "signup";
   try {
     if (payload.purpose === "signup" || payload.businessId) {
-      const title = signup
-        ? "Confirma el correo de tu negocio"
-        : "Restablece tu contraseña";
+      const title =
+        locale === "en"
+          ? signup
+            ? "Verify your business email"
+            : "Reset your password"
+          : locale === "ca"
+            ? signup
+              ? "Confirma el correu del negoci"
+              : "Restableix la contrasenya"
+            : signup
+              ? "Confirma el correo de tu negocio"
+              : "Restablece tu contraseña";
       await mail(
         address,
         "Turnia · " + title,
-        `${title} con este código: ${issued.code}\n\nCaduca en 10 minutos. No lo compartas con nadie. Si no has solicitado este cambio, ignora el mensaje.`,
+        locale === "en"
+          ? `${title} using this code: ${issued.code}\n\nExpires in 10 minutes. Do not share it. Ignore this message if you did not request it.`
+          : locale === "ca"
+            ? `${title} amb aquest codi: ${issued.code}\n\nCaduca en 10 minuts. No el comparteixis. Si no l’has demanat, ignora el missatge.`
+            : `${title} con este código: ${issued.code}\n\nCaduca en 10 minutos. No lo compartas con nadie. Si no has solicitado este cambio, ignora el mensaje.`,
       );
     }
   } catch {
@@ -82,6 +101,8 @@ async function sendCode(
 }
 
 export async function access(form: FormData) {
+  const { panel, start } = await paths();
+
   const data = Object.fromEntries(form);
   const intent = data.intent;
   const formPath =
@@ -142,6 +163,8 @@ export async function access(form: FormData) {
 }
 
 export async function confirmAccount(form: FormData) {
+  const { panel, start, routes, locale } = await paths();
+
   const purpose = form.get("purpose");
   if (purpose !== "signup" && purpose !== "recover")
     redirect(panel + "/acceso");
@@ -191,8 +214,20 @@ export async function confirmAccount(form: FormData) {
     const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
     await mail(
       result.email,
-      "Turnia · Bienvenido a Turnia",
-      `Tu agenda está activa. Crea tu primer servicio y publica tus horarios antes de compartir el enlace.\n\nPanel: ${new URL(panel, base)}\nReservas: ${new URL("/es/reservar/" + result.slug, base)}`,
+      locale === "en"
+        ? "Welcome to Turnia"
+        : locale === "ca"
+          ? "Benvingut a Turnia"
+          : "Turnia · Bienvenido a Turnia",
+      [
+        locale === "en"
+          ? "Your schedule is active. Create your first service and publish slots before sharing your link."
+          : locale === "ca"
+            ? "L’agenda està activa. Crea el primer servei i publica horaris abans de compartir l’enllaç."
+            : "Tu agenda está activa. Crea tu primer servicio y publica tus horarios antes de compartir el enlace.",
+        new URL(panel, base).href,
+        new URL("/" + locale + "/reservar/" + result.slug, base).href,
+      ].join("\n\n"),
     );
   } catch {
     redirect(panel + "?msg=welcomeFailed");
@@ -200,6 +235,8 @@ export async function confirmAccount(form: FormData) {
   redirect(panel + "?msg=activated");
 }
 export async function manage(form: FormData) {
+  const { panel, locale } = await paths();
+
   const b = await owner();
   if (!b) redirect(panel);
   const businessId = b.id;
@@ -222,7 +259,7 @@ export async function manage(form: FormData) {
         data: { sessionHash: null, expires: null },
       });
       (await cookies()).delete("agenda-owner");
-      redirect("/es");
+      redirect("/" + locale);
     case "profile": {
       const p = profile.safeParse(data);
       if (!p.success) redirect(invalid);

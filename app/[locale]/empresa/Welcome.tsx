@@ -1,3 +1,5 @@
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 import Share from "./Share";
 
@@ -12,41 +14,46 @@ export default function Welcome({
   reviewed: boolean;
   published: boolean;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   const steps = [
-    { title: "Cuenta y contacto público", href: "?tab=perfil", done: true },
+    { title: t("Cuenta y contacto público"), href: "?tab=perfil", done: true },
     {
-      title: "Añadir un servicio y su tarifa",
+      title: t("Añadir un servicio y su tarifa"),
       href: "?tab=servicios",
       done: hasServices,
     },
     {
-      title: "Revisar y guardar las políticas",
+      title: t("Revisar y guardar las políticas"),
       href: "?tab=politicas",
       done: reviewed,
     },
-    { title: "Publicar un turno", href: "?tab=horarios", done: published },
+    { title: t("Publicar un turno"), href: "?tab=horarios", done: published },
   ];
   const done = steps.filter((s) => s.done).length;
   return (
     <section className="welcome">
       <div className="row">
         <h2>
-          {done === steps.length ? "Agenda configurada" : "Primeros pasos"}
+          {done === steps.length
+            ? t("Agenda configurada")
+            : t("Primeros pasos")}
         </h2>
         <strong>
-          {done} de {steps.length}
+          {done} {t("de")} {steps.length}
         </strong>
       </div>
       <progress
         value={done}
         max={steps.length}
-        aria-label="Configuración de la agenda"
+        aria-label={t("Configuración de la agenda")}
       />
       {done < steps.length && (
         <ol>
           {steps.map((s) => (
             <li key={s.href}>
-              <span aria-label={s.done ? "Completado" : "Pendiente"}>
+              <span aria-label={s.done ? t("Completado") : t("Pendiente")}>
                 {s.done ? "✓" : "○"}
               </span>
               <Link href={s.href}>{s.title}</Link>
@@ -56,8 +63,12 @@ export default function Welcome({
       )}
       <p>
         {published
-          ? "Comprueba qué horarios ven tus clientes antes de compartir el enlace."
-          : "El enlace ya funciona. Los clientes verán turnos cuando publiques horarios con plazas y suficiente antelación."}
+          ? t(
+              "Comprueba qué horarios ven tus clientes antes de compartir el enlace.",
+            )
+          : t(
+              "El enlace ya funciona. Los clientes verán turnos cuando publiques horarios con plazas y suficiente antelación.",
+            )}
       </p>
       <Share slug={slug} />
     </section>

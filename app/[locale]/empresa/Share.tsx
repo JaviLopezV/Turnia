@@ -1,4 +1,6 @@
 "use client";
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 
 import Link from "next/link";
 import { QRCodeCanvas } from "qrcode.react";
@@ -9,12 +11,15 @@ const browserOrigin = () => window.location.origin;
 const serverOrigin = () => "";
 
 export default function Share({ slug, name }: { slug: string; name?: string }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   const origin = useSyncExternalStore(subscribe, browserOrigin, serverOrigin);
-  const path = "/es/reservar/" + slug;
+  const path = `/${locale}/reservar/` + slug;
   const url = origin + path;
   const qr = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState("");
-  const message = "Reserva en " + name;
+  const message = t("Reserva en") + " " + name;
   const local = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(
     origin,
   );
@@ -22,9 +27,9 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      setStatus("Enlace copiado");
+      setStatus(t("Enlace copiado"));
     } catch {
-      setStatus("Selecciona el enlace de arriba y cópialo manualmente.");
+      setStatus(t("Selecciona el enlace de arriba y cópialo manualmente."));
     }
   }
 
@@ -41,14 +46,14 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
       await navigator.share({ title: message, text: message, url });
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
-      setStatus("No se pudo compartir. Puedes copiar el enlace.");
+      setStatus(t("No se pudo compartir. Puedes copiar el enlace."));
     }
   }
 
   return (
     <div className={name ? "shareGrid" : ""}>
       <div>
-        <strong>Enlace público de reservas</strong>
+        <strong>{t("Enlace público de reservas")}</strong>
         <div className="shareLink">
           <a href={path} target="_blank" rel="noopener noreferrer">
             {url}
@@ -59,19 +64,22 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
             onClick={copy}
             disabled={!origin}
           >
-            Copiar enlace
+            {t("Copiar enlace")}
           </button>
         </div>
         {local && (
           <p>
-            Enlace local. Para compartir con clientes, abre el panel en
-            producción.
+            {t(
+              "Enlace local. Para compartir con clientes, abre el panel en producción.",
+            )}
           </p>
         )}
         <small role="status">{status}</small>
         <div className="row">
-          <Link href={path + "?preview=1"}>Vista previa de cliente ↗</Link>
-          {!name && <Link href="?tab=compartir">Compartir con →</Link>}
+          <Link href={path + "?preview=1"}>
+            {t("Vista previa de cliente ↗")}
+          </Link>
+          {!name && <Link href="?tab=compartir">{t("Compartir con →")}</Link>}
         </div>
         {name && origin && (
           <>
@@ -85,22 +93,25 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
                   encodeURIComponent(message + " " + url)
                 }
               >
-                Compartir por WhatsApp
+                {t("Compartir por WhatsApp")}
               </a>
               {typeof navigator.share === "function" && (
                 <button className="light" type="button" onClick={share}>
-                  Más opciones
+                  {t("Más opciones")}
                 </button>
               )}
             </div>
             <details>
-              <summary>Añadir a Google Maps y la Búsqueda</summary>
+              <summary>{t("Añadir a Google Maps y la Búsqueda")}</summary>
               <ol>
-                <li>Copia el enlace público de arriba.</li>
-                <li>Abre tu Perfil de Empresa en Google y busca «Reservas».</li>
+                <li>{t("Copia el enlace público de arriba.")}</li>
                 <li>
-                  Si está disponible, pulsa «Añadir enlace», pega la URL y
-                  guarda los cambios.
+                  {t("Abre tu Perfil de Empresa en Google y busca «Reservas».")}
+                </li>
+                <li>
+                  {t(
+                    "Si está disponible, pulsa «Añadir enlace», pega la URL y guarda los cambios.",
+                  )}
                 </li>
               </ol>
               <a
@@ -108,7 +119,7 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ayuda de Google ↗
+                {t("Ayuda de Google ↗")}
               </a>
             </details>
           </>
@@ -122,11 +133,11 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
             size={768}
             marginSize={4}
             level="M"
-            title={"Código QR de reservas de " + name}
+            title={t("Código QR de reservas de") + " " + name}
             style={{ width: "100%", maxWidth: 216, height: "auto" }}
           />
           <button type="button" className="light" onClick={download}>
-            Descargar QR en PNG
+            {t("Descargar QR en PNG")}
           </button>
         </div>
       )}

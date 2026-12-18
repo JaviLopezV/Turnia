@@ -1,3 +1,4 @@
+import { agendaText } from "./agenda-language";
 import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
 import nodemailer from "nodemailer";
@@ -44,26 +45,49 @@ export async function notifyReservation(id: string, reminder = false) {
   });
   const { business: b, service, start } = r.slot;
   if (reminder && (r.state !== "CONFIRMED" || +start <= Date.now())) return;
+  const locale = r.locale === "en" || r.locale === "ca" ? r.locale : "es";
+  const t = agendaText(locale);
+  const [subject, zone, link, pending] = {
+    en: [
+      "Booking reminder",
+      "mainland Spain time",
+      "View or cancel your bookings at",
+      "Your request does not yet guarantee a place.",
+    ],
+    ca: [
+      "Recordatori de reserva",
+      "hora peninsular",
+      "Consulta o cancel·la les reserves a",
+      "La sol·licitud encara no garanteix plaça.",
+    ],
+    es: [
+      "Recordatorio de reserva",
+      "hora peninsular española",
+      "Consulta tus reservas o cancela desde",
+      "La solicitud aún no garantiza plaza.",
+    ],
+  }[locale];
   const url = new URL(
-    "/es/reservar/" + b.slug,
+    "/" + locale + "/reservar/" + b.slug,
     process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL,
   );
   await mail(
     r.email,
-    reminder ? "Recordatorio de reserva" : "Turnia · " + labels[r.state],
+    reminder ? subject : "Turnia · " + t(labels[r.state]),
     [
       b.name,
-      labels[r.state],
-      when(start) + " (hora peninsular española)",
-      price(service),
-      r.state === "REQUESTED" ? "La solicitud aún no garantiza plaza." : "",
+      t(labels[r.state]),
+      when(start, locale) + " (" + zone + ")",
+      price(service, locale),
+      r.state === "REQUESTED" ? pending : "",
       r.conditions || "",
-      "Consulta tus reservas o cancela desde " + url.href,
+      link + " " + url.href,
     ].join("\n"),
   );
 }
 export async function reminders(deadline = Infinity) {
-  let failed = 0, processed = 0;
+  let failed = 0,
+    processed = 0;
   const now = new Date();
   const due = await prisma.reservation.findMany({
     where: {

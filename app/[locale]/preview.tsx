@@ -1,4 +1,6 @@
 "use client";
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 import { useState } from "react";
 import Calendar from "@mui/icons-material/CalendarMonthOutlined";
 import Reset from "@mui/icons-material/RestartAltRounded";
@@ -80,12 +82,17 @@ function Choice({
   options: string[];
   change: (v: string) => void;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   return (
     <label>
       {label}
       <select value={value} onChange={(e) => change(e.target.value)}>
         {options.map((option) => (
-          <option key={option}>{option}</option>
+          <option key={option} value={option}>
+            {t(option)}
+          </option>
         ))}
       </select>
     </label>
@@ -93,28 +100,34 @@ function Choice({
 }
 
 export default function Preview({ signup }: { signup: string }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   const [sector, setSector] = useState(0);
   const [restart, reset] = useState(0);
   return (
     <section id="como-funciona" className="demo">
       <div className="demoHead">
         <div>
-          <span className="kicker">Cómo funciona · Demo interactiva</span>
-          <h2>Tu negocio en cinco pasos.</h2>
+          <span className="kicker">
+            {t("Cómo funciona · Demo interactiva")}
+          </span>
+          <h2>{t("Tu negocio en cinco pasos.")}</h2>
         </div>
         <p>
-          Elige tu sector y prueba el panel de empresa con datos de ejemplo. ¿Tu
-          actividad no aparece? Elige «Otro» y escribe tu categoría.
+          {t(
+            "Elige tu sector y prueba el panel de empresa con datos de ejemplo. ¿Tu actividad no aparece? Elige «Otro» y escribe tu categoría.",
+          )}
         </p>
       </div>
-      <div className="sectors" role="group" aria-label="Tipo de negocio">
+      <div className="sectors" role="group" aria-label={t("Tipo de negocio")}>
         {examples.map((item, i) => (
           <button
-            key={item.sector}
+            key={t(item.sector)}
             aria-pressed={i === sector}
             onClick={() => setSector(i)}
           >
-            {item.sector}
+            {t(item.sector)}
           </button>
         ))}
       </div>
@@ -125,8 +138,9 @@ export default function Preview({ signup }: { signup: string }) {
         reset={() => reset(restart + 1)}
       />
       <small className="disclaimer">
-        Simulación sin registro. Al reiniciar, cambiar de sector o salir de la
-        página se borran los cambios.
+        {t(
+          "Simulación sin registro. Al reiniciar, cambiar de sector o salir de la página se borran los cambios.",
+        )}
       </small>
     </section>
   );
@@ -141,6 +155,9 @@ function Simulator({
   signup: string;
   reset: () => void;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   const [step, go] = useState(0);
   const custom = business.sector === "Otro";
   const [activity, setActivity] = useState("");
@@ -169,16 +186,20 @@ function Simulator({
   }
   return (
     <div className="simulator">
-      <div className="tourSteps" role="group" aria-label="Pasos de la demo">
+      <div
+        className="tourSteps"
+        role="group"
+        aria-label={t("Pasos de la demo")}
+      >
         {steps.map(([name], i) => (
           <button
-            key={name}
-            aria-label={name}
+            key={t(name)}
+            aria-label={t(name)}
             aria-current={step === i ? "step" : undefined}
             onClick={() => go(i)}
           >
             <b>{i + 1}</b>
-            <span>{name}</span>
+            <span>{t(name)}</span>
           </button>
         ))}
       </div>
@@ -186,13 +207,15 @@ function Simulator({
         <div className="tourEditor">
           <div aria-live="polite">
             <span className="kicker">
-              Paso {step + 1} de 5 · {steps[step][0]}
+              {t("Paso")} {step + 1} {t("de 5 ·")} {t(steps[step][0])}
             </span>
-            <h3>{steps[step][1]}</h3>
+            <h3>{t(steps[step][1])}</h3>
             <p>
               {custom && step === 0
-                ? "Al registrarte, elige «Otro» y escribe tu actividad. Tus clientes la verán en la página de reservas y podrás editarla desde tu perfil."
-                : steps[step][2]}
+                ? t(
+                    "Al registrarte, elige «Otro» y escribe tu actividad. Tus clientes la verán en la página de reservas y podrás editarla desde tu perfil.",
+                  )
+                : t(steps[step][2])}
             </p>
           </div>
           <div className="tourFields" key={step}>
@@ -201,21 +224,21 @@ function Simulator({
                 {custom ? (
                   <>
                     <label>
-                      Actividad
+                      {t("Actividad")}
                       <input
                         type="text"
                         maxLength={90}
-                        placeholder="Ej. Fisioterapia"
+                        placeholder={t("Ej. Fisioterapia")}
                         value={activity}
                         onChange={(e) => setActivity(e.target.value)}
                       />
                     </label>
                     <label>
-                      Servicio
+                      {t("Servicio")}
                       <input
                         type="text"
                         maxLength={90}
-                        placeholder="Ej. Consulta inicial"
+                        placeholder={t("Ej. Consulta inicial")}
                         value={service}
                         onChange={(e) => setService(e.target.value)}
                       />
@@ -223,20 +246,20 @@ function Simulator({
                   </>
                 ) : (
                   <Choice
-                    label="Servicio"
+                    label={t("Servicio")}
                     value={service}
                     options={business.services}
                     change={setService}
                   />
                 )}
                 <Choice
-                  label="Duración"
+                  label={t("Duración")}
                   value={duration}
                   options={[30, 45, 50, 55, 60].map((n) => n + " min")}
                   change={setDuration}
                 />
                 <Choice
-                  label="Plazas por turno"
+                  label={t("Plazas por turno")}
                   value={capacity}
                   options={["1", "4", "8", "12", "16"]}
                   change={setCapacity}
@@ -246,7 +269,7 @@ function Simulator({
             {step === 1 && (
               <>
                 <Choice
-                  label="Forma de cobro"
+                  label={t("Forma de cobro")}
                   value={payment}
                   options={[
                     "En el centro",
@@ -263,7 +286,7 @@ function Simulator({
                 />
                 {priced && (
                   <Choice
-                    label="Precio por persona"
+                    label={t("Precio por persona")}
                     value={price}
                     options={["10 €", "15 €", "25 €", "40 €", "60 €", "90 €"]}
                     change={(v) => {
@@ -277,7 +300,7 @@ function Simulator({
             {step === 2 && (
               <>
                 <Choice
-                  label="Día"
+                  label={t("Día")}
                   value={day}
                   options={[
                     "Lunes",
@@ -291,13 +314,13 @@ function Simulator({
                   change={setDay}
                 />
                 <Choice
-                  label="Hora de inicio"
+                  label={t("Hora de inicio")}
                   value={time}
                   options={["09:00", "10:30", "12:00", "17:00", "19:00"]}
                   change={setTime}
                 />
                 <Choice
-                  label="Publicar durante"
+                  label={t("Publicar durante")}
                   value={repeat}
                   options={[
                     "1 semana",
@@ -313,13 +336,13 @@ function Simulator({
             {step === 3 && (
               <>
                 <Choice
-                  label="Antelación para reservar"
+                  label={t("Antelación para reservar")}
                   value={lead}
                   options={["0 h", "1 h", "2 h", "12 h", "24 h"]}
                   change={setLead}
                 />
                 <Choice
-                  label="Aviso para cancelar"
+                  label={t("Aviso para cancelar")}
                   value={cancel}
                   options={["0 h", "2 h", "6 h", "12 h", "24 h", "48 h"]}
                   change={setCancel}
@@ -333,7 +356,7 @@ function Simulator({
                       restartBooking(e.target.checked);
                     }}
                   />
-                  Revisar cada solicitud antes de confirmar
+                  {t("Revisar cada solicitud antes de confirmar")}
                 </label>
                 <label>
                   <input
@@ -341,110 +364,118 @@ function Simulator({
                     checked={remind}
                     onChange={(e) => setRemind(e.target.checked)}
                   />
-                  Enviar al cliente un recordatorio por correo en las 24 horas
-                  previas
+                  {t(
+                    "Enviar al cliente un recordatorio por correo en las 24 horas previas",
+                  )}
                 </label>
                 <p>
-                  También puedes limitar las reservas por cliente, definir
-                  condiciones y exigir revisión tras varias ausencias.
+                  {t(
+                    "También puedes limitar las reservas por cliente, definir condiciones y exigir revisión tras varias ausencias.",
+                  )}
                 </p>
               </>
             )}
             {last && (
               <>
-                <strong>Ana Ruiz · {status}</strong>
+                <strong>Ana Ruiz · {t(status)}</strong>
                 {status === "Pendiente" && (
                   <>
-                    <p>La solicitud aún no ocupa plaza.</p>
+                    <p>{t("La solicitud aún no ocupa plaza.")}</p>
                     <button onClick={() => setStatus("Confirmada")}>
-                      Aprobar
+                      {t("Aprobar")}
                     </button>
                     <button onClick={() => setStatus("Rechazada")}>
-                      Rechazar
+                      {t("Rechazar")}
                     </button>
                   </>
                 )}
                 {occupied && payment !== "Gratis" && (
                   <button onClick={() => setPaid(!paid)}>
-                    {paid ? "Retirar validación" : "Validar cobro o saldo"}
+                    {paid
+                      ? t("Retirar validación")
+                      : t("Validar cobro o saldo")}
                   </button>
                 )}
                 {status === "Confirmada" && (
                   <>
                     <button onClick={() => setStatus("Cancelada")}>
-                      Cancelar reserva
+                      {t("Cancelar reserva")}
                     </button>
-                    <p>Simula el día de la cita</p>
+                    <p>{t("Simula el día de la cita")}</p>
                     <button onClick={() => setStatus("Asistió")}>
-                      Asistió
+                      {t("Asistió")}
                     </button>
                     <button onClick={() => setStatus("Ausencia")}>
-                      No se presentó
+                      {t("No se presentó")}
                     </button>
                   </>
                 )}
                 <button onClick={() => setBlocked(!blocked)}>
-                  {blocked ? "Desbloquear cliente" : "Bloquear nuevas reservas"}
+                  {blocked
+                    ? t("Desbloquear cliente")
+                    : t("Bloquear nuevas reservas")}
                 </button>
                 <button onClick={() => restartBooking()}>
-                  Repetir ejemplo
+                  {t("Repetir ejemplo")}
                 </button>
               </>
             )}
           </div>
           <div className="tourActions">
-            {step > 0 && <button onClick={() => go(step - 1)}>Atrás</button>}
+            {step > 0 && (
+              <button onClick={() => go(step - 1)}>{t("Atrás")}</button>
+            )}
             {last ? (
               <a className="solid" href={signup}>
-                Registrar mi negocio <East />
+                {t("Registrar mi negocio")} <East />
               </a>
             ) : (
               <button className="solid" onClick={() => go(step + 1)}>
-                Siguiente <East />
+                {t("Siguiente")} <East />
               </button>
             )}
           </div>
         </div>
-        <aside className="tourSummary" aria-label="Resumen de la agenda">
+        <aside className="tourSummary" aria-label={t("Resumen de la agenda")}>
           <span className="kicker">
-            <Calendar /> {business.name}
+            <Calendar /> {t(business.name)}
           </span>
-          {custom && <p>{activity.trim() || "Tu actividad"}</p>}
-          <h3>{service.trim() || "Tu servicio"}</h3>
+          {custom && <p>{activity.trim() || t("Tu actividad")}</p>}
+          <h3>{(custom ? service.trim() : t(service)) || t("Tu servicio")}</h3>
           <p>
-            {day} · {time} · {duration}
+            {t(day)} · {time} · {duration}
           </p>
           <dl aria-live="polite">
-            <dt>Plazas ocupadas</dt>
+            <dt>{t("Plazas ocupadas")}</dt>
             <dd>
               {last && occupied ? 1 : 0} / {capacity}
             </dd>
-            <dt>Cobro</dt>
+            <dt>{t("Cobro")}</dt>
             <dd>
               {priced && price + " · "}
-              {payment}
+              {t(payment)}
             </dd>
-            <dt>Agenda</dt>
-            <dd>{repeat}</dd>
-            <dt>Confirmación</dt>
-            <dd>{manual ? "Manual" : "Automática"}</dd>
-            <dt>Recordatorio al cliente</dt>
-            <dd>{remind ? "Activado" : "Desactivado"}</dd>
+            <dt>{t("Agenda")}</dt>
+            <dd>{t(repeat)}</dd>
+            <dt>{t("Confirmación")}</dt>
+            <dd>{manual ? "Manual" : t("Automática")}</dd>
+            <dt>{t("Recordatorio al cliente")}</dt>
+            <dd>{remind ? t("Activado") : t("Desactivado")}</dd>
             {last && (
               <>
                 <dt>Ana Ruiz</dt>
-                <dd>{status}</dd>
+                <dd>{t(status)}</dd>
                 {occupied && payment !== "Gratis" && (
                   <>
-                    <dt>Pago o saldo</dt>
-                    <dd>{paid ? "Validado" : "Sin validar"}</dd>
+                    <dt>{t("Pago o saldo")}</dt>
+                    <dd>{paid ? t("Validado") : t("Sin validar")}</dd>
                   </>
                 )}
               </>
             )}
           </dl>
           <button onClick={reset}>
-            <Reset /> Reiniciar demo
+            <Reset /> {t("Reiniciar demo")}
           </button>
         </aside>
       </div>

@@ -1,0 +1,982 @@
+{
+  "Otro": ["Other", "Altres"],
+  "Actividad": ["Activity", "Activitat"],
+  "Actividad visible en tu página de reservas": [
+    "Activity shown on your booking page",
+    "Activitat visible a la pàgina de reserves"
+  ],
+  "Ej. Centro de fisioterapia": [
+    "E.g. Physiotherapy centre",
+    "P. ex. Centre de fisioteràpia"
+  ],
+  "Reservas activas por cliente": [
+    "Active bookings per customer",
+    "Reserves actives per client"
+  ],
+  "Reservas por día": ["Bookings per day", "Reserves per dia"],
+  "Antelación mínima (horas)": [
+    "Minimum notice (hours)",
+    "Antelació mínima (hores)"
+  ],
+  "Aviso para cancelar (horas)": [
+    "Cancellation notice (hours)",
+    "Avís per cancel·lar (hores)"
+  ],
+  "Revisar tras estas ausencias": [
+    "Review after this many no-shows",
+    "Revisar després d’aquestes absències"
+  ],
+  "Protección de reservas": ["Booking protection", "Protecció de reserves"],
+  "Los clientes deben verificar su correo ·": [
+    "Customers must verify their email ·",
+    "Els clients han de verificar el correu ·"
+  ],
+  "Aprobación manual": ["Manual approval", "Aprovació manual"],
+  "Aprobación automática con revisión por ausencias": [
+    "Automatic approval with no-show review",
+    "Aprovació automàtica amb revisió per absències"
+  ],
+  "· Hasta": ["· Up to", "· Fins a"],
+  "activas por cliente": [
+    "active bookings per customer",
+    "reserves actives per client"
+  ],
+  "Modo local · Los códigos y avisos se guardan en .local/mail.jsonl. El cliente no recibe correos reales.": [
+    "Local mode · Codes and notices go to .local/mail.jsonl. No real emails are sent.",
+    "Mode local · Els codis i avisos es desen a .local/mail.jsonl. No s’envien correus reals."
+  ],
+  "Configurar límites y cancelaciones": [
+    "Set limits and cancellations",
+    "Configura límits i cancel·lacions"
+  ],
+  "Los límites se aplican por correo en este negocio. Con 0 horas de antelación se permite reservar hasta el inicio. Con 0 horas de aviso ninguna cancelación previa se marca como tardía.": [
+    "Limits apply per email at this business. Zero hours allows booking until the start or cancellation before the start without a late mark.",
+    "Els límits s’apliquen per correu en aquest negoci. Amb zero hores es pot reservar fins a l’inici o cancel·lar abans de començar sense que consti com a tardana."
+  ],
+  "Revisar todas las solicitudes antes de confirmar": [
+    "Review all requests before confirming",
+    "Revisa totes les sol·licituds abans de confirmar"
+  ],
+  "Las pendientes cuentan para los límites del cliente y no ocupan plaza. Si desactivas esta opción, se confirman automáticamente las reservas que cumplen los requisitos, salvo cuando se alcanza el umbral de ausencias.": [
+    "Pending requests count towards limits but do not take a place. If disabled, eligible bookings are confirmed automatically unless the no-show threshold is reached.",
+    "Les sol·licituds pendents compten per als límits però no ocupen plaça. Si ho desactives, les reserves vàlides es confirmen automàticament tret que s’arribi al llindar d’absències."
+  ],
+  "Enviar un recordatorio en las 24 horas previas": [
+    "Send a reminder within 24 hours of the start",
+    "Envia un recordatori durant les 24 hores prèvies"
+  ],
+  "Solo para reservas confirmadas creadas hace más de una hora. El envío depende del correo y del proceso de recordatorios. No sustituye a la confirmación.": [
+    "Only for confirmed bookings made over an hour ago. Delivery depends on email and reminder processing. This does not replace confirmation.",
+    "Només per a reserves confirmades de fa més d’una hora. L’enviament depèn del correu i del procés de recordatoris. No substitueix la confirmació."
+  ],
+  "Condiciones adicionales visibles para el cliente": [
+    "Additional terms shown to customers",
+    "Condicions addicionals visibles per al client"
+  ],
+  "Explica cómo gestionar pagos, cambios o devoluciones con el centro.": [
+    "Explain how to handle payments, changes or refunds with the centre.",
+    "Explica com gestionar pagaments, canvis o devolucions amb el centre."
+  ],
+  "Los cambios se aplican a nuevas reservas. Las cancelaciones tardías quedan registradas. No se cobran penalizaciones ni se emiten reembolsos.": [
+    "Changes apply to new bookings. Late cancellations are recorded. No penalties or refunds are processed.",
+    "Els canvis s’apliquen a reserves noves. Les cancel·lacions tardanes es registren. No es cobren penalitzacions ni es fan reemborsaments."
+  ],
+  "Entiendo que la verificación no garantiza la asistencia y que el centro gestiona los cobros.": [
+    "I understand that verification does not guarantee attendance and the centre handles payments.",
+    "Entenc que la verificació no garanteix l’assistència i que el centre gestiona els cobraments."
+  ],
+  "Guardar políticas": ["Save policies", "Desa les polítiques"],
+  "Actividad reciente": ["Recent activity", "Activitat recent"],
+  "Todavía no hay actividad.": [
+    "No activity yet.",
+    "Encara no hi ha activitat."
+  ],
+  "Reserva en": ["Book at", "Reserva a"],
+  "Enlace copiado": ["Link copied", "Enllaç copiat"],
+  "Selecciona el enlace de arriba y cópialo manualmente.": [
+    "Select the link above and copy it manually.",
+    "Selecciona l’enllaç de dalt i copia’l manualment."
+  ],
+  "No se pudo compartir. Puedes copiar el enlace.": [
+    "Could not share. You can copy the link.",
+    "No s’ha pogut compartir. Pots copiar l’enllaç."
+  ],
+  "Enlace público de reservas": [
+    "Public booking link",
+    "Enllaç públic de reserves"
+  ],
+  "Copiar enlace": ["Copy link", "Copia l’enllaç"],
+  "Enlace local. Para compartir con clientes, abre el panel en producción.": [
+    "Local link. Open the production dashboard to share with customers.",
+    "Enllaç local. Obre el tauler de producció per compartir-lo amb els clients."
+  ],
+  "Vista previa de cliente ↗": [
+    "Customer preview ↗",
+    "Vista prèvia de client ↗"
+  ],
+  "Compartir con →": ["Share with →", "Comparteix amb →"],
+  "Compartir por WhatsApp": ["Share via WhatsApp", "Comparteix per WhatsApp"],
+  "Más opciones": ["More options", "Més opcions"],
+  "Añadir a Google Maps y la Búsqueda": [
+    "Add to Google Maps and Search",
+    "Afegeix a Google Maps i a la Cerca"
+  ],
+  "Copia el enlace público de arriba.": [
+    "Copy the public link above.",
+    "Copia l’enllaç públic de dalt."
+  ],
+  "Abre tu Perfil de Empresa en Google y busca «Reservas».": [
+    "Open your Google Business Profile and look for Bookings.",
+    "Obre el Perfil d’Empresa de Google i cerca «Reserves»."
+  ],
+  "Si está disponible, pulsa «Añadir enlace», pega la URL y guarda los cambios.": [
+    "If available, choose Add link, paste the URL and save.",
+    "Si està disponible, prem «Afegeix enllaç», enganxa l’URL i desa els canvis."
+  ],
+  "Ayuda de Google ↗": ["Google Help ↗", "Ajuda de Google ↗"],
+  "Código QR de reservas de": ["Booking QR code for", "Codi QR de reserves de"],
+  "Descargar QR en PNG": ["Download QR as PNG", "Baixa el QR en PNG"],
+  "Cuenta y contacto público": [
+    "Account and public contact",
+    "Compte i contacte públic"
+  ],
+  "Añadir un servicio y su tarifa": [
+    "Add a service and price",
+    "Afegeix un servei i la tarifa"
+  ],
+  "Revisar y guardar las políticas": [
+    "Review and save policies",
+    "Revisa i desa les polítiques"
+  ],
+  "Publicar un turno": ["Publish a slot", "Publica un torn"],
+  "Agenda configurada": ["Schedule set up", "Agenda configurada"],
+  "Primeros pasos": ["Getting started", "Primers passos"],
+  "de": ["of", "de"],
+  "Configuración de la agenda": ["Schedule setup", "Configuració de l’agenda"],
+  "Completado": ["Completed", "Completat"],
+  "Pendiente": ["Pending", "Pendent"],
+  "Comprueba qué horarios ven tus clientes antes de compartir el enlace.": [
+    "Check which slots customers can see before sharing the link.",
+    "Comprova quins horaris veuen els clients abans de compartir l’enllaç."
+  ],
+  "El enlace ya funciona. Los clientes verán turnos cuando publiques horarios con plazas y suficiente antelación.": [
+    "The link works. Customers will see slots once you publish availability with enough notice.",
+    "L’enllaç ja funciona. Els clients veuran torns quan publiquis horaris amb places i prou antelació."
+  ],
+  "Inicio": ["Home", "Inici"],
+  "Turnos": ["Slots", "Torns"],
+  "Historial": ["History", "Historial"],
+  "Servicios": ["Services", "Serveis"],
+  "Horarios": ["Schedule", "Horaris"],
+  "Políticas": ["Policies", "Polítiques"],
+  "Perfil": ["Profile", "Perfil"],
+  "Compartir con": ["Share with", "Comparteix amb"],
+  "Clínica dental": ["Dental clinic", "Clínica dental"],
+  "Panel del negocio": ["Business dashboard", "Tauler del negoci"],
+  "Comparte tu agenda": ["Share your schedule", "Comparteix l’agenda"],
+  "Perfil y contacto": ["Profile and contact", "Perfil i contacte"],
+  "Guardar perfil": ["Save profile", "Desa el perfil"],
+  "Servicios y tarifas": ["Services and prices", "Serveis i tarifes"],
+  "plazas": ["places", "places"],
+  "+ Nuevo servicio": ["+ New service", "+ Servei nou"],
+  "Nombre público": ["Public name", "Nom públic"],
+  "Consulta": ["Consultation", "Consulta"],
+  "Clase de iniciación": ["Introductory class", "Classe d’iniciació"],
+  "Minutos": ["Minutes", "Minuts"],
+  "Plazas": ["Places", "Places"],
+  "Escuela de música": ["Music school", "Escola de música"],
+  "Forma de cobro": ["Payment method", "Forma de cobrament"],
+  "Precio por plaza (€)": ["Price per place (€)", "Preu per plaça (€)"],
+  "Para bono, cuota o gratis se ignora el precio. Los pagos y saldos se gestionan fuera de la plataforma. Para cambiar el precio, crea otro servicio. Los turnos anteriores mantienen su tarifa.": [
+    "The price is ignored for passes, memberships and free services. Manage payments and balances separately. To change the price, create a new service. Existing slots keep their price.",
+    "Amb abonament, quota o servei gratuït s’ignora el preu. Els pagaments i saldos es gestionen fora de la plataforma. Per canviar el preu, crea un servei nou. Els torns anteriors mantenen la tarifa."
+  ],
+  "Añadir servicio": ["Add service", "Afegeix servei"],
+  "Disponibilidad": ["Availability", "Disponibilitat"],
+  "Servicio": ["Service", "Servei"],
+  "Primer turno · hora peninsular española": [
+    "First slot · mainland Spain time",
+    "Primer torn · hora peninsular"
+  ],
+  "Turnos seguidos": ["Consecutive slots", "Torns consecutius"],
+  "Semanas": ["Weeks", "Setmanes"],
+  "Se repite el mismo día y a la misma hora cada semana. Una agenda admite un servicio a la vez. Si un turno ya ha pasado o se solapa, no se publica la serie.": [
+    "Repeats weekly at the same time. Only one service at a time. Past or overlapping slots prevent publication of the series.",
+    "Es repeteix cada setmana el mateix dia i hora. Només s’admet un servei alhora. Si un torn ha passat o se solapa, no es publica la sèrie."
+  ],
+  "Publicar horarios": ["Publish slots", "Publica horaris"],
+  "Añade tu primer servicio": [
+    "Add your first service",
+    "Afegeix el primer servei"
+  ],
+  "para publicar horarios.": ["to publish slots.", "per publicar horaris."],
+  "Próximos turnos": ["Upcoming slots", "Propers torns"],
+  "No hay turnos en esta vista.": [
+    "No slots in this view.",
+    "No hi ha torns en aquesta vista."
+  ],
+  "Cerrar reservas": ["Close bookings", "Tanca les reserves"],
+  "Reabrir reservas": ["Reopen bookings", "Reobre les reserves"],
+  "Eliminar turno": ["Delete slot", "Elimina el torn"],
+  "Solicitud vencida": ["Expired request", "Sol·licitud caducada"],
+  "· Cobro validado": ["· Payment verified", "· Cobrament validat"],
+  "ausencias · Ref.": ["no-shows · Ref.", "absències · Ref."],
+  "Aprobar": ["Approve", "Aprova"],
+  "Rechazar": ["Decline", "Rebutja"],
+  "Asistió": ["Attended", "Hi ha assistit"],
+  "No se presentó": ["No-show", "No s’ha presentat"],
+  "Gratis": ["Free", "Gratuït"],
+  "Retirar validación": ["Undo verification", "Retira la validació"],
+  "Validar cobro o saldo": [
+    "Verify payment or balance",
+    "Valida el cobrament o saldo"
+  ],
+  "Condiciones y gestión del cliente": [
+    "Terms and customer management",
+    "Condicions i gestió del client"
+  ],
+  "Reserva anterior a la verificación": [
+    "Booked before verification",
+    "Reserva anterior a la verificació"
+  ],
+  "El bloqueo impide nuevas reservas en este negocio. Las citas ya confirmadas se mantienen.": [
+    "Blocking prevents new bookings at this business. Confirmed appointments are kept.",
+    "El bloqueig impedeix noves reserves en aquest negoci. Les cites confirmades es mantenen."
+  ],
+  "Desbloquear cliente": ["Unblock customer", "Desbloqueja el client"],
+  "Bloquear cliente": ["Block customer", "Bloqueja el client"],
+  "Cancelar": ["Cancel", "Cancel·la"],
+  "Confirmar cancelación": ["Confirm cancellation", "Confirma la cancel·lació"],
+  "Ayuda": ["Help", "Ajuda"],
+  "Cerrar sesión": ["Sign out", "Tanca la sessió"],
+  "Volver al inicio": ["Back to home", "Torna a l’inici"],
+  "Área de empresas ↗": ["Business area ↗", "Àrea d’empreses ↗"],
+  "Nombre del negocio": ["Business name", "Nom del negoci"],
+  "Contacto público": ["Public contact", "Contacte públic"],
+  "Teléfono o correo de atención": [
+    "Support phone or email",
+    "Telèfon o correu d’atenció"
+  ],
+  "El contacto será visible en tu agenda. Usaremos el correo de acceso para identificar tu cuenta. Consulta la": [
+    "Your contact will appear on your schedule. We use your sign-in email to identify your account. Read our",
+    "El contacte serà visible a l’agenda. Farem servir el correu d’accés per identificar el compte. Consulta la"
+  ],
+  "privacidad": ["privacy policy", "privacitat"],
+  "condiciones de uso": ["terms of use", "condicions d’ús"],
+  "Identificador del enlace público": [
+    "Public link identifier",
+    "Identificador de l’enllaç públic"
+  ],
+  "Usa minúsculas, números y guiones. El enlace será permanente.": [
+    "Use lowercase letters, numbers and hyphens. The link is permanent.",
+    "Fes servir minúscules, números i guionets. L’enllaç serà permanent."
+  ],
+  "Correo de acceso": ["Sign-in email", "Correu d’accés"],
+  "Contraseña": ["Password", "Contrasenya"],
+  "Mínimo 10 caracteres": ["At least 10 characters", "Mínim 10 caràcters"],
+  "Enviar código de verificación": [
+    "Send verification code",
+    "Envia el codi de verificació"
+  ],
+  "Entrar": ["Sign in", "Entra"],
+  "Revisa tu bandeja de entrada y la carpeta de spam.": [
+    "Check your inbox and spam folder.",
+    "Revisa la safata d’entrada i el correu brossa."
+  ],
+  "Usa la misma contraseña en ambos campos, con al menos 10 caracteres y un máximo de 72 bytes.": [
+    "Enter the same password twice, at least 10 characters and up to 72 bytes.",
+    "Escriu la mateixa contrasenya als dos camps, amb almenys 10 caràcters i un màxim de 72 bytes."
+  ],
+  "Contraseña actualizada. Inicia sesión con tu nueva contraseña.": [
+    "Password updated. Sign in with your new password.",
+    "Contrasenya actualitzada. Inicia la sessió amb la nova contrasenya."
+  ],
+  "Correo verificado. Tu agenda ya está activa.": [
+    "Email verified. Your schedule is active.",
+    "Correu verificat. L’agenda ja està activa."
+  ],
+  "Tu agenda está activa, pero no se pudo enviar el correo de bienvenida.": [
+    "Your schedule is active but the welcome email could not be sent.",
+    "L’agenda està activa però no s’ha pogut enviar el correu de benvinguda."
+  ],
+  "Revisa los datos de acceso y el formato de los campos.": [
+    "Check your credentials and field formats.",
+    "Revisa les dades d’accés i el format dels camps."
+  ],
+  "No se pudo aplicar. Revisa las plazas, la hora, el bloqueo y el estado actual.": [
+    "Could not apply changes. Check capacity, time, blocks and current status.",
+    "No s’ha pogut aplicar. Revisa les places, l’hora, el bloqueig i l’estat actual."
+  ],
+  "Código enviado. Todavía no has reservado ninguna plaza.": [
+    "Code sent. You have not booked a place yet.",
+    "Codi enviat. Encara no has reservat cap plaça."
+  ],
+  "Código incorrecto, agotado o caducado. Puedes solicitar otro.": [
+    "Invalid, exhausted or expired code. Request another one.",
+    "Codi incorrecte, esgotat o caducat. Pots demanar-ne un altre."
+  ],
+  "Vuelve a verificar tu correo.": [
+    "Verify your email again.",
+    "Torna a verificar el correu."
+  ],
+  "Espera al menos un minuto. Se permiten tres códigos por correo cada diez minutos.": [
+    "Wait at least one minute. Three codes per email every ten minutes are allowed.",
+    "Espera almenys un minut. Es permeten tres codis per correu cada deu minuts."
+  ],
+  "No se pudo enviar el código. Inténtalo más tarde.": [
+    "Could not send the code. Try later.",
+    "No s’ha pogut enviar el codi. Torna-ho a provar més tard."
+  ],
+  "Cambio guardado. No se pudo enviar el aviso por correo.": [
+    "Change saved. Email notification failed.",
+    "Canvi desat. No s’ha pogut enviar l’avís per correu."
+  ],
+  "No se pudo completar. Revisa la disponibilidad, los límites y las condiciones o contacta con el centro.": [
+    "Could not complete the request. Check availability, limits and terms or contact the centre.",
+    "No s’ha pogut completar. Revisa la disponibilitat, els límits i les condicions o contacta amb el centre."
+  ],
+  "Acceso temporalmente limitado. Vuelve a intentarlo en unos minutos.": [
+    "Access temporarily limited. Try again in a few minutes.",
+    "Accés limitat temporalment. Torna-ho a provar d’aquí a uns minuts."
+  ],
+  "Revisa los campos. Los servicios de pago requieren un importe positivo.": [
+    "Check the fields. Paid services require a positive price.",
+    "Revisa els camps. Els serveis de pagament requereixen un import positiu."
+  ],
+  "Ese correo o enlace ya está registrado.": [
+    "This email or link is already registered.",
+    "Aquest correu o enllaç ja està registrat."
+  ],
+  "Correo o contraseña incorrectos.": [
+    "Incorrect email or password.",
+    "Correu o contrasenya incorrectes."
+  ],
+  "Hay horarios pasados o solapados. No se ha publicado ningún turno.": [
+    "Past or overlapping slots. No slots published.",
+    "Hi ha horaris passats o solapats. No s’ha publicat cap torn."
+  ],
+  "Cambios guardados.": ["Changes saved.", "Canvis desats."],
+  "La plaza ya no está disponible o ya has reservado con este correo.": [
+    "This place is no longer available or you already booked with this email.",
+    "La plaça ja no està disponible o ja has reservat amb aquest correu."
+  ],
+  "Recupera tu contraseña": [
+    "Recover your password",
+    "Recupera la contrasenya"
+  ],
+  "Introduce el correo de acceso de tu negocio. Si hay una cuenta asociada, recibirás un código de seis cifras.": [
+    "Enter your business sign-in email. If an account exists, you will receive a six-digit code.",
+    "Introdueix el correu d’accés del negoci. Si hi ha un compte associat, rebràs un codi de sis xifres."
+  ],
+  "Enviar código": ["Send code", "Envia el codi"],
+  "Volver a iniciar sesión": ["Back to sign-in", "Torna a iniciar la sessió"],
+  "Verifica tu correo": ["Verify your email", "Verifica el correu"],
+  "Elige una nueva contraseña": [
+    "Choose a new password",
+    "Tria una contrasenya nova"
+  ],
+  "Hemos enviado un código a": ["We sent a code to", "Hem enviat un codi a"],
+  "Si existe una cuenta, recibirás un código en": [
+    "If an account exists, you will receive a code at",
+    "Si existeix un compte, rebràs un codi a"
+  ],
+  "Código de seis cifras": ["Six-digit code", "Codi de sis xifres"],
+  "Caduca en 10 minutos. Tienes cinco intentos.": [
+    "Expires in 10 minutes. You have five attempts.",
+    "Caduca en 10 minuts. Tens cinc intents."
+  ],
+  "Nueva contraseña": ["New password", "Contrasenya nova"],
+  "Repite la contraseña": ["Repeat password", "Repeteix la contrasenya"],
+  "Verificar y crear mi agenda": [
+    "Verify and create my schedule",
+    "Verifica i crea l’agenda"
+  ],
+  "Cambiar contraseña": ["Change password", "Canvia la contrasenya"],
+  "¿No lo has recibido? Puedes pedir otro código pasado un minuto.": [
+    "Didn’t get it? Request another code after one minute.",
+    "No l’has rebut? Pots demanar un altre codi al cap d’un minut."
+  ],
+  "Reenviar código": ["Resend code", "Reenvia el codi"],
+  "Cambiar correo": ["Change email", "Canvia el correu"],
+  "Registra tu negocio": ["Register your business", "Registra el negoci"],
+  "Iniciar sesión": ["Sign in", "Inicia la sessió"],
+  "Te enviaremos un código por correo para activar tu agenda.": [
+    "We will email you a code to activate your schedule.",
+    "T’enviarem un codi per correu per activar l’agenda."
+  ],
+  "Accede con el correo de tu empresa.": [
+    "Use your business email to sign in.",
+    "Accedeix amb el correu de l’empresa."
+  ],
+  "¿Has olvidado tu contraseña?": [
+    "Forgot your password?",
+    "Has oblidat la contrasenya?"
+  ],
+  "¿Ya tienes cuenta?": ["Already have an account?", "Ja tens compte?"],
+  "¿Aún no tienes cuenta?": [
+    "Don’t have an account yet?",
+    "Encara no tens compte?"
+  ],
+  "Inicia sesión": ["Sign in", "Inicia la sessió"],
+  "Todo el día": ["All day", "Tot el dia"],
+  "Mañana": ["Morning", "Matí"],
+  "Tarde": ["Afternoon", "Tarda"],
+  "Noche": ["Evening", "Vespre"],
+  "Semana": ["Week", "Setmana"],
+  "Día": ["Day", "Dia"],
+  "Mes": ["Month", "Mes"],
+  "Agenda": ["Schedule", "Agenda"],
+  "Calendario": ["Calendar", "Calendari"],
+  "Mis reservas": ["My bookings", "Les meves reserves"],
+  "Gestionar turnos": ["Manage slots", "Gestiona els torns"],
+  "Elige tu horario": ["Choose a time", "Tria l’horari"],
+  "Todos los servicios": ["All services", "Tots els serveis"],
+  "Franja horaria": ["Time of day", "Franja horària"],
+  "Periodo anterior": ["Previous period", "Període anterior"],
+  "Periodo siguiente": ["Next period", "Període següent"],
+  "Lun": ["Mon", "Dl"],
+  "Mar": ["Tue", "Dt"],
+  "Mié": ["Wed", "Dc"],
+  "Jue": ["Thu", "Dj"],
+  "Vie": ["Fri", "Dv"],
+  "Sáb": ["Sat", "Ds"],
+  "Dom": ["Sun", "Dg"],
+  "Hoy": ["Today", "Avui"],
+  "Primera disponibilidad": ["First available", "Primera disponibilitat"],
+  "El centro aún no tiene horarios disponibles.": [
+    "The centre has no slots available yet.",
+    "El centre encara no té horaris disponibles."
+  ],
+  "No hay horarios con estos filtros. Prueba otra franja o servicio.": [
+    "No matching slots. Try another time or service.",
+    "No hi ha horaris amb aquests filtres. Prova una altra franja o servei."
+  ],
+  "No hay horarios disponibles este día.": [
+    "No slots available today.",
+    "No hi ha horaris disponibles aquest dia."
+  ],
+  "Reservas cerradas": ["Bookings closed", "Reserves tancades"],
+  "Completo": ["Full", "Complet"],
+  "Mi reserva": ["My booking", "La meva reserva"],
+  "1 plaza libre": ["1 place left", "1 plaça lliure"],
+  "Hora peninsular española · El centro gestiona los cobros.": [
+    "Mainland Spain time · The centre handles payments.",
+    "Hora peninsular · El centre gestiona els cobraments."
+  ],
+  "Ese turno ya no está disponible. Elige otro horario.": [
+    "This slot is no longer available. Choose another.",
+    "Aquest torn ja no està disponible. Tria un altre horari."
+  ],
+  "Tu selección": ["Your selection", "La teva selecció"],
+  "Gestionar turno →": ["Manage slot →", "Gestiona el torn →"],
+  "Verifica tu correo para continuar": [
+    "Verify your email to continue",
+    "Verifica el correu per continuar"
+  ],
+  "Ver mi reserva": ["View my booking", "Veure la meva reserva"],
+  "Nombre": ["Name", "Nom"],
+  "El centro recibirá tu nombre y correo para gestionar la reserva. No incluyas información médica.": [
+    "The centre receives your name and email to manage your booking. Do not include medical information.",
+    "El centre rebrà el nom i el correu per gestionar la reserva. No incloguis informació mèdica."
+  ],
+  "Una solicitud pendiente no ocupa plaza. Comprueba el estado en Mis reservas.": [
+    "Pending requests do not hold a place. Check My bookings for status.",
+    "Una sol·licitud pendent no ocupa plaça. Consulta l’estat a Les meves reserves."
+  ],
+  "Condiciones de reserva": ["Booking terms", "Condicions de reserva"],
+  "Acepto las normas y la tarifa de este turno. La reserva solo es válida cuando figura como confirmada.": [
+    "I accept the rules and price for this slot. Only confirmed bookings are valid.",
+    "Accepto les normes i la tarifa d’aquest torn. La reserva només és vàlida si figura com a confirmada."
+  ],
+  "Solicitar reserva": ["Request booking", "Sol·licita la reserva"],
+  "Selecciona un turno para consultar asistentes y gestionar reservas.": [
+    "Select a slot to see attendees and manage bookings.",
+    "Selecciona un torn per consultar assistents i gestionar reserves."
+  ],
+  "Normas de reserva y cancelación": [
+    "Booking and cancellation rules",
+    "Normes de reserva i cancel·lació"
+  ],
+  "Contacto del centro ·": ["Contact ·", "Contacte del centre ·"],
+  "Modo local · Los mensajes se guardan en .local/mail.jsonl en el Mac. No se envían correos reales.": [
+    "Local mode · Messages are saved to .local/mail.jsonl on the Mac. No real emails are sent.",
+    "Mode local · Els missatges es desen a .local/mail.jsonl al Mac. No s’envien correus reals."
+  ],
+  "Vista de propietario": ["Owner view", "Vista de propietari"],
+  "Vista previa de cliente · Solo lectura": [
+    "Customer preview · Read only",
+    "Vista prèvia de client · Només lectura"
+  ],
+  "Vista previa como cliente": [
+    "Preview as customer",
+    "Vista prèvia com a client"
+  ],
+  "Volver a gestión": ["Back to management", "Torna a la gestió"],
+  "Usamos tu correo para verificar el acceso y gestionar tus reservas.": [
+    "We use your email to verify access and manage your bookings.",
+    "Fem servir el correu per verificar l’accés i gestionar les reserves."
+  ],
+  "Privacidad": ["Privacy", "Privacitat"],
+  "Ayuda para reservar": ["Booking help", "Ajuda per reservar"],
+  "· Acceso temporal de una hora": [
+    "· One hour of temporary access",
+    "· Accés temporal d’una hora"
+  ],
+  "No tienes reservas próximas en este centro.": [
+    "You have no upcoming bookings here.",
+    "No tens reserves pròximes en aquest centre."
+  ],
+  "Condiciones aceptadas": ["Accepted terms", "Condicions acceptades"],
+  "Retirar solicitud": ["Withdraw request", "Retira la sol·licitud"],
+  "Cancelar reserva": ["Cancel booking", "Cancel·la la reserva"],
+  "Se registrará como cancelación tardía. Consulta al centro sobre los pagos.": [
+    "This will count as a late cancellation. Contact the centre about payments.",
+    "Es registrarà com a cancel·lació tardana. Consulta el centre sobre els pagaments."
+  ],
+  "Introduce el código": ["Enter the code", "Introdueix el codi"],
+  "El código caduca en 10 minutos. Tienes cinco intentos.": [
+    "The code expires in 10 minutes. You have five attempts.",
+    "El codi caduca en 10 minuts. Tens cinc intents."
+  ],
+  "Necesitas un código para reservar o consultar tus citas. No necesitas crear una cuenta.": [
+    "You need a code to book or see appointments. No account required.",
+    "Necessites un codi per reservar o consultar cites. No cal crear cap compte."
+  ],
+  "Correo electrónico": ["Email address", "Correu electrònic"],
+  "Dejar vacío": ["Leave blank", "Deixa en blanc"],
+  "Verificar código": ["Verify code", "Verifica el codi"],
+  "Cambiar correo o solicitar otro código": [
+    "Change email or request a new code",
+    "Canvia el correu o demana un altre codi"
+  ],
+  "Enviando código…": ["Sending code…", "Enviant el codi…"],
+  "Solicitando código…": ["Requesting code…", "Sol·licitant el codi…"],
+  "Reenviando código…": ["Resending code…", "Reenviant el codi…"],
+  "Activando tu agenda…": ["Activating your schedule…", "Activant l’agenda…"],
+  "Actualizando contraseña…": [
+    "Updating password…",
+    "Actualitzant la contrasenya…"
+  ],
+  "Iniciando sesión…": ["Signing in…", "Iniciant la sessió…"],
+  "Cerrando sesión…": ["Signing out…", "Tancant la sessió…"],
+  "Verificando código…": ["Verifying code…", "Verificant el codi…"],
+  "Actualizando acceso…": ["Updating access…", "Actualitzant l’accés…"],
+  "Procesando tu reserva…": [
+    "Processing your booking…",
+    "Processant la reserva…"
+  ],
+  "Procesando la cancelación…": [
+    "Processing cancellation…",
+    "Processant la cancel·lació…"
+  ],
+  "Publicando horarios…": ["Publishing slots…", "Publicant horaris…"],
+  "Guardando servicio…": ["Saving service…", "Desant el servei…"],
+  "Guardando cambios…": ["Saving changes…", "Desant els canvis…"],
+  "Producto": ["Product", "Producte"],
+  "Cómo funciona": ["How it works", "Com funciona"],
+  "Funcionalidades": ["Features", "Funcionalitats"],
+  "Preguntas": ["Questions", "Preguntes"],
+  "Mi agenda": ["My schedule", "La meva agenda"],
+  "Registrarse": ["Sign up", "Registra’t"],
+  "Agenda online para profesionales": [
+    "Online scheduling for professionals",
+    "Agenda en línia per a professionals"
+  ],
+  "Más tiempo": ["More time", "Més temps"],
+  "para": ["for", "per a"],
+  "lo tuyo.": ["what matters.", "tu."],
+  "Que tus clientes elijan cuándo venir. Tú decides qué servicios ofreces, cuántas plazas hay y cómo se reserva.": [
+    "Let customers choose when to visit. You set the services, capacity and booking rules.",
+    "Deixa que els clients triïn quan venir. Tu decideixes els serveis, les places i com es reserva."
+  ],
+  "Ir a mi agenda": ["Go to my schedule", "Ves a la meva agenda"],
+  "Crear mi agenda": ["Create my schedule", "Crea la meva agenda"],
+  "Probar la demo ↓": ["Try the demo ↓", "Prova la demo ↓"],
+  "Tu agenda, tus reglas.": [
+    "Your schedule, your rules.",
+    "La teva agenda, les teves normes."
+  ],
+  "Agenda online": ["Online schedule", "Agenda en línia"],
+  "Ofrece citas individuales o clases en grupo. Repite los horarios hasta 12 semanas.": [
+    "Offer appointments or group classes. Repeat slots for up to 12 weeks.",
+    "Ofereix cites individuals o classes en grup. Repeteix els horaris fins a 12 setmanes."
+  ],
+  "Enlace propio": ["Your own link", "Enllaç propi"],
+  "Comparte una página con tus servicios, plazas disponibles y contacto público.": [
+    "Share a page with your services, availability and public contact.",
+    "Comparteix una pàgina amb els serveis, places disponibles i contacte públic."
+  ],
+  "Control de reservas": ["Booking controls", "Control de reserves"],
+  "Exige un código por correo y limita las solicitudes por cliente y día.": [
+    "Require an email code and limit requests per customer and day.",
+    "Demana un codi per correu i limita les sol·licituds per client i dia."
+  ],
+  "Avisos y recordatorios": [
+    "Notifications and reminders",
+    "Avisos i recordatoris"
+  ],
+  "Configura un recordatorio en las 24 horas previas. El envío requiere correo y programación activos.": [
+    "Schedule a reminder within 24 hours before the start. Email and scheduling must be active.",
+    "Configura un recordatori durant les 24 hores prèvies. Cal tenir actius el correu i la programació."
+  ],
+  "Historial de asistencia": ["Attendance history", "Historial d’assistència"],
+  "Registra ausencias, corrige errores y revisa futuras solicitudes de clientes reincidentes.": [
+    "Record no-shows, correct mistakes and review future requests from repeat offenders.",
+    "Registra absències, corregeix errors i revisa futures sol·licituds de clients reincidents."
+  ],
+  "Normas del centro": ["Centre policies", "Normes del centre"],
+  "Fija la antelación mínima, el plazo de cancelación y las condiciones de pago.": [
+    "Set notice periods, cancellation deadlines and payment terms.",
+    "Fixa l’antelació mínima, el termini de cancel·lació i les condicions de pagament."
+  ],
+  "Volver al simulador ↑": ["Back to simulator ↑", "Torna al simulador ↑"],
+  "Preguntas frecuentes": ["Frequently asked questions", "Preguntes freqüents"],
+  "¿Mis clientes necesitan una cuenta?": [
+    "Do customers need an account?",
+    "Els clients necessiten un compte?"
+  ],
+  "No. Verifican su correo con un código y eligen un horario. Puedes revisar las solicitudes antes de confirmarlas.": [
+    "No. They verify their email with a code and choose a time. You can review requests before confirming.",
+    "No. Verifiquen el correu amb un codi i trien un horari. Pots revisar les sol·licituds abans de confirmar-les."
+  ],
+  "¿Puedo ofrecer citas individuales y clases en grupo?": [
+    "Can I offer appointments and group classes?",
+    "Puc oferir cites individuals i classes en grup?"
+  ],
+  "Sí. Elige una plaza para las citas individuales o indica el aforo de cada clase. Cada negocio tiene una agenda y los turnos no pueden solaparse.": [
+    "Yes. Set one place for appointments or specify class capacity. Each business has one schedule and slots cannot overlap.",
+    "Sí. Tria una plaça per cita o indica l’aforament de cada classe. Cada negoci té una agenda i els torns no es poden solapar."
+  ],
+  "¿Cómo se cobran las reservas?": [
+    "How are payments handled?",
+    "Com es cobren les reserves?"
+  ],
+  "Puedes indicar pago en el centro, transferencia, Bizum, bono, cuota o servicio gratuito. Tú gestionas el cobro fuera de la plataforma y lo marcas como validado en el panel.": [
+    "Choose on-site payment, bank transfer, Bizum, pass, membership or free service. Collect payment separately and verify it on the dashboard.",
+    "Pots indicar pagament al centre, transferència, Bizum, abonament, quota o servei gratuït. Gestiona el cobrament fora de la plataforma i valida’l al tauler."
+  ],
+  "¿Una solicitud pendiente ocupa plaza?": [
+    "Does a pending request hold a place?",
+    "Una sol·licitud pendent ocupa plaça?"
+  ],
+  "No. Solo se descuenta una plaza cuando el centro confirma la reserva. Si eliges aprobación manual, revisa las solicitudes antes de que empiece el turno.": [
+    "No. Only confirmed bookings take places. Review manual requests before the start.",
+    "No. Només les reserves confirmades ocupen plaça. Revisa les sol·licituds manuals abans de l’inici."
+  ],
+  "¿Qué ocurre si alguien no se presenta?": [
+    "What if someone misses an appointment?",
+    "Què passa si algú no es presenta?"
+  ],
+  "Puedes registrar la ausencia, exigir revisión manual tras varias faltas o bloquear nuevas reservas de ese correo. Verificar el correo no garantiza la asistencia. No se cobran penalizaciones automáticas.": [
+    "Record the absence, require review after repeated absences or block the email. Verification cannot guarantee attendance. There are no automatic penalties.",
+    "Registra l’absència, exigeix revisió després de diverses faltes o bloqueja el correu. La verificació no garanteix assistència. No es cobren penalitzacions automàtiques."
+  ],
+  "Soy cliente, ¿cómo reservo o cancelo?": [
+    "How do I book or cancel as a customer?",
+    "Com puc reservar o cancel·lar com a client?"
+  ],
+  "Abre el enlace que te ha enviado tu centro. Verifica tu correo para ver y cancelar tus reservas. Para cambios, contacta con el centro.": [
+    "Open the centre’s link. Verify your email to view and cancel bookings. Contact the centre for changes.",
+    "Obre l’enllaç del centre. Verifica el correu per veure i cancel·lar reserves. Contacta amb el centre per fer canvis."
+  ],
+  "Ver todas las guías de ayuda →": [
+    "See all help guides →",
+    "Veure totes les guies d’ajuda →"
+  ],
+  "Portal de clases": ["Class portal", "Portal de classes"],
+  "Aviso legal": ["Legal notice", "Avís legal"],
+  "Cookies": ["Cookies", "Galetes"],
+  "Uso": ["Use", "Ús"],
+  "Reservas": ["Bookings", "Reserves"],
+  "Volver arriba ↑": ["Back to top ↑", "Torna a dalt ↑"],
+  "¿Cómo empiezo?": ["How do I start?", "Com començo?"],
+  "Registra tu negocio con un correo de acceso y un contacto público. Confirma el código de seis cifras en el mismo navegador para activar tu agenda. El identificador forma parte de tu enlace permanente. Desde el panel puedes cambiar el nombre, la actividad y el contacto.": [
+    "Register with a sign-in email and public contact. Enter the six-digit code in the same browser. Your identifier becomes part of the permanent link. Edit your name, activity and contact in Profile.",
+    "Registra’t amb el correu d’accés i un contacte públic. Confirma el codi de sis xifres al mateix navegador. L’identificador forma part de l’enllaç permanent. Pots editar el nom, l’activitat i el contacte al perfil."
+  ],
+  "¿Cómo recupero mi contraseña?": [
+    "How do I recover my password?",
+    "Com recupero la contrasenya?"
+  ],
+  "En Iniciar sesión, elige ¿Has olvidado tu contraseña? e indica tu correo de acceso. Introduce el código y la nueva contraseña en el mismo navegador. El código caduca en diez minutos. Si no llega, revisa el spam o solicita otro pasado un minuto.": [
+    "Choose Forgot your password at sign-in. Enter your email, then the code and new password in the same browser. Codes expire in ten minutes. Check spam or request another after a minute.",
+    "En iniciar la sessió tria «Has oblidat la contrasenya?». Escriu el correu, el codi i la contrasenya nova al mateix navegador. El codi caduca en deu minuts. Revisa el correu brossa o demana’n un altre al cap d’un minut."
+  ],
+  "¿Cómo configuro citas o grupos?": [
+    "How do I set up appointments or groups?",
+    "Com configuro cites o grups?"
+  ],
+  "En Servicios y tarifas, añade un servicio. Pon una plaza para una cita individual o indica el aforo del grupo. Define la duración, el método de pago y el precio por persona. Para cambiar una tarifa, crea otro servicio y úsalo en nuevos turnos.": [
+    "Add a service under Services. Set one place or the group capacity, duration, payment method and price per person. Create a new service to change the price for future slots.",
+    "A Serveis afegeix un servei. Defineix una plaça o l’aforament del grup, la durada, el mètode de pagament i el preu per persona. Per canviar el preu crea un servei nou per als torns futurs."
+  ],
+  "¿Cómo publico horarios?": [
+    "How do I publish slots?",
+    "Com publico horaris?"
+  ],
+  "En Disponibilidad, elige el servicio y el inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.": [
+    "Under Schedule select the service and start time in mainland Spain. Chain up to 12 slots for up to 12 weeks. Past or overlapping slots prevent publication. Each business has one schedule.",
+    "A Horaris tria el servei i l’inici en hora peninsular. Encadena fins a 12 torns durant fins a 12 setmanes. Si un torn se solapa o ha passat no es publica la sèrie. Cada negoci té una agenda."
+  ],
+  "¿Por qué no aparece un turno?": [
+    "Why is a slot missing?",
+    "Per què no es veu un torn?"
+  ],
+  "Abre la agenda pública desde el panel. Comprueba que el turno sigue abierto, tiene plazas y cumple la antelación mínima. Cerrar reservas conserva las citas existentes. Solo puedes eliminar un turno cerrado sin registros de reserva.": [
+    "Check the customer preview for open slots, free places and notice requirements. Closing keeps existing bookings. Only closed slots without booking records can be deleted.",
+    "Comprova a la vista prèvia que el torn és obert, té places i compleix l’antelació. Tancar conserva les reserves. Només es poden eliminar torns tancats sense registres."
+  ],
+  "¿Cómo valido un pago?": [
+    "How do I verify payment?",
+    "Com valido un pagament?"
+  ],
+  "Recibe el pago directamente o comprueba el bono o la cuota en tu propio sistema. Luego pulsa «Validar cobro o saldo». Puedes retirar la validación si te equivocas. La plataforma no mueve dinero, descuenta bonos ni emite reembolsos.": [
+    "Collect payment directly or check the pass or membership externally. Choose Verify payment or balance. You can undo it. The platform never transfers money, deducts credits or issues refunds.",
+    "Cobra directament o comprova l’abonament o quota al teu sistema. Prem «Valida el cobrament o saldo». Ho pots desfer. La plataforma no mou diners, descompta abonaments ni fa devolucions."
+  ],
+  "¿Cómo reduzco las ausencias?": [
+    "How can I reduce no-shows?",
+    "Com redueixo les absències?"
+  ],
+  "En Protección de reservas, limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.": [
+    "In Policies set active and daily limits per email and the no-show threshold or review all requests. Pending requests count towards limits but only confirmed ones take places. Decide before the start.",
+    "A Polítiques limita les reserves actives i diàries per correu i tria el llindar d’absències o revisa totes les peticions. Les pendents compten per als límits però només les confirmades ocupen plaça. Decideix abans de l’inici."
+  ],
+  "¿Cómo registro o corrijo la asistencia?": [
+    "How do I record or correct attendance?",
+    "Com registro o corregeixo l’assistència?"
+  ],
+  "Al terminar el turno, entra en Ver historial. Marca «Asistió» o «No se presentó». Puedes cambiarlo si hubo un error. En Condiciones y gestión del cliente puedes bloquear o desbloquear ese correo en tu negocio. El bloqueo conserva las reservas ya confirmadas.": [
+    "After the slot, open History. Choose Attended or No-show. You can correct mistakes and block or unblock an email in customer management. Blocking keeps confirmed appointments.",
+    "Quan acabi el torn obre Historial. Marca si hi ha assistit o no. Pots corregir errors i bloquejar o desbloquejar el correu a gestió del client. El bloqueig manté les cites confirmades."
+  ],
+  "¿Qué ocurre con los avisos?": [
+    "How do notifications work?",
+    "Com funcionen els avisos?"
+  ],
+  "Se genera un aviso al solicitar, confirmar, rechazar o cancelar. Si activas los recordatorios, se intenta enviar uno durante las 24 horas previas para reservas confirmadas creadas hace más de una hora. Depende de la configuración de correo y del proceso de recordatorios. Revisa siempre el panel.": [
+    "Requests, confirmations, declines and cancellations trigger notices. Optional reminders are attempted within 24 hours before confirmed appointments booked over an hour ago. Delivery depends on email and scheduling. Always check the dashboard.",
+    "Les sol·licituds, confirmacions, rebutjos i cancel·lacions generen avisos. Els recordatoris opcionals s’intenten enviar les 24 hores prèvies per a cites confirmades de fa més d’una hora. Depèn del correu i la programació. Consulta sempre el tauler."
+  ],
+  "¿Dónde reservo?": ["Where do I book?", "On reservo?"],
+  "Pide al centro su enlace. No necesitas una cuenta de empresa. Abre el enlace y verifica tu correo. El acceso dura una hora y solo sirve en ese centro. Las horas corresponden a la España peninsular.": [
+    "Ask the centre for its link. Verify your email without a business account. Access lasts an hour for this centre only. Times follow mainland Spain.",
+    "Demana l’enllaç al centre. Verifica el correu sense compte d’empresa. L’accés dura una hora només per a aquest centre. Els horaris són en hora peninsular."
+  ],
+  "¿Y si no recibo el código?": [
+    "What if the code never arrives?",
+    "I si no arriba el codi?"
+  ],
+  "Comprueba el correo y la carpeta de spam. Usa el mismo navegador que solicitó el código. Caduca en 10 minutos y admite cinco intentos. Para pedir otro, pulsa «Cambiar correo o solicitar otro código». Espera al menos un minuto. Se permiten hasta tres solicitudes por correo cada diez minutos.": [
+    "Check your email and spam. Use the same browser. Codes last 10 minutes with five attempts. Use Change email or request a new code after a minute. Up to three requests per email every ten minutes.",
+    "Revisa el correu i la carpeta de brossa. Fes servir el mateix navegador. El codi dura 10 minuts i admet cinc intents. Prem «Canvia el correu o demana un altre codi» al cap d’un minut. Màxim tres peticions per correu cada deu minuts."
+  ],
+  "¿Tengo la plaza asegurada?": [
+    "Is my place guaranteed?",
+    "Tinc la plaça assegurada?"
+  ],
+  "Elige un turno, introduce tu nombre, revisa las condiciones y envía la solicitud. Comprueba el estado en Mis reservas. Solo «Confirmada» garantiza plaza. Si sigue pendiente, el centro debe aprobarla antes del inicio. Si se agotan las plazas, contacta con el centro.": [
+    "Choose a slot, enter your name, review terms and submit. Check My bookings. Only confirmed bookings guarantee a place. Pending requests need approval before the start. Contact the centre if full.",
+    "Tria un torn, escriu el nom, revisa les condicions i envia la sol·licitud. Consulta Les meves reserves. Només les confirmades garanteixen plaça. Les pendents necessiten aprovació abans de l’inici. Si s’esgoten les places, contacta amb el centre."
+  ],
+  "¿Cómo cancelo o cambio de hora?": [
+    "How do I cancel or reschedule?",
+    "Com cancel·lo o canvio l’hora?"
+  ],
+  "Vuelve al mismo enlace y verifica el mismo correo. Antes del inicio, abre Mis reservas y confirma la cancelación o retira la solicitud pendiente. Si cancelas tarde quedará registrado. Para cambiar de hora o solicitar una devolución, habla con el centro.": [
+    "Verify the same email at the same link. Before the start use My bookings to cancel or withdraw. Late cancellations are recorded. Contact the centre for changes or refunds.",
+    "Verifica el mateix correu al mateix enllaç. Abans de l’inici cancel·la o retira la sol·licitud a Les meves reserves. Les cancel·lacions tardanes es registren. Contacta amb el centre per a canvis o devolucions."
+  ],
+  "¿Por qué no puedo reservar?": [
+    "Why can’t I book?",
+    "Per què no puc reservar?"
+  ],
+  "Comprueba la antelación mínima, el aforo y los límites del centro. No se admiten horarios solapados ni más de tres reservas para el mismo turno en una hora, aunque canceles. Si el problema continúa o hay una ausencia incorrecta, pide una revisión al centro.": [
+    "Check notice, capacity and limits. Overlaps and more than three bookings for the same slot in an hour are not allowed, even after cancellation. Contact the centre for a review if needed.",
+    "Comprova l’antelació, l’aforament i els límits. No s’admeten solapaments ni més de tres reserves per al mateix torn en una hora encara que cancel·lis. Demana una revisió al centre si cal."
+  ],
+  "· Ayuda": ["· Help", "· Ajuda"],
+  "Centro de ayuda": ["Help centre", "Centre d’ajuda"],
+  "Temas de ayuda": ["Help topics", "Temes d’ajuda"],
+  "Gestiono un negocio ↓": ["I run a business ↓", "Gestiono un negoci ↓"],
+  "Quiero reservar ↓": ["I want to book ↓", "Vull reservar ↓"],
+  "Estás en modo local. Los códigos y avisos se guardan en": [
+    "Local mode. Codes and notices are stored in",
+    "Mode local. Els codis i avisos es desen a"
+  ],
+  "en el equipo que ejecuta la aplicación. Usa datos de prueba. Los recordatorios solo se revisan mientras el servidor está activo.": [
+    "on the host computer. Use test data. Reminders are checked only while the server runs.",
+    "a l’equip que executa l’aplicació. Fes servir dades de prova. Només es revisen recordatoris mentre el servidor és actiu."
+  ],
+  "Para empresas": ["For businesses", "Per a empreses"],
+  "Para clientes": ["For customers", "Per a clients"],
+  "Abrir mi panel →": ["Open dashboard →", "Obre el tauler →"],
+  "Registrar negocio": ["Register business", "Registra el negoci"],
+  "Consultar condiciones de reserva →": [
+    "See booking terms →",
+    "Consulta les condicions de reserva →"
+  ],
+  "Para gestionar una cita, utiliza el contacto publicado en la agenda del centro.": [
+    "To manage an appointment use the centre’s public contact.",
+    "Per gestionar una cita utilitza el contacte publicat a l’agenda del centre."
+  ],
+  "Soporte técnico ·": ["Technical support ·", "Suport tècnic ·"],
+  "Pilates reformer": ["Reformer Pilates", "Pilates reformer"],
+  "Pilates suelo": ["Mat Pilates", "Pilates a terra"],
+  "Limpieza dental": ["Dental cleaning", "Neteja dental"],
+  "Revisión": ["Check-up", "Revisió"],
+  "Música": ["Music", "Música"],
+  "Piano individual": ["Private piano", "Piano individual"],
+  "Guitarra": ["Guitar", "Guitarra"],
+  "Gimnasio": ["Gym", "Gimnàs"],
+  "Fuerza en grupo": ["Group strength training", "Força en grup"],
+  "Movilidad": ["Mobility", "Mobilitat"],
+  "Tu negocio": ["Your business", "El teu negoci"],
+  "Consulta inicial": ["Initial consultation", "Consulta inicial"],
+  "Define tu servicio": ["Define your service", "Defineix el servei"],
+  "Elige qué ofreces y cuántas personas puedes atender a la vez.": [
+    "Choose your service and how many people you can see at once.",
+    "Tria què ofereixes i quantes persones pots atendre alhora."
+  ],
+  "Cobro": ["Payment", "Cobrament"],
+  "Establece cómo cobrar": ["Choose how to charge", "Tria com cobrar"],
+  "El cliente verá las condiciones al reservar. Tú gestionas el cobro y validas el pago o el saldo.": [
+    "Customers see the terms when booking. You handle and verify payments or balances.",
+    "El client veurà les condicions en reservar. Tu gestiones i valides el cobrament o saldo."
+  ],
+  "Organiza tu semana": ["Plan your week", "Organitza la setmana"],
+  "Elige el primer turno y repítelo cada semana. En tu agenda puedes cerrar o reabrir turnos.": [
+    "Choose the first slot and repeat weekly. You can close or reopen slots.",
+    "Tria el primer torn i repeteix-lo cada setmana. Pots tancar o reobrir torns."
+  ],
+  "Reglas": ["Rules", "Normes"],
+  "Decide cómo aceptar reservas": [
+    "Choose how to accept bookings",
+    "Decideix com acceptar reserves"
+  ],
+  "El cliente verifica su correo. Tú decides si revisas cada solicitud y cuándo se considera tardía una cancelación.": [
+    "Customers verify their email. You decide whether to review each request and when cancellations are late.",
+    "El client verifica el correu. Tu decideixes si revises cada sol·licitud i quan una cancel·lació és tardana."
+  ],
+  "Gestiona tu primera reserva": [
+    "Manage your first booking",
+    "Gestiona la primera reserva"
+  ],
+  "Imagina que Ana ha reservado desde tu enlace. Prueba las acciones de tu agenda.": [
+    "Imagine Ana booked through your link. Try the controls.",
+    "Imagina que l’Ana ha reservat des de l’enllaç. Prova les accions de l’agenda."
+  ],
+  "Cómo funciona · Demo interactiva": [
+    "How it works · Interactive demo",
+    "Com funciona · Demo interactiva"
+  ],
+  "Tu negocio en cinco pasos.": [
+    "Your business in five steps.",
+    "El teu negoci en cinc passos."
+  ],
+  "Elige tu sector y prueba el panel de empresa con datos de ejemplo. ¿Tu actividad no aparece? Elige «Otro» y escribe tu categoría.": [
+    "Choose your sector to try the dashboard with sample data. Select Other to enter your own activity.",
+    "Tria el sector i prova el tauler amb dades d’exemple. Tria «Altres» per escriure la teva activitat."
+  ],
+  "Tipo de negocio": ["Business type", "Tipus de negoci"],
+  "Simulación sin registro. Al reiniciar, cambiar de sector o salir de la página se borran los cambios.": [
+    "No sign-up needed. Restarting, switching sector or leaving clears changes.",
+    "Simulació sense registre. Reiniciar, canviar de sector o sortir esborra els canvis."
+  ],
+  "En el centro": ["On site", "Al centre"],
+  "Martes": ["Tuesday", "Dimarts"],
+  "4 semanas": ["4 weeks", "4 setmanes"],
+  "Transferencia": ["Bank transfer", "Transferència"],
+  "Confirmada": ["Confirmed", "Confirmada"],
+  "Ausencia": ["Absence", "Absència"],
+  "Pasos de la demo": ["Demo steps", "Passos de la demo"],
+  "Paso": ["Step", "Pas"],
+  "de 5 ·": ["of 5 ·", "de 5 ·"],
+  "Al registrarte, elige «Otro» y escribe tu actividad. Tus clientes la verán en la página de reservas y podrás editarla desde tu perfil.": [
+    "Select Other and enter your activity when registering. Customers will see it on the booking page. Edit it in Profile.",
+    "Tria «Altres» en registrar-te i escriu l’activitat. Els clients la veuran a la pàgina de reserves. Pots editar-la al perfil."
+  ],
+  "Ej. Fisioterapia": ["E.g. Physiotherapy", "P. ex. Fisioteràpia"],
+  "Ej. Consulta inicial": [
+    "E.g. Initial consultation",
+    "P. ex. Consulta inicial"
+  ],
+  "Duración": ["Duration", "Durada"],
+  "Plazas por turno": ["Places per slot", "Places per torn"],
+  "Bono": ["Pass", "Abonament"],
+  "Cuota": ["Membership", "Quota"],
+  "Precio por persona": ["Price per person", "Preu per persona"],
+  "Lunes": ["Monday", "Dilluns"],
+  "Miércoles": ["Wednesday", "Dimecres"],
+  "Jueves": ["Thursday", "Dijous"],
+  "Viernes": ["Friday", "Divendres"],
+  "Sábado": ["Saturday", "Dissabte"],
+  "Domingo": ["Sunday", "Diumenge"],
+  "Hora de inicio": ["Start time", "Hora d’inici"],
+  "Publicar durante": ["Publish for", "Publica durant"],
+  "1 semana": ["1 week", "1 setmana"],
+  "2 semanas": ["2 weeks", "2 setmanes"],
+  "8 semanas": ["8 weeks", "8 setmanes"],
+  "12 semanas": ["12 weeks", "12 setmanes"],
+  "Antelación para reservar": ["Booking notice", "Antelació per reservar"],
+  "Aviso para cancelar": ["Cancellation notice", "Avís per cancel·lar"],
+  "Revisar cada solicitud antes de confirmar": [
+    "Review each request before confirming",
+    "Revisa cada sol·licitud abans de confirmar"
+  ],
+  "Enviar al cliente un recordatorio por correo en las 24 horas previas": [
+    "Email a reminder within 24 hours before the start",
+    "Envia un recordatori per correu durant les 24 hores prèvies"
+  ],
+  "También puedes limitar las reservas por cliente, definir condiciones y exigir revisión tras varias ausencias.": [
+    "You can also limit bookings per customer, set terms and require review after repeated absences.",
+    "També pots limitar reserves per client, definir condicions i exigir revisió després de diverses absències."
+  ],
+  "La solicitud aún no ocupa plaza.": [
+    "The request does not yet hold a place.",
+    "La sol·licitud encara no ocupa plaça."
+  ],
+  "Rechazada": ["Declined", "Rebutjada"],
+  "Cancelada": ["Cancelled", "Cancel·lada"],
+  "Simula el día de la cita": [
+    "Simulate appointment day",
+    "Simula el dia de la cita"
+  ],
+  "Bloquear nuevas reservas": ["Block new bookings", "Bloqueja noves reserves"],
+  "Repetir ejemplo": ["Repeat example", "Repeteix l’exemple"],
+  "Atrás": ["Back", "Enrere"],
+  "Registrar mi negocio": ["Register my business", "Registra el meu negoci"],
+  "Siguiente": ["Next", "Següent"],
+  "Resumen de la agenda": ["Schedule summary", "Resum de l’agenda"],
+  "Tu actividad": ["Your activity", "La teva activitat"],
+  "Tu servicio": ["Your service", "El teu servei"],
+  "Plazas ocupadas": ["Places taken", "Places ocupades"],
+  "Confirmación": ["Confirmation", "Confirmació"],
+  "Automática": ["Automatic", "Automàtica"],
+  "Recordatorio al cliente": ["Customer reminder", "Recordatori al client"],
+  "Activado": ["Enabled", "Activat"],
+  "Desactivado": ["Disabled", "Desactivat"],
+  "Pago o saldo": ["Payment or balance", "Pagament o saldo"],
+  "Validado": ["Verified", "Validat"],
+  "Sin validar": ["Unverified", "Sense validar"],
+  "Reiniciar demo": ["Restart demo", "Reinicia la demo"],
+  "y las": ["and", "i les"],
+  "plazas libres": ["places left", "places lliures"],
+  "horarios": ["slots", "horaris"],
+  "Estudio de pilates": ["Pilates studio", "Estudi de pilates"],
+  "Pendiente de aprobación": ["Awaiting approval", "Pendent d’aprovació"],
+  "Cancelación tardía": ["Late cancellation", "Cancel·lació tardana"],
+  "Bloqueo": ["Block", "Bloqueig"],
+  "Desbloqueo": ["Unblock", "Desbloqueig"],
+  "Cambio de normas": ["Policy change", "Canvi de normes"],
+  "Cobro validado": ["Payment verified", "Cobrament validat"],
+  "Validación retirada": ["Verification removed", "Validació retirada"],
+  "Cliente": ["Customer", "Client"],
+  "Empresa": ["Business", "Empresa"],
+  "1 crédito de bono": ["1 pass credit", "1 crèdit d’abonament"],
+  "Incluido en cuota": ["Included in membership", "Inclòs en la quota"],
+  "Entiendo que verificar el correo no garantiza la asistencia. Mi negocio define las condiciones de reserva, gestiona cobros y devoluciones y decide si acepta reservas sin anticipo.": [
+    "I understand that email verification does not guarantee attendance. My business sets booking terms, handles payments and refunds and decides whether to accept bookings without a deposit.",
+    "Entenc que verificar el correu no garanteix l’assistència. El meu negoci defineix les condicions de reserva, gestiona cobraments i devolucions i decideix si accepta reserves sense bestreta."
+  ]
+}

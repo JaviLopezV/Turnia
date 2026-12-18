@@ -1,3 +1,5 @@
+import { agendaText } from "@/app/lib/agenda-language";
+import { getLocale } from "next-intl/server";
 import SubmitButton from "@/app/SubmitButton";
 import Share from "./Share";
 import Welcome from "./Welcome";
@@ -16,9 +18,12 @@ export default async function Panel({
 }: {
   searchParams: Promise<{ msg?: string; history?: string; tab?: string }>;
 }) {
+  const locale = await getLocale();
+  const t = agendaText(locale);
+
   const { msg, history: past, tab } = await searchParams;
   const b = await owner();
-  if (!b) redirect("/es/empresa/acceso");
+  if (!b) redirect(`/${locale}/empresa/acceso`);
   const businessId = b.id;
   const services = await prisma.service.findMany({
     where: { businessId },
@@ -32,14 +37,14 @@ export default async function Panel({
     prisma.slot.findFirst({ where: { businessId }, select: { id: true } }),
   ]);
   const tabs = [
-    ["inicio", "Inicio"],
-    ["turnos", "Turnos"],
-    ["historial", "Historial"],
-    ["servicios", "Servicios"],
-    ["horarios", "Horarios"],
-    ["politicas", "Políticas"],
-    ["perfil", "Perfil"],
-    ["compartir", "Compartir con"],
+    ["inicio", t("Inicio")],
+    ["turnos", t("Turnos")],
+    ["historial", t("Historial")],
+    ["servicios", t("Servicios")],
+    ["horarios", t("Horarios")],
+    ["politicas", t("Políticas")],
+    ["perfil", t("Perfil")],
+    ["compartir", t("Compartir con")],
   ];
   const current =
     past === "1"
@@ -73,10 +78,10 @@ export default async function Panel({
   return (
     <Frame logged>
       <div className="businessHeading">
-        <small>{b.sector}</small>
+        <small>{t(b.sector)}</small>
         <h1>{b.name}</h1>
       </div>
-      <nav className="businessTabs" aria-label="Panel del negocio">
+      <nav className="businessTabs" aria-label={t("Panel del negocio")}>
         {tabs.map(([key, label]) => (
           <Link
             key={key}
@@ -98,46 +103,49 @@ export default async function Panel({
       )}
       {current === "compartir" && (
         <section>
-          <h2>Comparte tu agenda</h2>
+          <h2>{t("Comparte tu agenda")}</h2>
           <Share slug={b.slug} name={b.name} />
         </section>
       )}
       {current === "politicas" && <Policies businessId={businessId} />}
       {current === "perfil" && (
         <section id="perfil">
-          <h2>Perfil y contacto</h2>
+          <h2>{t("Perfil y contacto")}</h2>
           <form action={manage} className="stack">
             <Profile b={b} />
-            <SubmitButton value="profile">Guardar perfil</SubmitButton>
+            <SubmitButton value="profile">{t("Guardar perfil")}</SubmitButton>
           </form>
         </section>
       )}
       {current === "servicios" && (
         <section id="servicios">
-          <h2>Servicios y tarifas</h2>
+          <h2>{t("Servicios y tarifas")}</h2>
           {services.map((s) => (
             <p key={s.id}>
-              <strong>{s.title}</strong> · {s.minutes} min · {s.capacity} plazas
+              <strong>{s.title}</strong> · {s.minutes} min · {s.capacity}{" "}
+              {t("plazas")}
               <br />
-              {price(s)}
+              {price(s, locale)}
             </p>
           ))}
           <details open={!services.length}>
-            <summary>+ Nuevo servicio</summary>
+            <summary>{t("+ Nuevo servicio")}</summary>
             <form action={manage} className="stack">
               <label>
-                Nombre público
+                {t("Nombre público")}
                 <input
                   name="title"
                   required
                   minLength={2}
                   maxLength={90}
-                  placeholder={dental ? "Consulta" : "Clase de iniciación"}
+                  placeholder={
+                    dental ? t("Consulta") : t("Clase de iniciación")
+                  }
                 />
               </label>
               <div className="pair">
                 <label>
-                  Minutos
+                  {t("Minutos")}
                   <input
                     name="minutes"
                     type="number"
@@ -148,7 +156,7 @@ export default async function Panel({
                   />
                 </label>
                 <label>
-                  Plazas
+                  {t("Plazas")}
                   <input
                     type="number"
                     name="capacity"
@@ -162,15 +170,17 @@ export default async function Panel({
                 </label>
               </div>
               <label>
-                Forma de cobro
+                {t("Forma de cobro")}
                 <select name="payment">
                   {methods.map((m) => (
-                    <option key={m}>{m}</option>
+                    <option key={m} value={m}>
+                      {t(m)}
+                    </option>
                   ))}
                 </select>
               </label>
               <label>
-                Precio por plaza (€)
+                {t("Precio por plaza (€)")}
                 <input
                   type="number"
                   step=".01"
@@ -182,38 +192,39 @@ export default async function Panel({
                 />
               </label>
               <small>
-                Para bono, cuota o gratis se ignora el precio. Los pagos y
-                saldos se gestionan fuera de la plataforma. Para cambiar el
-                precio, crea otro servicio. Los turnos anteriores mantienen su
-                tarifa.
+                {t(
+                  "Para bono, cuota o gratis se ignora el precio. Los pagos y saldos se gestionan fuera de la plataforma. Para cambiar el precio, crea otro servicio. Los turnos anteriores mantienen su tarifa.",
+                )}
               </small>
-              <SubmitButton value="service">Añadir servicio</SubmitButton>
+              <SubmitButton value="service">
+                {t("Añadir servicio")}
+              </SubmitButton>
             </form>
           </details>
         </section>
       )}
       {current === "horarios" && (
         <section id="horarios">
-          <h2>Disponibilidad</h2>
+          <h2>{t("Disponibilidad")}</h2>
           {services.length ? (
             <form action={manage} className="stack">
               <label>
-                Servicio
+                {t("Servicio")}
                 <select name="id">
                   {services.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.title} · {s.minutes} min · {price(s)}
+                      {s.title} · {s.minutes} min · {price(s, locale)}
                     </option>
                   ))}
                 </select>
               </label>
               <label>
-                Primer turno · hora peninsular española
+                {t("Primer turno · hora peninsular española")}
                 <input required name="local" type="datetime-local" />
               </label>
               <div className="pair">
                 <label>
-                  Turnos seguidos
+                  {t("Turnos seguidos")}
                   <input
                     type="number"
                     name="count"
@@ -224,7 +235,7 @@ export default async function Panel({
                   />
                 </label>
                 <label>
-                  Semanas
+                  {t("Semanas")}
                   <input
                     name="weeks"
                     type="number"
@@ -236,16 +247,18 @@ export default async function Panel({
                 </label>
               </div>
               <small>
-                Se repite el mismo día y a la misma hora cada semana. Una agenda
-                admite un servicio a la vez. Si un turno ya ha pasado o se
-                solapa, no se publica la serie.
+                {t(
+                  "Se repite el mismo día y a la misma hora cada semana. Una agenda admite un servicio a la vez. Si un turno ya ha pasado o se solapa, no se publica la serie.",
+                )}
               </small>
-              <SubmitButton value="publish">Publicar horarios</SubmitButton>
+              <SubmitButton value="publish">
+                {t("Publicar horarios")}
+              </SubmitButton>
             </form>
           ) : (
             <p>
-              <Link href="?tab=servicios">Añade tu primer servicio</Link> para
-              publicar horarios.
+              <Link href="?tab=servicios">{t("Añade tu primer servicio")}</Link>{" "}
+              {t("para publicar horarios.")}
             </p>
           )}
         </section>
@@ -253,16 +266,18 @@ export default async function Panel({
       {showSlots && (
         <>
           <div className="row">
-            <h2>{history ? "Historial" : "Próximos turnos"}</h2>
-            {!history && <Link href="?tab=horarios">Publicar horarios</Link>}
+            <h2>{history ? t("Historial") : t("Próximos turnos")}</h2>
+            {!history && (
+              <Link href="?tab=horarios">{t("Publicar horarios")}</Link>
+            )}
           </div>
-          {!slots.length && <p>No hay turnos en esta vista.</p>}
+          {!slots.length && <p>{t("No hay turnos en esta vista.")}</p>}
           {slots.map((s) => (
             <section key={s.id} id={`turno-${s.id}`} tabIndex={-1}>
               <div className="row">
                 <div>
                   <small>
-                    {when(s.start)} · {s.service.minutes} min
+                    {when(s.start, locale)} · {s.service.minutes} min
                   </small>
                   <h3>
                     {s.service.title} ·{" "}
@@ -271,17 +286,17 @@ export default async function Panel({
                         ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
                       ).length
                     }
-                    /{s.service.capacity} · {price(s.service)}
+                    /{s.service.capacity} · {price(s.service, locale)}
                   </h3>
                 </div>
                 {!history && (
                   <>
                     <Action id={s.id} intent={s.open ? "close" : "open"}>
-                      {s.open ? "Cerrar reservas" : "Reabrir reservas"}
+                      {s.open ? t("Cerrar reservas") : t("Reabrir reservas")}
                     </Action>
                     {!s.open && !s.reservations.length && (
                       <Action id={s.id} intent="remove">
-                        Eliminar turno
+                        {t("Eliminar turno")}
                       </Action>
                     )}
                   </>
@@ -299,31 +314,31 @@ export default async function Panel({
                   <div key={r.id} className="reservation">
                     <strong>
                       {pending && s.start <= now
-                        ? "Solicitud vencida"
-                        : labels[r.state]}{" "}
+                        ? t("Solicitud vencida")
+                        : t(labels[r.state])}{" "}
                       {r.paid && "· Cobro validado"}
                     </strong>
                     <p>
                       {r.name} · {r.email} ·{" "}
                       {misses.find((x) => x.email === r.email)?._count || 0}{" "}
-                      ausencias · Ref. {r.id.slice(-6)}
+                      {t("ausencias · Ref.")} {r.id.slice(-6)}
                     </p>
                     <div className="row">
                       {pending &&
                         s.start > now &&
                         !blocked &&
                         s.open &&
-                        action("CONFIRMED", "Aprobar")}
-                      {pending && action("DECLINED", "Rechazar")}
+                        action("CONFIRMED", t("Aprobar"))}
+                      {pending && action("DECLINED", t("Rechazar"))}
                       {s.end <= now &&
                         ["CONFIRMED", "ATTENDED", "ABSENT"].includes(
                           r.state,
                         ) && (
                           <>
                             {r.state !== "ATTENDED" &&
-                              action("ATTENDED", "Asistió")}
+                              action("ATTENDED", t("Asistió"))}
                             {r.state !== "ABSENT" &&
-                              action("ABSENT", "No se presentó")}
+                              action("ABSENT", t("No se presentó"))}
                           </>
                         )}
                       {s.service.payment !== "Gratis" &&
@@ -331,31 +346,36 @@ export default async function Panel({
                         action(
                           r.paid ? "UNPAID" : "PAID",
                           r.paid
-                            ? "Retirar validación"
-                            : "Validar cobro o saldo",
+                            ? t("Retirar validación")
+                            : t("Validar cobro o saldo"),
                         )}
                     </div>
                     <details>
-                      <summary>Condiciones y gestión del cliente</summary>
+                      <summary>
+                        {t("Condiciones y gestión del cliente")}
+                      </summary>
                       <p>
                         {r.acceptedAt
-                          ? when(r.acceptedAt)
-                          : "Reserva anterior a la verificación"}{" "}
+                          ? when(r.acceptedAt, locale)
+                          : t("Reserva anterior a la verificación")}{" "}
                         · {r.conditions}
                       </p>
                       <p>
-                        El bloqueo impide nuevas reservas en este negocio. Las
-                        citas ya confirmadas se mantienen.
+                        {t(
+                          "El bloqueo impide nuevas reservas en este negocio. Las citas ya confirmadas se mantienen.",
+                        )}
                       </p>
                       <div className="row">
                         {action(
                           blocked ? "UNBLOCK" : "BLOCK",
-                          blocked ? "Desbloquear cliente" : "Bloquear cliente",
+                          blocked
+                            ? t("Desbloquear cliente")
+                            : t("Bloquear cliente"),
                         )}
                         {active.includes(r.state) && s.start > now && (
                           <details>
-                            <summary>Cancelar</summary>
-                            {action("CANCELED", "Confirmar cancelación")}
+                            <summary>{t("Cancelar")}</summary>
+                            {action("CANCELED", t("Confirmar cancelación"))}
                           </details>
                         )}
                       </div>

@@ -1,4 +1,6 @@
 "use client";
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 import SubmitButton from "@/app/SubmitButton";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -18,20 +20,6 @@ type Slot = {
   mine: boolean;
   closed: boolean;
 };
-function format(
-  date: string,
-  options: Intl.DateTimeFormatOptions = {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  },
-) {
-  return new Date(date).toLocaleDateString("es-ES", {
-    ...options,
-    timeZone: "UTC",
-  });
-}
 const bands = ["Todo el día", "Mañana", "Tarde", "Noche"];
 function band(s: Slot) {
   return s.time < "12:00" ? 1 : s.time < "20:00" ? 2 : 3;
@@ -60,6 +48,23 @@ export default function Calendar({
   today: string;
   children: ReactNode;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
+  function format(
+    date: string,
+    options: Intl.DateTimeFormatOptions = {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    },
+  ) {
+    return new Date(date).toLocaleDateString(locale, {
+      ...options,
+      timeZone: "UTC",
+    });
+  }
   const [bookings, setBookings] = useState(!managing && startOnBookings);
   function openBookings() {
     setBookings(true);
@@ -111,8 +116,8 @@ export default function Calendar({
   return (
     <>
       {!managing && (
-        <div className="bookingTabs" role="tablist" aria-label="Agenda">
-          {["Calendario", "Mis reservas"].map((label, index) => {
+        <div className="bookingTabs" role="tablist" aria-label={t("Agenda")}>
+          {[t("Calendario"), t("Mis reservas")].map((label, index) => {
             const mine = index === 1;
             const panel = mine ? "reservas" : "calendario";
             return (
@@ -158,9 +163,9 @@ export default function Calendar({
         role={managing ? undefined : "tabpanel"}
         aria-labelledby={managing ? undefined : "tab-calendario"}
       >
-        <section className="picker" aria-label="Disponibilidad">
+        <section className="picker" aria-label={t("Disponibilidad")}>
           <div className="row">
-            <h2>{managing ? "Gestionar turnos" : "Elige tu horario"}</h2>
+            <h2>{managing ? t("Gestionar turnos") : t("Elige tu horario")}</h2>
             <div className="viewSwitch">
               {views.map((v) => (
                 <button
@@ -168,19 +173,19 @@ export default function Calendar({
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
                 >
-                  {v}
+                  {t(v)}
                 </button>
               ))}
             </div>
           </div>
           <div className="filters">
             <label>
-              Servicio
+              {t("Servicio")}
               <select
                 value={service}
                 onChange={(e) => changeFilter(e.target.value, part)}
               >
-                <option value="">Todos los servicios</option>
+                <option value="">{t("Todos los servicios")}</option>
                 {Array.from(services, ([key, title]) => (
                   <option key={key} value={key}>
                     {title}
@@ -189,14 +194,14 @@ export default function Calendar({
               </select>
             </label>
             <label>
-              Franja horaria
+              {t("Franja horaria")}
               <select
                 value={part}
                 onChange={(e) => changeFilter(service, Number(e.target.value))}
               >
                 {bands.map((name, i) => (
                   <option key={name} value={i}>
-                    {name}
+                    {t(name)}
                   </option>
                 ))}
               </select>
@@ -204,7 +209,7 @@ export default function Calendar({
           </div>
           <div className="period">
             <button
-              aria-label="Periodo anterior"
+              aria-label={t("Periodo anterior")}
               disabled={first <= today}
               onClick={() => navigate(previous)}
             >
@@ -212,7 +217,7 @@ export default function Calendar({
             </button>
             <strong aria-live="polite">{heading}</strong>
             <button
-              aria-label="Periodo siguiente"
+              aria-label={t("Periodo siguiente")}
               disabled={!slots.length || next > slots[slots.length - 1].date}
               onClick={() => navigate(next)}
             >
@@ -221,7 +226,15 @@ export default function Calendar({
           </div>
           {view !== "Día" && (
             <div className="dateGrid">
-              {["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => (
+              {[
+                t("Lun"),
+                t("Mar"),
+                t("Mié"),
+                t("Jue"),
+                t("Vie"),
+                t("Sáb"),
+                t("Dom"),
+              ].map((d) => (
                 <small key={d}>{d}</small>
               ))}
               {dates.map((d, i) => {
@@ -233,7 +246,7 @@ export default function Calendar({
                       i === 0 ? { gridColumnStart: offset + 1 } : undefined
                     }
                     disabled={!count}
-                    aria-label={format(d) + ", " + count + " horarios"}
+                    aria-label={format(d) + ", " + count + " " + t("horarios")}
                     aria-pressed={d === date}
                     aria-current={d === today ? "date" : undefined}
                     onClick={() => choose(d)}
@@ -247,11 +260,11 @@ export default function Calendar({
           )}
           <div className="shortcuts">
             <button disabled={today === date} onClick={() => choose(today)}>
-              Hoy
+              {t("Hoy")}
             </button>
             {filtered.length > 0 && (
               <button onClick={() => choose(filtered[0].date)}>
-                Primera disponibilidad
+                {t("Primera disponibilidad")}
               </button>
             )}
           </div>
@@ -260,10 +273,12 @@ export default function Calendar({
             {!times.length && (
               <p>
                 {!slots.length
-                  ? "El centro aún no tiene horarios disponibles."
+                  ? t("El centro aún no tiene horarios disponibles.")
                   : !filtered.length
-                    ? "No hay horarios con estos filtros. Prueba otra franja o servicio."
-                    : "No hay horarios disponibles este día."}
+                    ? t(
+                        "No hay horarios con estos filtros. Prueba otra franja o servicio.",
+                      )
+                    : t("No hay horarios disponibles este día.")}
               </p>
             )}
           </div>
@@ -272,7 +287,7 @@ export default function Calendar({
             return (
               group.length > 0 && (
                 <div className="timeGroup" key={label}>
-                  <small>{label}</small>
+                  <small>{t(label)}</small>
                   <div className="timeGrid">
                     {group.map((s) => (
                       <button
@@ -292,14 +307,14 @@ export default function Calendar({
                         <span>{s.title}</span>
                         <span>
                           {s.closed
-                            ? "Reservas cerradas"
+                            ? t("Reservas cerradas")
                             : s.free <= 0
-                              ? "Completo"
+                              ? t("Completo")
                               : s.mine
-                                ? "Mi reserva"
+                                ? t("Mi reserva")
                                 : s.free === 1
-                                  ? "1 plaza libre"
-                                  : s.free + " plazas libres"}
+                                  ? t("1 plaza libre")
+                                  : s.free + " " + t("plazas libres")}
                         </span>
                         <span>{s.price}</span>
                       </button>
@@ -310,23 +325,23 @@ export default function Calendar({
             );
           })}
           <small>
-            Hora peninsular española · El centro gestiona los cobros.
+            {t("Hora peninsular española · El centro gestiona los cobros.")}
           </small>
         </section>
         <div className="bookingSide">
           {initial && !saved && (
             <p role="status">
-              Ese turno ya no está disponible. Elige otro horario.
+              {t("Ese turno ya no está disponible. Elige otro horario.")}
             </p>
           )}
           {selected && (
             <section
               id="confirmar"
               tabIndex={-1}
-              aria-label="Tu selección"
+              aria-label={t("Tu selección")}
               key={selected.id}
             >
-              <small>Tu selección</small>
+              <small>{t("Tu selección")}</small>
               <h2>{selected.title}</h2>
               <strong>
                 {format(date)} · {selected.time}
@@ -337,9 +352,9 @@ export default function Calendar({
               {managing ? (
                 <Link
                   className="manageSlot"
-                  href={`/es/empresa?tab=turnos#turno-${selected.id}`}
+                  href={`/${locale}/empresa?tab=turnos#turno-${selected.id}`}
                 >
-                  Gestionar turno →
+                  {t("Gestionar turno →")}
                 </Link>
               ) : !verified ? (
                 <>
@@ -350,12 +365,12 @@ export default function Calendar({
                     value={selected.id}
                   />
                   <button type="button" onClick={openBookings}>
-                    Verifica tu correo para continuar
+                    {t("Verifica tu correo para continuar")}
                   </button>
                 </>
               ) : selected.mine ? (
                 <button type="button" onClick={openBookings}>
-                  Ver mi reserva
+                  {t("Ver mi reserva")}
                 </button>
               ) : (
                 <>
@@ -365,7 +380,7 @@ export default function Calendar({
                     <input type="hidden" name="id" value={selected.id} />
                     <input type="hidden" name="revision" value={revision} />
                     <label>
-                      Nombre
+                      {t("Nombre")}
                       <input
                         name="name"
                         autoComplete="name"
@@ -375,14 +390,16 @@ export default function Calendar({
                       />
                     </label>
                     <small>
-                      El centro recibirá tu nombre y correo para gestionar la
-                      reserva. No incluyas información médica.
+                      {t(
+                        "El centro recibirá tu nombre y correo para gestionar la reserva. No incluyas información médica.",
+                      )}
                     </small>
                     <small>
-                      Una solicitud pendiente no ocupa plaza. Comprueba el
-                      estado en Mis reservas.{" "}
-                      <Link href="/es/legal/terms-and-conditions">
-                        Condiciones de reserva
+                      {t(
+                        "Una solicitud pendiente no ocupa plaza. Comprueba el estado en Mis reservas.",
+                      )}{" "}
+                      <Link href={`/${locale}/legal/terms-and-conditions`}>
+                        {t("Condiciones de reserva")}
                       </Link>
                     </small>
                     <label className="check">
@@ -392,11 +409,12 @@ export default function Calendar({
                         name="accept"
                         value="yes"
                       />
-                      Acepto las normas y la tarifa de este turno. La reserva
-                      solo es válida cuando figura como confirmada.
+                      {t(
+                        "Acepto las normas y la tarifa de este turno. La reserva solo es válida cuando figura como confirmada.",
+                      )}
                     </label>
                     <SubmitButton value="reserve">
-                      Solicitar reserva
+                      {t("Solicitar reserva")}
                     </SubmitButton>
                   </form>
                 </>
@@ -405,13 +423,14 @@ export default function Calendar({
           )}
           {managing && !selected && (
             <section>
-              Selecciona un turno para consultar asistentes y gestionar
-              reservas.
+              {t(
+                "Selecciona un turno para consultar asistentes y gestionar reservas.",
+              )}
             </section>
           )}
           {!managing && (!verified || !selected || selected.mine) && (
             <details>
-              <summary>Normas de reserva y cancelación</summary>
+              <summary>{t("Normas de reserva y cancelación")}</summary>
               <p className="policyText">{policy}</p>
             </details>
           )}

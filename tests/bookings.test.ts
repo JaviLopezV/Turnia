@@ -231,13 +231,14 @@ test(
         assert.equal(await book(b.id, sessions[0], id, "Bob", 1), null);
         assert.equal(await book(a.id, "fake", id, "Bob", 1), null);
         const results = await Promise.all(
-          sessions.map((session) => book(a.id, session, id, "Test", 1)),
+          sessions.map((session) => book(a.id, session, id, "Test", 1, "ca")),
         );
         assert.equal(results.filter(Boolean).length, 1);
         const winner = results.findIndex(Boolean);
         const client = sessions[winner];
         const r = results[winner]!;
-        assert(r.conditions);
+        assert.equal(r.locale, "ca");
+        assert.match(r.conditions ?? "", /^Normes v1/);
         assert.equal(await book(a.id, client, slots[1].id, "Test", 1), null);
         assert.equal(await change(b.id, r.id, "CANCELED"), null);
         assert.equal(await change(a.id, r.id, "ABSENT"), null);

@@ -1,3 +1,4 @@
+import { agendaText } from "./agenda-language";
 import { prisma } from "./prisma";
 
 export const methods = [
@@ -8,22 +9,23 @@ export const methods = [
   "Cuota",
   "Gratis",
 ] as const;
-export function price(s: { cents: number; payment: string }) {
+export function price(s: { cents: number; payment: string }, locale = "es") {
+  const t = agendaText(locale);
   return s.payment === "Gratis"
-    ? "Gratis"
+    ? t("Gratis")
     : s.payment === "Bono"
-      ? "1 crédito de bono"
+      ? t("1 crédito de bono")
       : s.payment === "Cuota"
-        ? "Incluido en cuota"
-        : new Intl.NumberFormat("es-ES", {
+        ? t("Incluido en cuota")
+        : new Intl.NumberFormat(locale === "en" ? "en-GB" : locale, {
             style: "currency",
             currency: "EUR",
           }).format(s.cents / 100) +
           " · " +
-          s.payment;
+          t(s.payment);
 }
-export function when(date: Date) {
-  return date.toLocaleString("es-ES", {
+export function when(date: Date, locale = "es") {
+  return date.toLocaleString(locale === "en" ? "en-GB" : locale, {
     timeZone: "Europe/Madrid",
     weekday: "short",
     day: "numeric",

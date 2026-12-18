@@ -7,20 +7,15 @@ Usa un proyecto nuevo en Vercel (Hobby solo para pruebas personales sin uso come
 1. Prepara un dominio, un PostgreSQL vacío dedicado a Turnia con copias de seguridad y una base Redis de Upstash. Elige regiones cercanas entre sí. Para las funciones usa la conexión PostgreSQL con pool y TLS en DATABASE_URL.
 2. Para Gmail activa la verificación en dos pasos y genera una [contraseña de aplicación](https://myaccount.google.com/apppasswords) para Turnia. Usa smtp.gmail.com, puerto 465 y SMTP_SECURE=true. En SMTP_USER escribe la dirección completa y en SMTP_FROM usa el formato `Turnia <usuario@gmail.com>` con esa misma dirección. Guarda la contraseña de aplicación sin espacios en SMTP_PASS. Nunca uses la contraseña habitual. En Vercel introduce los valores sin comillas exteriores.
 3. Genera NEXTAUTH*SECRET y CRON_SECRET por separado ejecutando dos veces `openssl rand -hex 32`. Configura las tres URL públicas con el mismo origen HTTPS sin barra final. Completa el titular y correo de contacto reales y revisa los textos legales. Solo las variables NEXT_PUBLIC* son públicas.
-4. Prepara un archivo privado .env.production.local completando las variables de .env.example sin sobrescribir las existentes. Para migrar incluye DIRECT_URL con la conexión directa a la base de destino. Desde una copia limpia con Node 24 ejecuta tras verificar el destino y disponer de copia de seguridad
-
-```sh
-npm ci
-node --env-file=.env.production.local scripts/check-env.mjs
-node --env-file=.env.production.local node_modules/prisma/build/index.js migrate deploy
-node --env-file=.env.production.local node_modules/prisma/build/index.js migrate status
-```
-
-Detente si algún paso falla. No ejecutes seed ni db push. Repite las migraciones pendientes antes de cada versión compatible con el esquema actual. Las compilaciones nunca migran automáticamente.
+4. Incluye las migraciones de prisma/migrations en Git junto con los cambios de esquema. Verifica la rama de Neon y las copias de seguridad antes de publicar.
 
 ## Lanzamiento
 
-Importa la raíz con Next.js, Node 24 y npm ci. En Production configura las variables del ejemplo salvo DIRECT_URL. El comando de vercel.json comprueba la configuración antes de compilar. Para Preview usa otra base migrada, Redis separado, otras claves, un dominio de pruebas estable y SMTP de pruebas. Si faltan valores, la compilación se detiene.
+Importa la raíz con Next.js, Node 24 y npm ci. En Production configura las variables del ejemplo. Prisma usa DIRECT_URL si está definida y, en su defecto, DATABASE_URL. Para Neon se recomienda configurar DIRECT_URL con la conexión directa sin pool de la misma rama y base de datos que DATABASE_URL.
+
+El comando de vercel.json valida el entorno y ejecuta prisma migrate deploy solo cuando VERCEL_ENV es production y VERCEL_TARGET_ENV, si está definido, también es production. Mantén activas las variables de sistema de Vercel. Si falla la migración, se detiene el despliegue. Después se ejecuta npm run build, que genera el cliente y compila Next.js. Una compilación fallida no revierte migraciones aplicadas.
+
+Para Preview usa otra base migrada, Redis separado, otras claves, un dominio de pruebas estable y SMTP de pruebas. Las vistas previas y npm run build local omiten las migraciones. Promover una vista previa sin recompilar no ejecuta el script.
 
 Comprueba registro y acceso de empresa, creación de servicio y horario, código de reserva, confirmación y cancelación con datos de prueba. Comprueba la recepción en el buzón de prueba. Antes de abrir al público revisa también las rutas del portal antiguo y la política de conservación de datos.
 

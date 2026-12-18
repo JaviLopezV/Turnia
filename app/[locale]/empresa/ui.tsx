@@ -1,3 +1,6 @@
+import LocaleSwitcher from "../components/LocaleSwitcher";
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 import SubmitButton from "@/app/SubmitButton";
 import { riskNotice } from "@/app/lib/protection";
 import { platform } from "@/app/lib/platform";
@@ -14,25 +17,33 @@ export function Frame({
   logged?: boolean;
   back?: boolean;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   return (
     <div className="agenda">
       <header>
-        <Link href="/es" className="mark">
+        <Link href={`/${locale}`} className="mark">
           <i />
           {platform.name}
         </Link>
+        <LocaleSwitcher />
         <Link
           className="helpLink"
-          href={logged || back ? "/es/ayuda#negocios" : "/es/ayuda#clientes"}
+          href={
+            logged || back
+              ? `/${locale}/ayuda#negocios`
+              : `/${locale}/ayuda#clientes`
+          }
         >
-          Ayuda
+          {t("Ayuda")}
         </Link>
         {logged ? (
-          <Action intent="logout">Cerrar sesión</Action>
+          <Action intent="logout">{t("Cerrar sesión")}</Action>
         ) : back ? (
-          <Link href="/es">Volver al inicio</Link>
+          <Link href={`/${locale}`}>{t("Volver al inicio")}</Link>
         ) : (
-          <Link href="/es/empresa">Área de empresas ↗</Link>
+          <Link href={`/${locale}/empresa`}>{t("Área de empresas ↗")}</Link>
         )}
       </header>
       <main>{children}</main>
@@ -65,10 +76,13 @@ export function Profile({
 }: {
   b?: { name: string; sector: string; contact: string };
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   return (
     <>
       <label>
-        Nombre del negocio
+        {t("Nombre del negocio")}
         <input
           name="name"
           required
@@ -79,13 +93,13 @@ export function Profile({
       </label>
       <Activity current={b?.sector} />
       <label>
-        Contacto público
+        {t("Contacto público")}
         <input
           name="contact"
           required
           minLength={2}
           maxLength={90}
-          placeholder="Teléfono o correo de atención"
+          placeholder={t("Teléfono o correo de atención")}
           defaultValue={b?.contact}
         />
       </label>
@@ -99,19 +113,27 @@ export function Credentials({
   signup?: boolean;
   initialSlug?: string;
 }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   return (
     <form className="stack" action={access}>
       {signup && (
         <>
           <small>
-            El contacto será visible en tu agenda. Usaremos el correo de acceso
-            para identificar tu cuenta. Consulta la{" "}
-            <Link href="/es/legal/privacy">privacidad</Link> y las{" "}
-            <Link href="/es/legal/use-terms">condiciones de uso</Link>.
+            {t(
+              "El contacto será visible en tu agenda. Usaremos el correo de acceso para identificar tu cuenta. Consulta la",
+            )}{" "}
+            <Link href={`/${locale}/legal/privacy`}>{t("privacidad")}</Link>{" "}
+            {t("y las")}{" "}
+            <Link href={`/${locale}/legal/use-terms`}>
+              {t("condiciones de uso")}
+            </Link>
+            .
           </small>
           <Profile />
           <label>
-            Identificador del enlace público
+            {t("Identificador del enlace público")}
             <input
               required
               name="slug"
@@ -121,34 +143,36 @@ export function Credentials({
               pattern="[a-z0-9]+(-[a-z0-9]+)*"
             />
             <small>
-              Usa minúsculas, números y guiones. El enlace será permanente.
+              {t(
+                "Usa minúsculas, números y guiones. El enlace será permanente.",
+              )}
             </small>
           </label>
         </>
       )}
       <label>
-        Correo de acceso
+        {t("Correo de acceso")}
         <input name="email" type="email" autoComplete="email" required />
       </label>
       <label>
-        Contraseña
+        {t("Contraseña")}
         <input
           name="password"
           type="password"
           minLength={10}
           required
           autoComplete={signup ? "new-password" : "current-password"}
-          placeholder="Mínimo 10 caracteres"
+          placeholder={t("Mínimo 10 caracteres")}
         />
       </label>
       {signup && (
         <label className="check">
           <input type="checkbox" name="risk" value="yes" required />
-          {riskNotice}
+          {t(riskNotice)}
         </label>
       )}
       <SubmitButton value={signup ? "signup" : "login"}>
-        {signup ? "Enviar código de verificación" : "Entrar"}
+        {signup ? t("Enviar código de verificación") : t("Entrar")}
       </SubmitButton>
     </form>
   );
@@ -183,9 +207,12 @@ const messages: Record<string, string> = {
   full: "La plaza ya no está disponible o ya has reservado con este correo.",
 };
 export function Notice({ msg }: { msg?: string }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   return msg && Object.hasOwn(messages, msg) ? (
     <p className="notice" role="status">
-      {messages[msg]}
+      {t(messages[msg])}
     </p>
   ) : null;
 }

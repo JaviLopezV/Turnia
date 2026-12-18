@@ -1,3 +1,5 @@
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 import { Frame } from "../empresa/ui";
 import { platform } from "@/app/lib/platform";
@@ -64,53 +66,62 @@ const clients = [
   ],
 ];
 export default function Help() {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   return (
     <Frame back>
-      <small>{platform.name} · Ayuda</small>
-      <h1>Centro de ayuda</h1>
-      <nav className="row" aria-label="Temas de ayuda">
-        <a href="#negocios">Gestiono un negocio ↓</a>
-        <a href="#clientes">Quiero reservar ↓</a>
+      <small>
+        {platform.name} {t("· Ayuda")}
+      </small>
+      <h1>{t("Centro de ayuda")}</h1>
+      <nav className="row" aria-label={t("Temas de ayuda")}>
+        <a href="#negocios">{t("Gestiono un negocio ↓")}</a>
+        <a href="#clientes">{t("Quiero reservar ↓")}</a>
       </nav>
       {localInbox && (
         <p className="notice">
-          Estás en modo local. Los códigos y avisos se guardan en{" "}
-          <code>.local/mail.jsonl</code> en el equipo que ejecuta la aplicación.
-          Usa datos de prueba. Los recordatorios solo se revisan mientras el
-          servidor está activo.
+          {t("Estás en modo local. Los códigos y avisos se guardan en")}{" "}
+          <code>.local/mail.jsonl</code>{" "}
+          {t(
+            "en el equipo que ejecuta la aplicación. Usa datos de prueba. Los recordatorios solo se revisan mientras el servidor está activo.",
+          )}
         </p>
       )}
       {[
-        { id: "negocios", title: "Para empresas", items: businesses },
-        { id: "clientes", title: "Para clientes", items: clients },
+        { id: "negocios", title: t("Para empresas"), items: businesses },
+        { id: "clientes", title: t("Para clientes"), items: clients },
       ].map(({ id, title, items }) => (
         <section key={id} id={id}>
           <h2>{title}</h2>
           {items.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
+            <details key={t(q)}>
+              <summary>{t(q)}</summary>
+              <p>{t(a)}</p>
             </details>
           ))}
           {id === "negocios" ? (
             <div className="row">
-              <Link href="/es/empresa">Abrir mi panel →</Link>
-              <Link href="/es/empresa/registro">Registrar negocio</Link>
+              <Link href={`/${locale}/empresa`}>{t("Abrir mi panel →")}</Link>
+              <Link href={`/${locale}/empresa/registro`}>
+                {t("Registrar negocio")}
+              </Link>
             </div>
           ) : (
-            <Link href="/es/legal/terms-and-conditions">
-              Consultar condiciones de reserva →
+            <Link href={`/${locale}/legal/terms-and-conditions`}>
+              {t("Consultar condiciones de reserva →")}
             </Link>
           )}
         </section>
       ))}
       <p>
-        Para gestionar una cita, utiliza el contacto publicado en la agenda del
-        centro.
+        {t(
+          "Para gestionar una cita, utiliza el contacto publicado en la agenda del centro.",
+        )}
       </p>
       {platform.email !== "contacto@example.com" && (
         <a href={"mailto:" + platform.email}>
-          Soporte técnico · {platform.email}
+          {t("Soporte técnico ·")} {platform.email}
         </a>
       )}
     </Frame>

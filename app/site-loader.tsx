@@ -6,11 +6,14 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 export function LoaderVisual({
   visible = true,
-  label = "Cargando…",
+  label,
 }: {
   visible?: boolean;
   label?: string;
 }) {
+  const lang = usePathname()?.split("/")[1];
+  const loading =
+    lang === "en" ? "Loading…" : lang === "ca" ? "Carregant…" : "Cargando…";
   return (
     <div
       className="site-loader"
@@ -25,7 +28,7 @@ export function LoaderVisual({
           {platform.name}
         </div>
         <span className="site-loader__track" aria-hidden="true" />
-        <span className="site-loader__label">{label}</span>
+        <span className="site-loader__label">{label ?? loading}</span>
       </div>
     </div>
   );

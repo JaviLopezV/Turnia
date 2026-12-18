@@ -184,6 +184,7 @@ model Reservation {
   createdAt DateTime @default(now())
   acceptedAt DateTime?
   conditions String?
+  locale String @default("es")
   cancelHours Int @default(0)
   remindedAt DateTime?
   @@index([slotId,state])

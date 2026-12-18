@@ -1,4 +1,5 @@
 "use server";
+import { getLocale } from "next-intl/server";
 import { owner } from "./owner";
 import { cookies, headers } from "next/headers";
 import { NextRequest } from "next/server";
@@ -19,7 +20,8 @@ export async function guestAction(form: FormData) {
     where: { slug },
     select: { id: true },
   });
-  const path = "/es/reservar/" + slug;
+  const locale = await getLocale();
+  const path = "/" + locale + "/reservar/" + slug;
   if ((await owner())?.id === b.id) redirect(path);
   const selected =
     (data.intent === "send" || data.intent === "verify") &&
@@ -84,8 +86,16 @@ export async function guestAction(form: FormData) {
     try {
       await mail(
         email.data,
-        "Turnia · Verifica tu correo",
-        `Código para acceder a la agenda /${slug}: ${request.code}. Caduca en 10 minutos. No lo compartas. Si no lo solicitaste, ignora el mensaje.`,
+        locale === "en"
+          ? "Turnia · Verify your email"
+          : locale === "ca"
+            ? "Turnia · Verifica el correu"
+            : "Turnia · Verifica tu correo",
+        locale === "en"
+          ? `Access code for /${slug}: ${request.code}. Expires in 10 minutes. Do not share it. Ignore this message if you did not request it.`
+          : locale === "ca"
+            ? `Codi per accedir a /${slug}: ${request.code}. Caduca en 10 minuts. No el comparteixis. Si no l’has demanat, ignora el missatge.`
+            : `Código para acceder a la agenda /${slug}: ${request.code}. Caduca en 10 minutos. No lo compartas. Si no lo solicitaste, ignora el mensaje.`,
       );
     } catch {
       await prisma.guestAccess.deleteMany({
@@ -114,7 +124,7 @@ export async function guestAction(form: FormData) {
   else if (intent === "reserve") {
     const name = z.string().trim().min(2).max(90).safeParse(data.name);
     if (!name.success || data.accept !== "yes") return out("fields");
-    r = await book(b.id, session, id, name.data, Number(data.revision));
+    r = await book(b.id, session, id, name.data, Number(data.revision), locale);
   } else return out("fields");
   if (!r) return out("denied");
   try {

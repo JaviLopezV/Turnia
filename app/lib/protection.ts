@@ -36,7 +36,30 @@ export function rules(
     | "reviewAfter"
     | "terms"
   >,
+  locale = "es",
 ) {
+  if (locale === "en")
+    return [
+      `Rules v${b.revision} · Up to ${b.maxActive} active bookings or requests and ${b.maxDaily} per day. Minimum notice: ${b.leadHours} h. Cancellations less than ${b.cancelHours} h before the start are recorded as late.`,
+      b.review
+        ? "All requests require approval."
+        : `Approval required after ${b.reviewAfter} recorded no-shows.`,
+      "Pending requests do not guarantee a place. The centre handles payments directly.",
+      b.terms,
+    ]
+      .join(" ")
+      .trim();
+  if (locale === "ca")
+    return [
+      `Normes v${b.revision} · Màxim de ${b.maxActive} reserves o sol·licituds actives i ${b.maxDaily} per dia. Antelació mínima de ${b.leadHours} h. Les cancel·lacions a menys de ${b.cancelHours} h es registren com a tardanes.`,
+      b.review
+        ? "Totes les sol·licituds requereixen aprovació."
+        : `Després de ${b.reviewAfter} absències registrades cal aprovació.`,
+      "Una sol·licitud pendent no garanteix plaça. El centre gestiona els pagaments directament.",
+      b.terms,
+    ]
+      .join(" ")
+      .trim();
   return [
     `Normas v${b.revision} · Máximo de ${b.maxActive} reservas o solicitudes activas y ${b.maxDaily} por día. Antelación mínima de ${b.leadHours} h. Las cancelaciones a menos de ${b.cancelHours} h se registran como tardías.`,
     b.review
@@ -140,6 +163,7 @@ export async function book(
   id: string,
   name: string,
   revision: number,
+  locale = "es",
 ) {
   return prisma.$transaction(async (tx) => {
     await lock(tx, businessId);
@@ -214,10 +238,10 @@ export async function book(
     const state =
       b.review || missed >= b.reviewAfter ? "REQUESTED" : "CONFIRMED";
     const conditions = [
-      rules(b),
+      rules(b, locale),
       s.service.title,
-      when(s.start),
-      price(s.service),
+      when(s.start, locale),
+      price(s.service, locale),
     ].join(" · ");
     const r = await tx.reservation.create({
       data: {
@@ -227,6 +251,7 @@ export async function book(
         state,
         acceptedAt: now,
         conditions,
+        locale,
         cancelHours: b.cancelHours,
       },
     });

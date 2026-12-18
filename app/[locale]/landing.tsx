@@ -1,3 +1,5 @@
+import LocaleSwitcher from "./components/LocaleSwitcher";
+import { agendaText } from "@/app/lib/agenda-language";
 import Link from "next/link";
 import { platform } from "@/app/lib/platform";
 import { owner } from "@/app/lib/owner";
@@ -11,6 +13,8 @@ import Settings from "@mui/icons-material/TuneRounded";
 import Preview from "./preview";
 import "./landing.css";
 export async function Landing({ locale }: { locale: string }) {
+  const t = agendaText(locale);
+
   const logged = await owner();
   const root = "/" + locale;
   const signup = root + "/empresa/registro";
@@ -32,40 +36,42 @@ export async function Landing({ locale }: { locale: string }) {
             <i />
             {platform.name}
           </Link>
-          <nav aria-label="Producto">
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#funcionalidades">Funcionalidades</a>
-            <a href="#preguntas">Preguntas</a>
-            <Link href={root + "/ayuda"}>Ayuda</Link>
+          <nav aria-label={t("Producto")}>
+            <a href="#como-funciona">{t("Cómo funciona")}</a>
+            <a href="#funcionalidades">{t("Funcionalidades")}</a>
+            <a href="#preguntas">{t("Preguntas")}</a>
+            <Link href={root + "/ayuda"}>{t("Ayuda")}</Link>
           </nav>
           <div className="access">
+            <LocaleSwitcher />
             {!logged && (
-              <Link href={root + "/empresa/acceso"}>Iniciar sesión</Link>
+              <Link href={root + "/empresa/acceso"}>{t("Iniciar sesión")}</Link>
             )}
             <Link className="solid" href={target}>
-              {logged ? "Mi agenda" : "Registrarse"}
+              {logged ? t("Mi agenda") : t("Registrarse")}
             </Link>
           </div>
         </header>
         <div className="hero">
           <div className="pitch">
             <span className="kicker">
-              <i /> Agenda online para profesionales
+              <i /> {t("Agenda online para profesionales")}
             </span>
             <h1>
-              Más tiempo
+              {t("Más tiempo")}
               <br />
-              para <em>lo tuyo.</em>
+              {t("para")} <em>{t("lo tuyo.")}</em>
             </h1>
             <p>
-              Que tus clientes elijan cuándo venir. Tú decides qué servicios
-              ofreces, cuántas plazas hay y cómo se reserva.
+              {t(
+                "Que tus clientes elijan cuándo venir. Tú decides qué servicios ofreces, cuántas plazas hay y cómo se reserva.",
+              )}
             </p>
             <div className="heroLinks">
               <Link className="solid" href={target}>
-                {logged ? "Ir a mi agenda" : "Crear mi agenda"} ↗
+                {logged ? t("Ir a mi agenda") : t("Crear mi agenda")} ↗
               </Link>
-              <a href="#como-funciona">Probar la demo ↓</a>
+              <a href="#como-funciona">{t("Probar la demo ↓")}</a>
             </div>
           </div>
         </div>
@@ -73,33 +79,45 @@ export async function Landing({ locale }: { locale: string }) {
       <main>
         <Preview signup={signup} />
         <section id="funcionalidades">
-          <span className="kicker">Funcionalidades</span>
-          <h2>Tu agenda, tus reglas.</h2>
+          <span className="kicker">{t("Funcionalidades")}</span>
+          <h2>{t("Tu agenda, tus reglas.")}</h2>
           <div className="features">
             {[
               [
-                "Agenda online",
-                "Ofrece citas individuales o clases en grupo. Repite los horarios hasta 12 semanas.",
+                t("Agenda online"),
+                t(
+                  "Ofrece citas individuales o clases en grupo. Repite los horarios hasta 12 semanas.",
+                ),
               ],
               [
-                "Enlace propio",
-                "Comparte una página con tus servicios, plazas disponibles y contacto público.",
+                t("Enlace propio"),
+                t(
+                  "Comparte una página con tus servicios, plazas disponibles y contacto público.",
+                ),
               ],
               [
-                "Control de reservas",
-                "Exige un código por correo y limita las solicitudes por cliente y día.",
+                t("Control de reservas"),
+                t(
+                  "Exige un código por correo y limita las solicitudes por cliente y día.",
+                ),
               ],
               [
-                "Avisos y recordatorios",
-                "Configura un recordatorio en las 24 horas previas. El envío requiere correo y programación activos.",
+                t("Avisos y recordatorios"),
+                t(
+                  "Configura un recordatorio en las 24 horas previas. El envío requiere correo y programación activos.",
+                ),
               ],
               [
-                "Historial de asistencia",
-                "Registra ausencias, corrige errores y revisa futuras solicitudes de clientes reincidentes.",
+                t("Historial de asistencia"),
+                t(
+                  "Registra ausencias, corrige errores y revisa futuras solicitudes de clientes reincidentes.",
+                ),
               ],
               [
-                "Normas del centro",
-                "Fija la antelación mínima, el plazo de cancelación y las condiciones de pago.",
+                t("Normas del centro"),
+                t(
+                  "Fija la antelación mínima, el plazo de cancelación y las condiciones de pago.",
+                ),
               ],
             ].map(([title, copy], index) => {
               const Icon = icons[index];
@@ -113,39 +131,51 @@ export async function Landing({ locale }: { locale: string }) {
             })}
           </div>
           <a className="help" href="#como-funciona">
-            Volver al simulador ↑
+            {t("Volver al simulador ↑")}
           </a>
         </section>
         <section id="preguntas">
           <div>
-            <span className="kicker">Ayuda</span>
-            <h2>Preguntas frecuentes</h2>
+            <span className="kicker">{t("Ayuda")}</span>
+            <h2>{t("Preguntas frecuentes")}</h2>
           </div>
           <div>
             {[
               [
-                "¿Mis clientes necesitan una cuenta?",
-                "No. Verifican su correo con un código y eligen un horario. Puedes revisar las solicitudes antes de confirmarlas.",
+                t("¿Mis clientes necesitan una cuenta?"),
+                t(
+                  "No. Verifican su correo con un código y eligen un horario. Puedes revisar las solicitudes antes de confirmarlas.",
+                ),
               ],
               [
-                "¿Puedo ofrecer citas individuales y clases en grupo?",
-                "Sí. Elige una plaza para las citas individuales o indica el aforo de cada clase. Cada negocio tiene una agenda y los turnos no pueden solaparse.",
+                t("¿Puedo ofrecer citas individuales y clases en grupo?"),
+                t(
+                  "Sí. Elige una plaza para las citas individuales o indica el aforo de cada clase. Cada negocio tiene una agenda y los turnos no pueden solaparse.",
+                ),
               ],
               [
-                "¿Cómo se cobran las reservas?",
-                "Puedes indicar pago en el centro, transferencia, Bizum, bono, cuota o servicio gratuito. Tú gestionas el cobro fuera de la plataforma y lo marcas como validado en el panel.",
+                t("¿Cómo se cobran las reservas?"),
+                t(
+                  "Puedes indicar pago en el centro, transferencia, Bizum, bono, cuota o servicio gratuito. Tú gestionas el cobro fuera de la plataforma y lo marcas como validado en el panel.",
+                ),
               ],
               [
-                "¿Una solicitud pendiente ocupa plaza?",
-                "No. Solo se descuenta una plaza cuando el centro confirma la reserva. Si eliges aprobación manual, revisa las solicitudes antes de que empiece el turno.",
+                t("¿Una solicitud pendiente ocupa plaza?"),
+                t(
+                  "No. Solo se descuenta una plaza cuando el centro confirma la reserva. Si eliges aprobación manual, revisa las solicitudes antes de que empiece el turno.",
+                ),
               ],
               [
-                "¿Qué ocurre si alguien no se presenta?",
-                "Puedes registrar la ausencia, exigir revisión manual tras varias faltas o bloquear nuevas reservas de ese correo. Verificar el correo no garantiza la asistencia. No se cobran penalizaciones automáticas.",
+                t("¿Qué ocurre si alguien no se presenta?"),
+                t(
+                  "Puedes registrar la ausencia, exigir revisión manual tras varias faltas o bloquear nuevas reservas de ese correo. Verificar el correo no garantiza la asistencia. No se cobran penalizaciones automáticas.",
+                ),
               ],
               [
-                "Soy cliente, ¿cómo reservo o cancelo?",
-                "Abre el enlace que te ha enviado tu centro. Verifica tu correo para ver y cancelar tus reservas. Para cambios, contacta con el centro.",
+                t("Soy cliente, ¿cómo reservo o cancelo?"),
+                t(
+                  "Abre el enlace que te ha enviado tu centro. Verifica tu correo para ver y cancelar tus reservas. Para cambios, contacta con el centro.",
+                ),
               ],
             ].map(([q, a]) => (
               <details key={q}>
@@ -154,20 +184,20 @@ export async function Landing({ locale }: { locale: string }) {
               </details>
             ))}
             <Link className="help" href={root + "/ayuda"}>
-              Ver todas las guías de ayuda →
+              {t("Ver todas las guías de ayuda →")}
             </Link>
           </div>
         </section>
       </main>
       <footer>
         <strong>{platform.name}</strong>
-        <Link href={root + "/home"}>Portal de clases</Link>
-        <Link href={root + "/legal/privacy"}>Privacidad</Link>
-        <Link href={root + "/legal/legal-notice"}>Aviso legal</Link>
-        <Link href={root + "/legal/cookies"}>Cookies</Link>
-        <Link href={root + "/legal/use-terms"}>Uso</Link>
-        <Link href={root + "/legal/terms-and-conditions"}>Reservas</Link>
-        <a href="#">Volver arriba ↑</a>
+        <Link href={root + "/home"}>{t("Portal de clases")}</Link>
+        <Link href={root + "/legal/privacy"}>{t("Privacidad")}</Link>
+        <Link href={root + "/legal/legal-notice"}>{t("Aviso legal")}</Link>
+        <Link href={root + "/legal/cookies"}>{t("Cookies")}</Link>
+        <Link href={root + "/legal/use-terms"}>{t("Uso")}</Link>
+        <Link href={root + "/legal/terms-and-conditions"}>{t("Reservas")}</Link>
+        <a href="#">{t("Volver arriba ↑")}</a>
       </footer>
     </div>
   );

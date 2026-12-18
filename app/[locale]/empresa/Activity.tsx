@@ -1,9 +1,14 @@
 "use client";
+import { agendaText } from "@/app/lib/agenda-language";
+import { useLocale } from "next-intl";
 
 import { useState } from "react";
 import { sectors } from "@/app/lib/sectors";
 
 export default function Activity({ current }: { current?: string }) {
+  const locale = useLocale();
+  const t = agendaText(locale);
+
   const initial = current
     ? (sectors.find((sector) => sector === current) ?? "Otro")
     : sectors[0];
@@ -12,19 +17,21 @@ export default function Activity({ current }: { current?: string }) {
   return (
     <>
       <label>
-        Actividad
+        {t("Actividad")}
         <select
           name="sector"
           defaultValue={initial}
           onChange={(event) => setCustom(event.target.value === "Otro")}
         >
           {sectors.map((sector) => (
-            <option key={sector}>{sector}</option>
+            <option key={sector} value={sector}>
+              {t(sector)}
+            </option>
           ))}
         </select>
       </label>
       <label hidden={!custom} style={custom ? undefined : { display: "none" }}>
-        Actividad visible en tu página de reservas
+        {t("Actividad visible en tu página de reservas")}
         <input
           name="customSector"
           disabled={!custom}
@@ -34,7 +41,7 @@ export default function Activity({ current }: { current?: string }) {
           defaultValue={
             current === "Otro" ? "" : initial === "Otro" ? current : ""
           }
-          placeholder="Ej. Centro de fisioterapia"
+          placeholder={t("Ej. Centro de fisioterapia")}
         />
       </label>
     </>
