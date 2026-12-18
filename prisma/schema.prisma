@@ -220,3 +220,17 @@ model AgendaEvent {
   createdAt DateTime @default(now())
   @@index([businessId,createdAt])
 }
+
+model BusinessCode {
+  id String @id
+  email String
+  purpose String
+  codeHash String?
+  payload Json
+  attempts Int @default(0)
+  createdAt DateTime @default(now())
+  expires DateTime
+
+  @@index([email, purpose, createdAt])
+  @@index([expires])
+}

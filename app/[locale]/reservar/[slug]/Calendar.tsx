@@ -1,0 +1,345 @@
+"use client";
+import SubmitButton from "@/app/SubmitButton";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { guestAction } from "@/app/lib/guest-actions";
+import { period, views, type View } from "@/app/lib/booking-calendar";
+import "./calendar.css";
+
+type Slot = {
+  id: string;
+  date: string;
+  time: string;
+  title: string;
+  price: string;
+  service: string;
+  minutes: number;
+  free: number;
+  mine: boolean;
+};
+function format(
+  date: string,
+  options: Intl.DateTimeFormatOptions = {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  },
+) {
+  return new Date(date).toLocaleDateString("es-ES", {
+    ...options,
+    timeZone: "UTC",
+  });
+}
+const bands = ["Todo el día", "Mañana", "Tarde", "Noche"];
+function band(s: Slot) {
+  return s.time < "12:00" ? 1 : s.time < "20:00" ? 2 : 3;
+}
+
+export default function Calendar({
+  slots,
+  slug,
+  verified,
+  policy,
+  revision,
+  initial,
+  today,
+  children,
+}: {
+  slots: Slot[];
+  slug: string;
+  verified: boolean;
+  policy: string;
+  revision: number;
+  initial?: string;
+  today: string;
+  children: ReactNode;
+}) {
+  const saved = slots.find((s) => s.id === initial);
+  const [view, setView] = useState<View>("Semana");
+  const [date, setDate] = useState(saved?.date ?? slots[0]?.date ?? today);
+  const [id, pick] = useState(saved?.id);
+  const [service, setService] = useState("");
+  const [part, setPart] = useState(0);
+  const services = new Map(slots.map((s) => [s.service, s.title]));
+  function matches(s: Slot, filter: string, range: number) {
+    return (!filter || s.service === filter) && (!range || band(s) === range);
+  }
+  const filtered = slots.filter((s) => matches(s, service, part));
+  const days = new Map<string, Slot[]>();
+  for (const s of filtered) {
+    if (!days.has(s.date)) days.set(s.date, []);
+    days.get(s.date)!.push(s);
+  }
+  const times = days.get(date) ?? [];
+  const selected = times.find((s) => s.id === id);
+  const { first, next, previous, days: dates, offset } = period(date, view);
+  function choose(day: string) {
+    setDate(day);
+    pick(undefined);
+  }
+  function changeFilter(filter: string, range: number) {
+    setService(filter);
+    setPart(range);
+    const options = slots.filter((s) => matches(s, filter, range));
+    choose(
+      options.find((s) => s.date >= date)?.date ?? options[0]?.date ?? date,
+    );
+  }
+  function navigate(start: string) {
+    const target = period(start, view);
+    choose(target.days.find((d) => days.has(d)) ?? start);
+  }
+  const heading =
+    view === "Día"
+      ? format(date)
+      : view === "Mes"
+        ? format(date, { month: "long", year: "numeric" })
+        : format(first, { day: "numeric", month: "short" }) +
+          " – " +
+          format(dates[6], { day: "numeric", month: "short", year: "numeric" });
+  return (
+    <>
+      <div className="bookingLayout">
+        <section className="picker" aria-label="Disponibilidad">
+          <div className="row">
+            <h2>Elige tu horario</h2>
+            <div className="viewSwitch">
+              {views.map((v) => (
+                <button
+                  key={v}
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="filters">
+            <label>
+              Servicio
+              <select
+                value={service}
+                onChange={(e) => changeFilter(e.target.value, part)}
+              >
+                <option value="">Todos los servicios</option>
+                {Array.from(services, ([key, title]) => (
+                  <option key={key} value={key}>
+                    {title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Franja horaria
+              <select
+                value={part}
+                onChange={(e) => changeFilter(service, Number(e.target.value))}
+              >
+                {bands.map((name, i) => (
+                  <option key={name} value={i}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="period">
+            <button
+              aria-label="Periodo anterior"
+              disabled={first <= today}
+              onClick={() => navigate(previous)}
+            >
+              ‹
+            </button>
+            <strong aria-live="polite">{heading}</strong>
+            <button
+              aria-label="Periodo siguiente"
+              disabled={!slots.length || next > slots[slots.length - 1].date}
+              onClick={() => navigate(next)}
+            >
+              ›
+            </button>
+          </div>
+          {view !== "Día" && (
+            <div className="dateGrid">
+              {["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => (
+                <small key={d}>{d}</small>
+              ))}
+              {dates.map((d, i) => {
+                const count = days.get(d)?.length ?? 0;
+                return (
+                  <button
+                    key={d}
+                    style={
+                      i === 0 ? { gridColumnStart: offset + 1 } : undefined
+                    }
+                    disabled={!count}
+                    aria-label={format(d) + ", " + count + " horarios"}
+                    aria-pressed={d === date}
+                    aria-current={d === today ? "date" : undefined}
+                    onClick={() => choose(d)}
+                  >
+                    {Number(d.slice(-2))}
+                    {count > 0 && <i />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <div className="shortcuts">
+            <button disabled={today === date} onClick={() => choose(today)}>
+              Hoy
+            </button>
+            {filtered.length > 0 && (
+              <button onClick={() => choose(filtered[0].date)}>
+                Primera disponibilidad
+              </button>
+            )}
+          </div>
+          <div aria-live="polite">
+            <h3>{format(date)}</h3>
+            {!times.length && (
+              <p>
+                {!slots.length
+                  ? "El centro aún no tiene horarios disponibles."
+                  : !filtered.length
+                    ? "No hay horarios con estos filtros. Prueba otra franja o servicio."
+                    : "No hay horarios disponibles este día."}
+              </p>
+            )}
+          </div>
+          {bands.slice(1).map((label, i) => {
+            const group = times.filter((s) => band(s) === i + 1);
+            return (
+              group.length > 0 && (
+                <div className="timeGroup" key={label}>
+                  <small>{label}</small>
+                  <div className="timeGrid">
+                    {group.map((s) => (
+                      <button
+                        key={s.id}
+                        aria-pressed={selected?.id === s.id}
+                        onClick={() => {
+                          pick(s.id);
+                          requestAnimationFrame(() => {
+                            const summary =
+                              document.getElementById("confirmar");
+                            summary?.focus({ preventScroll: true });
+                            summary?.scrollIntoView({ block: "nearest" });
+                          });
+                        }}
+                      >
+                        <strong>{s.time}</strong> · {s.minutes} min
+                        <span>{s.title}</span>
+                        <span>
+                          {s.mine
+                            ? "Mi reserva"
+                            : s.free === 1
+                              ? "1 plaza libre"
+                              : s.free + " plazas libres"}
+                        </span>
+                        <span>{s.price}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )
+            );
+          })}
+          <small>
+            Hora peninsular española · El centro gestiona los cobros.
+          </small>
+        </section>
+        <div className="bookingSide">
+          {initial && !saved && (
+            <p role="status">
+              Ese turno ya no está disponible. Elige otro horario.
+            </p>
+          )}
+          {selected && (
+            <section
+              id="confirmar"
+              tabIndex={-1}
+              aria-label="Tu selección"
+              key={selected.id}
+            >
+              <small>Tu selección</small>
+              <h2>{selected.title}</h2>
+              <strong>
+                {format(date)} · {selected.time}
+              </strong>
+              <p>
+                {selected.minutes} min · {selected.price}
+              </p>
+              {!verified ? (
+                <>
+                  <input
+                    form="guestAccess"
+                    name="slot"
+                    type="hidden"
+                    value={selected.id}
+                  />
+                  <a href="#acceso">Verifica tu correo para continuar ↓</a>
+                </>
+              ) : selected.mine ? (
+                <a href="#acceso">Ver mi reserva ↓</a>
+              ) : (
+                <>
+                  <p className="policyText">{policy}</p>
+                  <form action={guestAction} className="stack">
+                    <input type="hidden" name="slug" value={slug} />
+                    <input type="hidden" name="id" value={selected.id} />
+                    <input type="hidden" name="revision" value={revision} />
+                    <label>
+                      Nombre
+                      <input
+                        name="name"
+                        autoComplete="name"
+                        minLength={2}
+                        maxLength={90}
+                        required
+                      />
+                    </label>
+                    <small>
+                      El centro recibirá tu nombre y correo para gestionar la
+                      reserva. No incluyas información médica.
+                    </small>
+                    <small>
+                      Una solicitud pendiente no ocupa plaza. Comprueba el
+                      estado en Mis reservas.{" "}
+                      <Link href="/es/legal/terms-and-conditions">
+                        Condiciones de reserva
+                      </Link>
+                    </small>
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        required
+                        name="accept"
+                        value="yes"
+                      />
+                      Acepto las normas y la tarifa de este turno. La reserva
+                      solo es válida cuando figura como confirmada.
+                    </label>
+                    <SubmitButton value="reserve">
+                      Solicitar reserva
+                    </SubmitButton>
+                  </form>
+                </>
+              )}
+            </section>
+          )}
+          {children}
+          {(!verified || !selected || selected.mine) && (
+            <details>
+              <summary>Normas de reserva y cancelación</summary>
+              <p className="policyText">{policy}</p>
+            </details>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}

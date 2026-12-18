@@ -4,7 +4,13 @@ import { platform } from "@/app/lib/platform";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-export function LoaderVisual({ visible = true }: { visible?: boolean }) {
+export function LoaderVisual({
+  visible = true,
+  label = "Cargando…",
+}: {
+  visible?: boolean;
+  label?: string;
+}) {
   return (
     <div
       className="site-loader"
@@ -19,7 +25,7 @@ export function LoaderVisual({ visible = true }: { visible?: boolean }) {
           {platform.name}
         </div>
         <span className="site-loader__track" aria-hidden="true" />
-        <span className="site-loader__label">Cargando…</span>
+        <span className="site-loader__label">{label}</span>
       </div>
     </div>
   );

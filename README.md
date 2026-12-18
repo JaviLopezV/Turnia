@@ -2,6 +2,8 @@
 
 La portada está en `/es`. Las empresas se registran en `/es/empresa/registro` y comparten `/es/reservar/{identificador}`. Los clientes reservan sin cuenta. Los propietarios gestionan disponibilidad, cancelaciones y validaciones de cobro. Cada cliente verifica su correo antes de reservar.
 
+Las altas nuevas requieren un código por correo antes de crear la agenda. El correo de bienvenida incluye el panel y el enlace público. Las cuentas existentes mantienen el acceso. En `/es/empresa/recuperar` el titular puede cambiar su contraseña con un código y cerrar la sesión anterior. Completa ambos procesos en el navegador donde solicitaste el código. Los códigos duran diez minutos, admiten cinco intentos y se pueden reenviar pasado un minuto. La siguiente solicitud de código elimina los registros caducados.
+
 ## Instalación del módulo multiempresa
 
 1. Instala con `npm ci`. Configura DATABASE_URL para PostgreSQL, NEXTAUTH_SECRET y NEXTAUTH_URL. En producción se requieren HTTPS y UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN para limitar intentos.
@@ -19,7 +21,7 @@ Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las re
 
 ## Alcance
 
-Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. España peninsular, euros e interfaz nueva en castellano. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación, recuperación de contraseñas de empresa ni verificación de identidad empresarial. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
+Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. España peninsular, euros e interfaz nueva en castellano. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación ni verificación de identidad empresarial. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
 
 El portal anterior en `/es/home` y su administración conservan sus propios usuarios, clases y saldos. No se asignan a ninguna de las empresas nuevas. Las instrucciones siguientes corresponden al portal anterior.
 

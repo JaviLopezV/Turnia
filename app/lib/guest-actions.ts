@@ -19,7 +19,20 @@ export async function guestAction(form: FormData) {
     select: { id: true },
   });
   const path = "/es/reservar/" + slug;
-  const out = (msg: string): never => redirect(path + "?msg=" + msg);
+  const selected =
+    (data.intent === "send" || data.intent === "verify") &&
+    typeof data.slot === "string" &&
+    /^[a-zA-Z0-9_-]{1,128}$/.test(data.slot)
+      ? data.slot
+      : "";
+  const out = (msg: string): never =>
+    redirect(
+      path +
+        "?msg=" +
+        msg +
+        (selected ? "&slot=" + selected : "") +
+        (msg === "sent" ? "#acceso" : ""),
+    );
   const jar = await cookies();
   const options = {
     path: "/",
@@ -85,7 +98,7 @@ export async function guestAction(form: FormData) {
     if (!token) return out("wrong");
     jar.set(key, token, { ...options, maxAge: 3600 });
     jar.delete(key + "-code");
-    redirect(path);
+    redirect(selected ? path + "?slot=" + selected + "#confirmar" : path);
   }
   if (!session) return out("expired");
   const id = String(data.id);

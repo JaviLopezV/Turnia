@@ -1,3 +1,4 @@
+import SubmitButton from "@/app/SubmitButton";
 import { riskNotice } from "@/app/lib/protection";
 import { platform } from "@/app/lib/platform";
 import Link from "next/link";
@@ -53,9 +54,9 @@ export function Action({
     <form action={manage}>
       {history && <input type="hidden" name="history" value="1" />}
       <input type="hidden" name="id" value={id} />
-      <button className="light" name="intent" value={intent}>
+      <SubmitButton className="light" value={intent}>
         {children}
-      </button>
+      </SubmitButton>
     </form>
   );
 }
@@ -146,13 +147,20 @@ export function Credentials({
           {riskNotice}
         </label>
       )}
-      <button name="intent" value={signup ? "signup" : "login"}>
-        {signup ? "Crear mi agenda" : "Entrar"}
-      </button>
+      <SubmitButton value={signup ? "signup" : "login"}>
+        {signup ? "Enviar código de verificación" : "Entrar"}
+      </SubmitButton>
     </form>
   );
 }
 const messages: Record<string, string> = {
+  issued: "Revisa tu bandeja de entrada y la carpeta de spam.",
+  password:
+    "Usa la misma contraseña en ambos campos, con al menos 10 caracteres y un máximo de 72 bytes.",
+  changed: "Contraseña actualizada. Inicia sesión con tu nueva contraseña.",
+  activated: "Correo verificado. Tu agenda ya está activa.",
+  welcomeFailed:
+    "Tu agenda está activa, pero no se pudo enviar el correo de bienvenida.",
   fields: "Revisa los datos de acceso y el formato de los campos.",
   conflict:
     "No se pudo aplicar. Revisa las plazas, la hora, el bloqueo y el estado actual.",

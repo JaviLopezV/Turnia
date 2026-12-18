@@ -1,3 +1,4 @@
+import SubmitButton from "@/app/SubmitButton";
 import Welcome from "./Welcome";
 import Policies from "./Policies";
 import { labels, active } from "@/app/lib/protection";
@@ -63,9 +64,7 @@ export default async function Panel({
         <summary>Editar perfil y contacto</summary>
         <form action={manage} className="stack">
           <Profile b={b} />
-          <button name="intent" value="profile">
-            Guardar perfil
-          </button>
+          <SubmitButton value="profile">Guardar perfil</SubmitButton>
         </form>
       </details>
       <div className="split">
@@ -143,9 +142,7 @@ export default async function Panel({
                 precio, crea otro servicio. Los turnos anteriores mantienen su
                 tarifa.
               </small>
-              <button name="intent" value="service">
-                Añadir servicio
-              </button>
+              <SubmitButton value="service">Añadir servicio</SubmitButton>
             </form>
           </details>
         </section>
@@ -196,9 +193,7 @@ export default async function Panel({
                 admite un servicio a la vez. Si un turno ya ha pasado o se
                 solapa, no se publica la serie.
               </small>
-              <button name="intent" value="publish">
-                Publicar horarios
-              </button>
+              <SubmitButton value="publish">Publicar horarios</SubmitButton>
             </form>
           ) : (
             <p>Añade tu primer servicio para publicar horarios.</p>

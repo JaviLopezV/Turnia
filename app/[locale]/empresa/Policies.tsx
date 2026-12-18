@@ -1,3 +1,4 @@
+import SubmitButton from "@/app/SubmitButton";
 import { prisma } from "@/app/lib/prisma";
 import { when } from "@/app/lib/agenda";
 import { labels } from "@/app/lib/protection";
@@ -107,9 +108,7 @@ export default async function Policies({ businessId }: { businessId: string }) {
             Entiendo que la verificación no garantiza la asistencia y que el
             centro gestiona los cobros.
           </label>
-          <button name="intent" value="policy">
-            Guardar políticas
-          </button>
+          <SubmitButton value="policy">Guardar políticas</SubmitButton>
         </form>
       </details>
       <details>

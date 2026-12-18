@@ -97,3 +97,44 @@
     display: none !important;
   }
 }
+
+.turnia-progress-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 20px 70px #12173530;
+}
+.turnia-progress-dialog::backdrop {
+  background: #12173545;
+  backdrop-filter: blur(3px);
+}
+.turnia-progress-dialog .site-loader {
+  position: static;
+  background: transparent;
+  min-width: min(280px, 85vw);
+}
+.agenda button[aria-busy="true"] {
+  cursor: progress;
+}
+.agenda button[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.12em;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  margin-right: 0.55em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agenda button[aria-busy="true"]::before {
+    animation: turnia-submit 0.8s linear infinite;
+  }
+}
+@keyframes turnia-submit {
+  to {
+    transform: rotate(360deg);
+  }
+}

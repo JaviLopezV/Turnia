@@ -1,0 +1,202 @@
+.agenda .bookingIntro h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 6px 0;
+}
+.agenda .bookingIntro p {
+  margin: 6px 0 18px;
+}
+.bookingLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.bookingLayout .bookingSide {
+  min-width: 0;
+}
+.agenda .bookingLayout section {
+  padding: clamp(16px, 2.1vw, 28px);
+  box-shadow: 0 12px 38px #211d5708;
+}
+.agenda .bookingLayout h2 {
+  margin: 0;
+  font-size: 23px;
+}
+.agenda .bookingLayout p {
+  font-size: 14px;
+  margin: 12px 0 18px;
+}
+.agenda .bookingLayout #acceso > p:first-child {
+  margin-top: 0;
+}
+.agenda .bookingLayout #confirmar {
+  border-top: 5px solid var(--turnia-violet);
+  scroll-margin-top: 16px;
+}
+.agenda #confirmar h2 {
+  margin: 8px 0;
+}
+.agenda .picker button {
+  padding: 6px;
+  background: transparent;
+  color: var(--turnia-navy);
+  font-size: 14px;
+  min-height: 40px;
+  transition: background 0.15s;
+}
+.agenda .picker button:focus-visible {
+  outline: 3px solid var(--turnia-lavender);
+  outline-offset: 2px;
+}
+.picker .viewSwitch {
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--turnia-mist);
+}
+.agenda .viewSwitch button,
+.agenda .shortcuts button {
+  width: auto;
+  padding: 6px 12px;
+}
+.picker .filters {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+.agenda .picker select {
+  font-size: 14px;
+  padding: 11px;
+  text-overflow: ellipsis;
+}
+.picker .period {
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  text-align: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.agenda .period button {
+  background: var(--turnia-mist);
+  font-size: 24px;
+  line-height: 1;
+}
+.picker .period strong:first-letter,
+.picker h3:first-letter {
+  text-transform: uppercase;
+}
+.picker .dateGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+.agenda .dateGrid button {
+  position: relative;
+  background: var(--turnia-blue);
+  padding: 6px 0 13px;
+  font-size: 16px;
+  min-height: 48px;
+}
+.dateGrid i {
+  position: absolute;
+  bottom: 7px;
+  left: calc(50% - 2.5px);
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.agenda .picker button:disabled {
+  color: #777e94;
+  background: var(--turnia-mist);
+  cursor: default;
+}
+.agenda .picker button[aria-current="date"] {
+  box-shadow: inset 0 0 0 1px var(--turnia-lavender);
+}
+.picker .shortcuts {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 20px;
+  border-bottom: 1px solid var(--turnia-line);
+  padding-bottom: 12px;
+}
+.agenda .shortcuts button {
+  color: var(--turnia-violet);
+}
+.agenda .picker h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+.picker .timeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 10px;
+  margin: 7px 0 18px;
+}
+.agenda .timeGrid button {
+  border: 1px solid var(--turnia-line);
+  padding: 14px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+}
+.timeGrid strong {
+  font-size: 20px;
+}
+.timeGrid span {
+  display: block;
+  margin-top: 3px;
+}
+.timeGrid span:first-of-type {
+  font-weight: 700;
+  font-size: 15px;
+}
+.agenda .picker button:enabled:hover {
+  background: var(--turnia-soft);
+  color: var(--turnia-deep);
+}
+.agenda .picker button[aria-pressed="true"]:enabled {
+  background: var(--turnia-violet);
+  color: white;
+}
+@media (max-width: 940px) {
+  .bookingLayout {
+    display: block;
+  }
+  .agenda .picker .row {
+    gap: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .agenda .picker .filters {
+    grid-template-columns: 1fr;
+    margin: 14px 0;
+  }
+  .picker .dateGrid {
+    gap: 3px;
+  }
+  .agenda .dateGrid small {
+    font-size: 12px;
+  }
+  .agenda .dateGrid button {
+    border-radius: 8px;
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .picker .timeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agenda .timeGrid button {
+    padding: 10px;
+  }
+  .agenda .picker .period {
+    font-size: 14px;
+  }
+  .agenda .shortcuts button {
+    font-size: 13px;
+    padding: 5px;
+  }
+}

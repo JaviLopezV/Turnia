@@ -71,6 +71,115 @@ test(
       await db.end();
     });
     await t.test(
+      "business signup requires one valid code, password reset revokes the session",
+      async () => {
+        const { issueCode, redeemCode, pendingCode } =
+          await import("../app/lib/business-codes");
+        const { hash } = await import("../app/lib/protection");
+        const email = "owner@example.invalid";
+        const signup = {
+          purpose: "signup" as const,
+          slug: "example-owner",
+          name: "Example",
+          contact: "Example",
+          sector: "Test",
+          password: "test-hash",
+        };
+        const activate = {
+          purpose: "signup" as const,
+          sessionHash: "test-session",
+          expires: new Date(Date.now() + 3600000),
+        };
+        const request = await issueCode(email, signup);
+        assert.ok(request);
+        assert.match(request.code, /^\d{6}$/);
+        assert.equal(await issueCode(email, signup), null);
+        assert.equal(await pendingCode(request.nonce, "recover"), null);
+        assert.equal(await redeemCode(request.nonce, "000000", activate), null);
+        assert.equal(
+          await prisma.business.findUnique({ where: { email } }),
+          null,
+        );
+        const results = await Promise.all(
+          [1, 2].map(() => redeemCode(request.nonce, request.code, activate)),
+        );
+        assert.equal(results.filter((r) => r?.status === "created").length, 1);
+        const account = await prisma.business.findUniqueOrThrow({
+          where: { email },
+        });
+        const recover = {
+          purpose: "recover" as const,
+          businessId: account.id,
+          version: hash(account.password),
+        };
+        const reset = {
+          purpose: "recover" as const,
+          password: "new-test-hash",
+        };
+        const first = await issueCode(email, recover);
+        assert.ok(first);
+        await prisma.businessCode.update({
+          where: { id: hash(first.nonce) },
+          data: { createdAt: new Date(Date.now() - 61000) },
+        });
+        const next = await issueCode(email, recover);
+        assert.ok(next);
+        assert.equal(
+          (await redeemCode(next.nonce, next.code, reset))?.status,
+          "reset",
+        );
+        assert.equal(await redeemCode(first.nonce, first.code, reset), null);
+        const updated = await prisma.business.findUniqueOrThrow({
+          where: { email },
+        });
+        assert.equal(updated.password, reset.password);
+        assert.equal(updated.sessionHash, null);
+        assert.equal(updated.expires, null);
+      },
+    );
+    await t.test(
+      "expired or exhausted codes cannot activate a business",
+      async () => {
+        const { issueCode, redeemCode } =
+          await import("../app/lib/business-codes");
+        const signup = {
+          purpose: "signup" as const,
+          slug: "never-created",
+          name: "Example",
+          contact: "Example",
+          sector: "Test",
+          password: "test-hash",
+        };
+        const activate = {
+          purpose: "signup" as const,
+          sessionHash: "never-used",
+          expires: new Date(Date.now() + 3600000),
+        };
+        const first = await issueCode("expired@example.invalid", signup);
+        assert.ok(first);
+        await prisma.businessCode.updateMany({
+          where: { email: "expired@example.invalid" },
+          data: { expires: new Date(0) },
+        });
+        assert.equal(await redeemCode(first.nonce, first.code, activate), null);
+        const second = await issueCode("attempts@example.invalid", signup);
+        assert.ok(second);
+        for (let i = 0; i < 5; i++)
+          assert.equal(
+            await redeemCode(second.nonce, "000000", activate),
+            null,
+          );
+        assert.equal(
+          await redeemCode(second.nonce, second.code, activate),
+          null,
+        );
+        assert.equal(
+          await prisma.business.findUnique({ where: { slug: signup.slug } }),
+          null,
+        );
+      },
+    );
+    await t.test(
       "business isolation, weekly schedules and concurrent last seat",
       async (scenario) => {
         const { publish } = await import("../app/lib/agenda");

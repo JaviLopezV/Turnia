@@ -6,7 +6,11 @@ import { localInbox } from "@/app/lib/guest-mail";
 const businesses = [
   [
     "¿Cómo empiezo?",
-    "Registra tu negocio con un correo de acceso y un contacto público. El identificador forma parte de tu enlace permanente. Desde el panel puedes cambiar el nombre, la actividad y el contacto.",
+    "Registra tu negocio con un correo de acceso y un contacto público. Confirma el código de seis cifras en el mismo navegador para activar tu agenda. El identificador forma parte de tu enlace permanente. Desde el panel puedes cambiar el nombre, la actividad y el contacto.",
+  ],
+  [
+    "¿Cómo recupero mi contraseña?",
+    "En Iniciar sesión, elige ¿Has olvidado tu contraseña? e indica tu correo de acceso. Introduce el código y la nueva contraseña en el mismo navegador. El código caduca en diez minutos. Si no llega, revisa el spam o solicita otro pasado un minuto.",
   ],
   [
     "¿Cómo configuro citas o grupos?",

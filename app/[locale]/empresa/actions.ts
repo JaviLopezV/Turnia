@@ -8,8 +8,9 @@ import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
 import { digest, owner } from "@/app/lib/owner";
 import { rateLimitOr429 } from "@/app/lib/rateLimit";
-import { audit, change, lock, rules, riskNotice } from "@/app/lib/protection";
-import { notifyReservation } from "@/app/lib/guest-mail";
+import { audit, change, lock, rules } from "@/app/lib/protection";
+import { issueCode, pendingCode, redeemCode } from "@/app/lib/business-codes";
+import { mail, notifyReservation } from "@/app/lib/guest-mail";
 import { profile } from "@/app/lib/business-profile";
 import { publish, methods } from "@/app/lib/agenda";
 
@@ -20,66 +21,183 @@ const slug = z
   .string()
   .max(60)
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-const login = z.object({
-  email,
-  password: z
-    .string()
-    .min(10)
-    .refine((v) => Buffer.byteLength(v) <= 72),
-});
+const passwordSchema = z
+  .string()
+  .min(10)
+  .refine((v) => Buffer.byteLength(v) <= 72);
+const options = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+  path: "/",
+};
+const maxAge = 7 * 86400;
+const routes = {
+  signup: panel + "/verificar",
+  recover: panel + "/restablecer",
+};
+const start = { signup: panel + "/registro", recover: panel + "/recuperar" };
 async function limited(key: string) {
   return rateLimitOr429(
     new NextRequest("https://agenda.local", { headers: await headers() }),
     { key, limit: 20, windowMs: 600000 },
   );
 }
+
+async function sendCode(
+  address: string,
+  payload: Parameters<typeof issueCode>[1],
+  previous?: string,
+): Promise<never> {
+  const purpose = payload.purpose;
+  const target = routes[purpose];
+  const issued = await issueCode(address, payload);
+  if (!issued) redirect((previous ? target : start[purpose]) + "?msg=throttle");
+  const jar = await cookies();
+  const signup = purpose === "signup";
+  try {
+    if (payload.purpose === "signup" || payload.businessId) {
+      const title = signup
+        ? "Confirma el correo de tu negocio"
+        : "Restablece tu contraseña";
+      await mail(
+        address,
+        "Turnia · " + title,
+        `${title} con este código: ${issued.code}\n\nCaduca en 10 minutos. No lo compartas con nadie. Si no has solicitado este cambio, ignora el mensaje.`,
+      );
+    }
+  } catch {
+    await prisma.businessCode.deleteMany({
+      where: { id: digest(issued.nonce) },
+    });
+    redirect((previous ? target : start[purpose]) + "?msg=mail");
+  }
+  if (previous)
+    await prisma.businessCode.updateMany({
+      where: { id: digest(previous), purpose },
+      data: { codeHash: null, payload: {} },
+    });
+  jar.set("agenda-" + purpose, issued.nonce, { ...options, maxAge: 600 });
+  redirect(target + "?msg=issued");
+}
+
 export async function access(form: FormData) {
   const data = Object.fromEntries(form);
-  const formPath = panel + (data.intent === "signup" ? "/registro" : "/acceso");
-  const parsed = login.safeParse(data);
+  const intent = data.intent;
+  const formPath =
+    intent === "signup"
+      ? start.signup
+      : intent === "recover"
+        ? start.recover
+        : panel + "/acceso";
   if (await limited("empresa")) redirect(formPath + "?msg=limit");
+  const parsed = email.safeParse(data.email);
   if (!parsed.success) redirect(formPath + "?msg=fields");
-  const { email, password } = parsed.data;
-  const token = randomBytes(32).toString("hex");
-  const maxAge = 7 * 86400;
-  const session = {
-    sessionHash: digest(token),
-    expires: new Date(Date.now() + maxAge * 1000),
-  };
-  if (data.intent === "signup") {
+  const address = parsed.data;
+  if (intent === "recover") {
+    const b = await prisma.business.findUnique({
+      where: { email: address },
+      select: { id: true, password: true },
+    });
+    return sendCode(address, {
+      purpose: "recover",
+      businessId: b?.id ?? null,
+      version: b ? digest(b.password) : null,
+    });
+  }
+  const password = passwordSchema.safeParse(data.password);
+  if (!password.success) redirect(formPath + "?msg=fields");
+  if (intent === "signup") {
     const account = profile.and(z.object({ slug })).safeParse(data);
     if (!account.success || data.risk !== "yes")
       redirect(formPath + "?msg=fields");
-    const passwordHash = await bcrypt.hash(password, 12);
-    const result = await prisma.$transaction(async (tx) => {
-      const created = await tx.business.createManyAndReturn({
-        data: [{ ...account.data, email, password: passwordHash, ...session }],
-        skipDuplicates: true,
-      });
-      if (created.length)
-        await audit(
-          tx,
-          created[0].id,
-          "POLICY",
-          rules(created[0]) + " " + riskNotice,
-        );
-      return { count: created.length };
+    if (
+      await prisma.business.findFirst({
+        where: { OR: [{ email: address }, { slug: account.data.slug }] },
+        select: { id: true },
+      })
+    )
+      redirect(formPath + "?msg=taken");
+    return sendCode(address, {
+      purpose: "signup",
+      ...account.data,
+      password: await bcrypt.hash(password.data, 12),
     });
-    if (!result.count) redirect(formPath + "?msg=taken");
-  } else {
-    const business = await prisma.business.findUnique({ where: { email } });
-    if (!business || !(await bcrypt.compare(password, business.password)))
-      redirect(formPath + "?msg=login");
-    await prisma.business.update({ where: { id: business.id }, data: session });
   }
-  (await cookies()).set("agenda-owner", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge,
+  if (intent !== "login") redirect(formPath + "?msg=fields");
+  const b = await prisma.business.findUnique({ where: { email: address } });
+  if (!b || !(await bcrypt.compare(password.data, b.password)))
+    redirect(formPath + "?msg=login");
+  const token = randomBytes(32).toString("hex");
+  const updated = await prisma.business.updateMany({
+    where: { id: b.id, password: b.password },
+    data: {
+      sessionHash: digest(token),
+      expires: new Date(Date.now() + maxAge * 1000),
+    },
   });
+  if (!updated.count) redirect(formPath + "?msg=login");
+  (await cookies()).set("agenda-owner", token, { ...options, maxAge });
   redirect(panel);
+}
+
+export async function confirmAccount(form: FormData) {
+  const purpose = form.get("purpose");
+  if (purpose !== "signup" && purpose !== "recover")
+    redirect(panel + "/acceso");
+  const jar = await cookies();
+  const key = "agenda-" + purpose;
+  const nonce = jar.get(key)?.value;
+  const target = routes[purpose];
+  if (!nonce) redirect(start[purpose] + "?msg=expired");
+  if (await limited("empresa-code")) redirect(target + "?msg=limit");
+  if (form.get("intent") === "resend") {
+    const current = await pendingCode(nonce, purpose);
+    if (!current) redirect(start[purpose] + "?msg=expired");
+    return sendCode(current.email, current.payload, nonce);
+  }
+  const code = String(form.get("code"));
+  if (!/^\d{6}$/.test(code)) redirect(target + "?msg=wrong");
+  const token = randomBytes(32).toString("hex");
+  const password = passwordSchema.safeParse(form.get("password"));
+  if (
+    purpose === "recover" &&
+    (!password.success || password.data !== form.get("repeat"))
+  )
+    redirect(target + "?msg=password");
+  const result = await redeemCode(
+    nonce,
+    code,
+    purpose === "recover"
+      ? {
+          purpose,
+          password: await bcrypt.hash(
+            passwordSchema.parse(form.get("password")),
+            12,
+          ),
+        }
+      : {
+          purpose,
+          sessionHash: digest(token),
+          expires: new Date(Date.now() + maxAge * 1000),
+        },
+  );
+  if (!result) redirect(target + "?msg=wrong");
+  jar.delete(key);
+  if (result.status === "reset") redirect(panel + "/acceso?msg=changed");
+  if (result.status === "taken") redirect(start.signup + "?msg=taken");
+  jar.set("agenda-owner", token, { ...options, maxAge });
+  try {
+    const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
+    await mail(
+      result.email,
+      "Turnia · Bienvenido a Turnia",
+      `Tu agenda está activa. Crea tu primer servicio y publica tus horarios antes de compartir el enlace.\n\nPanel: ${new URL(panel, base)}\nReservas: ${new URL("/es/reservar/" + result.slug, base)}`,
+    );
+  } catch {
+    redirect(panel + "?msg=welcomeFailed");
+  }
+  redirect(panel + "?msg=activated");
 }
 export async function manage(form: FormData) {
   const b = await owner();
