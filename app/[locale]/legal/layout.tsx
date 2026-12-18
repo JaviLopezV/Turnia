@@ -1,3 +1,4 @@
+import LocaleSwitcher from "../components/LocaleSwitcher";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { platform } from "@/app/lib/platform";
@@ -20,6 +21,7 @@ export default async function LegalPagesLayout({
           <i />
           {platform.name}
         </Link>
+        <LocaleSwitcher />
         <Link href={root + "/ayuda"}>{t("help")}</Link>
       </header>
       <main className="legalCopy">
@@ -35,6 +37,7 @@ export default async function LegalPagesLayout({
               {f(label)}
             </Link>
           ))}
+          <Link href={root + "/legal/processing"}>{t("processingTitle")}</Link>
         </nav>
         <section>{children}</section>
       </main>

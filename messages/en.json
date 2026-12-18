@@ -663,7 +663,6 @@
   },
   "legalDocs": {
     "help": "Help",
-    "draft": "Local test draft. Use fictional data. Operator details, privacy disclosures and terms need review before public launch.",
     "operator": "Platform operator and contact",
     "pending": "Operator not yet specified",
     "noEmail": "Contact email pending",
@@ -678,8 +677,8 @@
         "Businesses publish schedules, manage requests and record attendance and payment checks. Each business provides its own services and publishes its contact details. The class portal operates separately."
       ],
       [
-        "Pending information",
-        "The operator’s address, tax ID, contact details and any applicable professional or registration details must be completed before launch."
+        "Free service",
+        "The schedule is free to use. The operator provides the tool. Each business sets its services, prices and terms and is responsible for delivery. Report incidents or unlawful use to the operator’s email."
       ],
       [
         "Issues",
@@ -688,8 +687,8 @@
     ],
     "privacy": [
       [
-        "Who uses your data",
-        "Each business manages its own calendar. Turnia manages access and technical operations. Controller and processor roles and legal bases must be specified before launch."
+        "Controllers and legal bases",
+        "The operator handles registration, access, support and notices to perform the contract (GDPR 6(1)(b)), business contacts, IPs, attempts and logs for legitimate interests in relationship management and fraud prevention (f), and legal obligations (c). The business on the schedule controls bookings and Turnia acts on instructions. The centre must disclose its own legal basis, usually steps requested before or performance of a contract. Required data is needed to verify access and book."
       ],
       [
         "Accounts and bookings",
@@ -700,8 +699,12 @@
         "Session identifiers, attempts, IP limits and activity records help reduce abuse. Missed appointments can trigger manual review. Ask the business to correct any errors."
       ],
       [
-        "Retention and providers",
-        "In development without a mail server, codes and notices are stored in a local file. Cancellation retains booking history. Retention periods, hosting, email and abuse prevention providers and potential international transfers still need to be specified."
+        "Providers and transfers",
+        "Vercel hosts the app. Neon stores the database in Frankfurt. Upstash limits requests by IP. Google (Gmail SMTP) delivers emails. cron-job.org triggers reminders and receives aggregate counts. EU hosting does not rule out foreign access. Transfers outside the EEA require applicable adequacy or GDPR Chapter V safeguards such as standard clauses and additional measures where needed. Contact the operator for details and copies."
+      ],
+      [
+        "Retention",
+        "Profiles and schedules are retained during the relationship. Businesses review the need for booking history, language, absences, payment checks and blocks and can instruct deletion. Cancellation keeps history. Return or erasure applies at termination. Codes expire in 10 minutes and expired records are cleaned on new requests. Contract evidence and records required for claims are restricted for statutory limitation periods then erased."
       ],
       [
         "Your rights",
@@ -720,6 +723,10 @@
       [
         "Your controls",
         "You can clear data or block cookies in your browser. Blocking technical cookies may prevent verification or sign-in. On shared devices, sign out and clear site data."
+      ],
+      [
+        "Verification and preferences",
+        "Registration and recovery cookies bind codes to a browser for ten minutes. NEXT_LOCALE remembers language choice. Booking requires no advertising consent."
       ]
     ],
     "usage": [
@@ -734,6 +741,10 @@
       [
         "Business responsibilities",
         "Businesses set prices, capacity, hours and rules, review requests and correct attendance records. Email verification cannot prove identity or guarantee attendance. The business manages payments, passes and refunds. Applicable statutory rights remain unaffected."
+      ],
+      [
+        "Scope and termination",
+        "Authorised business representatives and non-healthcare activities only. Do not enter sensitive data. Request closure from the operator. New bookings may be paused for risk, breach or maintenance while preserving existing appointments and legal rights. Material changes require renewed acceptance."
       ]
     ],
     "booking": [
@@ -752,6 +763,40 @@
       [
         "Payments",
         "The business manages payments and refunds. Turnia does not automatically charge penalties. Business rules must respect applicable rights and must not impose disproportionate compensation."
+      ]
+    ],
+    "processingTitle": "Data processing agreement",
+    "usageAck": "I represent the business and accept the terms of use.",
+    "processingAck": "On behalf of the business I accept the processing agreement and authorise the listed subprocessors.",
+    "nonMedicalAck": "I will offer only non-healthcare services and will not enter health or other special category data.",
+    "processing": [
+      [
+        "Parties and duration",
+        "The registered business is controller and the platform operator is processor. This electronic GDPR Article 28 agreement runs from verified acceptance through service and return or erasure. Confidentiality survives."
+      ],
+      [
+        "Scope and instructions",
+        "To manage bookings, the processor collects, organises, stores, reads, changes, discloses to the centre and data subject, and erases customers’ and applicants’ names, emails, language, technical IDs, service, appointments, attendance, incidents, terms and payment status. Special categories excluded. The controller ensures lawfulness, transparency, minimisation and retention, documents instructions in the dashboard or writing and oversees processing."
+      ],
+      [
+        "Confidentiality and security",
+        "Process only on documented instructions including transfers. Notify contrary legal requirements in advance unless prohibited and immediately flag unlawful instructions. Limit access to authorised persons bound by confidentiality. Apply risk-based Article 32 measures, tenant isolation, transport encryption, access controls, restoration and regular security and availability testing."
+      ],
+      [
+        "Providers and transfers",
+        "Vercel hosts the app. Neon stores the database in Frankfurt. Upstash limits requests by IP. Google (Gmail SMTP) delivers emails. cron-job.org triggers reminders and receives aggregate counts. EU hosting does not rule out foreign access. Transfers outside the EEA require applicable adequacy or GDPR Chapter V safeguards such as standard clauses and additional measures where needed. Contact the operator for details and copies."
+      ],
+      [
+        "Subprocessing",
+        "General authorisation covers listed providers processing on behalf of the centre. Changes require 30 days’ email notice to allow objection and, if no alternative exists, termination of the affected service. Equivalent contractual duties apply and the processor remains fully liable to the controller for subprocessors."
+      ],
+      [
+        "Assistance and oversight",
+        "Forward rights requests to the controller and assist technically and organisationally with responses and Articles 32–36, including impact assessments and prior consultations. Report breaches without undue delay with available scope, affected people, consequences, contact and measures, updating as needed. Provide compliance evidence and allow audits and inspections by the controller or its auditor."
+      ],
+      [
+        "End of processing",
+        "At termination, return or erase data at the controller’s choice and erase copies unless retention is legally required. Send instructions, agreement copy requests and incidents to the operator’s email."
       ]
     ]
   },

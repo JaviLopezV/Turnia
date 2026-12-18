@@ -1,9 +1,10 @@
+import { operator, legalVersion, identified } from "@/app/lib/legal";
 import { getTranslations } from "next-intl/server";
 import { platform } from "@/app/lib/platform";
 export default async function Document({
   topic,
 }: {
-  topic: "notice" | "privacy" | "cookies" | "usage" | "booking";
+  topic: "notice" | "privacy" | "cookies" | "usage" | "booking" | "processing";
 }) {
   const t = await getTranslations("legalDocs");
   const rows = t.raw(topic) as [string, string][];
@@ -13,12 +14,19 @@ export default async function Document({
   return (
     <>
       <h1>{t(topic + "Title")}</h1>
-      <p className="notice">{t("draft")}</p>
-      {(topic === "notice" || topic === "privacy") && (
+      <small>v{legalVersion.slice(0, 10)}</small>
+      {!identified && <p className="notice">{t("pending")}</p>}
+      {(topic === "notice" ||
+        topic === "privacy" ||
+        topic === "processing") && (
         <>
           <h2>{t("operator")}</h2>
           <p>
             {owner || t("pending")}
+            <br />
+            NIF · {operator.taxId}
+            <br />
+            {operator.address}
             <br />
             {email ? <a href={"mailto:" + email}>{email}</a> : t("noEmail")}
           </p>

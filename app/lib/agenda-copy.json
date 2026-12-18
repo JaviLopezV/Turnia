@@ -978,5 +978,69 @@
   "Entiendo que verificar el correo no garantiza la asistencia. Mi negocio define las condiciones de reserva, gestiona cobros y devoluciones y decide si acepta reservas sin anticipo.": [
     "I understand that email verification does not guarantee attendance. My business sets booking terms, handles payments and refunds and decides whether to accept bookings without a deposit.",
     "Entenc que verificar el correu no garanteix l’assistència. El meu negoci defineix les condicions de reserva, gestiona cobraments i devolucions i decideix si accepta reserves sense bestreta."
+  ],
+  "Peluquería": [
+    "Hair salon",
+    "Perruqueria"
+  ],
+  "Barbería": [
+    "Barbershop",
+    "Barberia"
+  ],
+  "Academia": [
+    "Academy",
+    "Acadèmia"
+  ],
+  "Fotografía": [
+    "Photography",
+    "Fotografia"
+  ],
+  "Taller": [
+    "Workshop",
+    "Taller"
+  ],
+  "Yoga": [
+    "Yoga",
+    "Ioga"
+  ],
+  "Corte": [
+    "Haircut",
+    "Tall"
+  ],
+  "Peinado": [
+    "Styling",
+    "Pentinat"
+  ],
+  "Elige tu sector y prueba el panel con datos de ejemplo.": [
+    "Choose a sector and try the dashboard with sample data.",
+    "Tria un sector i prova el tauler amb dades d’exemple."
+  ],
+  "Elige una actividad no sanitaria": [
+    "Choose a non-healthcare activity",
+    "Tria una activitat no sanitària"
+  ],
+  "Revisa los acuerdos y la actividad del negocio antes de continuar.": [
+    "Check your agreements and business activity before continuing.",
+    "Revisa els acords i l’activitat del negoci abans de continuar."
+  ],
+  "Reservas nuevas en pausa": [
+    "New bookings paused",
+    "Reserves noves en pausa"
+  ],
+  "Reservas nuevas en pausa. Puedes consultar o cancelar tus citas en Mis reservas.": [
+    "New bookings paused. View or cancel appointments in My bookings.",
+    "Reserves noves en pausa. Consulta o cancel·la les cites a Les meves reserves."
+  ],
+  "Solo se admiten negocios no sanitarios de la lista. Si tu actividad está mal clasificada, corrígela en el perfil.": [
+    "Only listed non-healthcare businesses are eligible. Correct any misclassification in Profile.",
+    "Només s’admeten negocis no sanitaris de la llista. Corregeix classificacions errònies al perfil."
+  ],
+  "Aceptar acuerdos": [
+    "Accept agreements",
+    "Accepta els acords"
+  ],
+  "Acuerdos aceptados": [
+    "Accepted agreements",
+    "Acords acceptats"
   ]
 }

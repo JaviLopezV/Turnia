@@ -1,3 +1,6 @@
+import Agreement from "./Agreement";
+import { legalVersion } from "@/app/lib/legal";
+import { allowedBusiness } from "@/app/lib/sectors";
 import { agendaText } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import SubmitButton from "@/app/SubmitButton";
@@ -32,7 +35,13 @@ export default async function Panel({
   const [policy, firstSlot] = await Promise.all([
     prisma.business.findUniqueOrThrow({
       where: { id: businessId },
-      select: { revision: true },
+      select: {
+        revision: true,
+        acceptances: {
+          where: { version: legalVersion },
+          select: { acceptedAt: true, locale: true },
+        },
+      },
     }),
     prisma.slot.findFirst({ where: { businessId }, select: { id: true } }),
   ]);
@@ -74,7 +83,8 @@ export default async function Panel({
       })
     : [];
   const now = new Date();
-  const dental = b.sector === "Clínica dental";
+  const accepted = policy.acceptances[0];
+  const eligible = allowedBusiness(b);
   return (
     <Frame logged>
       <div className="businessHeading">
@@ -93,6 +103,26 @@ export default async function Panel({
         ))}
       </nav>
       <Notice msg={msg} />
+      {(!accepted || !eligible) && (
+        <section>
+          <h2>{t("Reservas nuevas en pausa")}</h2>
+          {!eligible ? (
+            <p>
+              {t(
+                "Solo se admiten negocios no sanitarios de la lista. Si tu actividad está mal clasificada, corrígela en el perfil.",
+              )}{" "}
+              <Link href="?tab=perfil">{t("Perfil")}</Link>
+            </p>
+          ) : (
+            <form className="stack" action={manage}>
+              <Agreement />
+              <SubmitButton value="acceptLegal">
+                {t("Aceptar acuerdos")}
+              </SubmitButton>
+            </form>
+          )}
+        </section>
+      )}
       {current === "inicio" && (
         <Welcome
           slug={b.slug}
@@ -111,6 +141,14 @@ export default async function Panel({
       {current === "perfil" && (
         <section id="perfil">
           <h2>{t("Perfil y contacto")}</h2>
+          {accepted && (
+            <p>
+              <Link href={`/${accepted.locale}/legal/processing`}>
+                {t("Acuerdos aceptados")} · v{legalVersion.slice(0, 10)}
+              </Link>{" "}
+              · {when(accepted.acceptedAt, locale)}
+            </p>
+          )}
           <form action={manage} className="stack">
             <Profile b={b} />
             <SubmitButton value="profile">{t("Guardar perfil")}</SubmitButton>
@@ -138,9 +176,7 @@ export default async function Panel({
                   required
                   minLength={2}
                   maxLength={90}
-                  placeholder={
-                    dental ? t("Consulta") : t("Clase de iniciación")
-                  }
+                  placeholder={t("Clase de iniciación")}
                 />
               </label>
               <div className="pair">
@@ -152,7 +188,7 @@ export default async function Panel({
                     min={5}
                     max={480}
                     required
-                    defaultValue={dental ? 30 : 60}
+                    defaultValue={60}
                   />
                 </label>
                 <label>
@@ -163,9 +199,7 @@ export default async function Panel({
                     min={1}
                     max={500}
                     required
-                    defaultValue={
-                      dental || b.sector === "Escuela de música" ? 1 : 10
-                    }
+                    defaultValue={b.sector === "Escuela de música" ? 1 : 10}
                   />
                 </label>
               </div>

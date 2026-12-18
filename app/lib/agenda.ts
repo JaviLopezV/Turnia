@@ -1,3 +1,5 @@
+import { currentAcceptance } from "./legal";
+import { allowedBusiness, nonMedical } from "./sectors";
 import { agendaText } from "./agenda-language";
 import { prisma } from "./prisma";
 
@@ -45,9 +47,19 @@ export async function publish(
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Business" WHERE id=${businessId} FOR UPDATE`;
     const service = await tx.service.findFirst({
-      where: { id: serviceId, businessId },
+      where: {
+        id: serviceId,
+        businessId,
+        business: { acceptances: currentAcceptance },
+      },
+      include: { business: true },
     });
-    if (!service) return false;
+    if (
+      !service ||
+      !allowedBusiness(service.business) ||
+      !nonMedical(service.title)
+    )
+      return false;
     const dates = await tx.$queryRaw<
       { epoch: number }[]
     >`SELECT (EXTRACT(EPOCH FROM ((${local}::timestamp + i * interval '7 days') AT TIME ZONE 'Europe/Madrid')) * 1000)::float8 AS epoch FROM generate_series(0,${weeks}::int-1) i`;

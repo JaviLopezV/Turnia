@@ -1,3 +1,5 @@
+import { currentAcceptance } from "./legal";
+import { allowedBusiness, nonMedical } from "./sectors";
 import { prisma } from "./prisma";
 import type { Business, Prisma } from "@prisma/client";
 import { price, when } from "./agenda";
@@ -172,8 +174,14 @@ export async function book(
     const { email } = client;
     const b = await tx.business.findUniqueOrThrow({
       where: { id: businessId },
+      include: {
+        acceptances: { where: currentAcceptance.some, select: { id: true } },
+      },
     });
     if (
+      !allowedBusiness(b) ||
+      !b.acceptances.length ||
+      !nonMedical(b.terms) ||
       b.revision !== revision ||
       (await tx.guestBlock.findUnique({
         where: { businessId_email: { businessId, email } },
@@ -196,6 +204,7 @@ export async function book(
     });
     if (
       !s ||
+      !nonMedical(s.service.title) ||
       s.reservations.filter((r) => r.state === "CONFIRMED").length >=
         s.service.capacity ||
       s.reservations.length >= s.service.capacity * 3
@@ -314,7 +323,16 @@ export async function change(
         )
           state = "LATE";
         break;
-      case "CONFIRMED":
+      case "CONFIRMED": {
+        const business = await tx.business.findFirst({
+          where: { id: businessId, acceptances: currentAcceptance },
+        });
+        if (
+          !business ||
+          !allowedBusiness(business) ||
+          !nonMedical(s.service.title)
+        )
+          return null;
         if (
           r.state !== "REQUESTED" ||
           +s.start <= now ||
@@ -329,6 +347,7 @@ export async function change(
         )
           return null;
         break;
+      }
       case "DECLINED":
         if (r.state !== "REQUESTED") return null;
         break;

@@ -15,9 +15,9 @@ const examples = [
     capacity: 8,
   },
   {
-    sector: "Clínica dental",
-    name: "Clínica Norte",
-    services: ["Limpieza dental", "Revisión"],
+    sector: "Peluquería",
+    name: "Salón Norte",
+    services: ["Corte", "Peinado"],
     minutes: 45,
     capacity: 1,
   },
@@ -34,13 +34,6 @@ const examples = [
     services: ["Fuerza en grupo", "Movilidad"],
     minutes: 55,
     capacity: 12,
-  },
-  {
-    sector: "Otro",
-    name: "Tu negocio",
-    services: ["Consulta inicial"],
-    minutes: 45,
-    capacity: 1,
   },
 ];
 const steps = [
@@ -114,11 +107,7 @@ export default function Preview({ signup }: { signup: string }) {
           </span>
           <h2>{t("Tu negocio en cinco pasos.")}</h2>
         </div>
-        <p>
-          {t(
-            "Elige tu sector y prueba el panel de empresa con datos de ejemplo. ¿Tu actividad no aparece? Elige «Otro» y escribe tu categoría.",
-          )}
-        </p>
+        <p>{t("Elige tu sector y prueba el panel con datos de ejemplo.")}</p>
       </div>
       <div className="sectors" role="group" aria-label={t("Tipo de negocio")}>
         {examples.map((item, i) => (
@@ -159,8 +148,6 @@ function Simulator({
   const t = agendaText(locale);
 
   const [step, go] = useState(0);
-  const custom = business.sector === "Otro";
-  const [activity, setActivity] = useState("");
   const [service, setService] = useState(business.services[0]);
   const [duration, setDuration] = useState(business.minutes + " min");
   const [capacity, setCapacity] = useState(String(business.capacity));
@@ -210,48 +197,17 @@ function Simulator({
               {t("Paso")} {step + 1} {t("de 5 ·")} {t(steps[step][0])}
             </span>
             <h3>{t(steps[step][1])}</h3>
-            <p>
-              {custom && step === 0
-                ? t(
-                    "Al registrarte, elige «Otro» y escribe tu actividad. Tus clientes la verán en la página de reservas y podrás editarla desde tu perfil.",
-                  )
-                : t(steps[step][2])}
-            </p>
+            <p>{t(steps[step][2])}</p>
           </div>
           <div className="tourFields" key={step}>
             {step === 0 && (
               <>
-                {custom ? (
-                  <>
-                    <label>
-                      {t("Actividad")}
-                      <input
-                        type="text"
-                        maxLength={90}
-                        placeholder={t("Ej. Fisioterapia")}
-                        value={activity}
-                        onChange={(e) => setActivity(e.target.value)}
-                      />
-                    </label>
-                    <label>
-                      {t("Servicio")}
-                      <input
-                        type="text"
-                        maxLength={90}
-                        placeholder={t("Ej. Consulta inicial")}
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                      />
-                    </label>
-                  </>
-                ) : (
-                  <Choice
-                    label={t("Servicio")}
-                    value={service}
-                    options={business.services}
-                    change={setService}
-                  />
-                )}
+                <Choice
+                  label={t("Servicio")}
+                  value={service}
+                  options={business.services}
+                  change={setService}
+                />
                 <Choice
                   label={t("Duración")}
                   value={duration}
@@ -440,8 +396,8 @@ function Simulator({
           <span className="kicker">
             <Calendar /> {t(business.name)}
           </span>
-          {custom && <p>{activity.trim() || t("Tu actividad")}</p>}
-          <h3>{(custom ? service.trim() : t(service)) || t("Tu servicio")}</h3>
+
+          <h3>{t(service) || t("Tu servicio")}</h3>
           <p>
             {t(day)} · {time} · {duration}
           </p>

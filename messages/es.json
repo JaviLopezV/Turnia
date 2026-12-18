@@ -663,7 +663,6 @@
   },
   "legalDocs": {
     "help": "Ayuda",
-    "draft": "Borrador para pruebas locales. Utiliza datos ficticios. Falta completar la identificación del prestador y revisar las condiciones y la privacidad antes de abrir el servicio al público.",
     "operator": "Titular y contacto de la plataforma",
     "pending": "Titular pendiente de identificar",
     "noEmail": "Correo de contacto pendiente",
@@ -678,8 +677,8 @@
         "Turnia permite a negocios publicar horarios, gestionar solicitudes y registrar asistencia y pagos validados. Cada centro presta sus servicios y publica su propio contacto. El portal de clases funciona por separado."
       ],
       [
-        "Identificación pendiente",
-        "Antes de publicar deben completarse el domicilio, la identificación fiscal, el contacto y los datos registrales o profesionales que correspondan."
+        "Servicio gratuito",
+        "El uso de la agenda es gratuito. El titular proporciona la herramienta. Cada negocio identifica sus servicios, tarifas y condiciones y responde de su prestación. Comunica incidencias y usos ilícitos al correo del titular."
       ],
       [
         "Incidencias",
@@ -688,8 +687,8 @@
     ],
     "privacy": [
       [
-        "Quién utiliza tus datos",
-        "El negocio gestiona los datos de sus clientes en su propia agenda. Turnia gestiona el acceso y el funcionamiento técnico. Antes de abrir el servicio deben concretarse los responsables, los encargados y las bases jurídicas de cada tratamiento."
+        "Responsables y bases jurídicas",
+        "El titular gestiona el alta, acceso, soporte y avisos necesarios para prestar el servicio contratado (art. 6.1.b RGPD). Trata contactos profesionales, IP, intentos y registros por interés legítimo en gestionar la relación y prevenir fraude (6.1.f), y atiende obligaciones legales (6.1.c). El negocio identificado en la agenda decide sobre las reservas y Turnia sigue sus instrucciones. El centro debe informar de su propia base jurídica, normalmente medidas precontractuales o ejecución del servicio solicitado. Sin los datos obligatorios no se puede verificar el acceso ni tramitar la reserva."
       ],
       [
         "Datos del negocio",
@@ -704,8 +703,12 @@
         "Usamos identificadores de sesión, intentos, límites por IP y registros de actividad para reducir abusos. Según las ausencias registradas, el centro puede tener que revisar una solicitud. Pídele que revise cualquier error."
       ],
       [
-        "Proveedores y conservación",
-        "En desarrollo sin servidor de correo, los códigos y avisos quedan en un archivo local. Cancelar no borra el historial. Quedan por definir los plazos de conservación, la base jurídica, los proveedores de alojamiento, correo y control de abusos, y las posibles transferencias internacionales."
+        "Proveedores y transferencias",
+        "Vercel aloja y ejecuta la web. Neon almacena la base de datos en Fráncfort. Upstash limita solicitudes por IP. Google (Gmail SMTP) entrega los correos. cron-job.org activa recordatorios y recibe contadores agregados. El alojamiento europeo no excluye accesos desde otros países. Antes de transferir datos fuera del EEE se requiere una decisión de adecuación aplicable o garantías del capítulo V del RGPD, como cláusulas tipo y medidas adicionales cuando proceda. Pide información y copia de las garantías al titular."
+      ],
+      [
+        "Conservación",
+        "El perfil y la agenda se mantienen durante la relación. El negocio fija y revisa la necesidad del historial de reservas, idioma, ausencias, pagos validados y bloqueos y puede instruir su supresión. Cancelar no borra el historial. Al terminar se aplica la devolución o supresión del encargo. Los códigos duran 10 minutos y los registros caducados se depuran al solicitar otros. La evidencia contractual y los datos necesarios para reclamaciones se conservan restringidos durante los plazos legales de responsabilidad y después se eliminan."
       ],
       [
         "Tus derechos",
@@ -724,6 +727,10 @@
       [
         "Cómo gestionarlas",
         "Puedes borrar los datos del sitio o bloquear cookies desde el navegador. Si bloqueas las técnicas, el acceso o la verificación pueden fallar. En equipos compartidos, cierra sesión y borra los datos del sitio."
+      ],
+      [
+        "Verificación y preferencias",
+        "Las cookies de registro y recuperación vinculan el código al navegador durante diez minutos. NEXT_LOCALE recuerda la elección de idioma. No se requiere aceptar publicidad para reservar."
       ]
     ],
     "usage": [
@@ -742,6 +749,10 @@
       [
         "Alcance",
         "Turnia registra operaciones de agenda. Los pagos, bonos y devoluciones se gestionan directamente con el centro. Estas condiciones no limitan los derechos que reconozca la legislación aplicable."
+      ],
+      [
+        "Ámbito y baja",
+        "Solo para negocios representados por personas autorizadas y actividades no sanitarias. No introduzcas datos sensibles. Puedes solicitar la baja al titular. Se podrán suspender nuevas reservas por riesgo, incumplimiento o mantenimiento, preservando la atención de citas existentes y los derechos legales. Las modificaciones sustanciales requerirán nueva aceptación."
       ]
     ],
     "booking": [
@@ -760,6 +771,40 @@
       [
         "Cobros",
         "El centro gestiona los cobros y devoluciones. Turnia no cobra penalizaciones automáticas. Las condiciones del negocio deben respetar los derechos aplicables y no imponer indemnizaciones desproporcionadas."
+      ]
+    ],
+    "processingTitle": "Contrato de encargo del tratamiento",
+    "usageAck": "Represento al negocio y acepto las condiciones de uso.",
+    "processingAck": "En nombre del negocio acepto el contrato de encargo y autorizo a los subencargados indicados.",
+    "nonMedicalAck": "Declaro que solo ofreceré servicios no sanitarios y que no introduciré datos de salud ni otras categorías especiales.",
+    "processing": [
+      [
+        "Partes y duración",
+        "El negocio identificado en el alta es responsable y el titular de la plataforma, encargado. Este acuerdo electrónico conforme al art. 28 RGPD rige desde la aceptación verificada durante la prestación y hasta el retorno o supresión. La confidencialidad subsiste."
+      ],
+      [
+        "Objeto e instrucciones",
+        "Para gestionar la agenda se recogen, organizan, almacenan, consultan, modifican, comunican al centro y al interesado y suprimen datos de clientes y solicitantes: nombre, correo, idioma, identificadores técnicos, servicio, cita, asistencia, incidencias, condiciones y validación de pago. Se excluyen categorías especiales. El responsable garantiza licitud, información, minimización y plazos, documenta instrucciones en el panel o por escrito y supervisa el encargo."
+      ],
+      [
+        "Confidencialidad y seguridad",
+        "El encargado solo tratará los datos según instrucciones documentadas, incluidas transferencias. Informará antes de cualquier obligación legal contraria salvo prohibición y advertirá inmediatamente de instrucciones ilícitas. Limitará el acceso a personal autorizado sujeto a confidencialidad. Aplicará medidas proporcionales al riesgo (art. 32), aislamiento por negocio, cifrado en tránsito, control de accesos, restauración y verificación periódica de seguridad y disponibilidad."
+      ],
+      [
+        "Proveedores y transferencias",
+        "Vercel aloja y ejecuta la web. Neon almacena la base de datos en Fráncfort. Upstash limita solicitudes por IP. Google (Gmail SMTP) entrega los correos. cron-job.org activa recordatorios y recibe contadores agregados. El alojamiento europeo no excluye accesos desde otros países. Antes de transferir datos fuera del EEE se requiere una decisión de adecuación aplicable o garantías del capítulo V del RGPD, como cláusulas tipo y medidas adicionales cuando proceda. Pide información y copia de las garantías al titular."
+      ],
+      [
+        "Subencargo",
+        "Se autoriza con carácter general a los proveedores indicados que traten datos por cuenta del centro. Se avisará por correo de cambios con 30 días de antelación para permitir oposición y, sin alternativa, terminar el servicio afectado. El encargado impondrá obligaciones equivalentes por contrato y responderá plenamente ante el responsable por el subencargado."
+      ],
+      [
+        "Asistencia y control",
+        "El encargado remitirá solicitudes de derechos al responsable, le asistirá con medidas técnicas y organizativas para responder y cumplir los arts. 32 a 36, incluidas evaluaciones de impacto y consultas previas. Notificará brechas sin dilación indebida con alcance, afectados, consecuencias, contacto y medidas disponibles, ampliando la información. Aportará pruebas de cumplimiento y permitirá auditorías e inspecciones del responsable o su auditor."
+      ],
+      [
+        "Fin del encargo",
+        "Al finalizar, a elección del responsable, el encargado devolverá o eliminará los datos y eliminará las copias salvo conservación obligatoria por ley. El responsable puede dar instrucciones, solicitar copia del acuerdo o comunicar incidencias al correo del titular."
       ]
     ]
   },

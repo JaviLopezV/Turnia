@@ -1,4 +1,11 @@
 "use server";
+import {
+  accepts,
+  legalVersion,
+  evidence,
+  currentAcceptance,
+} from "@/app/lib/legal";
+import { nonMedical, allowedBusiness } from "@/app/lib/sectors";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextRequest } from "next/server";
@@ -101,7 +108,7 @@ async function sendCode(
 }
 
 export async function access(form: FormData) {
-  const { panel, start } = await paths();
+  const { panel, start, locale } = await paths();
 
   const data = Object.fromEntries(form);
   const intent = data.intent;
@@ -130,7 +137,12 @@ export async function access(form: FormData) {
   if (!password.success) redirect(formPath + "?msg=fields");
   if (intent === "signup") {
     const account = profile.and(z.object({ slug })).safeParse(data);
-    if (!account.success || data.risk !== "yes")
+    if (!accepts(data)) redirect(formPath + "?msg=legal");
+    if (
+      !account.success ||
+      !allowedBusiness(account.data) ||
+      data.risk !== "yes"
+    )
       redirect(formPath + "?msg=fields");
     if (
       await prisma.business.findFirst({
@@ -142,6 +154,8 @@ export async function access(form: FormData) {
     return sendCode(address, {
       purpose: "signup",
       ...account.data,
+      version: legalVersion,
+      locale: locale === "en" || locale === "ca" ? locale : "es",
       password: await bcrypt.hash(password.data, 12),
     });
   }
@@ -252,7 +266,35 @@ export async function manage(form: FormData) {
     (data.history === "1" ? "historial" : "turnos");
   const resultPath = panel + "?tab=" + tab + "&msg=";
   const invalid = resultPath + "invalid";
+  if (
+    ["service", "open", "publish", "CONFIRMED"].includes(String(data.intent)) &&
+    (!allowedBusiness(b) ||
+      !(await prisma.business.findFirst({
+        where: { id: businessId, acceptances: currentAcceptance },
+        select: { id: true },
+      })))
+  )
+    redirect(panel + "?tab=perfil&msg=legal");
   switch (data.intent) {
+    case "acceptLegal": {
+      if (!accepts(data) || !allowedBusiness(b))
+        redirect(panel + "?tab=perfil&msg=legal");
+      const account = await prisma.business.findUniqueOrThrow({
+        where: { id: businessId },
+        select: {
+          email: true,
+          name: true,
+          slug: true,
+          sector: true,
+          contact: true,
+        },
+      });
+      await prisma.legalAcceptance.createMany({
+        data: [{ businessId, ...evidence(locale, account.email, account) }],
+        skipDuplicates: true,
+      });
+      redirect(panel + "?tab=perfil&msg=ok");
+    }
     case "logout":
       await prisma.business.update({
         where: { id: businessId },
@@ -269,7 +311,7 @@ export async function manage(form: FormData) {
     case "service": {
       const p = z
         .object({
-          title: label,
+          title: label.refine(nonMedical),
           minutes: z.coerce.number().int().min(5).max(480),
           capacity: z.coerce.number().int().min(1).max(500),
           payment: z.enum(methods),
@@ -314,6 +356,13 @@ export async function manage(form: FormData) {
     }
     case "close":
     case "open":
+      if (data.intent === "open") {
+        const slot = await prisma.slot.findFirst({
+          where: { businessId, id },
+          include: { service: true },
+        });
+        if (!slot || !nonMedical(slot.service.title)) redirect(invalid);
+      }
       await prisma.slot.updateMany({
         where: { businessId, id },
         data: { open: data.intent === "open" },
@@ -334,7 +383,7 @@ export async function manage(form: FormData) {
           leadHours: int(0, 168),
           cancelHours: int(0, 168),
           reviewAfter: int(1, 20),
-          terms: z.string().trim().max(500),
+          terms: z.string().trim().max(500).refine(nonMedical),
           ack: z.literal("yes"),
         })
         .safeParse(data);

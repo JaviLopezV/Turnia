@@ -1,3 +1,5 @@
+import { allowedBusiness, nonMedical } from "@/app/lib/sectors";
+import { currentAcceptance } from "@/app/lib/legal";
 import { agendaText } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import { owner } from "@/app/lib/owner";
@@ -31,8 +33,15 @@ export default async function Agenda({
 
   const { slug } = await params;
   const { msg, slot, preview, tab } = await searchParams;
-  const b = await prisma.business.findUnique({ where: { slug } });
+  const b = await prisma.business.findUnique({
+    where: { slug },
+    include: {
+      acceptances: { where: currentAcceptance.some, select: { id: true } },
+    },
+  });
   if (!b) notFound();
+  const accepting =
+    allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
   const jar = await cookies();
   const key = "visit-" + b.id;
   const isOwner = (await owner())?.id === b.id;
@@ -55,7 +64,11 @@ export default async function Agenda({
     orderBy: { start: "asc" },
   });
   const available = slots.filter(
-    (s) => managing || s.service.capacity > s._count.reservations,
+    (s) =>
+      managing ||
+      (accepting &&
+        nonMedical(s.service.title) &&
+        s.service.capacity > s._count.reservations),
   );
   const mine = user
     ? await prisma.reservation.findMany({
@@ -78,6 +91,13 @@ export default async function Agenda({
         </p>
       </div>
       <Notice msg={msg} />
+      {!accepting && (
+        <p className="notice">
+          {t(
+            "Reservas nuevas en pausa. Puedes consultar o cancelar tus citas en Mis reservas.",
+          )}
+        </p>
+      )}
       {localInbox && (
         <small>
           {t(

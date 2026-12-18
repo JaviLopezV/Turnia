@@ -77,12 +77,15 @@ test(
           await import("../app/lib/business-codes");
         const { hash } = await import("../app/lib/protection");
         const email = "owner@example.invalid";
+        const { legalVersion } = await import("../app/lib/legal");
         const signup = {
+          version: legalVersion,
+          locale: "es" as const,
           purpose: "signup" as const,
           slug: "example-owner",
           name: "Example",
           contact: "Example",
-          sector: "Test",
+          sector: "Yoga",
           password: "test-hash",
         };
         const activate = {
@@ -116,6 +119,12 @@ test(
           purpose: "recover" as const,
           password: "new-test-hash",
         };
+        const proof = await prisma.legalAcceptance.findMany({
+          where: { businessId: account.id },
+        });
+        assert.equal(proof.length, 1);
+        assert.equal(proof[0].version, legalVersion);
+        assert.equal(proof[0].signer, email);
         const first = await issueCode(email, recover);
         assert.ok(first);
         await prisma.businessCode.update({
@@ -142,12 +151,15 @@ test(
       async () => {
         const { issueCode, redeemCode } =
           await import("../app/lib/business-codes");
+        const { legalVersion } = await import("../app/lib/legal");
         const signup = {
+          version: legalVersion,
+          locale: "es" as const,
           purpose: "signup" as const,
           slug: "never-created",
           name: "Example",
           contact: "Example",
-          sector: "Test",
+          sector: "Yoga",
           password: "test-hash",
         };
         const activate = {
@@ -183,6 +195,8 @@ test(
       "business isolation, weekly schedules and concurrent last seat",
       async (scenario) => {
         const { publish } = await import("../app/lib/agenda");
+        const { evidence, legalVersion, accepts } =
+          await import("../app/lib/legal");
         const [a, b] = await Promise.all(
           ["a", "b"].map((slug) =>
             prisma.business.create({
@@ -192,7 +206,7 @@ test(
                 slug,
                 email: slug + "@test.local",
                 password: "test",
-                sector: "Otro",
+                sector: "Yoga",
               },
             }),
           ),
@@ -208,6 +222,32 @@ test(
           },
         });
         const local = "2090-05-01T10:00";
+        const form = {
+          version: legalVersion,
+          usage: "yes",
+          processing: "yes",
+          nonMedical: "yes",
+        };
+        assert(accepts(form));
+        for (const field of Object.keys(form))
+          assert(!accepts({ ...form, [field]: "" }));
+        assert.equal(await publish(a.id, service.id, local, 1, 1), false);
+        for (const business of [a, b])
+          await prisma.legalAcceptance.create({
+            data: {
+              businessId: business.id,
+              ...evidence("es", business.email, business),
+            },
+          });
+        await prisma.business.update({
+          where: { id: a.id },
+          data: { sector: "Clínica dental" },
+        });
+        assert.equal(await publish(a.id, service.id, local, 1, 1), false);
+        await prisma.business.update({
+          where: { id: a.id },
+          data: { sector: "Yoga" },
+        });
         assert.equal(await publish(b.id, service.id, local, 1, 1), false);
         assert.equal(await publish(a.id, service.id, local, 2, 2), true);
         assert.equal(await publish(a.id, service.id, local, 1, 1), false);
@@ -258,6 +298,15 @@ test(
           data: { review: true, revision: 2 },
         });
         assert.equal(await book(a.id, client, id, "Test", 1), null);
+        await prisma.legalAcceptance.updateMany({
+          where: { businessId: a.id },
+          data: { version: "obsolete" },
+        });
+        assert.equal(await book(a.id, sessions[0], id, "Test", 2), null);
+        await prisma.legalAcceptance.updateMany({
+          where: { businessId: a.id },
+          data: { version: legalVersion },
+        });
         const requests = await Promise.all(
           sessions.map((session) => book(a.id, session, id, "Test", 2)),
         );

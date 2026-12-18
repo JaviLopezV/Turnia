@@ -1,3 +1,5 @@
+import { legalVersion, evidence } from "./legal";
+import { allowedBusiness } from "./sectors";
 import "server-only";
 import { createHmac, randomBytes, randomInt } from "node:crypto";
 import { z } from "zod";
@@ -7,6 +9,8 @@ import { audit, hash, riskNotice, rules } from "./protection";
 const pending = z.discriminatedUnion("purpose", [
   z.object({
     purpose: z.literal("signup"),
+    version: z.string(),
+    locale: z.enum(["es", "ca", "en"]),
     name: z.string(),
     sector: z.string(),
     contact: z.string(),
@@ -33,7 +37,14 @@ export async function pendingCode(nonce: string, purpose: Purpose) {
       codeHash: { not: null },
     },
   });
-  return row && { email: row.email, payload: pending.parse(row.payload) };
+  if (!row) return null;
+  const parsed = pending.safeParse(row.payload);
+  if (
+    !parsed.success ||
+    (parsed.data.purpose === "signup" && parsed.data.version !== legalVersion)
+  )
+    return null;
+  return { email: row.email, payload: parsed.data };
 }
 
 export async function issueCode(email: string, payload: Payload) {
@@ -90,7 +101,9 @@ export async function redeemCode(
       where: { id, codeHash: mac(nonce, code) },
     });
     if (!row) return null;
-    const data = pending.parse(row.payload);
+    const parsed = pending.safeParse(row.payload);
+    if (!parsed.success) return null;
+    const data = parsed.data;
     await tx.businessCode.update({
       where: { id },
       data: { codeHash: null, payload: {} },
@@ -113,6 +126,7 @@ export async function redeemCode(
       return changed.count ? { status: "reset" as const } : null;
     }
     if (data.purpose !== "signup" || action.purpose !== "signup") return null;
+    if (data.version !== legalVersion || !allowedBusiness(data)) return null;
     const [business] = await tx.business.createManyAndReturn({
       data: [
         {
@@ -129,6 +143,12 @@ export async function redeemCode(
       skipDuplicates: true,
     });
     if (!business) return { status: "taken" as const };
+    await tx.legalAcceptance.create({
+      data: {
+        businessId: business.id,
+        ...evidence(data.locale, row.email, business),
+      },
+    });
     await audit(tx, business.id, "POLICY", rules(business) + " " + riskNotice);
     return {
       status: "created" as const,

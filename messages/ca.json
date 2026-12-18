@@ -663,7 +663,6 @@
   },
   "legalDocs": {
     "help": "Ajuda",
-    "draft": "Esborrany per a proves locals. Fes servir dades fictícies. Cal identificar el prestador i revisar les condicions i la privacitat abans d’obrir el servei al públic.",
     "operator": "Titular i contacte de la plataforma",
     "pending": "Titular pendent d’identificar",
     "noEmail": "Correu de contacte pendent",
@@ -678,8 +677,8 @@
         "Els negocis publiquen horaris, gestionen sol·licituds i registren assistència i pagaments validats. Cada centre presta els serveis i publica el seu contacte. El portal de classes funciona per separat."
       ],
       [
-        "Identificació pendent",
-        "Abans de publicar cal completar el domicili, la identificació fiscal, el contacte i les dades registrals o professionals que pertoquin."
+        "Servei gratuït",
+        "L’ús de l’agenda és gratuït. El titular proporciona l’eina. Cada negoci identifica els serveis, preus i condicions i respon de la prestació. Comunica incidències i usos il·lícits al correu del titular."
       ],
       [
         "Incidències",
@@ -688,8 +687,8 @@
     ],
     "privacy": [
       [
-        "Qui utilitza les dades",
-        "Cada negoci gestiona les dades de la seva agenda. Turnia gestiona l’accés i el funcionament tècnic. Cal concretar responsables, encarregats i bases jurídiques abans de publicar."
+        "Responsables i bases jurídiques",
+        "El titular gestiona altes, accés, suport i avisos per executar el contracte (RGPD 6.1.b), contactes professionals, IP, intents i registres per interès legítim a gestionar la relació i evitar frau (f), i obligacions legals (c). El negoci de l’agenda decideix sobre reserves i Turnia segueix instruccions. El centre ha d’informar de la base pròpia, normalment mesures precontractuals o execució del servei. Sense les dades obligatòries no es pot verificar l’accés ni reservar."
       ],
       [
         "Compte i reserves",
@@ -700,8 +699,12 @@
         "Els identificadors de sessió, els intents, els límits per IP i el registre d’activitat ajuden a reduir abusos. Les absències poden activar la revisió manual. Pots demanar al centre que corregeixi errors."
       ],
       [
-        "Conservació i proveïdors",
-        "En desenvolupament sense servidor de correu, els codis i avisos es desen en un fitxer local. Cancel·lar no esborra l’historial. Cal definir els terminis de conservació, els proveïdors d’allotjament, correu i control d’abusos i les possibles transferències internacionals."
+        "Proveïdors i transferències",
+        "Vercel allotja i executa el web. Neon desa les dades a Frankfurt. Upstash limita peticions per IP. Google (Gmail SMTP) envia correus. cron-job.org activa recordatoris i rep recomptes agregats. L’allotjament europeu no exclou accessos des d’altres països. Les transferències fora de l’EEE requereixen adequació aplicable o garanties del capítol V del RGPD com clàusules tipus i mesures addicionals si cal. Demana detalls i còpia de les garanties al titular."
+      ],
+      [
+        "Conservació",
+        "El perfil i l’agenda es mantenen durant la relació. El negoci revisa la necessitat de l’historial, idioma, absències, pagaments validats i bloquejos i pot ordenar la supressió. Cancel·lar conserva l’historial. En acabar s’aplica el retorn o la supressió. Els codis duren 10 minuts i els registres caducats es depuren en demanar-ne altres. Les proves contractuals i dades per reclamacions es conserven restringides durant els terminis legals de responsabilitat i després s’eliminen."
       ],
       [
         "Drets",
@@ -720,6 +723,10 @@
       [
         "Gestió",
         "Pots bloquejar galetes o esborrar dades al navegador. Si bloqueges les tècniques, pot fallar l’accés. En equips compartits, tanca la sessió i esborra les dades."
+      ],
+      [
+        "Verificació i preferències",
+        "Les galetes de registre i recuperació vinculen el codi al navegador durant deu minuts. NEXT_LOCALE recorda l’idioma. Reservar no exigeix acceptar publicitat."
       ]
     ],
     "usage": [
@@ -734,6 +741,10 @@
       [
         "Funcions del centre",
         "El negoci fixa tarifes, aforament, horaris i normes, revisa sol·licituds i corregeix l’assistència. Verificar el correu no acredita la identitat ni garanteix l’assistència. El centre gestiona pagaments, abonaments i devolucions. Es mantenen els drets reconeguts per la llei."
+      ],
+      [
+        "Abast i baixa",
+        "Només representants autoritzats i activitats no sanitàries. No introdueixis dades sensibles. Demana la baixa al titular. Es poden suspendre noves reserves per risc, incompliment o manteniment preservant les cites existents i els drets legals. Els canvis substancials requeriran nova acceptació."
       ]
     ],
     "booking": [
@@ -752,6 +763,40 @@
       [
         "Cobraments",
         "El centre gestiona cobraments i devolucions. Turnia no cobra penalitzacions automàtiques. Les normes han de respectar els drets aplicables i evitar indemnitzacions desproporcionades."
+      ]
+    ],
+    "processingTitle": "Contracte d’encàrrec del tractament",
+    "usageAck": "Represento el negoci i accepto les condicions d’ús.",
+    "processingAck": "En nom del negoci accepto el contracte d’encàrrec i autoritzo els subencarregats indicats.",
+    "nonMedicalAck": "Declaro que només oferiré serveis no sanitaris i que no introduiré dades de salut ni altres categories especials.",
+    "processing": [
+      [
+        "Parts i durada",
+        "El negoci registrat és responsable i el titular de la plataforma, encarregat. Aquest acord electrònic de l’art. 28 RGPD regeix des de l’acceptació verificada durant el servei i fins al retorn o supressió. La confidencialitat perdura."
+      ],
+      [
+        "Objecte i instruccions",
+        "Per gestionar l’agenda es recullen, organitzen, desen, consulten, modifiquen, comuniquen al centre i a l’interessat i suprimeixen dades de clients i sol·licitants: nom, correu, idioma, identificadors tècnics, servei, cita, assistència, incidències, condicions i validació de pagament. S’exclouen categories especials. El responsable garanteix licitud, informació, minimització i terminis, documenta instruccions al tauler o per escrit i supervisa l’encàrrec."
+      ],
+      [
+        "Confidencialitat i seguretat",
+        "Tractament només segons instruccions documentades, incloses transferències. Informarà abans d’obligacions legals contràries llevat de prohibició i avisarà immediatament d’instruccions il·lícites. Accés limitat a personal autoritzat amb confidencialitat. Mesures segons risc (art. 32), aïllament per negoci, xifrat en trànsit, control d’accés, restauració i proves periòdiques de seguretat i disponibilitat."
+      ],
+      [
+        "Proveïdors i transferències",
+        "Vercel allotja i executa el web. Neon desa les dades a Frankfurt. Upstash limita peticions per IP. Google (Gmail SMTP) envia correus. cron-job.org activa recordatoris i rep recomptes agregats. L’allotjament europeu no exclou accessos des d’altres països. Les transferències fora de l’EEE requereixen adequació aplicable o garanties del capítol V del RGPD com clàusules tipus i mesures addicionals si cal. Demana detalls i còpia de les garanties al titular."
+      ],
+      [
+        "Subencàrrec",
+        "Autorització general als proveïdors indicats que tractin dades per compte del centre. Avís per correu 30 dies abans de canvis per permetre oposició i, sense alternativa, acabar el servei afectat. L’encarregat imposarà obligacions contractuals equivalents i respondrà plenament davant el responsable pel subencarregat."
+      ],
+      [
+        "Assistència i control",
+        "Traslladarà sol·licituds de drets al responsable i l’ajudarà tècnicament i organitzativament a respondre i complir els arts. 32 a 36, incloses avaluacions d’impacte i consultes prèvies. Notificarà bretxes sense dilació indeguda amb abast, afectats, conseqüències, contacte i mesures disponibles, ampliant la informació. Aportarà proves de compliment i permetrà auditories i inspeccions del responsable o del seu auditor."
+      ],
+      [
+        "Fi de l’encàrrec",
+        "En acabar, a elecció del responsable, retornarà o eliminarà les dades i eliminarà les còpies tret de conservació legal obligatòria. Instruccions, còpies de l’acord i incidències al correu del titular."
       ]
     ]
   },

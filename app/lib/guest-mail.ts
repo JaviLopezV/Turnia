@@ -1,3 +1,5 @@
+import { currentAcceptance } from "./legal";
+import { allowedBusiness, nonMedical } from "./sectors";
 import { agendaText } from "./agenda-language";
 import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
@@ -44,6 +46,7 @@ export async function notifyReservation(id: string, reminder = false) {
     include: { slot: { include: { business: true, service: true } } },
   });
   const { business: b, service, start } = r.slot;
+  if (!allowedBusiness(b) || !nonMedical(service.title)) return;
   if (reminder && (r.state !== "CONFIRMED" || +start <= Date.now())) return;
   const locale = r.locale === "en" || r.locale === "ca" ? r.locale : "es";
   const t = agendaText(locale);
@@ -80,7 +83,7 @@ export async function notifyReservation(id: string, reminder = false) {
       when(start, locale) + " (" + zone + ")",
       price(service, locale),
       r.state === "REQUESTED" ? pending : "",
-      r.conditions || "",
+
       link + " " + url.href,
     ].join("\n"),
   );
@@ -95,7 +98,7 @@ export async function reminders(deadline = Infinity) {
       remindedAt: null,
       createdAt: { lt: new Date(+now - hour) },
       slot: {
-        business: { reminders: true },
+        business: { reminders: true, acceptances: currentAcceptance },
         start: { gt: now, lte: new Date(+now + 24 * hour) },
       },
     },

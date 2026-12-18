@@ -1,3 +1,4 @@
+import Agreement from "./Agreement";
 import LocaleSwitcher from "../components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
@@ -171,6 +172,7 @@ export function Credentials({
           {t(riskNotice)}
         </label>
       )}
+      {signup && <Agreement />}
       <SubmitButton value={signup ? "signup" : "login"}>
         {signup ? t("Enviar código de verificación") : t("Entrar")}
       </SubmitButton>
@@ -178,6 +180,7 @@ export function Credentials({
   );
 }
 const messages: Record<string, string> = {
+  legal: "Revisa los acuerdos y la actividad del negocio antes de continuar.",
   issued: "Revisa tu bandeja de entrada y la carpeta de spam.",
   password:
     "Usa la misma contraseña en ambos campos, con al menos 10 caracteres y un máximo de 72 bytes.",

@@ -125,6 +125,7 @@ model Booking {
 }
 
 model Business {
+  acceptances LegalAcceptance[]
   id String @id @default(cuid())
   slug String @unique
   name String
@@ -234,4 +235,16 @@ model BusinessCode {
 
   @@index([email, purpose, createdAt])
   @@index([expires])
+}
+
+model LegalAcceptance {
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  version String
+  locale String
+  signer String
+  snapshot Json
+  acceptedAt DateTime @default(now())
+  @@unique([businessId, version])
 }
