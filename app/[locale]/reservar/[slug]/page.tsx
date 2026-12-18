@@ -1,3 +1,4 @@
+import { owner } from "@/app/lib/owner";
 import SubmitButton from "@/app/SubmitButton";
 import Calendar from "./Calendar";
 import { localSlot } from "@/app/lib/booking-calendar";
@@ -16,23 +17,26 @@ export default async function Agenda({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ msg?: string; slot?: string }>;
+  searchParams: Promise<{ msg?: string; slot?: string; preview?: string }>;
 }) {
   const { slug } = await params;
-  const { msg, slot } = await searchParams;
+  const { msg, slot, preview } = await searchParams;
   const b = await prisma.business.findUnique({ where: { slug } });
   if (!b) notFound();
   const jar = await cookies();
   const key = "visit-" + b.id;
-  const user = await guest(b.id, jar.get(key)?.value || "");
-  const sent = jar.has(key + "-code");
+  const isOwner = (await owner())?.id === b.id;
+  const managing = isOwner && preview !== "1";
+  const user = isOwner ? null : await guest(b.id, jar.get(key)?.value || "");
+  const sent = !isOwner && jar.has(key + "-code");
   const businessId = b.id;
   const now = new Date();
   const slots = await prisma.slot.findMany({
     where: {
       businessId,
-      open: true,
-      start: { gt: new Date(+now + b.leadHours * hour) },
+      ...(managing
+        ? { end: { gte: now } }
+        : { open: true, start: { gt: new Date(+now + b.leadHours * hour) } }),
     },
     include: {
       service: true,
@@ -41,7 +45,7 @@ export default async function Agenda({
     orderBy: { start: "asc" },
   });
   const available = slots.filter(
-    (s) => s.service.capacity > s._count.reservations,
+    (s) => managing || s.service.capacity > s._count.reservations,
   );
   const mine = user
     ? await prisma.reservation.findMany({
@@ -68,8 +72,22 @@ export default async function Agenda({
           No se envían correos reales.
         </small>
       )}
+      {isOwner && (
+        <div className="row ownerBar">
+          <strong>
+            {managing
+              ? "Vista de propietario"
+              : "Vista previa de cliente · Solo lectura"}
+          </strong>
+          <Link href={managing ? "?preview=1" : "?preview=0"}>
+            {managing ? "Vista previa como cliente" : "Volver a gestión"}
+          </Link>
+          <Link href="/es/empresa">Panel del negocio</Link>
+        </div>
+      )}
       <Calendar
-        key={slug + ":" + (slot || "") + ":" + Boolean(user)}
+        managing={managing}
+        key={String(managing) + slug + ":" + (slot || "") + ":" + Boolean(user)}
         slug={slug}
         verified={!!user}
         initial={slot}
@@ -82,12 +100,13 @@ export default async function Agenda({
           title: s.service.title,
           minutes: s.service.minutes,
           price: price(s.service),
+          closed: !s.open,
           free: s.service.capacity - s._count.reservations,
           mine: booked.has(s.id),
           ...localSlot(s.start),
         }))}
       >
-        <section id="acceso">
+        <section id="acceso" inert={isOwner}>
           <p>
             Usamos tu correo para verificar el acceso y gestionar tus reservas.{" "}
             <Link href="/es/legal/privacy">Privacidad</Link> ·{" "}

@@ -1,4 +1,5 @@
 "use server";
+import { owner } from "./owner";
 import { cookies, headers } from "next/headers";
 import { NextRequest } from "next/server";
 import { redirect } from "next/navigation";
@@ -19,6 +20,7 @@ export async function guestAction(form: FormData) {
     select: { id: true },
   });
   const path = "/es/reservar/" + slug;
+  if ((await owner())?.id === b.id) redirect(path);
   const selected =
     (data.intent === "send" || data.intent === "verify") &&
     typeof data.slot === "string" &&

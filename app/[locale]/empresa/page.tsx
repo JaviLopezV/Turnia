@@ -208,7 +208,7 @@ export default async function Panel({
       </div>
       {!slots.length && <p>No hay turnos en esta vista.</p>}
       {slots.map((s) => (
-        <section key={s.id}>
+        <section key={s.id} id={`turno-${s.id}`} tabIndex={-1}>
           <div className="row">
             <div>
               <small>

@@ -16,6 +16,7 @@ type Slot = {
   minutes: number;
   free: number;
   mine: boolean;
+  closed: boolean;
 };
 function format(
   date: string,
@@ -40,6 +41,7 @@ export default function Calendar({
   slots,
   slug,
   verified,
+  managing,
   policy,
   revision,
   initial,
@@ -49,6 +51,7 @@ export default function Calendar({
   slots: Slot[];
   slug: string;
   verified: boolean;
+  managing: boolean;
   policy: string;
   revision: number;
   initial?: string;
@@ -103,7 +106,7 @@ export default function Calendar({
       <div className="bookingLayout">
         <section className="picker" aria-label="Disponibilidad">
           <div className="row">
-            <h2>Elige tu horario</h2>
+            <h2>{managing ? "Gestionar turnos" : "Elige tu horario"}</h2>
             <div className="viewSwitch">
               {views.map((v) => (
                 <button
@@ -234,11 +237,15 @@ export default function Calendar({
                         <strong>{s.time}</strong> · {s.minutes} min
                         <span>{s.title}</span>
                         <span>
-                          {s.mine
-                            ? "Mi reserva"
-                            : s.free === 1
-                              ? "1 plaza libre"
-                              : s.free + " plazas libres"}
+                          {s.closed
+                            ? "Reservas cerradas"
+                            : s.free <= 0
+                              ? "Completo"
+                              : s.mine
+                                ? "Mi reserva"
+                                : s.free === 1
+                                  ? "1 plaza libre"
+                                  : s.free + " plazas libres"}
                         </span>
                         <span>{s.price}</span>
                       </button>
@@ -273,7 +280,14 @@ export default function Calendar({
               <p>
                 {selected.minutes} min · {selected.price}
               </p>
-              {!verified ? (
+              {managing ? (
+                <Link
+                  className="manageSlot"
+                  href={`/es/empresa#turno-${selected.id}`}
+                >
+                  Gestionar turno →
+                </Link>
+              ) : !verified ? (
                 <>
                   <input
                     form="guestAccess"
@@ -331,8 +345,15 @@ export default function Calendar({
               )}
             </section>
           )}
-          {children}
-          {(!verified || !selected || selected.mine) && (
+          {managing
+            ? !selected && (
+                <section>
+                  Selecciona un turno para consultar asistentes y gestionar
+                  reservas.
+                </section>
+              )
+            : children}
+          {!managing && (!verified || !selected || selected.mine) && (
             <details>
               <summary>Normas de reserva y cancelación</summary>
               <p className="policyText">{policy}</p>

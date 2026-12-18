@@ -200,3 +200,19 @@
     padding: 5px;
   }
 }
+.agenda .ownerBar {
+  background: #edeaff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.agenda a.manageSlot {
+  display: block;
+  background: #392b89;
+  color: white;
+  padding: 14px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 12px;
+}
