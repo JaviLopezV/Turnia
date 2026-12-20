@@ -109,7 +109,7 @@ export default async function Panel({
           {!eligible ? (
             <p>
               {t(
-                "Solo se admiten negocios no sanitarios de la lista. Si tu actividad está mal clasificada, corrígela en el perfil.",
+                "Solo se admiten negocios no sanitarios. Revisa la actividad en tu perfil.",
               )}{" "}
               <Link href="?tab=perfil">{t("Perfil")}</Link>
             </p>

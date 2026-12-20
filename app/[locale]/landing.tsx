@@ -156,7 +156,7 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("¿Puedo usar Turnia para citas sanitarias?"),
                 t(
-                  "Actualmente solo se admiten las actividades no sanitarias disponibles en el registro. No incluyas información médica en los servicios, las reservas ni los mensajes.",
+                  "Solo se admiten actividades no sanitarias. Si la tuya no aparece, elige «Otro» y escribe la actividad. No incluyas información médica.",
                 ),
               ],
               [

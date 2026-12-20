@@ -38,6 +38,13 @@ const examples = [
     minutes: 55,
     capacity: 12,
   },
+  {
+    sector: "Otro",
+    name: "Tu negocio",
+    services: ["Tu servicio"],
+    minutes: 45,
+    capacity: 1,
+  },
 ];
 const steps = [
   [
@@ -107,6 +114,20 @@ export default function Preview({
 
   const [client, setClient] = useState(false);
   const [sector, setSector] = useState(0);
+  const [activity, setActivity] = useState("");
+  const [customService, setCustomService] = useState("");
+  const custom = examples[sector].sector === "Otro";
+  const business = custom
+    ? {
+        ...examples[sector],
+        name: activity.trim() || t("Tu actividad"),
+        services: [customService.trim() || t("Tu servicio")],
+      }
+    : examples[sector];
+  function clearCustom() {
+    setActivity("");
+    setCustomService("");
+  }
   const [restart, reset] = useState(0);
   return (
     <section id="como-funciona" className="demo">
@@ -140,22 +161,52 @@ export default function Preview({
           <button
             key={t(item.sector)}
             aria-pressed={i === sector}
-            onClick={() => setSector(i)}
+            onClick={() => {
+              if (i !== sector) clearCustom();
+              setSector(i);
+            }}
           >
             {t(item.sector)}
           </button>
         ))}
       </div>
+      {custom && (
+        <div className="tourFields customDemo">
+          <label>
+            {t("Actividad")}
+            <input
+              type="text"
+              maxLength={90}
+              value={activity}
+              placeholder={t("Ej. Estudio de cerámica")}
+              onChange={(e) => setActivity(e.target.value)}
+            />
+          </label>
+          <label>
+            {t("Servicio")}
+            <input
+              type="text"
+              maxLength={90}
+              value={customService}
+              placeholder={t("Ej. Taller de torno")}
+              onChange={(e) => setCustomService(e.target.value)}
+            />
+          </label>
+        </div>
+      )}
       <div hidden={client}>
         <Simulator
           logged={logged}
           key={sector + "-" + restart}
-          business={examples[sector]}
+          business={business}
           signup={signup}
-          reset={() => reset(restart + 1)}
+          reset={() => {
+            clearCustom();
+            reset(restart + 1);
+          }}
         />
       </div>
-      {client && <ClientDemo key={sector} business={examples[sector]} />}
+      {client && <ClientDemo key={sector} business={business} />}
       <small className="disclaimer">
         {t(
           "Simulación sin registro. Al reiniciar, cambiar de sector o salir de la página se borran los cambios.",
@@ -180,7 +231,9 @@ function Simulator({
   const t = agendaText(locale);
 
   const [step, go] = useState(0);
-  const [service, setService] = useState(business.services[0]);
+  const [choice, setService] = useState(business.services[0]);
+  const custom = business.sector === "Otro";
+  const service = custom ? business.services[0] : choice;
   const [duration, setDuration] = useState(business.minutes + " min");
   const [capacity, setCapacity] = useState(String(business.capacity));
   const [payment, setPayment] = useState("En el centro");
@@ -234,12 +287,14 @@ function Simulator({
           <div className="tourFields" key={step}>
             {step === 0 && (
               <>
-                <Choice
-                  label={t("Servicio")}
-                  value={service}
-                  options={business.services}
-                  change={setService}
-                />
+                {!custom && (
+                  <Choice
+                    label={t("Servicio")}
+                    value={service}
+                    options={business.services}
+                    change={setService}
+                  />
+                )}
                 <Choice
                   label={t("Duración")}
                   value={duration}
@@ -427,10 +482,11 @@ function Simulator({
         </div>
         <aside className="tourSummary" aria-label={t("Resumen de la agenda")}>
           <span className="kicker">
-            <Calendar /> {t(business.name)}
+            <Calendar />{" "}
+            {business.sector === "Otro" ? business.name : t(business.name)}
           </span>
 
-          <h3>{t(service) || t("Tu servicio")}</h3>
+          <h3>{custom ? service : t(service)}</h3>
           <p>
             {t(day)} · {time} · {duration}
           </p>
@@ -484,8 +540,8 @@ function ClientDemo({ business }: { business: (typeof examples)[number] }) {
       id: index + "-" + i,
       date: shift(today, index + 1),
       time: i ? "17:00" : "10:30",
-      title: t(service),
-      service,
+      title: business.sector === "Otro" ? service : t(service),
+      service: business.sector === "Otro" ? "custom" : service,
       minutes: business.minutes,
       price: "25 € · " + t("En el centro"),
       free:
@@ -498,7 +554,9 @@ function ClientDemo({ business }: { business: (typeof examples)[number] }) {
   return (
     <div className="agenda clientDemo">
       <div className="row">
-        <strong>{t(business.name)}</strong>
+        <strong>
+          {business.sector === "Otro" ? business.name : t(business.name)}
+        </strong>
         <small>{t("Demo sin correos ni reservas reales.")}</small>
       </div>
       <BookingCalendar

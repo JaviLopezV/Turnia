@@ -8,6 +8,7 @@ export const sectors = [
   "Fotografía",
   "Taller",
   "Yoga",
+  "Otro",
 ] as const;
 
 export function nonMedical(value: string) {
@@ -17,12 +18,21 @@ export function nonMedical(value: string) {
   );
 }
 
+export function validActivity(value: string) {
+  const text = value.trim();
+  return (
+    text.length >= 2 &&
+    text.length <= 90 &&
+    /\p{L}/u.test(text) &&
+    !/^(otro|other|altres)$/i.test(text) &&
+    nonMedical(text)
+  );
+}
+
 export function allowedBusiness(b: {
   sector: string;
   name: string;
   slug: string;
 }) {
-  return (
-    sectors.some((s) => s === b.sector) && nonMedical(b.name + " " + b.slug)
-  );
+  return validActivity(b.sector) && nonMedical(b.name + " " + b.slug);
 }

@@ -1,4 +1,16 @@
 {
+  "Ej. Estudio de cerámica": [
+    "E.g. Pottery studio",
+    "P. ex. Estudi de ceràmica"
+  ],
+  "Ej. Taller de torno": [
+    "E.g. Pottery wheel workshop",
+    "P. ex. Taller de torn"
+  ],
+  "Escribe una actividad no sanitaria concreta.": [
+    "Enter a specific non-healthcare activity.",
+    "Escriu una activitat no sanitària concreta."
+  ],
   "Otro": ["Other", "Altres"],
   "Actividad": ["Activity", "Activitat"],
   "Actividad visible en tu página de reservas": [
@@ -1012,9 +1024,9 @@
     "New bookings paused. View or cancel appointments in My bookings.",
     "Reserves noves en pausa. Consulta o cancel·la les cites a Les meves reserves."
   ],
-  "Solo se admiten negocios no sanitarios de la lista. Si tu actividad está mal clasificada, corrígela en el perfil.": [
-    "Only listed non-healthcare businesses are eligible. Correct any misclassification in Profile.",
-    "Només s’admeten negocis no sanitaris de la llista. Corregeix classificacions errònies al perfil."
+  "Solo se admiten negocios no sanitarios. Revisa la actividad en tu perfil.": [
+    "Only non-healthcare businesses are supported. Check the activity in your profile.",
+    "Només s’admeten negocis no sanitaris. Revisa l’activitat al perfil."
   ],
   "Aceptar acuerdos": ["Accept agreements", "Accepta els acords"],
   "Acuerdos aceptados": ["Accepted agreements", "Acords acceptats"],
@@ -1062,9 +1074,9 @@
     "Can I use Turnia for healthcare appointments?",
     "Puc fer servir Turnia per a cites sanitàries?"
   ],
-  "Actualmente solo se admiten las actividades no sanitarias disponibles en el registro. No incluyas información médica en los servicios, las reservas ni los mensajes.": [
-    "Only the non-healthcare activities listed at registration are supported. Do not include medical information in services, bookings or messages.",
-    "Actualment només s’admeten les activitats no sanitàries disponibles al registre. No incloguis informació mèdica als serveis, les reserves ni els missatges."
+  "Solo se admiten actividades no sanitarias. Si la tuya no aparece, elige «Otro» y escribe la actividad. No incluyas información médica.": [
+    "Only non-healthcare businesses are supported. If your activity is missing, choose Other and enter it. Do not include medical information.",
+    "Només s’admeten activitats no sanitàries. Si no hi trobes la teva, tria «Altres» i escriu l’activitat. No incloguis informació mèdica."
   ],
   "Encargo del tratamiento": [
     "Data processing agreement",
@@ -1074,24 +1086,12 @@
     "Try the business dashboard or book as a client. Switch between Spanish, Catalan and English in the header.",
     "Prova el tauler del negoci o reserva com a client. Canvia entre castellà, català i anglès a la capçalera."
   ],
-  "Reserva como cliente.": [
-    "Book as a client.",
-    "Reserva com a client."
-  ],
-  "Vista de cliente": [
-    "Client view",
-    "Vista de client"
-  ],
-  "Simular reserva": [
-    "Simulate booking",
-    "Simula una reserva"
-  ],
+  "Reserva como cliente.": ["Book as a client.", "Reserva com a client."],
+  "Vista de cliente": ["Client view", "Vista de client"],
+  "Simular reserva": ["Simulate booking", "Simula una reserva"],
   "Demo sin correos ni reservas reales.": [
     "Demo only. No emails or real bookings.",
     "Demo sense correus ni reserves reals."
   ],
-  "Volver al calendario": [
-    "Back to calendar",
-    "Torna al calendari"
-  ]
+  "Volver al calendario": ["Back to calendar", "Torna al calendari"]
 }
