@@ -1,3 +1,4 @@
+import { emailCode, pendingRegistration } from "@/app/lib/auth-input";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
@@ -6,7 +7,7 @@ import { hashResetCode, safeEqual } from "@/app/lib/resetCode";
 
 const schema = z.object({
   email: z.string().email(),
-  code: z.string().min(4).max(12),
+  code: emailCode,
 });
 
 export async function POST(req: NextRequest) {
@@ -26,21 +27,15 @@ export async function POST(req: NextRequest) {
 
   const { email, code } = parsed.data;
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) {
+  const user = await prisma.user.findUnique({
+    where: { email, ...pendingRegistration },
+    select: { id: true, verifyTokenHash: true, verifyTokenExp: true },
+  });
+  if (!user?.verifyTokenHash || !user.verifyTokenExp) {
     return NextResponse.json({ error: "INVALID_CODE" }, { status: 400 });
   }
 
-  // ya verificado
-  if (user.emailVerifiedAt && !user.disabled) {
-    return NextResponse.json({ ok: true });
-  }
-
-  if (!user.verifyTokenHash || !user.verifyTokenExp) {
-    return NextResponse.json({ error: "INVALID_CODE" }, { status: 400 });
-  }
-
-  if (new Date() > user.verifyTokenExp) {
+  if (new Date() >= user.verifyTokenExp) {
     return NextResponse.json({ error: "CODE_EXPIRED" }, { status: 400 });
   }
 
@@ -50,8 +45,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "INVALID_CODE" }, { status: 400 });
   }
 
-  await prisma.user.update({
-    where: { id: user.id },
+  const result = await prisma.user.updateMany({
+    where: {
+      id: user.id,
+      email,
+      ...pendingRegistration,
+      verifyTokenHash: incomingHash,
+      verifyTokenExp: { gt: new Date() },
+    },
     data: {
       disabled: false,
       emailVerifiedAt: new Date(),
@@ -59,6 +60,9 @@ export async function POST(req: NextRequest) {
       verifyTokenExp: null,
     },
   });
+  if (!result.count) {
+    return NextResponse.json({ error: "INVALID_CODE" }, { status: 400 });
+  }
 
   return NextResponse.json({ ok: true });
 }

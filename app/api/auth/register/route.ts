@@ -1,3 +1,4 @@
+import { newPassword, mailLocale } from "@/app/lib/auth-input";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
@@ -9,9 +10,9 @@ import { sendVerifyEmailCodeEmail } from "@/app/lib/email";
 
 const RegisterSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(8),
+  password: newPassword,
   name: z.string().optional(),
-  locale: z.string().optional(),
+  locale: mailLocale,
 });
 
 export async function POST(req: NextRequest) {
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
   });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = RegisterSchema.safeParse(body);
 
   if (!parsed.success) {
@@ -34,7 +35,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { email, password, name } = parsed.data;
-  const locale = (parsed.data as any).locale || "es";
+  const locale = parsed.data.locale || "es";
 
   const exists = await db.query('SELECT id FROM "User" WHERE email=$1', [
     email,
@@ -51,7 +52,7 @@ export async function POST(req: NextRequest) {
   const codeHash = hashResetCode(code);
   const exp = new Date(Date.now() + 60 * 60 * 1000); // 1h
 
-  await db.query(
+  const inserted = await db.query(
     `INSERT INTO "User"(
       id,
       email,
@@ -65,7 +66,7 @@ export async function POST(req: NextRequest) {
       "createdAt",
       "updatedAt"
     )
-     VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, now(), now())`,
+     VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, now(), now()) ON CONFLICT (email) DO NOTHING`,
     [
       id,
       email,
@@ -79,10 +80,14 @@ export async function POST(req: NextRequest) {
     ],
   );
 
+  if (!inserted.rowCount) {
+    return NextResponse.json({ error: "Email ya registrado" }, { status: 409 });
+  }
+
   try {
     await sendVerifyEmailCodeEmail({ to: email, code, locale });
-  } catch (e) {
-    console.error("sendVerifyEmailCodeEmail failed:", e);
+  } catch {
+    console.error("sendVerifyEmailCodeEmail failed");
   }
 
   return NextResponse.json(

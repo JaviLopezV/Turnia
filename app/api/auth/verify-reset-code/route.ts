@@ -1,3 +1,4 @@
+import { emailCode } from "@/app/lib/auth-input";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
@@ -6,7 +7,7 @@ import { hashResetCode, safeEqual } from "@/app/lib/resetCode";
 
 const schema = z.object({
   email: z.string().email(),
-  code: z.string().min(4).max(12),
+  code: emailCode,
 });
 
 export async function POST(req: NextRequest) {
@@ -26,12 +27,15 @@ export async function POST(req: NextRequest) {
 
   const { email, code } = parsed.data;
 
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await prisma.user.findUnique({
+    where: { email, disabled: false, deleted: false },
+    select: { id: true, resetTokenHash: true, resetTokenExp: true },
+  });
   if (!user || !user.resetTokenHash || !user.resetTokenExp) {
     return NextResponse.json({ error: "INVALID_CODE" }, { status: 400 });
   }
 
-  if (new Date() > user.resetTokenExp) {
+  if (new Date() >= user.resetTokenExp) {
     return NextResponse.json({ error: "CODE_EXPIRED" }, { status: 400 });
   }
 

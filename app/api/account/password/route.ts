@@ -1,3 +1,4 @@
+import { newPassword } from "@/app/lib/auth-input";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import bcrypt from "bcryptjs";
@@ -8,10 +9,7 @@ import { rateLimitOr429 } from "@/app/lib/rateLimit";
 
 const schema = z.object({
   currentPassword: z.string().min(1).max(1024),
-  newPassword: z
-    .string()
-    .min(8)
-    .refine((value) => Buffer.byteLength(value, "utf8") <= 72),
+  newPassword,
 });
 
 export async function POST(req: NextRequest) {

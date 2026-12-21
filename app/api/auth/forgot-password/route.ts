@@ -1,3 +1,4 @@
+import { mailLocale } from "@/app/lib/auth-input";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
@@ -7,7 +8,7 @@ import { sendResetCodeEmail } from "@/app/lib/email";
 
 const schema = z.object({
   email: z.string().email(),
-  locale: z.string().optional(),
+  locale: mailLocale,
 });
 
 export async function POST(req: NextRequest) {
@@ -31,27 +32,26 @@ export async function POST(req: NextRequest) {
   // Respuesta siempre OK (anti-enumeración)
   const okResponse = NextResponse.json({ ok: true });
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return okResponse;
-
   const code = generateResetCode(6);
   const codeHash = hashResetCode(code);
 
   const exp = new Date(Date.now() + 60 * 60 * 1000); // 1h
 
-  await prisma.user.update({
-    where: { id: user.id },
+  const result = await prisma.user.updateMany({
+    where: { email, disabled: false, deleted: false },
     data: {
       resetTokenHash: codeHash,
       resetTokenExp: exp,
     },
   });
 
+  if (!result.count) return okResponse;
+
   try {
     await sendResetCodeEmail({ to: email, code, locale });
-  } catch (e) {
+  } catch {
     // si falla email, no revelamos; pero devolvemos 200 igualmente
-    console.error("sendResetCodeEmail failed:", e);
+    console.error("sendResetCodeEmail failed");
   }
 
   return okResponse;
