@@ -1,7 +1,7 @@
 .turnia {
   --edge: max(5.5vw, (100vw - 1380px)/2);
   background: var(--turnia-mist);
-  color: var(--turnia-navy);
+  color: var(--ink);
   font:
     16px/1.5 Archivo,
     system-ui,
@@ -159,7 +159,7 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
   font-weight: 700;
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
 }
 .turnia .kicker i {
   display: inline-block;
@@ -235,7 +235,7 @@
   margin: 30px 0 16px;
 }
 .turnia .sectors button {
-  background: #ffffff80;
+  background: var(--paper);
   border-radius: 32px;
   font-weight: 600;
   font-size: 15px;
@@ -246,7 +246,7 @@
   background: var(--turnia-navy);
 }
 .turnia .simulator {
-  background: white;
+  background: var(--paper);
   border-radius: 26px;
   box-shadow: 0 18px 48px -28px #191c4650;
   overflow: hidden;
@@ -336,9 +336,9 @@
   border: 1px solid var(--turnia-line);
   border-radius: 12px;
   padding: 12px;
-  color: var(--turnia-navy);
+  color: var(--ink);
   font: inherit;
-  background: white;
+  background: var(--paper);
   cursor: pointer;
 }
 .turnia .tourFields input[type="text"],
@@ -384,7 +384,7 @@
   font-weight: 650;
 }
 .turnia .tourSummary button {
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
   font-weight: 600;
   font-size: 14px;
 }
@@ -479,7 +479,7 @@
   margin-top: 18px;
 }
 .turnia #preguntas .help {
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
   display: inline-block;
   margin-top: 24px;
 }
@@ -659,7 +659,7 @@
   margin-top: 28px;
   padding: 4px;
   border-radius: 18px;
-  background: #e4e4f8;
+  background: var(--turnia-soft);
 }
 .turnia .demoModes button {
   flex: 1 1 auto;
@@ -669,8 +669,8 @@
   border-radius: 14px;
 }
 .turnia .demoModes button[aria-pressed="true"] {
-  background: white;
-  color: var(--turnia-violet);
+  background: var(--paper);
+  color: var(--ink-accent);
   box-shadow: 0 2px 6px #211d5715;
 }
 .turnia .demoModes + .sectors {
@@ -689,7 +689,7 @@
   gap: 4px 16px;
 }
 .turnia .clientDemo > .bookingTabs {
-  background: white;
+  background: var(--paper);
 }
 .turnia .clientDemo .picker h2 {
   max-width: none;
@@ -722,7 +722,7 @@
   margin: 0 0 20px;
 }
 .turnia .customDemo input {
-  background: white;
+  background: var(--paper);
 }
 .turnia .tourSummary,
 .turnia .clientDemo {

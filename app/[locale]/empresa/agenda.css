@@ -1,6 +1,6 @@
 .agenda {
   background: var(--turnia-mist);
-  color: var(--turnia-navy);
+  color: var(--ink);
   min-height: 90vh;
   font:
     16px/1.5 system-ui,
@@ -34,7 +34,7 @@
 .agenda a,
 .agenda summary {
   cursor: pointer;
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
   font-weight: 650;
   text-underline-offset: 4px;
 }
@@ -47,7 +47,7 @@
 .agenda i {
   width: 28px;
   height: 28px;
-  border: 8px solid var(--turnia-violet);
+  border: 8px solid var(--ink-accent);
   border-radius: 50% 50% 50% 4px;
   transform: rotate(-20deg);
 }
@@ -96,7 +96,7 @@
 }
 .agenda section,
 .agenda .notice {
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--turnia-line);
   border-radius: 22px;
   margin: 16px 0;
@@ -114,7 +114,7 @@
 .agenda .sample strong,
 .agenda .notice {
   background: var(--turnia-soft);
-  color: var(--turnia-deep);
+  color: var(--ink-strong);
   padding: 10px 14px;
   border-radius: 12px;
 }
@@ -144,7 +144,7 @@
   border: 1px solid var(--turnia-border);
   border-radius: 12px;
   padding: 13px;
-  background: #fff;
+  background: var(--paper);
   color: inherit;
   width: 100%;
   min-width: 0;
@@ -167,7 +167,7 @@
 .agenda .light {
   padding: 10px 14px;
   background: var(--turnia-soft);
-  color: var(--turnia-deep);
+  color: var(--ink-strong);
   font-size: 14px;
 }
 .agenda button:hover,
@@ -256,7 +256,7 @@
   gap: 8px;
 }
 .agenda .reservation strong {
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
 }
 .agenda [id] {
   scroll-margin-top: 24px;
@@ -294,7 +294,7 @@
 .agenda .welcome h2 {
   margin: 0;
 }
-.agenda header .turniaLocale {
+.agenda header .appearanceTools {
   margin-left: auto;
 }
 .agenda .agendaLinks {
@@ -389,7 +389,7 @@
 .agenda .panelNav {
   padding: 5px;
   border-radius: 16px;
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--turnia-line);
   margin: 0 0 20px;
 }
@@ -460,7 +460,7 @@
   min-height: 44px;
   padding: 0 12px;
   background: transparent;
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
   font-size: 14px;
 }
 .agenda .passwordField button:hover {
@@ -539,8 +539,8 @@
 }
 .agenda .viewChoices a[aria-current],
 .agenda .viewChoices a:hover {
-  background: white;
-  color: var(--turnia-violet);
+  background: var(--paper);
+  color: var(--ink-accent);
   box-shadow: 0 2px 6px #211d5712;
 }
 
@@ -556,8 +556,8 @@
   padding: 10px 16px;
   border: 1px solid var(--turnia-border);
   border-radius: 100px;
-  color: var(--turnia-navy);
-  background: white;
+  color: var(--ink);
+  background: var(--paper);
   text-decoration: none;
 }
 .agenda .businessGoogle:hover {

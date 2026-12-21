@@ -32,7 +32,7 @@
 }
 .agenda .customer time {
   font-variant-numeric: tabular-nums;
-  color: #535b7a;
+  color: var(--turnia-muted);
 }
 .agenda .authCard {
   max-width: 500px;
@@ -59,11 +59,11 @@
   text-align: center;
 }
 .agenda .customerDays a {
-  background: #f5f6ff;
+  background: var(--turnia-mist);
   padding: 10px 0;
   border-radius: 10px;
   text-decoration: none;
-  color: #535b7a;
+  color: var(--turnia-muted);
 }
 .agenda .customerDays .hasBookings {
   background: #e2f7ef;
@@ -77,7 +77,11 @@
 
 .agenda .findBusiness {
   padding: clamp(16px, 2.4vw, 26px);
-  background: linear-gradient(112deg, #e9e5ff, #dbf5f0);
+  background: linear-gradient(
+    112deg,
+    light-dark(#e9e5ff, #342d60),
+    light-dark(#dbf5f0, #174041)
+  );
   border-radius: 20px;
   display: grid;
   gap: 12px;
@@ -97,7 +101,7 @@
 .agenda .findBusiness input[type="search"] {
   min-width: 0;
   flex: 1;
-  background: white;
+  background: var(--paper);
   font-size: 16px;
 }
 .agenda .findBusiness button {
@@ -135,7 +139,7 @@
 }
 .agenda .businessResults h2 a {
   text-decoration: none;
-  color: var(--turnia-navy);
+  color: var(--ink);
 }
 .agenda .businessResults h2 a:hover {
   text-decoration: underline;

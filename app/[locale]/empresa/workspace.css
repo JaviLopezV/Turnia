@@ -1,9 +1,6 @@
 /* Shared workspace and booking surfaces */
 .agenda {
   font-family: Archivo, system-ui, sans-serif;
-  background:
-    radial-gradient(ellipse 75% 420px at 85% 0%, #e6e5ff, transparent),
-    var(--turnia-mist);
 }
 .agenda header {
   padding-block: 18px;
@@ -68,21 +65,21 @@
 }
 .agenda .panelNav a[aria-current="page"],
 .agenda .cta {
-  box-shadow: 0 4px 10px #392b8926;
+  box-shadow: 0 4px 10px var(--ink-strong) 26;
 }
 .agenda .pauseNotice {
-  background: #fff7e6;
-  border-color: #efcf90;
+  background: light-dark(#fff7e6, #392c25);
+  border-color: light-dark(#efcf90, #835636);
   padding: 20px 24px;
 }
 .agenda .pauseNotice h2 {
   font-size: 19px;
-  color: #774219;
+  color: light-dark(#774219, #ffca85);
   margin: 0;
 }
 .agenda .pauseNotice p {
   margin: 6px 0 0;
-  color: #62452b;
+  color: light-dark(#62452b, #ffe0bb);
 }
 .dashboardGrid,
 .agenda .customerHome {
@@ -109,7 +106,7 @@
   padding: 14px 6px;
   border-bottom: 1px solid var(--turnia-line);
   text-decoration: none;
-  color: var(--turnia-navy);
+  color: var(--ink);
 }
 .agenda .nextSlot:hover {
   background: var(--turnia-mist);
@@ -119,7 +116,7 @@
 }
 .nextSlot > span:last-child {
   margin-left: auto;
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
   font-size: 24px;
 }
 .agenda main .dateTile {
@@ -129,7 +126,7 @@
   width: 54px;
   height: 60px;
   background: var(--turnia-soft);
-  color: #40329b;
+  color: var(--ink-accent);
   border-radius: 14px;
   font-size: 23px;
   font-weight: 700;
@@ -160,7 +157,11 @@
 }
 .agenda .bookingIntro {
   padding: clamp(18px, 3vw, 34px);
-  background: linear-gradient(115deg, #e4e0ff, #ddf7f3);
+  background: linear-gradient(
+    115deg,
+    light-dark(#e4e0ff, #342d60),
+    light-dark(#ddf7f3, #174041)
+  );
   border-radius: 22px;
   margin-bottom: 18px;
 }
@@ -175,7 +176,7 @@
 .agenda main .dateGrid a[aria-current] {
   background: var(--turnia-violet);
   color: white;
-  box-shadow: 0 4px 10px #392b8926;
+  box-shadow: 0 4px 10px var(--ink-strong) 26;
 }
 .agenda main :is(.accountBox, .authCard) {
   box-shadow: 0 16px 56px #30227612;

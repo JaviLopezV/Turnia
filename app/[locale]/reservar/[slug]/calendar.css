@@ -10,12 +10,12 @@
 }
 .agenda .bookingTabs {
   display: flex;
-  border-bottom: 1px solid #dce0f4;
+  border-bottom: 1px solid var(--turnia-line);
   margin-bottom: 20px;
 }
 .agenda .bookingTabs button {
   background: transparent;
-  color: #535b7a;
+  color: var(--turnia-muted);
   border: 0;
   border-bottom: 3px solid transparent;
   border-radius: 0;
@@ -24,7 +24,7 @@
   width: auto;
 }
 .agenda .bookingTabs button[aria-selected="true"] {
-  color: #392b89;
+  color: var(--ink-strong);
   border-color: currentColor;
 }
 .agenda .bookingLayout section {
@@ -52,7 +52,7 @@
 .agenda .picker button {
   padding: 6px;
   background: transparent;
-  color: var(--turnia-navy);
+  color: var(--ink);
   font-size: 14px;
   min-height: 40px;
   transition: background 0.15s;
@@ -137,7 +137,7 @@
   padding-bottom: 12px;
 }
 .agenda .shortcuts button {
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
 }
 .agenda .picker h3 {
   margin: 0 0 12px;
@@ -169,7 +169,7 @@
 }
 .agenda .picker button:enabled:hover {
   background: var(--turnia-soft);
-  color: var(--turnia-deep);
+  color: var(--ink-strong);
 }
 .agenda .picker button[aria-pressed="true"]:enabled {
   background: var(--turnia-violet);
@@ -211,7 +211,7 @@
   }
 }
 .agenda .ownerBar {
-  background: #edeaff;
+  background: var(--turnia-soft);
   border-radius: 14px;
   padding: 16px;
   margin-bottom: 20px;
@@ -233,8 +233,8 @@
   font-size: 14px;
   padding: 4px 10px;
   border-radius: 20px;
-  color: #392b89;
-  background: #eeecff;
+  color: var(--ink-strong);
+  background: var(--turnia-soft);
 }
 .visitList {
   display: grid;
@@ -246,7 +246,7 @@
   gap: 6px 20px;
   align-items: center;
   padding: 16px 20px;
-  border: 1px solid #dfe2f3;
+  border: 1px solid var(--turnia-line);
   border-radius: 16px;
 }
 .visitDate {
@@ -255,8 +255,8 @@
   display: grid;
   text-align: center;
   padding: 10px 0;
-  color: #392b89;
-  background: #f0efff;
+  color: var(--ink-strong);
+  background: var(--turnia-soft);
   border-radius: 12px;
   font-size: 12px;
   font-weight: 700;
@@ -275,10 +275,10 @@
 }
 .visitInfo span {
   font-size: 14px;
-  color: #535b7a;
+  color: var(--turnia-muted);
 }
 .visitInfo b {
-  color: #191e40;
+  color: var(--ink);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -370,7 +370,7 @@
   margin-bottom: 10px;
 }
 .agenda #acceso .accessNote {
-  border-top: 1px solid #dfe2f3;
+  border-top: 1px solid var(--turnia-line);
   padding-top: 16px;
   margin: 18px 0 0;
   font-size: 13px;

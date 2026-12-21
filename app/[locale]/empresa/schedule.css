@@ -56,7 +56,7 @@
   align-content: center;
   min-height: 64px;
   text-decoration: none;
-  color: var(--turnia-navy);
+  color: var(--ink);
   background: var(--turnia-mist);
   border-radius: 12px;
   font-variant-numeric: tabular-nums;
@@ -70,7 +70,7 @@
   min-width: 23px;
   border-radius: 10px;
   background: var(--turnia-soft);
-  color: var(--turnia-violet);
+  color: var(--ink-accent);
 }
 .agenda .dateGrid a[data-today="true"] {
   box-shadow: inset 0 0 0 2px var(--turnia-lavender);
@@ -92,15 +92,15 @@
   font-size: 14px;
 }
 .agenda .slotTotals b {
-  color: var(--turnia-navy);
+  color: var(--ink);
 }
 .agenda button.slotRow {
   display: grid;
   grid-template-columns: minmax(110px, 1fr) 4fr auto auto;
   gap: 20px;
   align-items: center;
-  color: var(--turnia-navy);
-  background: white;
+  color: var(--ink);
+  background: var(--paper);
   border: 1px solid var(--turnia-line);
   border-radius: 18px;
   margin: 10px 0;
@@ -137,7 +137,7 @@
   color: #126447;
 }
 .agenda .slotState small {
-  color: #893e10;
+  color: light-dark(#893e10, #ffbe89);
 }
 .agenda .slotDrawer {
   margin: 0 0 0 auto;

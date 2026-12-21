@@ -8,7 +8,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const mode=localStorage.getItem('turnia-theme');if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode}catch{}`,
+          }}
+        />
+      </head>
       <body>
         <SiteLoader />
         {children}
