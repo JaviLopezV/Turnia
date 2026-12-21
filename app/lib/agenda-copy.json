@@ -1,4 +1,28 @@
 {
+  "En pausa": [
+    "Paused",
+    "En pausa"
+  ],
+  "Revisar perfil": [
+    "Review profile",
+    "Revisa el perfil"
+  ],
+  "Tu negocio no aparece en el buscador. Puedes gestionar las citas existentes, pero no publicar turnos ni aprobar solicitudes.": [
+    "Your business is hidden from search. You can manage existing appointments, but cannot publish slots or approve requests.",
+    "El negoci no apareix al cercador. Pots gestionar les cites existents, però no publicar torns ni aprovar sol·licituds."
+  ],
+  "Turnia solo admite actividades no sanitarias. Si el nombre o la actividad son incorrectos, corrígelos en el perfil y guarda los cambios. Si prestas servicios sanitarios, la pausa se mantendrá.": [
+    "Turnia only supports non-healthcare activities. If your name or activity is incorrect, correct it in your profile and save. Healthcare services will remain paused.",
+    "Turnia només admet activitats no sanitàries. Si el nom o l’activitat són incorrectes, corregeix-los al perfil i desa els canvis. Si prestes serveis sanitaris, la pausa es mantindrà."
+  ],
+  "El enlace permanente contiene un término sanitario. Si se trata de un error, contacta con soporte para revisarlo.": [
+    "The permanent link contains a healthcare term. If this is a mistake, contact support for review.",
+    "L’enllaç permanent conté un terme sanitari. Si és un error, contacta amb suport per revisar-lo."
+  ],
+  "Las condiciones contienen términos sanitarios. Revisa el texto si se trata de un error.": [
+    "Your terms contain healthcare wording. Review the text if this is a mistake.",
+    "Les condicions contenen termes sanitaris. Revisa el text si és un error."
+  ],
   "En el área de clientes, abre Negocios y busca por nombre, actividad, servicio o enlace. Filtra por plazas libres o guarda la agenda en Favoritos. Sin cuenta, abre el enlace del centro y verifica tu correo. El acceso de invitado dura una hora. Los horarios son peninsulares.": [
     "In the customer area, open Businesses and search by name, activity, service or link. Filter by availability or save the calendar to Favorites. Without an account, open the business link and verify your email. Guest access lasts one hour. Times are for mainland Spain.",
     "A l’àrea de clients, obre Negocis i cerca per nom, activitat, servei o enllaç. Filtra per places lliures o desa l’agenda a Favorits. Sense compte, obre l’enllaç del centre i verifica el correu. L’accés de convidat dura una hora. Els horaris són peninsulars."

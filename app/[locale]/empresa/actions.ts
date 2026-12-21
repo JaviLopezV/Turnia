@@ -366,14 +366,19 @@ export async function manage(form: FormData) {
   const resultPath = panel + "?" + context + "&msg=";
   const invalid = resultPath + "invalid";
   if (
-    ["service", "open", "publish", "CONFIRMED"].includes(String(data.intent)) &&
-    (!allowedBusiness(b) ||
-      !(await prisma.business.findFirst({
-        where: { id: businessId, acceptances: currentAcceptance },
-        select: { id: true },
-      })))
-  )
-    redirect(panel + "?tab=perfil&msg=legal");
+    ["service", "open", "publish", "CONFIRMED"].includes(String(data.intent))
+  ) {
+    const activeBusiness = await prisma.business.findFirst({
+      where: { id: businessId, acceptances: currentAcceptance },
+      select: { terms: true },
+    });
+    if (
+      !activeBusiness ||
+      !allowedBusiness(b) ||
+      !nonMedical(activeBusiness.terms)
+    )
+      redirect(panel + "?tab=turnos");
+  }
   switch (data.intent) {
     case "acceptLegal": {
       if (!accepts(data) || !allowedBusiness(b))

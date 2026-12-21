@@ -25,12 +25,14 @@ export function Calendar({
   counts,
   today,
   history,
+  paused,
 }: {
   context: Context;
   services: Service[];
   counts: Record<string, number>;
   today: string;
   history: boolean;
+  paused: boolean;
 }) {
   const locale = useLocale(),
     t = agendaText(locale),
@@ -48,15 +50,17 @@ export function Calendar({
     <section className="schedule">
       <div className="row">
         <h2>{t("Mi agenda")}</h2>
-        <Link
-          className="cta"
-          href={href(
-            { day: day < today || view === "list" ? today : day },
-            "horarios",
-          )}
-        >
-          ＋ {t("Crear turno")}
-        </Link>
+        {!paused && (
+          <Link
+            className="cta"
+            href={href(
+              { day: day < today || view === "list" ? today : day },
+              "horarios",
+            )}
+          >
+            ＋ {t("Crear turno")}
+          </Link>
+        )}
       </div>
       <div className="scheduleTools">
         <div className="viewChoices">

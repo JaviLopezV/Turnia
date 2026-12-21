@@ -8,13 +8,14 @@ import {
   isMode,
   validDay,
   occupancy,
+  slotStatus,
 } from "@/app/lib/owner-calendar";
 import { Calendar, Composer, SlotDetail } from "./Schedule";
 import { PanelNav } from "./AreaNav";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
 import { legalVersion } from "@/app/lib/legal";
-import { allowedBusiness } from "@/app/lib/sectors";
+import { bookingPauseReason, nonMedical } from "@/app/lib/sectors";
 import { agendaText } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import SubmitButton from "@/app/SubmitButton";
@@ -63,6 +64,7 @@ export default async function Panel({
       where: { id: businessId },
       select: {
         revision: true,
+        terms: true,
         googleId: true,
         acceptances: {
           where: { version: legalVersion },
@@ -197,8 +199,8 @@ export default async function Panel({
   const blockedEmails = new Set(blocks.map((row) => row.email));
   const absences = new Map(misses.map((row) => [row.email, row._count]));
   const accepted = policy.acceptances[0];
-  const eligible = allowedBusiness(b);
-  const paused = !accepted || !eligible;
+  const reason = bookingPauseReason({ ...b, terms: policy.terms }, !!accepted);
+  const paused = reason !== null;
   const upcoming =
     current === "inicio"
       ? await prisma.slot.findMany({
@@ -241,14 +243,35 @@ export default async function Panel({
       )}
       <Notice msg={msg} />
       {paused && (
-        <section className="pauseNotice">
-          <h2>{t("Reservas nuevas en pausa")}</h2>
-          {!eligible ? (
+        <section className="pauseNotice" aria-labelledby="pause-title">
+          <h2 id="pause-title">{t("Reservas nuevas en pausa")}</h2>
+          <p>
+            {t(
+              "Tu negocio no aparece en el buscador. Puedes gestionar las citas existentes, pero no publicar turnos ni aprobar solicitudes.",
+            )}
+          </p>
+          {reason === "profile" ? (
+            <>
+              <p>
+                {t(
+                  "Turnia solo admite actividades no sanitarias. Si el nombre o la actividad son incorrectos, corrígelos en el perfil y guarda los cambios. Si prestas servicios sanitarios, la pausa se mantendrá.",
+                )}
+              </p>
+              <Link href="?tab=perfil#perfil">{t("Revisar perfil")} →</Link>
+            </>
+          ) : reason === "slug" ? (
             <p>
               {t(
-                "Solo se admiten negocios no sanitarios. Revisa la actividad en tu perfil.",
+                "El enlace permanente contiene un término sanitario. Si se trata de un error, contacta con soporte para revisarlo.",
               )}{" "}
-              <Link href="?tab=perfil">{t("Perfil")}</Link>
+              <Link href={`/${locale}/ayuda#negocios`}>{t("Ayuda")} →</Link>
+            </p>
+          ) : reason === "terms" ? (
+            <p>
+              {t(
+                "Las condiciones contienen términos sanitarios. Revisa el texto si se trata de un error.",
+              )}{" "}
+              <Link href="?tab=politicas#politicas">{t("Políticas")} →</Link>
             </p>
           ) : (
             <form className="stack" action={manage}>
@@ -289,7 +312,7 @@ export default async function Panel({
           }
         />
       )}
-      {current === "compartir" && (
+      {!paused && current === "compartir" && (
         <section>
           <h2>{t("Comparte tu agenda")}</h2>
           <Share slug={b.slug} name={b.name} />
@@ -347,78 +370,83 @@ export default async function Panel({
               {price(s, locale)}
             </p>
           ))}
-          <details open={!services.length}>
-            <summary>{t("+ Nuevo servicio")}</summary>
-            <form action={manage} className="stack">
-              <label>
-                {t("Nombre público")}
-                <input
-                  name="title"
-                  required
-                  minLength={2}
-                  maxLength={90}
-                  placeholder={t("Clase de iniciación")}
-                />
-              </label>
-              <div className="pair">
+          {!paused && (
+            <details open={!services.length}>
+              <summary>{t("+ Nuevo servicio")}</summary>
+              <form action={manage} className="stack">
                 <label>
-                  {t("Minutos")}
+                  {t("Nombre público")}
                   <input
-                    name="minutes"
-                    type="number"
-                    min={5}
-                    max={480}
+                    name="title"
                     required
-                    defaultValue={60}
+                    minLength={2}
+                    maxLength={90}
+                    placeholder={t("Clase de iniciación")}
                   />
                 </label>
+                <div className="pair">
+                  <label>
+                    {t("Minutos")}
+                    <input
+                      name="minutes"
+                      type="number"
+                      min={5}
+                      max={480}
+                      required
+                      defaultValue={60}
+                    />
+                  </label>
+                  <label>
+                    {t("Plazas")}
+                    <input
+                      type="number"
+                      name="capacity"
+                      min={1}
+                      max={500}
+                      required
+                      defaultValue={b.sector === "Escuela de música" ? 1 : 10}
+                    />
+                  </label>
+                </div>
                 <label>
-                  {t("Plazas")}
+                  {t("Forma de cobro")}
+                  <select name="payment">
+                    {methods.map((m) => (
+                      <option key={m} value={m}>
+                        {t(m)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t("Precio por plaza (€)")}
                   <input
                     type="number"
-                    name="capacity"
-                    min={1}
-                    max={500}
+                    step=".01"
+                    min="0"
+                    max="999999.99"
+                    name="amount"
                     required
-                    defaultValue={b.sector === "Escuela de música" ? 1 : 10}
+                    defaultValue={0}
                   />
                 </label>
-              </div>
-              <label>
-                {t("Forma de cobro")}
-                <select name="payment">
-                  {methods.map((m) => (
-                    <option key={m} value={m}>
-                      {t(m)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                {t("Precio por plaza (€)")}
-                <input
-                  type="number"
-                  step=".01"
-                  min="0"
-                  max="999999.99"
-                  name="amount"
-                  required
-                  defaultValue={0}
-                />
-              </label>
-              <small>
-                {t(
-                  "Para bono, cuota o gratis se ignora el precio. Los pagos y saldos se gestionan fuera de la plataforma. Para cambiar el precio, crea otro servicio. Los turnos anteriores mantienen su tarifa.",
-                )}
-              </small>
-              <SubmitButton value="service">
-                {t("Añadir servicio")}
-              </SubmitButton>
-            </form>
-          </details>
+                <small>
+                  {t(
+                    "Para bono, cuota o gratis se ignora el precio. Los pagos y saldos se gestionan fuera de la plataforma. Para cambiar el precio, crea otro servicio. Los turnos anteriores mantienen su tarifa.",
+                  )}
+                </small>
+                <SubmitButton value="service">
+                  {t("Añadir servicio")}
+                </SubmitButton>
+              </form>
+            </details>
+          )}
         </section>
       )}
-      {current === "horarios" && (
+      {paused && (current === "horarios" || current === "compartir") && (
+        <Link href="?tab=turnos">← {t("Mi agenda")}</Link>
+      )}
+      {!paused && current === "horarios" && (
         <section id="horarios">
           <div className="row">
             <h2>{t("Crear turno")}</h2>
@@ -445,6 +473,7 @@ export default async function Panel({
             today={today}
             services={options}
             counts={counts}
+            paused={paused}
             history={history}
           />
           {(more || page > 1) && (
@@ -488,7 +517,7 @@ export default async function Panel({
           {!slots.length && (
             <section>
               <p>{t("No hay turnos en esta vista.")}</p>
-              {!history && (view === "list" || day >= today) && (
+              {!paused && !history && (view === "list" || day >= today) && (
                 <Link
                   href={
                     "?" +
@@ -506,15 +535,8 @@ export default async function Panel({
           )}
           {rows.map(({ s, booked, pending }) => {
             const ended = s.end <= now;
-            const state = ended
-              ? "Finalizado"
-              : !s.open
-                ? "Cerrado"
-                : s.start <= now
-                  ? "En curso"
-                  : booked >= s.service.capacity
-                    ? "Completo"
-                    : "Disponible";
+            const restricted = paused || !nonMedical(s.service.title);
+            const state = slotStatus(s, now, booked, restricted);
             return (
               <SlotDetail
                 key={s.id}
@@ -548,6 +570,7 @@ export default async function Panel({
                     <span
                       className="slotState"
                       data-open={state === "Disponible"}
+                      data-paused={state === "En pausa"}
                     >
                       {t(state)}
                       {pending > 0 && (
@@ -572,15 +595,20 @@ export default async function Panel({
                     </div>
                     {!ended && (
                       <>
-                        <Action
-                          context={actionContext}
-                          id={s.id}
-                          intent={s.open ? "close" : "open"}
-                        >
-                          {s.open
-                            ? t("Cerrar reservas")
-                            : t("Reabrir reservas")}
-                        </Action>
+                        {restricted && (
+                          <strong>{t("Reservas nuevas en pausa")}</strong>
+                        )}
+                        {(s.open || !restricted) && (
+                          <Action
+                            context={actionContext}
+                            id={s.id}
+                            intent={s.open ? "close" : "open"}
+                          >
+                            {s.open
+                              ? t("Cerrar reservas")
+                              : t("Reabrir reservas")}
+                          </Action>
+                        )}
                         {!s.open && !s.reservations.length && (
                           <Action
                             context={actionContext}
@@ -624,6 +652,7 @@ export default async function Panel({
                         <div className="row">
                           {pending &&
                             s.start > now &&
+                            !restricted &&
                             !blocked &&
                             s.open &&
                             action("CONFIRMED", t("Aprobar"))}

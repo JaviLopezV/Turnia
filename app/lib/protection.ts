@@ -347,6 +347,7 @@ export async function change(
         if (
           !business ||
           !allowedBusiness(business) ||
+          !nonMedical(business.terms) ||
           !nonMedical(s.service.title)
         )
           return null;

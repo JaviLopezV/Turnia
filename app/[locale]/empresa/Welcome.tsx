@@ -60,7 +60,12 @@ export default function Welcome({
               <span aria-label={s.done ? t("Completado") : t("Pendiente")}>
                 {s.done ? "✓" : "○"}
               </span>
-              <Link href={s.href}>{s.title}</Link>
+              {paused &&
+              ["?tab=horarios", "?tab=servicios"].includes(s.href) ? (
+                s.title
+              ) : (
+                <Link href={s.href}>{s.title}</Link>
+              )}
             </li>
           ))}
         </ol>

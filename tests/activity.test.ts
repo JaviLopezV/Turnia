@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { profile } from "../app/lib/business-profile";
-import { allowedBusiness, sectors } from "../app/lib/sectors";
+import {
+  bookingPauseReason,
+  allowedBusiness,
+  sectors,
+} from "../app/lib/sectors";
 
 const business = { name: "Estudio Sur", contact: "Tienda", sector: "Otro" };
 test("custom activity is stored as the public sector", () => {
@@ -42,4 +46,25 @@ test("custom activity requires a specific non-medical description", () => {
         false,
       );
   }
+});
+
+test("pause reasons point owners to the right correction without enabling healthcare", () => {
+  const b = {
+    name: "Negocia de Prueba",
+    slug: "negocio-de-prueba",
+    sector: "Yoga",
+    terms: "",
+  };
+  assert.equal(bookingPauseReason(b, true), null);
+  assert.equal(bookingPauseReason(b, false), "agreement");
+  for (const sector of ["Clínica dental", "Fisioterapia", "Dentista"])
+    assert.equal(bookingPauseReason({ ...b, sector }, false), "profile");
+  assert.equal(
+    bookingPauseReason({ ...b, slug: "clinica-dental" }, true),
+    "slug",
+  );
+  assert.equal(
+    bookingPauseReason({ ...b, terms: "Tratamiento dental" }, true),
+    "terms",
+  );
 });

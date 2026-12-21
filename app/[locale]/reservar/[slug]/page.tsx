@@ -1,7 +1,7 @@
 import DataNotice from "../../components/DataNotice";
 import { customer } from "@/app/lib/customer";
 import { account } from "../../cliente/actions";
-import { allowedBusiness, nonMedical } from "@/app/lib/sectors";
+import { bookingPauseReason, nonMedical } from "@/app/lib/sectors";
 import { currentAcceptance, legalVersion } from "@/app/lib/legal";
 import { agendaText } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
@@ -43,8 +43,7 @@ export default async function Agenda({
     },
   });
   if (!b?.name) notFound();
-  const accepting =
-    allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
+  const accepting = !bookingPauseReason(b, b.acceptances.length > 0);
   const jar = await cookies();
   const key = "visit-" + b.id;
   const isOwner = (await owner())?.id === b.id;
@@ -255,7 +254,7 @@ export default async function Agenda({
           payable:
             s.service.cents > 0 &&
             !["Gratis", "Bono", "Cuota"].includes(s.service.payment),
-          closed: !s.open,
+          closed: !s.open || !accepting || !nonMedical(s.service.title),
           free: s.service.capacity - s._count.reservations,
           mine: booked.has(s.id),
           ...localSlot(s.start),

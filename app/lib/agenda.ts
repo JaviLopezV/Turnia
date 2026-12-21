@@ -79,6 +79,7 @@ async function schedule(
     if (
       !service ||
       !allowedBusiness(service.business) ||
+      !nonMedical(service.business.terms) ||
       !nonMedical(service.title)
     )
       return false;

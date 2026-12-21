@@ -77,3 +77,7 @@ Textos y avisos en tres idiomas, copia de aceptación, resumen de reserva y just
 Acceso desde Inicio y Negocios con sesión de cliente. Búsqueda por nombre, actividad, enlace y servicios disponibles, con filtro de plazas, favoritos y acceso al turno. El listado requiere una agenda con al menos un turno publicado, actividad admitida y aceptación vigente. Se excluyen contactos y datos internos. La disponibilidad es orientativa y se vuelve a comprobar al reservar.
 
 Validación local con agenda ficticia, búsqueda con tilde, favorito y turno preseleccionado. Se probaron también agendas sin plazas y búsquedas vacías de resultados en PostgreSQL. Pasaron 52 pruebas, compilación, TypeScript y ESLint de los archivos modificados. Sin migraciones ni publicación.
+
+## Pausa de reservas del negocio
+
+El panel explica la causa y ofrece la acción correspondiente. La pausa oculta publicación, nuevos servicios, reapertura y aprobación, sin cancelar citas existentes. Se distinguen turnos pausados, cerrados, en curso y finalizados. Se conserva la exclusión sanitaria. Se verificaron seis vistas compiladas con un negocio ficticio y pasaron 54 pruebas, TypeScript, compilación y ESLint de los archivos modificados. Sin despliegue.

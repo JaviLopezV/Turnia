@@ -36,3 +36,14 @@ export function allowedBusiness(b: {
 }) {
   return validActivity(b.sector) && nonMedical(b.name + " " + b.slug);
 }
+
+// Keep the owner's explanation aligned with the public booking checks.
+export function bookingPauseReason(
+  b: { name: string; slug: string; sector: string; terms: string },
+  accepted: boolean,
+) {
+  if (!nonMedical(b.slug)) return "slug";
+  if (!allowedBusiness(b)) return "profile";
+  if (!nonMedical(b.terms)) return "terms";
+  return accepted ? null : "agreement";
+}

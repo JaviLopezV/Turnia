@@ -30,3 +30,21 @@ export function occupancy(states: string[], future: boolean) {
   const pending = future ? states.filter((x) => x === "REQUESTED").length : 0;
   return { booked, pending };
 }
+
+export function slotStatus(
+  slot: {
+    start: Date;
+    end: Date;
+    open: boolean;
+    service: { capacity: number };
+  },
+  now: Date,
+  booked: number,
+  paused: boolean,
+) {
+  if (slot.end <= now) return "Finalizado";
+  if (!slot.open) return "Cerrado";
+  if (slot.start <= now) return "En curso";
+  if (paused) return "En pausa";
+  return booked >= slot.service.capacity ? "Completo" : "Disponible";
+}

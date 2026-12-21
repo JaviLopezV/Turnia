@@ -256,3 +256,13 @@ body:has(.slotDrawer[open]) {
     width: 100%;
   }
 }
+
+.slotState[data-paused="true"] {
+  background: #fff1d2;
+  color: #784307;
+}
+.agenda .pauseNotice > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

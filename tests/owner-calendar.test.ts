@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  slotStatus,
   validDay,
   isMode,
   calendarRange,
@@ -34,4 +35,20 @@ test("pending requests and cancellations do not inflate confirmed places", () =>
   ];
   assert.deepEqual(occupancy(states, true), { booked: 3, pending: 1 });
   assert.deepEqual(occupancy(states, false), { booked: 3, pending: 0 });
+});
+
+test("paused schedules keep closed, ongoing and past slots distinct", () => {
+  const now = new Date("2026-01-03T10:00Z");
+  const slot = {
+    start: new Date(+now + 1000),
+    end: new Date(+now + 2000),
+    open: true,
+    service: { capacity: 2 },
+  };
+  assert.equal(slotStatus(slot, now, 0, true), "En pausa");
+  assert.equal(slotStatus(slot, now, 0, false), "Disponible");
+  assert.equal(slotStatus(slot, now, 2, false), "Completo");
+  assert.equal(slotStatus({ ...slot, open: false }, now, 0, true), "Cerrado");
+  assert.equal(slotStatus(slot, slot.start, 0, true), "En curso");
+  assert.equal(slotStatus(slot, slot.end, 0, true), "Finalizado");
 });
