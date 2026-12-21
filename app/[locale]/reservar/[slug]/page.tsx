@@ -41,7 +41,7 @@ export default async function Agenda({
       acceptances: { where: currentAcceptance.some, select: { id: true } },
     },
   });
-  if (!b) notFound();
+  if (!b?.name) notFound();
   const accepting =
     allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
   const jar = await cookies();

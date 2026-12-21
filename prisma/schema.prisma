@@ -125,6 +125,8 @@ model Booking {
 }
 
 model Business {
+  retentionDays Int?
+  blockDays Int?
   favorites CustomerFavorite[]
   acceptances LegalAcceptance[]
   id String @id @default(cuid())
@@ -290,4 +292,30 @@ model CustomerFavorite {
   businessId String
   business Business @relation(fields:[businessId], references:[id], onDelete:Cascade)
   @@id([customerId,businessId])
+}
+
+model PrivacyRequest {
+  id String @id @default(cuid())
+  sender String
+  accountId String
+  email String
+  recipient String?
+  kind String
+  message String
+  createdAt DateTime @default(now())
+  dueAt DateTime
+  response String?
+  closedAt DateTime?
+  @@index([sender, accountId])
+  @@index([recipient, closedAt, dueAt])
+}
+
+model BlockedRecord {
+  id String @id @default(cuid())
+  businessId String
+  payload Json
+  blockedAt DateTime @default(now())
+  destroyAt DateTime
+  hold Boolean @default(false)
+  @@index([destroyAt])
 }

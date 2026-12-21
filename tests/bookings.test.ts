@@ -71,6 +71,142 @@ test(
       await db.end();
     });
     await t.test(
+      "privacy exports, scoped replies, restriction and destruction",
+      async () => {
+        const { deadline, respond, exportData, retention, closeEmptyBusiness } =
+          await import("../app/lib/privacy");
+        assert.equal(
+          deadline(new Date("2028-01-31T12:00Z")).toISOString(),
+          "2028-02-29T12:00:00.000Z",
+        );
+        const email = "privacy@example.invalid";
+        const profile = await prisma.customer.create({
+          data: { email, name: "Demo", password: "secret-hash" },
+        });
+        const b = await prisma.business.create({
+          data: {
+            email,
+            slug: "priv-test",
+            sessionHash: "privacy-session",
+            expires: new Date(Date.now() + 3600000),
+            contact: "a",
+            sector: "a",
+            name: "Test",
+            password: "secret-hash",
+            retentionDays: 90,
+            blockDays: 30,
+          },
+        });
+        const businessId = b.id;
+        const service = await prisma.service.create({
+          data: {
+            businessId,
+            title: "a",
+            minutes: 5,
+            capacity: 3,
+            cents: 1,
+            payment: "a",
+          },
+        });
+        const slot = await prisma.slot.create({
+          data: {
+            businessId,
+            serviceId: service.id,
+            start: new Date(0),
+            end: new Date(300000),
+          },
+        });
+        await prisma.reservation.createMany({
+          data: [email, "unrelated@example.invalid"].map((email) => ({
+            email,
+            name: "a",
+            slotId: slot.id,
+          })),
+        });
+        const close = () =>
+          closeEmptyBusiness(businessId, "secret-hash", "privacy-session");
+        assert.equal(await close(), false);
+        const request = await prisma.privacyRequest.create({
+          data: {
+            accountId: profile.id,
+            sender: "cliente",
+            recipient: businessId,
+            email,
+            kind: "access",
+            message: "test",
+            dueAt: deadline(new Date()),
+          },
+        });
+        for (const [role, id] of [
+          ["empresa", businessId],
+          ["cliente", profile.id],
+        ]) {
+          const json = JSON.stringify(await exportData(role, id));
+          assert.ok(json.includes(email));
+          assert.equal(json.includes("unrelated@"), role === "empresa");
+          assert.doesNotMatch(json, /secret-hash|sessionHash|password/);
+        }
+        assert.equal((await respond("other", request.id, "bad")).count, 0);
+        assert.equal((await respond(null, request.id, "bad")).count, 0);
+        const now = new Date();
+        await retention(now);
+        assert.equal(
+          await prisma.reservation.count({ where: { slotId: slot.id } }),
+          2,
+        );
+        assert.equal((await respond(businessId, request.id, "done")).count, 1);
+        assert.equal(
+          (await respond(businessId, request.id, "overwrite")).count,
+          0,
+        );
+        await retention(now);
+        assert.equal(
+          await prisma.reservation.count({ where: { slotId: slot.id } }),
+          0,
+        );
+        const record = await prisma.blockedRecord.findFirstOrThrow({
+          where: { businessId },
+        });
+        await prisma.blockedRecord.update({
+          where: { id: record.id },
+          data: { hold: true },
+        });
+        await retention(record.destroyAt);
+        assert.equal(
+          await prisma.blockedRecord.count({ where: { businessId } }),
+          1,
+        );
+        await prisma.blockedRecord.update({
+          where: { id: record.id },
+          data: { hold: false },
+        });
+        await retention(record.destroyAt);
+        assert.equal(
+          await prisma.blockedRecord.count({ where: { businessId } }),
+          0,
+        );
+        await prisma.privacyRequest.delete({ where: { id: request.id } });
+        await prisma.customer.delete({ where: { id: profile.id } });
+        assert.equal(
+          await closeEmptyBusiness(businessId, "secret-hash", "invalid"),
+          false,
+        );
+        // The simulated 30-day cleanup expired the first business session.
+        assert.equal(await close(), false);
+        await prisma.business.update({
+          where: { id: businessId },
+          data: {
+            sessionHash: "privacy-session",
+            expires: new Date(Date.now() + 3600000),
+          },
+        });
+        assert.equal(await close(), true);
+        assert.equal(await prisma.business.count({ where: { email } }), 0);
+        assert.equal(await close(), false);
+        await prisma.business.delete({ where: { id: businessId } });
+      },
+    );
+    await t.test(
       "customer verification is single-use, expires and stops at five attempts",
       async () => {
         const { consumeCode, digestCode } = await import("../app/lib/customer");

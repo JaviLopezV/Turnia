@@ -1,3 +1,4 @@
+import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
 import { legalVersion } from "@/app/lib/legal";
 import { allowedBusiness } from "@/app/lib/sectors";
@@ -19,7 +20,12 @@ import { manage } from "./actions";
 export default async function Panel({
   searchParams,
 }: {
-  searchParams: Promise<{ msg?: string; history?: string; tab?: string }>;
+  searchParams: Promise<{
+    msg?: string;
+    history?: string;
+    result?: string;
+    tab?: string;
+  }>;
 }) {
   const locale = await getLocale();
   const t = agendaText(locale);
@@ -54,6 +60,7 @@ export default async function Panel({
     ["politicas", t("Políticas")],
     ["perfil", t("Perfil")],
     ["compartir", t("Compartir con")],
+    ["privacy", t("Privacidad")],
   ];
   const current =
     past === "1"
@@ -138,6 +145,13 @@ export default async function Panel({
         </section>
       )}
       {current === "politicas" && <Policies businessId={businessId} />}
+      {current === "privacy" && (
+        <PrivacyPanel
+          scope="empresa"
+          user={b}
+          result={(await searchParams).result}
+        />
+      )}
       {current === "perfil" && (
         <section id="perfil">
           <h2>{t("Perfil y contacto")}</h2>

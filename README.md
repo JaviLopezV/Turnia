@@ -254,3 +254,7 @@ npx prisma db push
 npx prisma db seed
 npm run dev
 ```
+
+## Privacidad y operaciones
+
+Consulta la [activación de fase 2](docs/fase-2.md), el [registro de actividades](docs/registro-actividades.md) y el [protocolo de incidentes](docs/protocolo-incidentes.md).

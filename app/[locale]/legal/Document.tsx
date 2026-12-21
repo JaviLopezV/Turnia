@@ -70,9 +70,25 @@ export default async function Document({
         </div>
       )}
       {topic === "privacy" && (
-        <a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion">
-          Agencia Española de Protección de Datos ↗
-        </a>
+        <>
+          <h2>
+            {locale === "en"
+              ? "Privacy requests"
+              : locale === "ca"
+                ? "Sol·licituds de privacitat"
+                : "Solicitudes de privacidad"}
+          </h2>
+          <p>
+            {locale === "en"
+              ? "Use Privacy in your dashboard or contact the controller by email. Turnia handles accounts and each business handles its bookings. The recipient receives your email and request. We keep the case, dates and reply to fulfil legal duties and demonstrate compliance, including after account deletion while liability periods apply. Avoid sensitive data. Businesses can schedule restriction and destruction of booking history."
+              : locale === "ca"
+                ? "Utilitza Privacitat al panell o escriu al responsable. Turnia gestiona els comptes i cada negoci les seves reserves. El destinatari rep el correu i la petició. Conservem l’expedient, les dates i la resposta per complir i acreditar les obligacions legals, fins i tot després de la baixa mentre hi pugui haver responsabilitats. Evita dades sensibles. Els negocis poden programar el bloqueig i la destrucció de l’historial."
+                : "Usa Privacidad en tu panel o escribe al responsable. Turnia gestiona las cuentas y cada negocio sus reservas. El destinatario recibe tu correo y petición. Conservamos el expediente, las fechas y la respuesta para cumplir y acreditar las obligaciones legales, incluso tras la baja mientras puedan exigirse responsabilidades. Evita datos sensibles. Los negocios pueden programar el bloqueo y la destrucción del historial."}
+          </p>
+          <a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion">
+            Agencia Española de Protección de Datos ↗
+          </a>
+        </>
       )}
       {topic === "notice" && (
         <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10">

@@ -1,3 +1,4 @@
+import PrivacyPanel from "../PrivacyPanel";
 import { views, localSlot, period } from "@/app/lib/booking-calendar";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -17,6 +18,7 @@ export default async function CustomerPage({
   searchParams,
 }: {
   searchParams: Promise<{
+    result?: string;
     tab?: string;
     slug?: string;
     msg?: string;
@@ -332,6 +334,7 @@ export default async function CustomerPage({
     ["favorites", t("Favoritos")],
     ["profile", t("Mi perfil")],
     ["security", t("Seguridad")],
+    ["privacy", t("Privacidad")],
   ];
   const current = tabs.find(([id]) => id === tab)?.[0] ?? "";
   const history = current === "history",
@@ -614,6 +617,21 @@ export default async function CustomerPage({
             ))}
           </section>
         )}
+        {current === "privacy" && (
+          <PrivacyPanel
+            scope="cliente"
+            user={me}
+            result={(await searchParams).result}
+          >
+            <details>
+              <summary>{remove}</summary>
+              <p>{warning}</p>
+              <form action={account}>
+                <SubmitButton value="delete">{t("Enviar código")}</SubmitButton>
+              </form>
+            </details>
+          </PrivacyPanel>
+        )}
         {current === "profile" && (
           <section className="stack">
             <h2>{t("Mi perfil")}</h2>
@@ -638,13 +656,7 @@ export default async function CustomerPage({
                 {t("Guardar cambios")}
               </SubmitButton>
             </form>
-            <details>
-              <summary>{remove}</summary>
-              <p>{warning}</p>
-              <form action={account}>
-                <SubmitButton value="delete">{t("Enviar código")}</SubmitButton>
-              </form>
-            </details>
+            <Link href={link("privacy")}>{remove}</Link>
           </section>
         )}
         {current === "security" && (

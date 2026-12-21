@@ -1,0 +1,101 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Vercel · Iniciar sesión",
+      "type": "process",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "vercel@69.6.1",
+        "login"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vercel · Comprobar cuenta",
+      "type": "process",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "vercel@69.6.1",
+        "whoami"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vercel · Vincular Turnia",
+      "type": "process",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "vercel@69.6.1",
+        "link",
+        "--project",
+        "turnia",
+        "--scope",
+        "arrow-apps"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vercel · Listar despliegues",
+      "type": "process",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "vercel@69.6.1",
+        "list",
+        "turnia",
+        "--scope",
+        "arrow-apps"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vercel · Desplegar preview",
+      "type": "process",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "vercel@69.6.1",
+        "deploy",
+        "--scope",
+        "arrow-apps"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vercel · Desplegar producción",
+      "type": "process",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "vercel@69.6.1",
+        "deploy",
+        "--prod",
+        "--scope",
+        "arrow-apps"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

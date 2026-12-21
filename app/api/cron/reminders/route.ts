@@ -1,3 +1,4 @@
+import { privacyJobs } from "@/app/lib/privacy";
 import { reminders } from "@/app/lib/guest-mail";
 
 export const maxDuration = 120;
@@ -10,7 +11,18 @@ export async function GET(request: Request) {
   if (!secret || request.headers.get("authorization") !== "Bearer " + secret) {
     return new Response(null, { status: 401 });
   }
-  const result = await reminders(Date.now() + batchStartWindowMs);
+  const [result, clean] = await Promise.all([
+    reminders(Date.now() + batchStartWindowMs),
+    privacyJobs.retention().then(
+      () => true,
+      () => false,
+    ),
+  ]);
+  if (!clean)
+    return Response.json(
+      { ...result, retentionFailed: true },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
   return Response.json(result, {
     status: result.failed ? 503 : 200,
     headers: { "Cache-Control": "no-store" },
