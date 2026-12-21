@@ -1,4 +1,5 @@
 "use server";
+import { legalVersion } from "./legal";
 import { getLocale } from "next-intl/server";
 import { sessionKey, logoutCustomer, customer } from "./customer";
 import { owner } from "./owner";
@@ -131,6 +132,7 @@ export async function guestAction(form: FormData) {
   let r;
   if (intent === "cancel") r = await change(b.id, id, "CANCELED", session);
   else if (intent === "reserve") {
+    if (data.legalVersion !== legalVersion) return out("newTerms");
     const name = z.string().trim().min(2).max(90).safeParse(data.name);
     if (!name.success || data.accept !== "yes") return out("fields");
     r = await book(b.id, session, id, name.data, Number(data.revision), locale);

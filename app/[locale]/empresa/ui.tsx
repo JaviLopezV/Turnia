@@ -240,6 +240,8 @@ const messages: Record<string, string> = {
     "Espera al menos un minuto. Se permiten tres códigos por correo cada diez minutos.",
   mail: "No se pudo enviar el código. Inténtalo más tarde.",
   saved: "Cambio guardado. No se pudo enviar el aviso por correo.",
+  newTerms:
+    "Las condiciones han cambiado. Revisa la versión actual antes de volver a reservar.",
   denied:
     "No se pudo completar. Revisa la disponibilidad, los límites y las condiciones o contacta con el centro.",
   limit: "Acceso temporalmente limitado. Vuelve a intentarlo en unos minutos.",

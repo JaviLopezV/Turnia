@@ -1,3 +1,4 @@
+import DataNotice from "../components/DataNotice";
 import { Workspace, DateTile } from "../components/Workspace";
 import { AreaSwitch, PanelNav } from "../empresa/AreaNav";
 import PasswordInput from "../empresa/PasswordInput";
@@ -191,6 +192,7 @@ export default async function CustomerPage({
                 )}
               </p>
             )}
+            <DataNotice />
             <form action={account} className="stack">
               <input type="hidden" name="slug" value={back} />
               {verify ? (

@@ -93,6 +93,11 @@ export default async function Policies({ businessId }: { businessId: string }) {
               "Solo para reservas confirmadas creadas hace más de una hora. El envío depende del correo y del proceso de recordatorios. No sustituye a la confirmación.",
             )}
           </small>
+          <small>
+            {t(
+              "Indica quién presta el servicio, precio total con impuestos, contacto para derechos y reclamaciones, y cómo consultar tu política de privacidad y desistimiento.",
+            )}
+          </small>
           <label>
             {t("Condiciones adicionales visibles para el cliente")}
             <textarea

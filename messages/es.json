@@ -138,7 +138,7 @@
   },
   "cookies": {
     "banner": {
-      "text": "Usamos cookies técnicas para verificar tu acceso y almacenamiento local para recordar este aviso. <link>Más información</link>",
+      "text": "Usamos cookies técnicas para el acceso y tus preferencias. Guardamos el cierre del aviso y recursos estáticos en este dispositivo. <link>Más información</link>",
       "accept": "Entendido"
     }
   },
@@ -704,7 +704,7 @@
       ],
       [
         "Proveedores y transferencias",
-        "Vercel aloja y ejecuta la web. Neon almacena la base de datos en Fráncfort. Upstash limita solicitudes por IP. Google (Gmail SMTP) entrega los correos. cron-job.org activa recordatorios y recibe contadores agregados. El alojamiento europeo no excluye accesos desde otros países. Antes de transferir datos fuera del EEE se requiere una decisión de adecuación aplicable o garantías del capítulo V del RGPD, como cláusulas tipo y medidas adicionales cuando proceda. Pide información y copia de las garantías al titular."
+        "Vercel aloja y ejecuta la web. Neon almacena la base de datos. Upstash limita solicitudes por IP. Google (Gmail SMTP) entrega los correos. cron-job.org activa recordatorios y recibe contadores agregados. El alojamiento europeo no excluye accesos desde otros países. Antes de transferir datos fuera del EEE se requiere una decisión de adecuación aplicable o garantías del capítulo V del RGPD, como cláusulas tipo y medidas adicionales cuando proceda. Pide información y copia de las garantías al titular."
       ],
       [
         "Conservación",
@@ -713,24 +713,40 @@
       [
         "Tus derechos",
         "Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda. Para datos de reservas, contacta con el centro indicado en tu agenda. Para datos de plataforma, utiliza el contacto del titular. Puedes reclamar ante la AEPD."
+      ],
+      [
+        "Cuenta de cliente opcional",
+        "Turnia gestiona tu cuenta para mostrar las reservas asociadas a tu correo verificado en distintos negocios. Conserva tu nombre, correo, hash de contraseña, preferencias, favoritos e identificador opcional de Google hasta que elimines la cuenta. Google interviene en el acceso si eliges esa opción. Eliminar la cuenta cierra las sesiones y conserva las citas y los registros que gestionan los negocios."
+      ],
+      [
+        "Solicitudes de privacidad",
+        "Usa Privacidad en tu panel o escribe al responsable. Turnia gestiona las cuentas y cada negocio sus reservas. El destinatario recibe tu correo y petición. Conservamos el expediente, las fechas y la respuesta para cumplir y acreditar las obligaciones legales, incluso tras la baja mientras puedan exigirse responsabilidades. Evita datos sensibles. Los negocios pueden programar el bloqueo y la destrucción del historial."
+      ],
+      [
+        "Respuesta y reclamaciones",
+        "El responsable responderá en un mes desde la recepción. Si la complejidad o el número de solicitudes lo exige, podrá ampliar hasta dos meses más y te avisará con los motivos dentro del primer mes. Si existen dudas razonables sobre tu identidad, podrá pedir información adicional proporcionada. Puedes reclamar ante la AEPD u otra autoridad de control competente y acudir a los tribunales."
+      ],
+      [
+        "Acceso con Google",
+        "Si eliges Google para acceder como cliente o negocio, Google recibe la petición de acceso. Turnia utiliza el identificador de Google, el correo, su verificación y, en negocios, el dominio de organización si consta para autenticarte, crear o vincular la cuenta solicitada. El identificador se conserva mientras exista la vinculación. También puedes acceder con correo. Revocar el acceso en Google no elimina tu cuenta de Turnia."
+      ],
+      [
+        "Directorio de cada negocio",
+        "El negocio agrupa por correo sus propias reservas. Ve el último nombre aportado, el tipo de acceso que consta al reservar, próximas citas, visitas, ausencias, cancelaciones y solicitudes. Puede distinguir clientes nuevos y recurrentes según el historial conservado. Las etiquetas describen actividad y no acreditan tu identidad. Un bloqueo de nuevas reservas puede seguir activo tras eliminar el historial. Solicita su revisión al centro. La demo simula estas acciones en memoria sin crear fichas reales."
       ]
     ],
     "cookies": [
       [
-        "Acceso técnico",
-        "La cookie agenda-owner mantiene la sesión del negocio hasta siete días. Las cookies visit- de cada centro vinculan el código al navegador durante diez minutos y la sesión verificada durante una hora. El portal de clases usa sus propias cookies de autenticación y seguridad. Puede guardarse también la preferencia de idioma."
+        "Acceso y seguridad",
+        "Cookies propias. agenda-owner mantiene la sesión del negocio hasta 7 días y turnia-customer la del cliente hasta 30 días. visit-… identifica la sesión del invitado por centro durante 1 hora. visit-…-code, agenda-signup, agenda-recover y turnia-check vinculan códigos al navegador durante 10 minutos. turnia-google y turnia-business-google protegen el acceso opcional con Google durante 10 minutos."
       ],
       [
-        "Preferencias y caché",
-        "El navegador guarda turnia-notice-v2 para recordar que has visto este aviso hasta que borres los datos del sitio. La aplicación instalada puede almacenar recursos y páginas para facilitar la carga sin conexión."
+        "Preferencias y almacenamiento",
+        "NEXT_LOCALE recuerda el idioma durante la sesión y turnia-view la vista elegida de agenda hasta un año. El almacenamiento local turnia-notice-v3 recuerda el cierre de este aviso hasta que borres los datos. La caché de la aplicación guarda recursos estáticos hasta su actualización o limpieza. El portal de clases usa cookies next-auth de sesión (hasta 30 días), retorno y protección contra solicitudes falsas (sesión). Pueden llevar prefijos __Secure- o __Host-."
       ],
       [
         "Cómo gestionarlas",
         "Puedes borrar los datos del sitio o bloquear cookies desde el navegador. Si bloqueas las técnicas, el acceso o la verificación pueden fallar. En equipos compartidos, cierra sesión y borra los datos del sitio."
-      ],
-      [
-        "Verificación y preferencias",
-        "Las cookies de registro y recuperación vinculan el código al navegador durante diez minutos. NEXT_LOCALE recuerda la elección de idioma. No se requiere aceptar publicidad para reservar."
       ]
     ],
     "usage": [
@@ -753,6 +769,14 @@
       [
         "Ámbito y baja",
         "Solo para negocios representados por personas autorizadas y actividades no sanitarias. No introduzcas datos sensibles. Puedes solicitar la baja al titular. Se podrán suspender nuevas reservas por riesgo, incumplimiento o mantenimiento, preservando la atención de citas existentes y los derechos legales. Las modificaciones sustanciales requerirán nueva aceptación."
+      ],
+      [
+        "Cuenta de cliente opcional",
+        "Turnia gestiona tu cuenta para mostrar las reservas asociadas a tu correo verificado en distintos negocios. Conserva tu nombre, correo, hash de contraseña, preferencias, favoritos e identificador opcional de Google hasta que elimines la cuenta. Google interviene en el acceso si eliges esa opción. Eliminar la cuenta cierra las sesiones y conserva las citas y los registros que gestionan los negocios."
+      ],
+      [
+        "Información que debe ofrecer el negocio",
+        "Antes de abrir reservas, identifica al prestador y facilita contacto, dirección, precio total con impuestos, condiciones de pago, cancelación, desistimiento cuando proceda y vías de reclamación. Informa sobre el tratamiento de datos, revisa los bloqueos y atiende las solicitudes de derechos. No reutilices el directorio para publicidad sin una base habilitante."
       ]
     ],
     "booking": [
@@ -771,6 +795,14 @@
       [
         "Cobros",
         "El centro gestiona los cobros y devoluciones. Turnia no cobra penalizaciones automáticas. Las condiciones del negocio deben respetar los derechos aplicables y no imponer indemnizaciones desproporcionadas."
+      ],
+      [
+        "Revisión y justificante",
+        "Antes de enviar la solicitud, puedes cambiar el turno o corregir el nombre. Si el correo es incorrecto, cierra sesión y verifica el correcto. La agenda admite español, catalán e inglés. El centro conserva el registro y puedes consultar tus reservas con el mismo correo. Guarda el justificante recibido. Para incidencias o reclamaciones usa el contacto del centro."
+      ],
+      [
+        "Desistimiento y cancelación",
+        "La cancelación de agenda no sustituye al derecho legal de desistimiento. Si contratas un servicio a distancia como consumidor, el plazo general es de 14 días naturales desde la contratación. Hay excepciones, como determinados servicios de ocio con fecha concreta. El centro debe informar antes de contratar sobre su aplicación, el formulario y los efectos del inicio anticipado. Para desistir puedes comunicar al centro de forma inequívoca tu decisión, identificando el servicio, la fecha y tus datos de contacto. Conserva prueba del envío."
       ]
     ],
     "processingTitle": "Contrato de encargo del tratamiento",
@@ -792,7 +824,7 @@
       ],
       [
         "Proveedores y transferencias",
-        "Vercel aloja y ejecuta la web. Neon almacena la base de datos en Fráncfort. Upstash limita solicitudes por IP. Google (Gmail SMTP) entrega los correos. cron-job.org activa recordatorios y recibe contadores agregados. El alojamiento europeo no excluye accesos desde otros países. Antes de transferir datos fuera del EEE se requiere una decisión de adecuación aplicable o garantías del capítulo V del RGPD, como cláusulas tipo y medidas adicionales cuando proceda. Pide información y copia de las garantías al titular."
+        "Vercel aloja y ejecuta la web. Neon almacena la base de datos. Upstash limita solicitudes por IP. Google (Gmail SMTP) entrega los correos. cron-job.org activa recordatorios y recibe contadores agregados. El alojamiento europeo no excluye accesos desde otros países. Antes de transferir datos fuera del EEE se requiere una decisión de adecuación aplicable o garantías del capítulo V del RGPD, como cláusulas tipo y medidas adicionales cuando proceda. Pide información y copia de las garantías al titular."
       ],
       [
         "Subencargo",
@@ -805,6 +837,10 @@
       [
         "Fin del encargo",
         "Al finalizar, a elección del responsable, el encargado devolverá o eliminará los datos y eliminará las copias salvo conservación obligatoria por ley. El responsable puede dar instrucciones, solicitar copia del acuerdo o comunicar incidencias al correo del titular."
+      ],
+      [
+        "Directorio e instrucciones de conservación",
+        "El encargo incluye agrupar las reservas del negocio por correo, mostrar el canal de acceso registrado, calcular indicadores de actividad y ejecutar los bloqueos que ordene el centro. El centro revisará y corregirá los registros, determinará plazos para el historial y revisará por separado la necesidad de cada bloqueo. La restricción del archivo por conservación y el bloqueo de nuevas reservas son operaciones distintas."
       ]
     ]
   },

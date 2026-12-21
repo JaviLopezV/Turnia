@@ -16,8 +16,8 @@
   text-decoration: none;
   cursor: pointer;
 }
-.turnia button,
-.turnia input {
+.turnia button:not(:where(.agenda *)),
+.turnia input:not(:where(.agenda *)) {
   background: none;
   border: none;
   padding: 0;

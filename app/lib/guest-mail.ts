@@ -81,7 +81,8 @@ export async function notifyReservation(id: string, reminder = false) {
       b.name,
       t(labels[r.state]),
       when(start, locale) + " (" + zone + ")",
-      price(service, locale),
+      b.contact,
+      reminder || !r.conditions ? price(service, locale) : r.conditions,
       r.state === "REQUESTED" ? pending : "",
 
       link + " " + url.href,

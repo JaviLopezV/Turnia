@@ -138,7 +138,7 @@
   },
   "cookies": {
     "banner": {
-      "text": "Utilitzem galetes tècniques per verificar l’accés i emmagatzematge local per recordar aquest avís. <link>Més informació</link>",
+      "text": "Usem galetes tècniques per a l’accés i les preferències. Desem el tancament de l’avís i recursos estàtics en aquest dispositiu. <link>Més informació</link>",
       "accept": "Entesos"
     }
   },
@@ -700,7 +700,7 @@
       ],
       [
         "Proveïdors i transferències",
-        "Vercel allotja i executa el web. Neon desa les dades a Frankfurt. Upstash limita peticions per IP. Google (Gmail SMTP) envia correus. cron-job.org activa recordatoris i rep recomptes agregats. L’allotjament europeu no exclou accessos des d’altres països. Les transferències fora de l’EEE requereixen adequació aplicable o garanties del capítol V del RGPD com clàusules tipus i mesures addicionals si cal. Demana detalls i còpia de les garanties al titular."
+        "Vercel allotja i executa el web. Neon desa les dades. Upstash limita peticions per IP. Google (Gmail SMTP) envia correus. cron-job.org activa recordatoris i rep recomptes agregats. L’allotjament europeu no exclou accessos des d’altres països. Les transferències fora de l’EEE requereixen adequació aplicable o garanties del capítol V del RGPD com clàusules tipus i mesures addicionals si cal. Demana detalls i còpia de les garanties al titular."
       ],
       [
         "Conservació",
@@ -709,24 +709,40 @@
       [
         "Drets",
         "Pots demanar accés, rectificació, supressió, limitació, oposició o portabilitat quan pertoqui. Contacta amb el centre per a les reserves i amb el titular per a les dades de plataforma. Pots reclamar davant l’AEPD."
+      ],
+      [
+        "Compte de client opcional",
+        "Turnia gestiona el compte per mostrar les reserves associades al correu verificat als diferents negocis. Conserva el nom, el correu, el hash de la contrasenya, les preferències, els favorits i l’identificador opcional de Google fins que eliminis el compte. Google gestiona l’accés si el tries. Eliminar el compte tanca les sessions però no cancel·la les cites ni esborra els registres dels negocis."
+      ],
+      [
+        "Sol·licituds de privacitat",
+        "Utilitza Privacitat al panell o escriu al responsable. Turnia gestiona els comptes i cada negoci les seves reserves. El destinatari rep el correu i la petició. Conservem l’expedient, les dates i la resposta per complir i acreditar les obligacions legals, fins i tot després de la baixa mentre hi pugui haver responsabilitats. Evita dades sensibles. Els negocis poden programar el bloqueig i la destrucció de l’historial."
+      ],
+      [
+        "Resposta i reclamacions",
+        "El responsable respondrà en un mes des de la recepció. Si la complexitat o el nombre de sol·licituds ho exigeix, podrà ampliar el termini fins a dos mesos més i t’informarà dels motius dins del primer mes. Si hi ha dubtes raonables sobre la identitat, podrà demanar informació addicional proporcionada. Pots reclamar davant l’AEPD o l’autoritat competent i recórrer als tribunals."
+      ],
+      [
+        "Accés amb Google",
+        "Si tries Google com a client o negoci, Google rep la petició d’accés. Turnia utilitza l’identificador de Google, el correu, la verificació i, per a negocis, el domini d’organització si consta per autenticar-te, crear o vincular el compte sol·licitat. Conserva l’identificador mentre hi hagi vinculació. Pots accedir amb correu. Revocar l’accés a Google no elimina el compte de Turnia."
+      ],
+      [
+        "Directori de cada negoci",
+        "Cada negoci agrupa per correu les reserves pròpies. Veu l’últim nom, el tipus d’accés que consta en reservar, les cites, visites, absències, cancel·lacions i sol·licituds. Pot distingir clients nous i recurrents segons l’historial conservat. Les etiquetes descriuen activitat i no acrediten la identitat. Un bloqueig de noves reserves pot seguir actiu després d’eliminar l’historial. Demana’n la revisió al centre. La demo simula aquestes accions en memòria sense crear fitxes reals."
       ]
     ],
     "cookies": [
       [
-        "Accés",
-        "agenda-owner manté la sessió del negoci fins a set dies. Les galetes visit- de cada centre vinculen el codi al navegador durant deu minuts i la sessió verificada durant una hora. El portal de classes usa galetes pròpies d’autenticació i seguretat. També es pot desar l’idioma."
+        "Accés i seguretat",
+        "Galetes pròpies. agenda-owner manté la sessió del negoci fins a 7 dies i turnia-customer la del client fins a 30 dies. visit-… identifica la sessió del convidat per centre durant 1 hora. visit-…-code, agenda-signup, agenda-recover i turnia-check vinculen codis al navegador durant 10 minuts. turnia-google i turnia-business-google protegeixen l’accés opcional amb Google durant 10 minuts."
       ],
       [
-        "Preferències i memòria cau",
-        "turnia-notice-v2 recorda l’avís fins que esborris les dades del lloc. L’aplicació instal·lada pot desar pàgines i recursos per a l’accés sense connexió."
+        "Preferències i emmagatzematge",
+        "NEXT_LOCALE recorda l’idioma durant la sessió i turnia-view la vista triada fins a un any. L’emmagatzematge local turnia-notice-v3 recorda el tancament de l’avís fins que esborres les dades. La memòria cau desa recursos estàtics fins a l’actualització o neteja. El portal de classes usa galetes next-auth de sessió (fins a 30 dies), retorn i protecció contra peticions falses (sessió). Poden dur prefixos __Secure- o __Host-."
       ],
       [
         "Gestió",
         "Pots bloquejar galetes o esborrar dades al navegador. Si bloqueges les tècniques, pot fallar l’accés. En equips compartits, tanca la sessió i esborra les dades."
-      ],
-      [
-        "Verificació i preferències",
-        "Les galetes de registre i recuperació vinculen el codi al navegador durant deu minuts. NEXT_LOCALE recorda l’idioma. Reservar no exigeix acceptar publicitat."
       ]
     ],
     "usage": [
@@ -745,6 +761,14 @@
       [
         "Abast i baixa",
         "Només representants autoritzats i activitats no sanitàries. No introdueixis dades sensibles. Demana la baixa al titular. Es poden suspendre noves reserves per risc, incompliment o manteniment preservant les cites existents i els drets legals. Els canvis substancials requeriran nova acceptació."
+      ],
+      [
+        "Compte de client opcional",
+        "Turnia gestiona el compte per mostrar les reserves associades al correu verificat als diferents negocis. Conserva el nom, el correu, el hash de la contrasenya, les preferències, els favorits i l’identificador opcional de Google fins que eliminis el compte. Google gestiona l’accés si el tries. Eliminar el compte tanca les sessions però no cancel·la les cites ni esborra els registres dels negocis."
+      ],
+      [
+        "Informació que ha d’oferir el negoci",
+        "Abans d’obrir reserves, identifica el prestador i facilita contacte, adreça, preu total amb impostos, condicions de pagament, cancel·lació, desistiment quan pertoqui i vies de reclamació. Informa del tractament de dades, revisa els bloquejos i atén les sol·licituds de drets. No reutilitzis el directori per a publicitat sense base habilitant."
       ]
     ],
     "booking": [
@@ -763,6 +787,14 @@
       [
         "Cobraments",
         "El centre gestiona cobraments i devolucions. Turnia no cobra penalitzacions automàtiques. Les normes han de respectar els drets aplicables i evitar indemnitzacions desproporcionades."
+      ],
+      [
+        "Revisió i justificant",
+        "Abans d’enviar la sol·licitud, pots canviar el torn o corregir el nom. Si el correu és incorrecte, tanca la sessió i verifica el correcte. Hi ha castellà, català i anglès. El centre conserva el registre i pots consultar les reserves amb el mateix correu. Desa el justificant. Per a incidències o reclamacions, contacta amb el centre."
+      ],
+      [
+        "Desistiment i cancel·lació",
+        "Cancel·lar una cita no substitueix el dret legal de desistiment. En contractar serveis a distància com a consumidor, el termini general és de 14 dies naturals des de la contractació. Hi ha excepcions, com certs serveis de lleure amb data concreta. El centre ha d’informar abans de contractar sobre l’aplicació, el formulari i els efectes de l’inici anticipat. Pots comunicar al centre de manera inequívoca la decisió, identificant servei, data i dades de contacte. Conserva la prova de l’enviament."
       ]
     ],
     "processingTitle": "Contracte d’encàrrec del tractament",
@@ -784,7 +816,7 @@
       ],
       [
         "Proveïdors i transferències",
-        "Vercel allotja i executa el web. Neon desa les dades a Frankfurt. Upstash limita peticions per IP. Google (Gmail SMTP) envia correus. cron-job.org activa recordatoris i rep recomptes agregats. L’allotjament europeu no exclou accessos des d’altres països. Les transferències fora de l’EEE requereixen adequació aplicable o garanties del capítol V del RGPD com clàusules tipus i mesures addicionals si cal. Demana detalls i còpia de les garanties al titular."
+        "Vercel allotja i executa el web. Neon desa les dades. Upstash limita peticions per IP. Google (Gmail SMTP) envia correus. cron-job.org activa recordatoris i rep recomptes agregats. L’allotjament europeu no exclou accessos des d’altres països. Les transferències fora de l’EEE requereixen adequació aplicable o garanties del capítol V del RGPD com clàusules tipus i mesures addicionals si cal. Demana detalls i còpia de les garanties al titular."
       ],
       [
         "Subencàrrec",
@@ -797,6 +829,10 @@
       [
         "Fi de l’encàrrec",
         "En acabar, a elecció del responsable, retornarà o eliminarà les dades i eliminarà les còpies tret de conservació legal obligatòria. Instruccions, còpies de l’acord i incidències al correu del titular."
+      ],
+      [
+        "Directori i instruccions de conservació",
+        "L’encàrrec inclou agrupar les reserves del negoci per correu, mostrar el canal d’accés registrat, calcular indicadors i aplicar els bloquejos ordenats pel centre. El centre revisarà i corregirà els registres, fixarà terminis i revisarà per separat la necessitat de cada bloqueig. Restringir l’arxiu per conservació i bloquejar noves reserves són operacions diferents."
       ]
     ]
   },

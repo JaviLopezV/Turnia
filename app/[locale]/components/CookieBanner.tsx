@@ -6,7 +6,7 @@ import { useSyncExternalStore, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
-const key = "turnia-notice-v2";
+const key = "turnia-notice-v3";
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
   return () => window.removeEventListener("storage", callback);
@@ -75,6 +75,7 @@ export default function CookieBanner() {
         onClick={() => {
           try {
             localStorage.setItem(key, "true");
+            localStorage.removeItem("turnia-notice-v2");
           } catch {
             /* Storage is optional. */
           }

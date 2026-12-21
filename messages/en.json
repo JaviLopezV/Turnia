@@ -138,7 +138,7 @@
   },
   "cookies": {
     "banner": {
-      "text": "We use technical cookies to verify access and local storage to remember this notice. <link>Learn more</link>",
+      "text": "We use technical cookies for access and preferences. We store notice dismissal and static resources on this device. <link>Learn more</link>",
       "accept": "Got it"
     }
   },
@@ -700,7 +700,7 @@
       ],
       [
         "Providers and transfers",
-        "Vercel hosts the app. Neon stores the database in Frankfurt. Upstash limits requests by IP. Google (Gmail SMTP) delivers emails. cron-job.org triggers reminders and receives aggregate counts. EU hosting does not rule out foreign access. Transfers outside the EEA require applicable adequacy or GDPR Chapter V safeguards such as standard clauses and additional measures where needed. Contact the operator for details and copies."
+        "Vercel hosts the app. Neon stores the database. Upstash limits requests by IP. Google (Gmail SMTP) delivers emails. cron-job.org triggers reminders and receives aggregate counts. EU hosting does not rule out foreign access. Transfers outside the EEA require applicable adequacy or GDPR Chapter V safeguards such as standard clauses and additional measures where needed. Contact the operator for details and copies."
       ],
       [
         "Retention",
@@ -709,24 +709,40 @@
       [
         "Your rights",
         "Where applicable, you can request access, correction, erasure, restriction or portability, or object to processing. Contact the business about bookings and the operator about platform records. You may complain to the Spanish Data Protection Agency."
+      ],
+      [
+        "Optional customer account",
+        "Turnia manages your account to provide access to bookings associated with your verified email across businesses. Your name, email, password hash, preferences, favorites and optional Google identifier are kept until you delete your account. Google handles sign-in if you choose it. Deletion ends sessions but does not cancel bookings or erase records managed by businesses."
+      ],
+      [
+        "Privacy requests",
+        "Use Privacy in your dashboard or contact the controller by email. Turnia handles accounts and each business handles its bookings. The recipient receives your email and request. We keep the case, dates and reply to fulfil legal duties and demonstrate compliance, including after account deletion while liability periods apply. Avoid sensitive data. Businesses can schedule restriction and destruction of booking history."
+      ],
+      [
+        "Response and complaints",
+        "The controller will respond within one month of receipt. Complex or numerous requests may require up to two extra months. You will be told why within the first month. Reasonable doubts about identity may require proportionate additional information. You can complain to the AEPD or another competent supervisory authority and seek a judicial remedy."
+      ],
+      [
+        "Google sign-in",
+        "If you choose Google as a customer or business, Google receives the sign-in request. Turnia uses your Google ID, email, verification status and, for businesses, the organisation domain if supplied to authenticate you, create or link your requested account. The ID is kept while linked. Email access is available. Revoking access at Google does not delete the Turnia account."
+      ],
+      [
+        "Business directory",
+        "Each business groups its own bookings by email and sees the latest name, recorded booking access type, upcoming appointments, visits, no-shows, cancellations and requests. It can identify new and returning customers from retained history. Labels describe activity and do not prove identity. A block on new bookings can remain after history deletion. Ask the business to review it. The demo simulates these actions in memory without creating real records."
       ]
     ],
     "cookies": [
       [
-        "Technical access",
-        "The agenda-owner cookie keeps businesses signed in for up to seven days. The visit- cookies for each business link a code to your browser for ten minutes and a verified session for one hour. The class portal uses its own security and sign-in cookies. Language preferences may also be stored."
+        "Access and security",
+        "First-party cookies. agenda-owner keeps businesses signed in for up to 7 days and turnia-customer keeps customers signed in for up to 30 days. visit-… identifies a guest per business for 1 hour. visit-…-code, agenda-signup, agenda-recover and turnia-check bind codes to the browser for 10 minutes. turnia-google and turnia-business-google secure optional Google sign-in for 10 minutes."
       ],
       [
-        "Preferences and cache",
-        "turnia-notice-v2 remembers this notice until you clear site data. The installed app may cache resources and pages for offline use."
+        "Preferences and storage",
+        "NEXT_LOCALE remembers language for the session and turnia-view remembers the chosen calendar view for up to a year. Local storage turnia-notice-v3 remembers dismissal until cleared. The app caches static resources until updated or cleared. The class portal uses next-auth cookies for sessions (up to 30 days), return URLs and request forgery protection (session). Names may start with __Secure- or __Host-."
       ],
       [
         "Your controls",
         "You can clear data or block cookies in your browser. Blocking technical cookies may prevent verification or sign-in. On shared devices, sign out and clear site data."
-      ],
-      [
-        "Verification and preferences",
-        "Registration and recovery cookies bind codes to a browser for ten minutes. NEXT_LOCALE remembers language choice. Booking requires no advertising consent."
       ]
     ],
     "usage": [
@@ -745,6 +761,14 @@
       [
         "Scope and termination",
         "Authorised business representatives and non-healthcare activities only. Do not enter sensitive data. Request closure from the operator. New bookings may be paused for risk, breach or maintenance while preserving existing appointments and legal rights. Material changes require renewed acceptance."
+      ],
+      [
+        "Optional customer account",
+        "Turnia manages your account to provide access to bookings associated with your verified email across businesses. Your name, email, password hash, preferences, favorites and optional Google identifier are kept until you delete your account. Google handles sign-in if you choose it. Deletion ends sessions but does not cancel bookings or erase records managed by businesses."
+      ],
+      [
+        "Information the business must provide",
+        "Before opening bookings, identify the provider and give contact details, address, total price including taxes, payment and cancellation terms, applicable withdrawal rights and complaint channels. Explain data processing, review blocks and handle rights requests. Do not reuse the directory for marketing without a lawful basis."
       ]
     ],
     "booking": [
@@ -763,6 +787,14 @@
       [
         "Payments",
         "The business manages payments and refunds. Turnia does not automatically charge penalties. Business rules must respect applicable rights and must not impose disproportionate compensation."
+      ],
+      [
+        "Review and receipt",
+        "Before submitting, change the slot or correct your name. If the email is incorrect, sign out and verify the correct one. Spanish, Catalan and English are available. The business retains a record and you can access bookings with the same email. Keep your receipt. Contact the business for issues or complaints."
+      ],
+      [
+        "Withdrawal and cancellation",
+        "Cancelling a booking does not replace statutory withdrawal rights. For consumer distance service contracts the general period is 14 calendar days from conclusion. Exceptions include certain leisure services on specific dates. The provider must explain applicability, the form and effects of early performance before contracting. You may send the provider an unequivocal statement identifying the service, date and your contact details. Keep proof of sending."
       ]
     ],
     "processingTitle": "Data processing agreement",
@@ -784,7 +816,7 @@
       ],
       [
         "Providers and transfers",
-        "Vercel hosts the app. Neon stores the database in Frankfurt. Upstash limits requests by IP. Google (Gmail SMTP) delivers emails. cron-job.org triggers reminders and receives aggregate counts. EU hosting does not rule out foreign access. Transfers outside the EEA require applicable adequacy or GDPR Chapter V safeguards such as standard clauses and additional measures where needed. Contact the operator for details and copies."
+        "Vercel hosts the app. Neon stores the database. Upstash limits requests by IP. Google (Gmail SMTP) delivers emails. cron-job.org triggers reminders and receives aggregate counts. EU hosting does not rule out foreign access. Transfers outside the EEA require applicable adequacy or GDPR Chapter V safeguards such as standard clauses and additional measures where needed. Contact the operator for details and copies."
       ],
       [
         "Subprocessing",
@@ -797,6 +829,10 @@
       [
         "End of processing",
         "At termination, return or erase data at the controller’s choice and erase copies unless retention is legally required. Send instructions, agreement copy requests and incidents to the operator’s email."
+      ],
+      [
+        "Directory and retention instructions",
+        "Processing includes grouping the business’s bookings by email, showing the recorded access method, calculating activity indicators and applying blocks instructed by the business. The business reviews and corrects records, sets retention periods and separately reviews the need for each block. Restricting archived data is separate from blocking new bookings."
       ]
     ]
   },

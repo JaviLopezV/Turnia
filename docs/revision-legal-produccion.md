@@ -1,0 +1,20 @@
+# Turnia · revisión previa a producción en España
+
+## Efectos de la publicación
+
+La versión legal depende del titular y de los textos en los tres idiomas. Este cambio incluye el encargo de tratamiento. Al publicar, los centros que solo hayan aceptado versiones anteriores tendrán las nuevas reservas y la aprobación de solicitudes en pausa. Las citas no se borran. El envío de recordatorios también comprueba la aceptación vigente. Avisar a los centros con antelación, prever la renovación desde Empresa y comprobarla con un centro piloto. Revisar altas pendientes y pedir que se reinicien si caduca su versión. Conservar evidencia de cada versión, idioma y aceptación. No convertir aceptaciones antiguas en nuevas de forma automática.
+
+El navegador dejará de almacenar páginas para su consulta sin conexión al activarse el nuevo trabajador de servicio. No se puede verificar el borrado en dispositivos que aún no se hayan actualizado. El aviso técnico se mostrará de nuevo.
+
+## Evidencias pendientes del titular
+
+- Verificar nombre legal, NIF, domicilio, correo atendido y, cuando proceda, inscripción registral, autorizaciones y datos profesionales. Confirmar que la agenda sigue siendo gratuita. La presencia de campos configurados no acredita titularidad. Revisar el [artículo 10 de la LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10).
+- Revisar con cada centro la identidad del prestador, la información de privacidad propia, destinatarios, precio final, impuestos, contacto de reclamaciones, cuándo se formaliza el contrato y si cada modalidad obliga a pagar. El botón de pago se aplica a tarifas monetarias positivas, salvo bono, cuota y gratuidad. Turnia no recauda el importe. Si se permite prestar el servicio antes de vencer el desistimiento, validar con asesoría la solicitud expresa y el reconocimiento que procedan. Facilitar formulario, información y mecanismo de desistimiento cuando corresponda. No presumir que toda cita con fecha está exenta. Ver [TRLGDCU, artículos 97 a 108 y anexo B](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555#a97).
+- Documentar el rol de Turnia y del negocio, la legitimación para el acceso transversal por correo y los límites por ausencias. Revisar la intervención humana y la vía para corregir datos. Evaluar menores, accesibilidad, normativa autonómica y obligaciones de intermediación según el servicio efectivo. Mantener fuera las actividades sanitarias.
+- Contrastar los proveedores publicados con contratos y configuración de Vercel, Neon, Upstash, Google y cron-job.org. Registrar regiones, accesos de soporte, transferencias y garantías, subencargados, copias, supresión y cambios. No se ha certificado una región de datos ni la cobertura contractual. Revisar el [RGPD](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679) y el [registro de actividades](registro-actividades.md).
+- Definir plazos por centro para historial y eliminación. Revisar aparte bloqueos de nuevas reservas, trazas, expedientes de derechos y copias. Probar restauración, tareas programadas, respuesta a derechos y el [protocolo de incidentes](protocolo-incidentes.md). Verificar que se atiende el buzón y que el operador de privacidad está configurado. Inventariar por separado el portal de clases antes de usarlo con datos reales.
+- Verificar en un navegador limpio el almacenamiento del dominio definitivo con y sin sesión, tras Google y al cerrar sesión. La información actual cubre usos técnicos y preferencias solicitadas. Antes de introducir analítica o publicidad, revisar la [guía de cookies de la AEPD](https://www.aepd.es/guias/guia-cookies.pdf) y bloquear tecnologías no exentas hasta obtener el consentimiento que corresponda.
+
+## Comprobaciones técnicas realizadas
+
+Se probaron las seis páginas legales en español, catalán e inglés con una compilación local. Los tests comprueban la copia de documentos por idioma, versiones obsoletas, inventario de cookies y exclusión de datos privados de la caché. Los contratos, las garantías efectivas y los procedimientos organizativos requieren evidencia externa y revisión jurídica antes de dar el visto bueno.

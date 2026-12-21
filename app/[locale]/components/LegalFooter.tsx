@@ -15,6 +15,7 @@ export default function LegalFooter({
   const pathname = usePathname();
   const withSidebar = hasSidebar || pathname.startsWith("/bo/");
   const t = useTranslations("legal.footer");
+  const docs = useTranslations("legalDocs");
   const legalFooter = useStore($legalFooter);
   const year = new Date().getFullYear();
 
@@ -58,6 +59,7 @@ export default function LegalFooter({
         <Link href="/legal/legal-notice">{t("legalNotice")}</Link>
         <Link href="/legal/privacy">{t("privacy")}</Link>
         <Link href="/legal/cookies">{t("cookies")}</Link>
+        <Link href="/legal/processing">{docs("processingTitle")}</Link>
         <Link href="/legal/use-terms">{t("useTerms")}</Link>
         <Link href="/legal/terms-and-conditions">
           {t("termsAndConditions")}

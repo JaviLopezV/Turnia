@@ -63,3 +63,11 @@ Pruebas con PostgreSQL temporal y datos ficticios. A 375 px se comprobaron porta
 Directorio por correo con búsqueda local, filtros, métricas, ficha, historial paginado, enlace a cada turno y gestión de bloqueos. El negocio solo consulta sus reservas, eventos y bloqueos. Se conserva en el evento de reserva el tipo de acceso usado. Los registros antiguos con evidencia de verificación sin canal muestran «Correo verificado». La recurrencia exige dos asistencias y la antigüedad se calcula sobre el historial conservado.
 
 Se probaron la búsqueda y el bloqueo reversible en móvil con datos ficticios. Se ampliaron las comprobaciones de aislamiento, verificación y asistencia en PostgreSQL. Pasan las 48 pruebas, la compilación, TypeScript y ESLint de los archivos modificados. Sin migraciones ni publicación.
+
+## Demo conectada de la portada
+
+Negocio y cliente comparten en memoria una reserva de ejemplo. El calendario usa el día, la hora, las semanas, la antelación, la capacidad y el precio seleccionados. Se probó el recorrido manual y automático en local, incluido el cambio de vista, la cancelación y el reinicio. Comprobados anchos de 375 y 1280 px. Pasaron 49 pruebas, la compilación, TypeScript y ESLint de los archivos modificados. Sin publicación ni cambios de datos reales.
+
+## Revisión legal previa a producción
+
+Textos y avisos en tres idiomas, copia de aceptación, resumen de reserva y justificante, restricciones de caché y pruebas. Las 18 rutas legales respondieron con HTTP 200 en local. Pasaron 51 pruebas, compilación, TypeScript y ESLint de los archivos revisados. Ver [efectos al publicar y comprobaciones pendientes](docs/revision-legal-produccion.md). No se ha publicado ni se han alterado las aceptaciones existentes.

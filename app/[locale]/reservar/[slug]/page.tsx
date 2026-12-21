@@ -1,7 +1,8 @@
+import DataNotice from "../../components/DataNotice";
 import { customer } from "@/app/lib/customer";
 import { account } from "../../cliente/actions";
 import { allowedBusiness, nonMedical } from "@/app/lib/sectors";
-import { currentAcceptance } from "@/app/lib/legal";
+import { currentAcceptance, legalVersion } from "@/app/lib/legal";
 import { agendaText } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import { owner } from "@/app/lib/owner";
@@ -195,6 +196,7 @@ export default async function Agenda({
           {t("Contacto del centro ·")} {b.contact}
         </p>
       </div>
+      <DataNotice business={{ name: b.name, contact: b.contact }} />
       <Notice msg={msg} />
       {!accepting && (
         <p className="notice">
@@ -242,6 +244,7 @@ export default async function Agenda({
         initial={slot}
         revision={b.revision}
         policy={rules(b, locale)}
+        legalVersion={legalVersion}
         today={localSlot(now).date}
         slots={available.map((s) => ({
           id: s.id,
@@ -249,6 +252,9 @@ export default async function Agenda({
           title: s.service.title,
           minutes: s.service.minutes,
           price: price(s.service, locale),
+          payable:
+            s.service.cents > 0 &&
+            !["Gratis", "Bono", "Cuota"].includes(s.service.payment),
           closed: !s.open,
           free: s.service.capacity - s._count.reservations,
           mine: booked.has(s.id),

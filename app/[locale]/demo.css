@@ -1,0 +1,244 @@
+.turnia .demo {
+  background:
+    radial-gradient(ellipse at 92% 10%, #d1f6ed, transparent 42%),
+    linear-gradient(145deg, #eeedff, #e1e4ff);
+}
+.turnia .demoHead h2 {
+  font-size: clamp(34px, 4.6vw, 72px);
+  line-height: 1.04;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.turnia .demoHead p {
+  color: #444563;
+  line-height: 1.55;
+}
+.turnia .demoModes {
+  background: #dadcf5;
+}
+.turnia .demoModes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.turnia .sectors button {
+  min-height: 44px;
+}
+.turnia .sectors button:hover,
+.turnia .tourFields select:hover {
+  box-shadow: 0 0 0 2px #736ac6;
+}
+#demo-panel {
+  scroll-margin: 20px;
+  outline: none;
+}
+.turnia .tourSteps {
+  background: linear-gradient(110deg, #20194e, #403392);
+}
+.turnia .tourSteps button:not([aria-current]):hover {
+  background: #ffffff1a;
+}
+.turnia .tourSteps b {
+  display: grid;
+  place-items: center;
+  height: 30px;
+}
+.turnia .tourSteps [aria-current] {
+  background: #99f2d9;
+}
+.turnia .tourBody {
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr);
+  gap: clamp(22px, 3vw, 52px);
+}
+.turnia .tourEditor .tourFields label:first-child:has(select) {
+  flex-basis: 100%;
+}
+.turnia .tourFields label {
+  min-width: 0;
+}
+.turnia .tourFields select {
+  background: #f8f8ff;
+  font-size: 16px;
+  min-height: 50px;
+}
+.turnia .tourFields button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.turnia .tourFields button:enabled:hover {
+  background: #d7d2ff;
+}
+.turnia .tourFields .demoPerson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f2f0ff;
+  border-radius: 16px;
+}
+.turnia .demoPerson span {
+  background: var(--turnia-violet);
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+}
+.turnia .tourSummary {
+  background: linear-gradient(160deg, #eeeaff, #f6f7ff);
+  border: 1px solid #dad5fb;
+}
+.turnia .tourSummary .kicker {
+  color: #443696;
+}
+.turnia .demoWeek {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 18px 0 12px;
+}
+.turnia .demoWeek button {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 8px 0 4px;
+  line-height: 1.3;
+  text-transform: capitalize;
+}
+.turnia .demoWeek button:hover {
+  box-shadow: inset 0 0 0 2px var(--turnia-violet);
+}
+.turnia .demoWeek [aria-pressed="true"] {
+  background: var(--turnia-violet);
+  color: white;
+}
+.turnia .demoWeek [aria-pressed="true"] b {
+  color: #91f5dc;
+}
+.turnia .tourSummary .demoTry {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 10px;
+  border-radius: 14px;
+  justify-content: center;
+  color: white;
+  background: var(--turnia-violet);
+}
+.turnia .tourSummary .demoTry:hover {
+  background: var(--turnia-deep);
+}
+.turnia .tourSummary dl {
+  gap: 7px 12px;
+  margin: 16px 0;
+  padding: 14px 0;
+}
+.turnia .clientDemo {
+  font-family: inherit;
+}
+.turnia .clientDemo > .row small {
+  color: #e1e4ff;
+}
+.turnia .clientDemo > .row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  font-size: 14px;
+}
+.turnia .demoReserve button {
+  width: 100%;
+}
+@media (max-width: 850px) {
+  .turnia .tourBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .turnia .demoHead p {
+    width: 100%;
+    font-size: 16px;
+  }
+  .turnia .demoHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .turnia .demoModes button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .turnia .tourFields {
+    margin: 18px 0;
+  }
+  .turnia .tourActions {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 540px) {
+  .turnia .sectors {
+    display: flex;
+    gap: 6px;
+  }
+  .turnia .sectors button {
+    flex: auto;
+    min-height: 40px;
+  }
+  .turnia .demoModes button {
+    flex: 1;
+  }
+  .turnia .demoModes svg {
+    display: none;
+  }
+  .turnia .tourSummary {
+    padding: 14px;
+  }
+  .turnia .tourFields label {
+    flex-basis: 115px;
+  }
+  .turnia .tourBody {
+    padding: 16px;
+  }
+  .turnia .tourSummary dl {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+.turnia .clientDemo .bookingTabs button[aria-selected="true"] {
+  background: var(--turnia-soft);
+  color: var(--turnia-deep);
+  border-radius: 12px 12px 0 0;
+}
+.turnia .clientDemo .bookingTabs button:hover {
+  background: #eeedff;
+  color: var(--turnia-deep);
+}
+.turnia .clientDemo .demoReserve button,
+.turnia .clientDemo #reservas button:not(.light) {
+  background: var(--turnia-violet);
+  color: white;
+  padding: 14px 18px;
+  font-weight: 650;
+  width: auto;
+}
+.turnia .clientDemo #reservas .row + .row {
+  padding-top: 16px;
+  margin-top: 12px;
+}
+.turnia .clientDemo #reservas .row {
+  gap: 12px;
+}
+.turnia .clientDemo #reservas .row > div {
+  min-width: 0;
+}
+.turnia .clientDemo .dateGrid i {
+  border: 0;
+  transform: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.turnia .clientDemo .picker .filters {
+  display: none;
+}

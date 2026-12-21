@@ -1,3 +1,4 @@
+import DataNotice from "../../components/DataNotice";
 import { googleEnabled } from "@/app/lib/customer";
 import {
   googleTicketKey,
@@ -174,6 +175,7 @@ export default async function Account({
               : t("Iniciar sesión")}
         </h1>
         <Notice msg={msg} />
+        <DataNotice />
         {googleEnabled && !ticket && (
           <>
             <a className="businessGoogle" href={start}>

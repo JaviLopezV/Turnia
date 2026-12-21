@@ -28,3 +28,17 @@ test("month navigation includes leap days and starts in the right column", () =>
   assert.equal(month.next, "2028-03-01");
   assert.equal(period("2026-12-31", "Mes").next, "2027-01-01");
 });
+
+test("demo uses the chosen Madrid weekday, lead time and weekly recurrence", async () => {
+  const { demoDates } = await import("../app/lib/demo-calendar");
+  const now = Date.parse("2026-03-24T08:00:00Z");
+  assert.deepEqual(demoDates(now, "Martes", "10:30", 2, 1), [
+    "2026-03-24",
+    "2026-03-31",
+  ]);
+  assert.deepEqual(demoDates(now, "Martes", "10:30", 1, 2), ["2026-03-31"]);
+  assert.deepEqual(
+    demoDates(Date.parse("2026-12-31T22:00:00Z"), "Viernes", "09:00", 2, 24),
+    ["2027-01-08", "2027-01-15"],
+  );
+});

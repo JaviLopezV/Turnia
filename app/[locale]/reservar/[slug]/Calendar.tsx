@@ -14,6 +14,7 @@ type Slot = {
   time: string;
   title: string;
   price: string;
+  payable?: boolean;
   service: string;
   minutes: number;
   free: number;
@@ -35,6 +36,7 @@ export default function Calendar({
   startOnBookings,
   demoAction,
   policy,
+  legalVersion,
   revision,
   initial,
   today,
@@ -49,6 +51,7 @@ export default function Calendar({
   startOnBookings: boolean;
   demoAction?: (id: string, openBookings: () => void) => ReactNode;
   policy: string;
+  legalVersion?: string;
   revision: number;
   initial?: string;
   today: string;
@@ -388,6 +391,11 @@ export default function Calendar({
                   <form action={guestAction} className="stack">
                     <input type="hidden" name="slug" value={slug} />
                     <input type="hidden" name="id" value={selected.id} />
+                    <input
+                      type="hidden"
+                      name="legalVersion"
+                      value={legalVersion}
+                    />
                     <input type="hidden" name="revision" value={revision} />
                     <label>
                       {t("Nombre")}
@@ -409,7 +417,19 @@ export default function Calendar({
                       {t(
                         "Una solicitud pendiente no ocupa plaza. Comprueba el estado en Mis reservas.",
                       )}{" "}
-                      <Link href={`/${locale}/legal/terms-and-conditions`}>
+                      <Link
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={`/${locale}/legal/privacy`}
+                      >
+                        {t("Privacidad")} ↗
+                      </Link>{" "}
+                      ·{" "}
+                      <Link
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={`/${locale}/legal/terms-and-conditions`}
+                      >
                         {t("Condiciones de reserva")}
                       </Link>
                     </small>
@@ -424,8 +444,23 @@ export default function Calendar({
                         "Acepto las normas y la tarifa de este turno. La reserva solo es válida cuando figura como confirmada.",
                       )}
                     </label>
+                    <strong>
+                      {selected.title} · {format(date)} · {selected.time} ·{" "}
+                      {selected.minutes} min · {selected.price}
+                    </strong>
+                    {selected.payable && (
+                      <small>
+                        {t(
+                          "Si se confirma la reserva, pagarás la tarifa al centro. Turnia no realiza el cobro.",
+                        )}
+                      </small>
+                    )}
                     <SubmitButton value="reserve">
-                      {t("Solicitar reserva")}
+                      {t(
+                        selected.payable
+                          ? "Reservar con obligación de pago"
+                          : "Solicitar reserva",
+                      )}
                     </SubmitButton>
                   </form>
                 </>

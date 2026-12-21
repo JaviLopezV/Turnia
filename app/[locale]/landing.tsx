@@ -1,3 +1,4 @@
+import { getNow } from "next-intl/server";
 import LocaleSwitcher from "./components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import People from "@mui/icons-material/PeopleOutlineRounded";
 import Settings from "@mui/icons-material/TuneRounded";
 import Preview from "./preview";
 import "./landing.css";
+import "./demo.css";
 export async function Landing({ locale }: { locale: string }) {
   const t = agendaText(locale);
 
@@ -80,7 +82,11 @@ export async function Landing({ locale }: { locale: string }) {
         </div>
       </div>
       <main>
-        <Preview signup={target} logged={!!logged} />
+        <Preview
+          now={(await getNow()).getTime()}
+          signup={target}
+          logged={!!logged}
+        />
         <section id="funcionalidades">
           <span className="kicker">{t("Funcionalidades")}</span>
           <h2>{t("Tu agenda, tus reglas.")}</h2>

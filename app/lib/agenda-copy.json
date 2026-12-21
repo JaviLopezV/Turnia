@@ -1,4 +1,64 @@
 {
+  "Indica quién presta el servicio, precio total con impuestos, contacto para derechos y reclamaciones, y cómo consultar tu política de privacidad y desistimiento.": [
+    "Identify the provider, total price including taxes, rights and complaints contact, and where to find privacy and withdrawal terms.",
+    "Indica qui presta el servei, preu total amb impostos, contacte per a drets i reclamacions i com consultar la política de privacitat i desistiment."
+  ],
+  "Revisa las condiciones y el acuerdo de tratamiento para reactivar las reservas. Las citas existentes se mantienen.": [
+    "Review the terms and data processing agreement to reopen bookings. Existing appointments remain in place.",
+    "Revisa les condicions i l’acord de tractament per reactivar les reserves. Les cites existents es mantenen."
+  ],
+  "Las condiciones han cambiado. Revisa la versión actual antes de volver a reservar.": [
+    "The terms have changed. Review the current version before booking again.",
+    "Les condicions han canviat. Revisa la versió actual abans de tornar a reservar."
+  ],
+  "gestiona tus reservas, asistencia y avisos. Turnia trata estos datos por cuenta del centro. Para acceder, corregir o suprimir tus datos, contacta con el centro.": [
+    "manages your bookings, attendance and notifications. Turnia processes these data on its behalf. Contact the business to access, correct or erase your data.",
+    "gestiona les reserves, l’assistència i els avisos. Turnia tracta les dades per compte del centre. Per accedir-hi, corregir-les o suprimir-les, contacta amb el centre."
+  ],
+  "gestiona tu cuenta, verifica el acceso y previene abusos. Si eliges Google, se usarán tu correo e identificador. Puedes solicitar acceso, rectificación y supresión.": [
+    "manages your account, verifies access and prevents abuse. If you choose Google, your email and ID are used. You may request access, correction and erasure.",
+    "gestiona el compte, verifica l’accés i prevé abusos. Si tries Google, s’utilitzaran el correu i l’identificador. Pots sol·licitar accés, rectificació i supressió."
+  ],
+  "Reservar con obligación de pago": [
+    "Book with obligation to pay",
+    "Reserva amb obligació de pagament"
+  ],
+  "Si se confirma la reserva, pagarás la tarifa al centro. Turnia no realiza el cobro.": [
+    "If confirmed, you pay the fee to the business. Turnia does not collect payment.",
+    "Si es confirma la reserva, pagaràs la tarifa al centre. Turnia no fa el cobrament."
+  ],
+  "Prueba los dos lados de una reserva.": [
+    "Try both sides of a booking.",
+    "Prova les dues cares d’una reserva."
+  ],
+  "Configura un turno, reserva como Ana y vuelve al negocio para aprobar la solicitud. Sin registro ni correos reales.": [
+    "Set up a slot, book as Ana, then return to the business to approve the request. No sign-up or real emails.",
+    "Configura un torn, reserva com l’Ana i torna al negoci per aprovar la sol·licitud. Sense registre ni correus reals."
+  ],
+  "Gestionar como negocio": [
+    "Manage as a business",
+    "Gestiona com a negoci"
+  ],
+  "Vista de la demo": [
+    "Demo view",
+    "Vista de la demo"
+  ],
+  "Reservar como cliente": [
+    "Book as a customer",
+    "Reserva com a client"
+  ],
+  "Ver como cliente": [
+    "View as a customer",
+    "Veure com a client"
+  ],
+  "Cambiar el día del turno": [
+    "Change the day of the slot",
+    "Canvia el dia del torn"
+  ],
+  "Prueba la reserva de Ana. Los cambios también se verán en la vista de cliente.": [
+    "Try managing Ana’s booking. Changes also appear in the customer view.",
+    "Prova de gestionar la reserva de l’Ana. Els canvis també es veuran a la vista de client."
+  ],
   "Clientes": [
     "Customers",
     "Clients"

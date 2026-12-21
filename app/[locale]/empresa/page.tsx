@@ -252,6 +252,11 @@ export default async function Panel({
             </p>
           ) : (
             <form className="stack" action={manage}>
+              <p>
+                {t(
+                  "Revisa las condiciones y el acuerdo de tratamiento para reactivar las reservas. Las citas existentes se mantienen.",
+                )}
+              </p>
               <Agreement />
               <SubmitButton value="acceptLegal">
                 {t("Aceptar acuerdos")}

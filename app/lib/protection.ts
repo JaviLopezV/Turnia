@@ -1,4 +1,4 @@
-import { currentAcceptance } from "./legal";
+import { currentAcceptance, legalVersion } from "./legal";
 import { allowedBusiness, nonMedical } from "./sectors";
 import { prisma } from "./prisma";
 import type { Business, Prisma } from "@prisma/client";
@@ -258,6 +258,9 @@ export async function book(
       s.service.title,
       when(s.start, locale),
       price(s.service, locale),
+      b.name,
+      b.contact,
+      "Turnia v" + legalVersion.slice(0, 10),
     ].join(" · ");
     const r = await tx.reservation.create({
       data: {
