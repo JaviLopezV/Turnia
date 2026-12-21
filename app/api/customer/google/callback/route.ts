@@ -1,3 +1,4 @@
+import { googleStartRedirect } from "@/app/lib/google-origin";
 import {
   beginBusinessGoogle,
   googleTicketKey,
@@ -21,10 +22,12 @@ import { z } from "zod";
 export async function GET(req: NextRequest) {
   const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
   if (!googleEnabled || !origin) return new Response(null, { status: 404 });
+  const callback = origin + "/api/customer/google/callback";
+  const canonical = googleStartRedirect(new URL(req.url), callback);
+  if (canonical) return NextResponse.redirect(canonical);
   const jar = await cookies(),
     key = "turnia-google";
   const params = req.nextUrl.searchParams;
-  const callback = origin + "/api/customer/google/callback";
   const [state, nonce, verifier, savedLocale, savedArea, savedSlug] =
     jar.get(key)?.value.split("|") ?? [];
   const lang = params.has("start") ? params.get("start") : savedLocale;
@@ -84,7 +87,7 @@ export async function GET(req: NextRequest) {
     if (!state || !nonce || !verifier || !params.get("code")) return fail();
     const tokens = await client.callback(
       callback,
-      client.callbackParams(req.url),
+      Object.fromEntries(params),
       { state, nonce, code_verifier: verifier },
     );
     const claims = tokens.claims();
