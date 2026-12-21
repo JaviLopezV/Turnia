@@ -74,3 +74,129 @@
   background: var(--turnia-violet);
   color: white;
 }
+
+.agenda .findBusiness {
+  padding: clamp(16px, 2.4vw, 26px);
+  background: linear-gradient(112deg, #e9e5ff, #dbf5f0);
+  border-radius: 20px;
+  display: grid;
+  gap: 12px;
+}
+.customerHome > .findBusiness {
+  margin-bottom: 18px;
+}
+.agenda .findBusiness > label {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.agenda .findBusiness > div:first-of-type {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+.agenda .findBusiness input[type="search"] {
+  min-width: 0;
+  flex: 1;
+  background: white;
+  font-size: 16px;
+}
+.agenda .findBusiness button {
+  width: auto;
+}
+.agenda .findBusiness > a {
+  justify-self: start;
+}
+.agenda .businessSearch .findBusiness {
+  margin: 0;
+}
+.businessResults {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.agenda .businessResults article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid var(--turnia-line);
+  box-shadow: 0 6px 20px #211d5708;
+}
+.agenda .businessResults article > small:first-child {
+  color: #185752;
+  background: #dcf6ef;
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+.agenda .businessResults article h2 {
+  margin-top: 12px;
+}
+.agenda .businessResults h2 a {
+  text-decoration: none;
+  color: var(--turnia-navy);
+}
+.agenda .businessResults h2 a:hover {
+  text-decoration: underline;
+}
+.agenda .businessResults article p {
+  padding: 12px;
+  background: var(--turnia-mist);
+  border-radius: 12px;
+  width: 100%;
+}
+.agenda .businessResults article > .row {
+  margin-top: auto;
+  width: 100%;
+  gap: 8px;
+}
+.agenda .businessResults :is(.cta, button.light) {
+  padding: 12px;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .businessResults {
+    grid-template-columns: 1fr;
+  }
+  .agenda .customer .businessSearch {
+    padding: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .agenda .findBusiness button {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .agenda .findBusiness > div:first-of-type {
+    gap: 6px;
+  }
+  .agenda .findBusiness input[type="search"] {
+    font-size: 16px;
+    padding-inline: 8px;
+  }
+  .agenda .businessResults article {
+    padding: 14px;
+  }
+  .agenda .businessResults article > .row > * {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.agenda .findBusiness label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.agenda .findBusiness .row {
+  gap: 4px 12px;
+}
+.agenda .findBusiness .row a {
+  font-size: 14px;
+}
+.agenda .businessSearch {
+  scroll-margin-top: 12px;
+}

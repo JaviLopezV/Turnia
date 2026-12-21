@@ -1,4 +1,48 @@
 {
+  "En el área de clientes, abre Negocios y busca por nombre, actividad, servicio o enlace. Filtra por plazas libres o guarda la agenda en Favoritos. Sin cuenta, abre el enlace del centro y verifica tu correo. El acceso de invitado dura una hora. Los horarios son peninsulares.": [
+    "In the customer area, open Businesses and search by name, activity, service or link. Filter by availability or save the calendar to Favorites. Without an account, open the business link and verify your email. Guest access lasts one hour. Times are for mainland Spain.",
+    "A l’àrea de clients, obre Negocis i cerca per nom, activitat, servei o enllaç. Filtra per places lliures o desa l’agenda a Favorits. Sense compte, obre l’enllaç del centre i verifica el correu. L’accés de convidat dura una hora. Els horaris són peninsulars."
+  ],
+  "Negocios": [
+    "Businesses",
+    "Negocis"
+  ],
+  "Buscar negocios": [
+    "Find businesses",
+    "Cerca negocis"
+  ],
+  "Explorar negocios": [
+    "Browse businesses",
+    "Explora negocis"
+  ],
+  "Nombre, actividad, servicio o enlace": [
+    "Name, activity, service or link",
+    "Nom, activitat, servei o enllaç"
+  ],
+  "Solo con plazas libres": [
+    "Only with availability",
+    "Només amb places lliures"
+  ],
+  "Quitar filtros": [
+    "Clear filters",
+    "Treu els filtres"
+  ],
+  "No encontramos negocios. Prueba otro nombre o revisa los filtros.": [
+    "No businesses found. Try another name or check your filters.",
+    "No hem trobat negocis. Prova un altre nom o revisa els filtres."
+  ],
+  "Sin plazas disponibles ahora": [
+    "No availability right now",
+    "Ara no hi ha places disponibles"
+  ],
+  "Ver turno": [
+    "View slot",
+    "Veure torn"
+  ],
+  "Ver agenda": [
+    "View schedule",
+    "Veure agenda"
+  ],
   "Indica quién presta el servicio, precio total con impuestos, contacto para derechos y reclamaciones, y cómo consultar tu política de privacidad y desistimiento.": [
     "Identify the provider, total price including taxes, rights and complaints contact, and where to find privacy and withdrawal terms.",
     "Indica qui presta el servei, preu total amb impostos, contacte per a drets i reclamacions i com consultar la política de privacitat i desistiment."

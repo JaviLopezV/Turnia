@@ -614,6 +614,57 @@ test(
           preview,
         );
         assert.equal(slots[0].start.getUTCHours(), 8);
+        const { searchBusinesses, searchText } =
+          await import("../app/lib/business-search");
+        await scenario.test(
+          "business search scopes public data, filters unavailable slots and accepts links",
+          async () => {
+            const find = (q: string, free = false, at = new Date()) =>
+              searchBusinesses("viewer", "es", q, free, 1, at);
+            assert.equal(
+              searchText("https://turnia.example/es/reservar/norte?slot=1"),
+              "norte",
+            );
+            assert.deepEqual(await find("inexistente-xyz"), {
+              total: 0,
+              items: [],
+            });
+            const hit = (await find("YÓGA consulta", true)).items.find(
+              (item) => item.slug === a.slug,
+            );
+            assert.equal(hit?.slot, slots[0].id);
+            assert.deepEqual(Object.keys(hit ?? {}).sort(), [
+              "favorite",
+              "name",
+              "sector",
+              "slot",
+              "slug",
+              "start",
+              "title",
+            ]);
+            assert.equal(
+              (await find("office")).items.some((item) => item.slug === a.slug),
+              false,
+            );
+            assert.equal(
+              (await find("Yoga")).items.some((item) => item.slug === b.slug),
+              false,
+            );
+            const later = new Date("2091-01-01");
+            assert.equal(
+              (await find("Yoga", true, later)).items.some(
+                (item) => item.slug === a.slug,
+              ),
+              false,
+            );
+            assert.equal(
+              (await find("Yoga", false, later)).items.find(
+                (item) => item.slug === a.slug,
+              )?.slot,
+              null,
+            );
+          },
+        );
         const id = slots[0].id;
         const { businessClients, clientHistory } =
           await import("../app/lib/business-clients");
@@ -689,6 +740,12 @@ test(
         const client = sessions[winner];
         const r = results[winner]!;
         assert.equal(r.locale, "ca");
+        assert.equal(
+          (
+            await searchBusinesses("viewer", "es", "Consulta", true, 1)
+          ).items.find((item) => item.slug === a.slug)?.slot,
+          slots[1].id,
+        );
         assert.match(r.conditions ?? "", /^Normes v1/);
         assert.equal(await book(a.id, client, slots[1].id, "Test", 1), null);
         assert.equal(await change(b.id, r.id, "CANCELED"), null);

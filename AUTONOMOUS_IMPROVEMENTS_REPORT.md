@@ -71,3 +71,9 @@ Negocio y cliente comparten en memoria una reserva de ejemplo. El calendario usa
 ## Revisión legal previa a producción
 
 Textos y avisos en tres idiomas, copia de aceptación, resumen de reserva y justificante, restricciones de caché y pruebas. Las 18 rutas legales respondieron con HTTP 200 en local. Pasaron 51 pruebas, compilación, TypeScript y ESLint de los archivos revisados. Ver [efectos al publicar y comprobaciones pendientes](docs/revision-legal-produccion.md). No se ha publicado ni se han alterado las aceptaciones existentes.
+
+## Buscador de negocios para clientes
+
+Acceso desde Inicio y Negocios con sesión de cliente. Búsqueda por nombre, actividad, enlace y servicios disponibles, con filtro de plazas, favoritos y acceso al turno. El listado requiere una agenda con al menos un turno publicado, actividad admitida y aceptación vigente. Se excluyen contactos y datos internos. La disponibilidad es orientativa y se vuelve a comprobar al reservar.
+
+Validación local con agenda ficticia, búsqueda con tilde, favorito y turno preseleccionado. Se probaron también agendas sin plazas y búsquedas vacías de resultados en PostgreSQL. Pasaron 52 pruebas, compilación, TypeScript y ESLint de los archivos modificados. Sin migraciones ni publicación.

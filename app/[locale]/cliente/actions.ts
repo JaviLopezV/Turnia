@@ -216,6 +216,14 @@ export async function account(form: FormData) {
         });
       else await prisma.customerFavorite.deleteMany({ where: pair });
     }
+    if (data.from === "search") {
+      const params = new URLSearchParams({ tab: "search" });
+      if (typeof data.q === "string") params.set("q", data.q.slice(0, 160));
+      if (data.free === "1") params.set("free", "1");
+      if (typeof data.page === "string" && /^[1-9]\d{0,4}$/.test(data.page))
+        params.set("page", data.page);
+      redirect(home + "?" + params + "#negocios");
+    }
     redirect(data.from === "favorites" ? home + "?tab=favorites" : back);
   }
   redirect(home);

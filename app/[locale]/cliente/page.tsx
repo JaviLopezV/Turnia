@@ -1,4 +1,5 @@
 import DataNotice from "../components/DataNotice";
+import BusinessSearch, { SearchBox } from "./BusinessSearch";
 import { Workspace, DateTile } from "../components/Workspace";
 import { AreaSwitch, PanelNav } from "../empresa/AreaNav";
 import PasswordInput from "../empresa/PasswordInput";
@@ -28,9 +29,19 @@ export default async function CustomerPage({
     msg?: string;
     page?: string;
     date?: string;
+    q?: string;
+    free?: string;
   }>;
 }) {
-  const { tab = "", slug = "", msg = "", page, date } = await searchParams;
+  const {
+    tab = "",
+    slug = "",
+    msg = "",
+    page,
+    date,
+    q,
+    free,
+  } = await searchParams;
   const locale = await getLocale(),
     t = agendaText(locale);
   const L = (es: string, en: string, ca: string) =>
@@ -341,13 +352,15 @@ export default async function CustomerPage({
     ["security", t("Seguridad")],
     ["privacy", t("Privacidad")],
   ];
+  const searchTab = ["search", t("Negocios")];
   const tabs = [
     allTabs[0],
+    searchTab,
     allTabs[1],
     allTabs[3],
     ["profile", t("Mi cuenta")],
   ];
-  const current = allTabs.find(([id]) => id === tab)?.[0] ?? "";
+  const current = [...allTabs, searchTab].find(([id]) => id === tab)?.[0] ?? "";
   const accountTab = allTabs.slice(4).some(([id]) => id === current);
   const subTabs = accountTab
     ? allTabs.slice(4)
@@ -483,6 +496,16 @@ export default async function CustomerPage({
             {notice}
           </p>
         )}
+        {start && <SearchBox compact />}
+        {current === "search" && (
+          <BusinessSearch
+            locale={locale}
+            customerId={me.id}
+            q={q}
+            page={index + 1}
+            available={free === "1"}
+          />
+        )}
         {(start || history || current === "bookings") && (
           <section>
             <div className="row">
@@ -567,10 +590,11 @@ export default async function CustomerPage({
             {!displayed.length && (
               <p className="emptyCopy">
                 {L(
-                  "No hay citas aquí. Abre el enlace de un negocio para reservar.",
-                  "Nothing here yet. Open a business link to book.",
-                  "No hi ha cites. Obre l’enllaç d’un negoci per reservar.",
-                )}
+                  "Aquí no hay citas.",
+                  "No bookings here.",
+                  "Aquí no hi ha cites.",
+                )}{" "}
+                <Link href={link("search")}>{t("Buscar negocios")} →</Link>
               </p>
             )}
             {displayed.map(({ id, slot, state }) => (
@@ -619,7 +643,10 @@ export default async function CustomerPage({
         )}
         {(start || current === "favorites") && (
           <section>
-            <h2>{t("Favoritos")}</h2>
+            <div className="row">
+              <h2>{t("Favoritos")}</h2>
+              <Link href={link("search")}>{t("Buscar negocios")} →</Link>
+            </div>
             {!favorites.length && (
               <p className="emptyCopy">
                 {L(

@@ -38,6 +38,7 @@ const icons: Record<string, string> = {
   servicios: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   compartir: "M12 15V3m-5 5 5-5 5 5M4 13v8h16v-8",
   perfil: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zM13 14h4v6h-4z",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",
   favorites: "M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6z",
   profile: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
 };

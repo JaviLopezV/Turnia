@@ -46,7 +46,7 @@ const businesses = [
 const clients = [
   [
     "¿Dónde reservo?",
-    "Pide al centro su enlace. No necesitas una cuenta de empresa. Abre el enlace y verifica tu correo. El acceso dura una hora y solo sirve en ese centro. Las horas corresponden a la España peninsular.",
+    "En el área de clientes, abre Negocios y busca por nombre, actividad, servicio o enlace. Filtra por plazas libres o guarda la agenda en Favoritos. Sin cuenta, abre el enlace del centro y verifica tu correo. El acceso de invitado dura una hora. Los horarios son peninsulares.",
   ],
   [
     "¿Y si no recibo el código?",
