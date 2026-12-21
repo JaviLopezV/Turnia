@@ -516,3 +516,79 @@
     gap: 5px;
   }
 }
+
+.agenda .viewChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--turnia-blue);
+  border-radius: 14px;
+  width: fit-content;
+  margin: 0 0 16px;
+}
+.agenda .viewChoices a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  padding: 8px clamp(8px, 1.3vw, 18px);
+  font-size: 14px;
+  border-radius: 10px;
+  color: var(--turnia-muted);
+}
+.agenda .viewChoices a[aria-current],
+.agenda .viewChoices a:hover {
+  background: white;
+  color: var(--turnia-violet);
+  box-shadow: 0 2px 6px #211d5712;
+}
+
+.agenda .panelCompact .accountLinks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.agenda .businessGoogle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 16px;
+  border: 1px solid var(--turnia-border);
+  border-radius: 100px;
+  color: var(--turnia-navy);
+  background: white;
+  text-decoration: none;
+}
+.agenda .businessGoogle:hover {
+  background: var(--turnia-mist);
+}
+.agenda .businessDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--turnia-muted);
+  font-size: 14px;
+}
+.agenda .businessDivider::before,
+.agenda .businessDivider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--turnia-line);
+}
+.agenda .accountBox input[readonly] {
+  background: var(--turnia-mist);
+  color: var(--turnia-muted);
+}
+
+.agenda .accountBox .accessLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.agenda .accountBox .accessLinks a:last-child {
+  display: flex;
+}

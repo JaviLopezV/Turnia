@@ -16,10 +16,25 @@ import { prisma } from "@/app/lib/prisma";
 import { digest, owner } from "@/app/lib/owner";
 import { rateLimitOr429 } from "@/app/lib/rateLimit";
 import { audit, change, lock, rules } from "@/app/lib/protection";
-import { issueCode, pendingCode, redeemCode } from "@/app/lib/business-codes";
+import { googleEnabled } from "@/app/lib/customer";
+import {
+  ownerMaxAge as maxAge,
+  googleTicketKey,
+  pendingBusinessGoogle,
+  linkBusinessGoogle,
+  registerBusinessGoogle,
+  ownerSession,
+} from "@/app/lib/business-google";
+import {
+  type Signup,
+  issueCode,
+  pendingCode,
+  redeemCode,
+} from "@/app/lib/business-codes";
 import { mail, notifyReservation } from "@/app/lib/guest-mail";
 import { profile } from "@/app/lib/business-profile";
-import { publish, methods } from "@/app/lib/agenda";
+import { isMode, validDay } from "@/app/lib/owner-calendar";
+import { previewSchedule, publish, methods } from "@/app/lib/agenda";
 
 import { getLocale } from "next-intl/server";
 const label = z.string().trim().min(2).max(90);
@@ -38,7 +53,7 @@ const options = {
   sameSite: "lax" as const,
   path: "/",
 };
-const maxAge = 7 * 86400;
+
 async function paths() {
   const locale = await getLocale();
   const panel = "/" + locale + "/empresa";
@@ -112,15 +127,24 @@ export async function access(form: FormData) {
 
   const data = Object.fromEntries(form);
   const intent = data.intent;
-  const formPath =
-    intent === "signup"
-      ? start.signup
-      : intent === "recover"
-        ? start.recover
-        : panel + "/acceso";
-  if (await limited("empresa")) redirect(formPath + "?msg=limit");
-  const parsed = email.safeParse(data.email);
-  if (!parsed.success) redirect(formPath + "?msg=fields");
+  const google = intent === "googleSignup" || intent === "googleLink";
+  const signup = intent === "signup" || intent === "googleSignup";
+  const path = signup
+    ? start.signup
+    : intent === "recover"
+      ? start.recover
+      : panel + "/acceso";
+  const formPath = path + (google ? "?google=1&msg=" : "?msg=");
+  if (await limited("empresa")) redirect(formPath + "limit");
+  const jar = await cookies();
+  const ticket =
+    google && googleEnabled
+      ? await pendingBusinessGoogle(jar.get(googleTicketKey)?.value ?? "")
+      : null;
+  if (google && (!ticket || signup === !!ticket.businessId))
+    redirect(path + "?msg=expired");
+  const parsed = email.safeParse(ticket?.email ?? data.email);
+  if (!parsed.success) redirect(formPath + "fields");
   const address = parsed.data;
   if (intent === "recover") {
     const b = await prisma.business.findUnique({
@@ -133,36 +157,62 @@ export async function access(form: FormData) {
       version: b ? digest(b.password) : null,
     });
   }
-  const password = passwordSchema.safeParse(data.password);
-  if (!password.success) redirect(formPath + "?msg=fields");
-  if (intent === "signup") {
+  // Google-only signups have no usable password until the owner sets one via email recovery.
+  const password = passwordSchema.safeParse(
+    ticket && signup && !data.password
+      ? randomBytes(32).toString("hex")
+      : data.password,
+  );
+  if (!password.success) redirect(formPath + "fields");
+  if (signup) {
     const account = profile.and(z.object({ slug })).safeParse(data);
-    if (!accepts(data)) redirect(formPath + "?msg=legal");
+    if (!accepts(data)) redirect(formPath + "legal");
     if (
       !account.success ||
       !allowedBusiness(account.data) ||
       data.risk !== "yes"
     )
-      redirect(formPath + "?msg=fields");
+      redirect(formPath + "fields");
     if (
       await prisma.business.findFirst({
         where: { OR: [{ email: address }, { slug: account.data.slug }] },
         select: { id: true },
       })
     )
-      redirect(formPath + "?msg=taken");
-    return sendCode(address, {
+      redirect(formPath + "taken");
+    const payload: Signup = {
       purpose: "signup",
       ...account.data,
       version: legalVersion,
       locale: locale === "en" || locale === "ca" ? locale : "es",
       password: await bcrypt.hash(password.data, 12),
-    });
+    };
+    if (!ticket) return sendCode(address, payload);
+    if (!ticket.authoritative) {
+      return sendCode(address, { ...payload, googleId: ticket.googleId });
+    }
+    const token = randomBytes(32).toString("hex");
+    const result = await registerBusinessGoogle(
+      ticket,
+      payload,
+      ownerSession(token),
+    );
+    if (!result) redirect(path + "?msg=expired");
+    if (result.status === "taken") redirect(formPath + "taken");
+    return welcome(result, token, locale, panel);
   }
-  if (intent !== "login") redirect(formPath + "?msg=fields");
+  if (ticket) {
+    const token = randomBytes(32).toString("hex");
+    if (!(await linkBusinessGoogle(ticket, password.data, ownerSession(token))))
+      redirect(formPath + "login");
+    jar.delete(googleTicketKey);
+    jar.set("agenda-owner", token, { ...options, maxAge });
+    redirect(panel + "?msg=linked");
+  }
+  if (intent !== "login") redirect(formPath + "fields");
   const b = await prisma.business.findUnique({ where: { email: address } });
   if (!b || !(await bcrypt.compare(password.data, b.password)))
-    redirect(formPath + "?msg=login");
+    redirect(formPath + "login");
   const token = randomBytes(32).toString("hex");
   const updated = await prisma.business.updateMany({
     where: { id: b.id, password: b.password },
@@ -171,7 +221,7 @@ export async function access(form: FormData) {
       expires: new Date(Date.now() + maxAge * 1000),
     },
   });
-  if (!updated.count) redirect(formPath + "?msg=login");
+  if (!updated.count) redirect(formPath + "login");
   (await cookies()).set("agenda-owner", token, { ...options, maxAge });
   redirect(panel);
 }
@@ -223,6 +273,17 @@ export async function confirmAccount(form: FormData) {
   jar.delete(key);
   if (result.status === "reset") redirect(panel + "/acceso?msg=changed");
   if (result.status === "taken") redirect(start.signup + "?msg=taken");
+  return welcome(result, token, locale, panel);
+}
+
+async function welcome(
+  result: { email: string; slug: string },
+  token: string,
+  locale: string,
+  panel: string,
+) {
+  const jar = await cookies();
+  jar.delete(googleTicketKey);
   jar.set("agenda-owner", token, { ...options, maxAge });
   try {
     const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
@@ -248,6 +309,30 @@ export async function confirmAccount(form: FormData) {
   }
   redirect(panel + "?msg=activated");
 }
+function readSeries(form: FormData) {
+  const data = Object.fromEntries(form);
+  return series.safeParse({
+    ...data,
+    local: data.local ?? String(data.date) + "T" + String(data.time),
+  });
+}
+const series = z.object({
+  id: z.string().min(1).max(100),
+  local: z.iso
+    .datetime({ local: true, precision: -1 })
+    .refine((v) => v.length === 16),
+  weeks: z.coerce.number().int().min(1).max(12),
+  count: z.coerce.number().int().min(1).max(12),
+});
+
+export async function preview(form: FormData) {
+  const b = await owner();
+  const parsed = readSeries(form);
+  if (!b || !parsed.success) return false;
+  const { id, local, weeks, count } = parsed.data;
+  return previewSchedule(b.id, id, local, weeks, count);
+}
+
 export async function manage(form: FormData) {
   const { panel, locale } = await paths();
 
@@ -264,7 +349,16 @@ export async function manage(form: FormData) {
       ["policy", "politicas"],
     ]).get(String(data.intent)) ??
     (data.history === "1" ? "historial" : "turnos");
-  const resultPath = panel + "?tab=" + tab + "&msg=";
+  const context = new URLSearchParams({ tab });
+  if (tab === "turnos" || tab === "historial" || tab === "horarios") {
+    if (typeof data.page === "string" && /^[1-9]\d{0,4}$/.test(data.page))
+      context.set("page", data.page);
+    if (validDay(data.day)) context.set("day", data.day);
+    if (isMode(data.view)) context.set("view", data.view);
+    if (typeof data.filter === "string" && data.filter.length <= 100)
+      context.set("filter", data.filter);
+  }
+  const resultPath = panel + "?" + context + "&msg=";
   const invalid = resultPath + "invalid";
   if (
     ["service", "open", "publish", "CONFIRMED"].includes(String(data.intent)) &&
@@ -332,15 +426,7 @@ export async function manage(form: FormData) {
       break;
     }
     case "publish": {
-      const p = z
-        .object({
-          local: z.iso
-            .datetime({ local: true, precision: -1 })
-            .refine((v) => v.length === 16),
-          weeks: z.coerce.number().int().min(1).max(12),
-          count: z.coerce.number().int().min(1).max(12),
-        })
-        .safeParse(data);
+      const p = readSeries(form);
       if (!p.success) redirect(invalid);
       if (
         !(await publish(
@@ -352,7 +438,12 @@ export async function manage(form: FormData) {
         ))
       )
         redirect(resultPath + "overlap");
-      break;
+      redirect(
+        panel +
+          "?tab=turnos&view=day&day=" +
+          p.data.local.slice(0, 10) +
+          "&msg=ok",
+      );
     }
     case "close":
     case "open":

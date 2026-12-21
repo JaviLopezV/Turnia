@@ -59,6 +59,7 @@ export async function exportData(scope: string, id: string) {
     select: {
       name: true,
       email: true,
+      googleId: true,
       slug: true,
       sector: true,
       contact: true,
@@ -209,6 +210,7 @@ export async function closeEmptyBusiness(
         contact: "",
         email: "closed:" + id,
         password: "",
+        googleId: null,
         sessionHash: null,
         expires: null,
         terms: "",

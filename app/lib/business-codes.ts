@@ -2,6 +2,7 @@ import { legalVersion, evidence } from "./legal";
 import { allowedBusiness } from "./sectors";
 import "server-only";
 import { createHmac, randomBytes, randomInt } from "node:crypto";
+import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "./prisma";
 import { audit, hash, riskNotice, rules } from "./protection";
@@ -9,6 +10,7 @@ import { audit, hash, riskNotice, rules } from "./protection";
 const pending = z.discriminatedUnion("purpose", [
   z.object({
     purpose: z.literal("signup"),
+    googleId: z.string().optional(),
     version: z.string(),
     locale: z.enum(["es", "ca", "en"]),
     name: z.string(),
@@ -126,34 +128,46 @@ export async function redeemCode(
       return changed.count ? { status: "reset" as const } : null;
     }
     if (data.purpose !== "signup" || action.purpose !== "signup") return null;
-    if (data.version !== legalVersion || !allowedBusiness(data)) return null;
-    const [business] = await tx.business.createManyAndReturn({
-      data: [
-        {
-          name: data.name,
-          slug: data.slug,
-          sector: data.sector,
-          contact: data.contact,
-          password: data.password,
-          email: row.email,
-          sessionHash: action.sessionHash,
-          expires: action.expires,
-        },
-      ],
-      skipDuplicates: true,
-    });
-    if (!business) return { status: "taken" as const };
-    await tx.legalAcceptance.create({
-      data: {
-        businessId: business.id,
-        ...evidence(data.locale, row.email, business),
-      },
-    });
-    await audit(tx, business.id, "POLICY", rules(business) + " " + riskNotice);
-    return {
-      status: "created" as const,
-      email: business.email,
-      slug: business.slug,
-    };
+    return createBusiness(tx, row.email, data, action);
   });
+}
+
+export type Signup = Extract<Payload, { purpose: "signup" }>;
+export type OwnerSession = { sessionHash: string; expires: Date };
+export async function createBusiness(
+  tx: Prisma.TransactionClient,
+  address: string,
+  data: Signup,
+  action: OwnerSession,
+) {
+  if (data.version !== legalVersion || !allowedBusiness(data)) return null;
+  const [business] = await tx.business.createManyAndReturn({
+    data: [
+      {
+        name: data.name,
+        slug: data.slug,
+        sector: data.sector,
+        contact: data.contact,
+        password: data.password,
+        googleId: data.googleId,
+        email: address,
+        sessionHash: action.sessionHash,
+        expires: action.expires,
+      },
+    ],
+    skipDuplicates: true,
+  });
+  if (!business) return { status: "taken" as const };
+  await tx.legalAcceptance.create({
+    data: {
+      businessId: business.id,
+      ...evidence(data.locale, address, business),
+    },
+  });
+  await audit(tx, business.id, "POLICY", rules(business) + " " + riskNotice);
+  return {
+    status: "created" as const,
+    email: business.email,
+    slug: business.slug,
+  };
 }

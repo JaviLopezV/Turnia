@@ -1,0 +1,258 @@
+.agenda .schedule {
+  box-shadow: 0 12px 40px #211d5708;
+}
+.agenda .schedule h2,
+.agenda .schedule .viewChoices {
+  margin: 0;
+}
+.agenda .scheduleTools,
+.agenda .dateBar,
+.agenda .slotTotals {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.agenda .scheduleTools {
+  justify-content: space-between;
+}
+.agenda .scheduleTools select {
+  width: min(100%, 320px);
+  font-size: 16px;
+}
+.agenda .dateBar {
+  justify-content: center;
+  gap: 6px;
+  border-top: 1px solid var(--turnia-line);
+  padding-top: 14px;
+}
+.agenda .dateBar a {
+  text-decoration: none;
+  padding: 8px;
+  min-width: 44px;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 26px;
+  line-height: 28px;
+}
+.agenda .dateBar a:last-child {
+  font-size: 14px;
+  background: var(--turnia-mist);
+}
+.agenda .dateBar strong {
+  text-align: center;
+  flex: 0 1 245px;
+}
+.agenda .dateGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+.agenda .dateGrid a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 64px;
+  text-decoration: none;
+  color: var(--turnia-navy);
+  background: var(--turnia-mist);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.agenda .dateGrid span {
+  font-size: 12px;
+  line-height: 18px;
+  height: 18px;
+}
+.agenda .dateGrid span:not(:empty) {
+  min-width: 23px;
+  border-radius: 10px;
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
+}
+.agenda .dateGrid a[data-today="true"] {
+  box-shadow: inset 0 0 0 2px var(--turnia-lavender);
+}
+.agenda .dateBar a:hover,
+.agenda .dateGrid a:hover {
+  background: var(--turnia-blue);
+}
+.agenda .dateGrid a[aria-current] {
+  background: var(--turnia-violet);
+  color: white;
+}
+.agenda .slotTotals h2 {
+  margin: 0 auto 0 0;
+  font-size: 22px;
+}
+.agenda .slotTotals span {
+  color: var(--turnia-muted);
+  font-size: 14px;
+}
+.agenda .slotTotals b {
+  color: var(--turnia-navy);
+}
+.agenda button.slotRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 4fr auto auto;
+  gap: 20px;
+  align-items: center;
+  color: var(--turnia-navy);
+  background: white;
+  border: 1px solid var(--turnia-line);
+  border-radius: 18px;
+  margin: 10px 0;
+  text-align: left;
+  padding: 20px;
+}
+.agenda button.slotRow:hover {
+  border-color: var(--turnia-violet);
+  box-shadow: 0 6px 20px #211d570d;
+}
+.slotRow time {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.slotRow small {
+  display: block;
+}
+.slotRow progress {
+  display: block;
+  max-width: 100%;
+  height: 8px;
+  margin-top: 6px;
+  accent-color: var(--turnia-violet);
+}
+.slotState {
+  background: var(--turnia-mist);
+  padding: 7px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+.slotState[data-open="true"] {
+  background: #e2f7ee;
+  color: #126447;
+}
+.agenda .slotState small {
+  color: #893e10;
+}
+.agenda .slotDrawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  max-width: 100%;
+  width: 530px;
+  padding: 0;
+  border: none;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+.slotDrawer::backdrop {
+  background: #12173580;
+}
+.slotDrawer > div {
+  padding: clamp(16px, 4vw, 32px);
+  min-height: 100%;
+}
+.agenda .slotDrawer > div > button {
+  display: block;
+  margin: 0 0 18px auto;
+  min-height: 44px;
+}
+body:has(.slotDrawer[open]) {
+  overflow: hidden;
+}
+.agenda .composer fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.agenda .composer input,
+.agenda .composer select {
+  font-size: 16px;
+}
+.agenda .seriesPreview {
+  background: var(--turnia-mist);
+  padding: 18px;
+  border-radius: 14px;
+}
+.seriesPreview ul {
+  max-height: 200px;
+  overflow: auto;
+  margin-bottom: 0;
+}
+@media (max-width: 650px) {
+  .agenda .schedule {
+    padding: 12px;
+  }
+  .agenda .schedule h2 {
+    font-size: 20px;
+  }
+  .agenda .schedule .row {
+    gap: 6px;
+  }
+  .agenda .schedule .cta {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .agenda .scheduleTools select,
+  .agenda .schedule .viewChoices {
+    width: 100%;
+  }
+  .agenda .schedule .viewChoices a {
+    flex: 1;
+    padding: 5px 2px;
+  }
+  .agenda .dateBar {
+    gap: 0;
+    flex-wrap: nowrap;
+    font-size: 14px;
+  }
+  .agenda .dateGrid {
+    gap: 3px;
+  }
+  .agenda .dateGrid a {
+    min-height: 52px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  .agenda .dateGrid small {
+    font-size: 12px;
+  }
+  .agenda .slotTotals {
+    gap: 8px;
+  }
+  .agenda .slotTotals h2 {
+    width: 100%;
+  }
+  .agenda .slotTotals span {
+    font-size: 13px;
+  }
+  .agenda button.slotRow {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 14px;
+  }
+  .slotRow time {
+    font-size: 19px;
+  }
+  .slotRow .slotState {
+    grid-column: 2;
+    justify-self: start;
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+  .slotRow > span:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .slotRow progress {
+    width: 100%;
+  }
+  .agenda .slotDrawer {
+    width: 100%;
+  }
+}

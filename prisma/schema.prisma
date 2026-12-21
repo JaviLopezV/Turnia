@@ -125,6 +125,7 @@ model Booking {
 }
 
 model Business {
+  googleId String? @unique
   retentionDays Int?
   blockDays Int?
   favorites CustomerFavorite[]

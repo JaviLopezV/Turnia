@@ -1,3 +1,8 @@
+import { googleEnabled } from "@/app/lib/customer";
+import {
+  googleTicketKey,
+  pendingBusinessGoogle,
+} from "@/app/lib/business-google";
 import { AreaSwitch } from "../AreaNav";
 import PasswordInput from "../PasswordInput";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -14,7 +19,7 @@ export default async function Account({
   searchParams,
 }: {
   params: Promise<{ locale: string; access: string }>;
-  searchParams: Promise<{ msg?: string; slug?: string }>;
+  searchParams: Promise<{ msg?: string; slug?: string; google?: string }>;
 }) {
   const { locale, access } = await params;
   const t = agendaText(locale);
@@ -26,7 +31,7 @@ export default async function Account({
     notFound();
   const root = "/" + locale + "/empresa";
   if (await owner()) redirect(root);
-  const { msg, slug } = await searchParams;
+  const { msg, slug, google } = await searchParams;
   if (access === "recuperar")
     return (
       <Frame back>
@@ -140,28 +145,76 @@ export default async function Account({
     );
   }
   const signup = access === "registro";
+  const ticket =
+    google === "1" && googleEnabled
+      ? await pendingBusinessGoogle(
+          (await cookies()).get(googleTicketKey)?.value ?? "",
+        )
+      : null;
+  if (google === "1" && (!ticket || signup === !!ticket.businessId))
+    redirect(root + "/" + access + "?msg=expired");
+  const initialSlug =
+    typeof slug === "string" &&
+    slug.length <= 60 &&
+    /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
+      ? slug
+      : "";
+  const start =
+    "/api/customer/google/callback?" +
+    new URLSearchParams({ start: locale, area: "empresa", slug: initialSlug });
   return (
     <Frame back>
       <section className="accountBox">
         <AreaSwitch business />
-        <h1>{signup ? t("Registra tu negocio") : t("Iniciar sesión")}</h1>
-        <p>
-          {signup
-            ? t("Te enviaremos un código por correo para activar tu agenda.")
-            : t("Accede con el correo de tu empresa.")}
-        </p>
+        <h1>
+          {ticket && !signup
+            ? t("Vincular Google")
+            : signup
+              ? t("Registra tu negocio")
+              : t("Iniciar sesión")}
+        </h1>
         <Notice msg={msg} />
-        <Credentials
-          signup={signup}
-          initialSlug={
-            typeof slug === "string" &&
-            slug.length <= 60 &&
-            /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
-              ? slug
-              : ""
-          }
-        />
+        {googleEnabled && !ticket && (
+          <>
+            <a className="businessGoogle" href={start}>
+              {t("Continuar con Google")}
+            </a>
+            <div className="businessDivider">{t("o con correo")}</div>
+          </>
+        )}
         <p>
+          {ticket
+            ? signup
+              ? ticket.authoritative
+                ? t(
+                    "Google ha verificado tu correo. Completa los datos de tu negocio.",
+                  )
+                : t(
+                    "Completa los datos de tu negocio. Te enviaremos un código para confirmar el correo.",
+                  )
+              : t(
+                  "Ya hay un negocio con este correo. Confirma su contraseña de Turnia para vincular Google.",
+                )
+            : signup
+              ? t("Te enviaremos un código por correo para activar tu agenda.")
+              : t("Accede con el correo de tu empresa.")}
+        </p>
+        {ticket && (
+          <p>
+            <strong>{ticket.email}</strong> ·{" "}
+            <a href={start}>{t("Cambiar cuenta")}</a>
+          </p>
+        )}
+        <Credentials
+          google={
+            ticket
+              ? { email: ticket.email, authoritative: ticket.authoritative }
+              : undefined
+          }
+          signup={signup}
+          initialSlug={initialSlug}
+        />
+        <p className="accessLinks">
           {!signup && (
             <>
               <Link href={root + "/recuperar"}>
@@ -170,10 +223,16 @@ export default async function Account({
               <br />
             </>
           )}
-          {signup ? t("¿Ya tienes cuenta?") : t("¿Aún no tienes cuenta?")}{" "}
-          <Link href={root + (signup ? "/acceso" : "/registro")}>
-            {signup ? t("Inicia sesión") : t("Registra tu negocio")}
-          </Link>
+          {ticket ? (
+            <Link href={root + "/" + access}>{t("Continuar sin Google")}</Link>
+          ) : (
+            <>
+              {signup ? t("¿Ya tienes cuenta?") : t("¿Aún no tienes cuenta?")}{" "}
+              <Link href={root + (signup ? "/acceso" : "/registro")}>
+                {signup ? t("Inicia sesión") : t("Registra tu negocio")}
+              </Link>
+            </>
+          )}
         </p>
       </section>
     </Frame>

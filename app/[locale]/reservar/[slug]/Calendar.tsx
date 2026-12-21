@@ -362,7 +362,7 @@ export default function Calendar({
               ) : managing ? (
                 <Link
                   className="manageSlot"
-                  href={`/${locale}/empresa?tab=turnos#turno-${selected.id}`}
+                  href={`/${locale}/empresa?tab=turnos&view=day&day=${selected.date}&slot=${selected.id}`}
                 >
                   {t("Gestionar turno →")}
                 </Link>

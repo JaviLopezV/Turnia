@@ -339,6 +339,155 @@ test(
       },
     );
     await t.test(
+      "Google business registration keeps customer identity separate and checks email authority",
+      async () => {
+        const {
+          beginBusinessGoogle,
+          pendingBusinessGoogle,
+          registerBusinessGoogle,
+          ownerSession,
+        } = await import("../app/lib/business-google");
+        const { legalVersion } = await import("../app/lib/legal");
+        const { closeEmptyBusiness } = await import("../app/lib/privacy");
+        const email = "workspace@example.invalid",
+          googleId = "subject-workspace";
+        const profile = await prisma.customer.create({
+          data: { email, googleId, name: "Demo", password: "unused" },
+        });
+        const signup = {
+          version: legalVersion,
+          locale: "es" as const,
+          purpose: "signup" as const,
+          slug: "google-test",
+          name: "Studio",
+          contact: "Office",
+          sector: "Yoga",
+          password: "unused",
+        };
+        const session = ownerSession("demo-google");
+        const external = await beginBusinessGoogle(email, googleId);
+        assert.equal(external?.kind, "signup");
+        const unverified = await pendingBusinessGoogle(external.token);
+        assert(unverified);
+        assert.equal(
+          await registerBusinessGoogle(unverified, signup, session),
+          null,
+        );
+        const start = await beginBusinessGoogle(
+          email,
+          googleId,
+          "example.invalid",
+        );
+        assert.equal(start?.kind, "signup");
+        const ticket = await pendingBusinessGoogle(start.token);
+        assert(ticket);
+        assert.equal(
+          (await registerBusinessGoogle(ticket, signup, session))?.status,
+          "created",
+        );
+        assert.equal(await pendingBusinessGoogle(start.token), null);
+        assert.equal(
+          await registerBusinessGoogle(ticket, signup, session),
+          null,
+        );
+        const business = await prisma.business.findUniqueOrThrow({
+          where: { googleId },
+          include: { acceptances: true },
+        });
+        assert.equal(business.acceptances[0].version, legalVersion);
+        assert.equal(await beginBusinessGoogle(email, "other-google"), null);
+        assert.equal(
+          await beginBusinessGoogle("other@example.invalid", googleId),
+          null,
+        );
+        assert.equal(
+          await closeEmptyBusiness(
+            business.id,
+            signup.password,
+            session.sessionHash,
+          ),
+          true,
+        );
+        assert.equal(
+          await prisma.business.findUnique({ where: { googleId } }),
+          null,
+        );
+        assert.equal(
+          (await prisma.customer.findUniqueOrThrow({ where: { googleId } })).id,
+          profile.id,
+        );
+      },
+    );
+    await t.test(
+      "link requires current password and fresh ticket, then rotates business session",
+      async () => {
+        const {
+          beginBusinessGoogle,
+          pendingBusinessGoogle,
+          linkBusinessGoogle,
+          ownerSession,
+        } = await import("../app/lib/business-google");
+        const bcrypt = await import("bcryptjs");
+        const email = "owner-link@example.invalid",
+          googleId = "subject-link";
+        const password = await bcrypt.hash("only-for-testing", 4);
+        const account = await prisma.business.create({
+          data: {
+            email,
+            password,
+            slug: "test-link",
+            name: "Demo",
+            sector: "Yoga",
+            contact: "Office",
+          },
+        });
+        const session = ownerSession("test-login");
+        const expired = await beginBusinessGoogle(email, googleId);
+        assert.equal(expired?.kind, "link");
+        const stale = await pendingBusinessGoogle(expired.token);
+        assert(stale);
+        await prisma.businessCode.update({
+          where: { id: stale.id },
+          data: { expires: new Date(0) },
+        });
+        assert.equal(
+          await linkBusinessGoogle(stale, "only-for-testing", session),
+          false,
+        );
+        const start = await beginBusinessGoogle(email, googleId);
+        assert.equal(start?.kind, "link");
+        const ticket = await pendingBusinessGoogle(start.token);
+        assert(ticket);
+        assert.equal(
+          await linkBusinessGoogle(ticket, "wrong-password", session),
+          false,
+        );
+        assert.equal(
+          (
+            await prisma.business.findUniqueOrThrow({
+              where: { id: account.id },
+            })
+          ).googleId,
+          null,
+        );
+        assert.equal(
+          await linkBusinessGoogle(ticket, "only-for-testing", session),
+          true,
+        );
+        assert.equal(
+          await linkBusinessGoogle(ticket, "only-for-testing", session),
+          false,
+        );
+        const login = await beginBusinessGoogle(email, googleId);
+        assert.equal(login?.kind, "login");
+        const result = await prisma.business.findUniqueOrThrow({
+          where: { googleId },
+        });
+        assert.equal(result.sessionHash, ownerSession(login.token).sessionHash);
+        assert.equal(result.password, password);
+      },
+    );
+    await t.test(
       "expired or exhausted codes cannot activate a business",
       async () => {
         const { issueCode, redeemCode } =
@@ -386,7 +535,7 @@ test(
     await t.test(
       "business isolation, weekly schedules and concurrent last seat",
       async (scenario) => {
-        const { publish } = await import("../app/lib/agenda");
+        const { publish, previewSchedule } = await import("../app/lib/agenda");
         const { evidence, legalVersion, accepts } =
           await import("../app/lib/legal");
         const [a, b] = await Promise.all(
@@ -441,10 +590,29 @@ test(
           data: { sector: "Yoga" },
         });
         assert.equal(await publish(b.id, service.id, local, 1, 1), false);
+        assert.equal(
+          await previewSchedule(b.id, service.id, local, 1, 1),
+          false,
+        );
+        const preview = await previewSchedule(a.id, service.id, local, 2, 2);
+        assert(preview);
+        assert.equal(preview.length, 4);
+        assert.equal(
+          await prisma.slot.count({ where: { businessId: a.id } }),
+          0,
+        );
         assert.equal(await publish(a.id, service.id, local, 2, 2), true);
+        assert.equal(
+          await previewSchedule(a.id, service.id, local, 1, 1),
+          false,
+        );
         assert.equal(await publish(a.id, service.id, local, 1, 1), false);
         const slots = await prisma.slot.findMany({ orderBy: { start: "asc" } });
         assert.equal(slots.length, 4);
+        assert.deepEqual(
+          slots.map((s) => s.start),
+          preview,
+        );
         assert.equal(slots[0].start.getUTCHours(), 8);
         const id = slots[0].id;
         const { book, challenge, verify, change, guest, hash } =

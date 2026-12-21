@@ -54,11 +54,17 @@ export function PanelNav({
     <nav className="panelNav" aria-label={label}>
       <div className="panelWide">{links}</div>
       <div className="panelCompact">
-        <div>{links.slice(0, 3)}</div>
-        <details key={current}>
-          <summary>{secondary?.title ?? t("Más opciones")}</summary>
-          <div>{links.slice(3)}</div>
-        </details>
+        {links.length === 4 ? (
+          <div className="accountLinks">{links}</div>
+        ) : (
+          <>
+            <div>{links.slice(0, 3)}</div>
+            <details key={current}>
+              <summary>{secondary?.title ?? t("Más opciones")}</summary>
+              <div>{links.slice(3)}</div>
+            </details>
+          </>
+        )}
       </div>
     </nav>
   );

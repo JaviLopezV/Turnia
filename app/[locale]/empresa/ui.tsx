@@ -61,15 +61,20 @@ export function Action({
   id,
   intent,
   history = false,
+  context,
   children,
 }: {
   id?: string;
   intent: string;
   history?: boolean;
+  context?: Record<string, string>;
   children: React.ReactNode;
 }) {
   return (
     <form action={manage}>
+      {Object.entries(context ?? {}).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
       {history && <input type="hidden" name="history" value="1" />}
       <input type="hidden" name="id" value={id} />
       <SubmitButton className="light" value={intent}>
@@ -114,9 +119,11 @@ export function Profile({
   );
 }
 export function Credentials({
+  google,
   signup = false,
   initialSlug = "",
 }: {
+  google?: { email: string; authoritative: boolean };
   signup?: boolean;
   initialSlug?: string;
 }) {
@@ -159,14 +166,25 @@ export function Credentials({
       )}
       <label>
         {t("Correo de acceso")}
-        <input name="email" type="email" autoComplete="email" required />
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          readOnly={!!google}
+          defaultValue={google?.email}
+        />
       </label>
       <PasswordInput
-        label={t("Contraseña")}
+        label={
+          google && signup
+            ? t("Contraseña alternativa (opcional)")
+            : t("Contraseña")
+        }
         name="password"
 
         minLength={10}
-        required
+        required={!(signup && google)}
         autoComplete={signup ? "new-password" : "current-password"}
         placeholder={t("Mínimo 10 caracteres")}
       />
@@ -177,13 +195,32 @@ export function Credentials({
         </label>
       )}
       {signup && <Agreement />}
-      <SubmitButton value={signup ? "signup" : "login"}>
-        {signup ? t("Enviar código de verificación") : t("Entrar")}
+      <SubmitButton
+        value={
+          google
+            ? signup
+              ? "googleSignup"
+              : "googleLink"
+            : signup
+              ? "signup"
+              : "login"
+        }
+      >
+        {google && !signup
+          ? t("Vincular Google e iniciar sesión")
+          : google?.authoritative
+            ? t("Crear mi agenda")
+            : signup
+              ? t("Enviar código de verificación")
+              : t("Entrar")}
       </SubmitButton>
     </form>
   );
 }
 const messages: Record<string, string> = {
+  google:
+    "No se pudo completar el acceso con Google. Vuelve a intentarlo o usa tu contraseña.",
+  linked: "Google se ha vinculado a tu negocio.",
   legal: "Revisa los acuerdos y la actividad del negocio antes de continuar.",
   issued: "Revisa tu bandeja de entrada y la carpeta de spam.",
   password:

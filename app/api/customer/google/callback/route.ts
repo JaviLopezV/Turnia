@@ -1,3 +1,9 @@
+import {
+  beginBusinessGoogle,
+  googleTicketKey,
+  ownerMaxAge,
+} from "@/app/lib/business-google";
+import { owner } from "@/app/lib/owner";
 import { Issuer, generators } from "openid-client";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
@@ -19,14 +25,20 @@ export async function GET(req: NextRequest) {
     key = "turnia-google";
   const params = req.nextUrl.searchParams;
   const callback = origin + "/api/customer/google/callback";
-  const [state, nonce, verifier, savedLocale] =
+  const [state, nonce, verifier, savedLocale, savedArea, savedSlug] =
     jar.get(key)?.value.split("|") ?? [];
   const lang = params.has("start") ? params.get("start") : savedLocale;
   const locale = lang === "en" || lang === "ca" ? lang : "es";
-  const home = origin + "/" + locale + "/cliente";
-  const fail = () => NextResponse.redirect(home + "?msg=google");
-  if (await customer()) return NextResponse.redirect(home);
-  if (await limited("google", 15)) return fail();
+  // Only the initiating request selects the account type. Ignore callback query overrides.
+  const business =
+    (params.has("start") ? params.get("area") : savedArea) === "empresa";
+  const slug = params.get("slug") ?? "";
+  const home = origin + "/" + locale + (business ? "/empresa" : "/cliente");
+  const fail = () =>
+    NextResponse.redirect(home + (business ? "/acceso" : "") + "?msg=google");
+  if (business ? await owner() : await customer())
+    return NextResponse.redirect(home);
+  if (await limited(business ? "business-google" : "google", 15)) return fail();
   try {
     const issuer = await Issuer.discover("https://accounts.google.com");
     const client = new issuer.Client({
@@ -39,10 +51,24 @@ export async function GET(req: NextRequest) {
       const state = generators.state(),
         nonce = generators.nonce(),
         verifier = generators.codeVerifier();
-      jar.set(key, [state, nonce, verifier, locale].join("|"), {
-        ...cookieOptions,
-        maxAge: 600,
-      });
+      if (business) jar.delete(googleTicketKey);
+      jar.set(
+        key,
+        [
+          state,
+          nonce,
+          verifier,
+          locale,
+          business ? "empresa" : "cliente",
+          business && slug.length <= 60 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)
+            ? slug
+            : "",
+        ].join("|"),
+        {
+          ...cookieOptions,
+          maxAge: 600,
+        },
+      );
       return NextResponse.redirect(
         client.authorizationUrl({
           scope: "openid email",
@@ -64,6 +90,29 @@ export async function GET(req: NextRequest) {
     const claims = tokens.claims();
     const email = z.string().email().max(254).toLowerCase().parse(claims.email);
     if (claims.email_verified !== true || !claims.sub) return fail();
+    if (business) {
+      const result = await beginBusinessGoogle(
+        email,
+        claims.sub,
+        typeof claims.hd === "string" ? claims.hd : undefined,
+      );
+      if (!result) return fail();
+      if (result.kind === "login") {
+        jar.set("agenda-owner", result.token, {
+          ...cookieOptions,
+          maxAge: ownerMaxAge,
+        });
+        return NextResponse.redirect(home);
+      }
+      jar.set(googleTicketKey, result.token, { ...cookieOptions, maxAge: 600 });
+      const target = new URL(
+        home + (result.kind === "link" ? "/acceso" : "/registro"),
+      );
+      target.searchParams.set("google", "1");
+      if (savedSlug && result.kind === "signup")
+        target.searchParams.set("slug", savedSlug);
+      return NextResponse.redirect(target);
+    }
     const user = await prisma.customer.findUnique({
       where: { googleId: claims.sub },
     });

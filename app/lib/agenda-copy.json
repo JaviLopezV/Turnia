@@ -1,4 +1,74 @@
 {
+  "Si no creaste una contraseña, cierra sesión y usa «¿Has olvidado tu contraseña?» para definirla.": [
+    "If you didn’t set a password, sign out and use “Forgot your password?” to set one.",
+    "Si no vas crear una contrasenya, tanca la sessió i fes servir «Has oblidat la contrasenya?» per definir-la."
+  ],
+  "Para vincular Google, cierra sesión y elige «Continuar con Google» con el correo de tu negocio. Necesitarás tu contraseña de Turnia.": [
+    "To link Google, sign out and choose “Continue with Google” using your business email. You’ll need your Turnia password.",
+    "Per vincular Google, tanca la sessió i tria «Continua amb Google» amb el correu del negoci. Necessitaràs la contrasenya de Turnia."
+  ],
+  "Google vinculado": ["Google linked", "Google vinculat"],
+  "Google se ha vinculado a tu negocio.": [
+    "Google is now linked to your business.",
+    "Google s’ha vinculat al teu negoci."
+  ],
+  "No se pudo completar el acceso con Google. Vuelve a intentarlo o usa tu contraseña.": [
+    "Google sign-in failed. Try again or use your password.",
+    "No s’ha pogut accedir amb Google. Torna-ho a provar o utilitza la contrasenya."
+  ],
+  "Contraseña alternativa (opcional)": [
+    "Backup password (optional)",
+    "Contrasenya alternativa (opcional)"
+  ],
+  "Continuar sin Google": ["Continue without Google", "Continua sense Google"],
+  "Cambiar cuenta": ["Switch account", "Canvia de compte"],
+  "Ya hay un negocio con este correo. Confirma su contraseña de Turnia para vincular Google.": [
+    "A business already uses this email. Confirm its Turnia password to link Google.",
+    "Ja hi ha un negoci amb aquest correu. Confirma la contrasenya de Turnia per vincular Google."
+  ],
+  "Completa los datos de tu negocio. Te enviaremos un código para confirmar el correo.": [
+    "Complete your business details. We’ll send you a code to verify your email.",
+    "Completa les dades del negoci. T’enviarem un codi per confirmar el correu."
+  ],
+  "Google ha verificado tu correo. Completa los datos de tu negocio.": [
+    "Google verified your email. Complete your business details.",
+    "Google ha verificat el correu. Completa les dades del negoci."
+  ],
+  "Vincular Google e iniciar sesión": [
+    "Link Google and sign in",
+    "Vincula Google i inicia la sessió"
+  ],
+  "Vincular Google": ["Link Google", "Vincula Google"],
+  "o con correo": ["or with email", "o amb correu"],
+  "Continuar con Google": ["Continue with Google", "Continua amb Google"],
+  "Página": ["Page", "Pàgina"],
+  "Resumen de esta página": ["Page summary", "Resum d’aquesta pàgina"],
+  "No se pudo comprobar. Inténtalo de nuevo.": [
+    "Could not check the schedule. Try again.",
+    "No s’ha pogut comprovar. Torna-ho a provar."
+  ],
+  "No se puede publicar esta serie. Revisa las fechas, los solapamientos y la configuración del negocio.": [
+    "Cannot publish these slots. Check dates, conflicts and business settings.",
+    "No es pot publicar aquesta sèrie. Revisa les dates, els solapaments i la configuració del negoci."
+  ],
+  "Comprobando…": ["Checking…", "Comprovant…"],
+  "Revisar horarios": ["Preview slots", "Revisa els horaris"],
+  "Hora peninsular española": [
+    "Mainland Spain time",
+    "Hora peninsular espanyola"
+  ],
+  "Próximas": ["Upcoming", "Properes"],
+  "Cerrado": ["Closed", "Tancat"],
+  "Pendientes": ["Pending", "Pendents"],
+  "Finalizado": ["Finished", "Finalitzat"],
+  "En curso": ["In progress", "En curs"],
+  "Disponible": ["Available", "Disponible"],
+  "Cerrar": ["Close", "Tanca"],
+  "Crear turno": ["Create slot", "Crea un torn"],
+  "Fecha": ["Date", "Data"],
+  "Compartir": ["Share", "Comparteix"],
+  "Configuración": ["Settings", "Configuració"],
+  "Lista": ["List", "Llista"],
   "Mostrar": ["Show", "Mostra"],
   "Ocultar": ["Hide", "Amaga"],
   "Tipo de cuenta": ["Account type", "Tipus de compte"],

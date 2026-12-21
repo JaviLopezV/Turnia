@@ -44,8 +44,30 @@ export async function publish(
   weeks: number,
   count: number,
 ) {
+  return !!(await schedule(businessId, serviceId, local, weeks, count, true));
+}
+
+export async function previewSchedule(
+  businessId: string,
+  serviceId: string,
+  local: string,
+  weeks: number,
+  count: number,
+) {
+  return schedule(businessId, serviceId, local, weeks, count, false);
+}
+
+async function schedule(
+  businessId: string,
+  serviceId: string,
+  local: string,
+  weeks: number,
+  count: number,
+  save: boolean,
+) {
   return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM "Business" WHERE id=${businessId} FOR UPDATE`;
+    if (save)
+      await tx.$queryRaw`SELECT id FROM "Business" WHERE id=${businessId} FOR UPDATE`;
     const service = await tx.service.findFirst({
       where: {
         id: serviceId,
@@ -85,7 +107,7 @@ export async function publish(
       }))
     )
       return false;
-    await tx.slot.createMany({ data: slots });
-    return true;
+    if (save) await tx.slot.createMany({ data: slots });
+    return slots.map((s) => s.start);
   });
 }

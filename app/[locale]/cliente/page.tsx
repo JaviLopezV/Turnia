@@ -329,7 +329,7 @@ export default async function CustomerPage({
         </div>
       </Frame>
     );
-  const tabs = [
+  const allTabs = [
     ["", t("Inicio")],
     ["bookings", t("Mis reservas")],
     ["history", t("Historial")],
@@ -338,7 +338,19 @@ export default async function CustomerPage({
     ["security", t("Seguridad")],
     ["privacy", t("Privacidad")],
   ];
-  const current = tabs.find(([id]) => id === tab)?.[0] ?? "";
+  const tabs = [
+    allTabs[0],
+    allTabs[1],
+    allTabs[3],
+    ["profile", t("Mi cuenta")],
+  ];
+  const current = allTabs.find(([id]) => id === tab)?.[0] ?? "";
+  const accountTab = allTabs.slice(4).some(([id]) => id === current);
+  const subTabs = accountTab
+    ? allTabs.slice(4)
+    : current === "history" || current === "bookings"
+      ? [["bookings", t("Próximas")], allTabs[2]]
+      : [];
   const history = current === "history",
     start = current === "";
   const index = Math.max(
@@ -443,9 +455,25 @@ export default async function CustomerPage({
         </div>
         <PanelNav
           label={t("Área de clientes")}
-          current={current}
+          current={accountTab ? "profile" : history ? "bookings" : current}
           items={tabs.map(([id, title]) => ({ id, title, href: link(id) }))}
         />
+        {!!subTabs.length && (
+          <nav
+            className="viewChoices"
+            aria-label={accountTab ? t("Mi cuenta") : t("Mis reservas")}
+          >
+            {subTabs.map(([id, title]) => (
+              <Link
+                key={id}
+                href={link(id)}
+                aria-current={current === id ? "page" : undefined}
+              >
+                {title}
+              </Link>
+            ))}
+          </nav>
+        )}
         {notice && (
           <p role="status" className="notice">
             {notice}
