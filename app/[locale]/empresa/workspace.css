@@ -1,0 +1,215 @@
+/* Shared workspace and booking surfaces */
+.agenda {
+  font-family: Archivo, system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 75% 420px at 85% 0%, #e6e5ff, transparent),
+    var(--turnia-mist);
+}
+.agenda header {
+  padding-block: 18px;
+  margin-bottom: 24px;
+}
+.agenda section,
+.agenda .panelNav {
+  box-shadow:
+    0 6px 24px #24236408,
+    0 2px 4px #24236404;
+}
+.agenda main h2 {
+  font-size: clamp(21px, 2vw, 24px);
+  letter-spacing: -0.03em;
+}
+.agenda .workspaceTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 80% 130%, #8075f5, transparent 45%),
+    linear-gradient(112deg, #221a59, #5241c9);
+  border-radius: 24px;
+  color: white;
+  overflow: hidden;
+  padding-left: clamp(20px, 4vw, 44px);
+  margin-bottom: 14px;
+}
+.workspaceTitle > div {
+  padding: 24px 12px 24px 0;
+  min-width: 0;
+}
+.agenda .workspaceTitle small {
+  color: #b4f4e3;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+.agenda .workspaceTitle[data-customer="true"] small {
+  color: #ffdcbb;
+}
+.agenda main .workspaceTitle h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 6px 0 0;
+  color: inherit;
+}
+.workspaceArt {
+  width: min(33%, 300px);
+  flex: none;
+  align-self: center;
+}
+.agenda .workspaceTitle form {
+  margin-top: 12px;
+}
+.agenda .panelNav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.panelNav svg {
+  flex: none;
+}
+.agenda .panelNav a[aria-current="page"],
+.agenda .cta {
+  box-shadow: 0 4px 10px #392b8926;
+}
+.agenda .pauseNotice {
+  background: #fff7e6;
+  border-color: #efcf90;
+  padding: 20px 24px;
+}
+.agenda .pauseNotice h2 {
+  font-size: 19px;
+  color: #774219;
+  margin: 0;
+}
+.agenda .pauseNotice p {
+  margin: 6px 0 0;
+  color: #62452b;
+}
+.dashboardGrid,
+.agenda .customerHome {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+}
+.customerHome > :not(section) {
+  grid-column: 1/-1;
+}
+.agenda main :is(.dashboardGrid, .customerHome) > section {
+  margin: 0 0 16px;
+  padding: clamp(18px, 2vw, 28px);
+  min-width: 0;
+}
+.agenda .upcoming h2 {
+  margin: 0;
+}
+.agenda .nextSlot {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 6px;
+  border-bottom: 1px solid var(--turnia-line);
+  text-decoration: none;
+  color: var(--turnia-navy);
+}
+.agenda .nextSlot:hover {
+  background: var(--turnia-mist);
+}
+.nextSlot small {
+  display: block;
+}
+.nextSlot > span:last-child {
+  margin-left: auto;
+  color: var(--turnia-violet);
+  font-size: 24px;
+}
+.agenda main .dateTile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 60px;
+  background: var(--turnia-soft);
+  color: #40329b;
+  border-radius: 14px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px;
+}
+.dateTile span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.agenda .upcoming .cta {
+  margin-top: 18px;
+}
+.agenda .welcome progress {
+  margin: 14px 0 0;
+  accent-color: #118071;
+}
+.agenda .emptyCopy {
+  background: var(--turnia-mist);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 18px 0 0;
+  border: 1px dashed var(--turnia-border);
+}
+.agenda main .customerRow > .dateTile + div {
+  flex: 1 1 155px;
+}
+.agenda .bookingIntro {
+  padding: clamp(18px, 3vw, 34px);
+  background: linear-gradient(115deg, #e4e0ff, #ddf7f3);
+  border-radius: 22px;
+  margin-bottom: 18px;
+}
+.agenda main .bookingIntro p {
+  margin-bottom: 0;
+}
+.agenda .bookingTabs button[aria-selected="true"] {
+  background: var(--turnia-soft);
+  border-radius: 12px 12px 0 0;
+}
+.agenda main .picker button[aria-pressed="true"]:enabled,
+.agenda main .dateGrid a[aria-current] {
+  background: var(--turnia-violet);
+  color: white;
+  box-shadow: 0 4px 10px #392b8926;
+}
+.agenda main :is(.accountBox, .authCard) {
+  box-shadow: 0 16px 56px #30227612;
+  border-radius: 24px;
+}
+.agenda :is(input, textarea, select):focus-visible {
+  outline: 3px solid #958bfa;
+  outline-offset: 2px;
+}
+.agenda :is(#clientes, #negocios, .legalCopy) summary {
+  padding-block: 12px;
+}
+@media (max-width: 900px) {
+  .dashboardGrid,
+  .agenda .customerHome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agenda .panelNav a {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .agenda header {
+    margin-bottom: 16px;
+  }
+  .agenda .workspaceTitle {
+    border-radius: 18px;
+  }
+  .workspaceArt {
+    width: 30%;
+    margin-right: -6px;
+  }
+  .agenda .panelCompact a {
+    padding-inline: 3px;
+  }
+}

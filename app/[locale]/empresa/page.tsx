@@ -1,3 +1,4 @@
+import { Workspace, Upcoming } from "../components/Workspace";
 import { googleEnabled } from "@/app/lib/customer";
 import { cookies, headers } from "next/headers";
 import { localSlot } from "@/app/lib/booking-calendar";
@@ -194,12 +195,23 @@ export default async function Panel({
   const absences = new Map(misses.map((row) => [row.email, row._count]));
   const accepted = policy.acceptances[0];
   const eligible = allowedBusiness(b);
+  const paused = !accepted || !eligible;
+  const upcoming =
+    current === "inicio"
+      ? await prisma.slot.findMany({
+          where: { businessId, start: { gt: now } },
+          orderBy: [{ start: "asc" }, { id: "asc" }],
+          take: 3,
+          select: {
+            id: true,
+            start: true,
+            service: { select: { title: true, minutes: true } },
+          },
+        })
+      : [];
   return (
     <Frame logged>
-      <div className="businessHeading">
-        <small>{t(b.sector)}</small>
-        <h1>{b.name}</h1>
-      </div>
+      <Workspace name={b.name} caption={t(b.sector)} />
       <PanelNav
         label={t("Panel del negocio")}
         current={
@@ -225,8 +237,8 @@ export default async function Panel({
         </nav>
       )}
       <Notice msg={msg} />
-      {(!accepted || !eligible) && (
-        <section>
+      {paused && (
+        <section className="pauseNotice">
           <h2>{t("Reservas nuevas en pausa")}</h2>
           {!eligible ? (
             <p>
@@ -246,12 +258,16 @@ export default async function Panel({
         </section>
       )}
       {current === "inicio" && (
-        <Welcome
-          slug={b.slug}
-          hasServices={services.length > 0}
-          reviewed={policy.revision > 1}
-          published={!!firstSlot}
-        />
+        <div className="dashboardGrid">
+          <Upcoming slots={upcoming} paused={paused} />
+          <Welcome
+            paused={paused}
+            slug={b.slug}
+            hasServices={services.length > 0}
+            reviewed={policy.revision > 1}
+            published={!!firstSlot}
+          />
+        </div>
       )}
       {current === "compartir" && (
         <section>

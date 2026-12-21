@@ -1,10 +1,17 @@
+@font-face {
+  font-family: Archivo;
+  src: url(/archivo-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 :root {
-  --turnia-navy: #121735;
-  --turnia-violet: #3b2a8d;
+  --turnia-navy: #171a39;
+  --turnia-violet: #5040bc;
   --turnia-deep: #1f184d;
   --turnia-lavender: #729fff;
-  --turnia-mist: #f8f8ff;
-  --turnia-soft: #e4eafe;
+  --turnia-mist: #f5f6fc;
+  --turnia-soft: #eae8ff;
   --turnia-blue: #e8edff;
   --turnia-muted: #505974;
   --turnia-line: #dce0f1;

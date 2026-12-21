@@ -10,6 +10,7 @@ import Link from "next/link";
 import Activity from "./Activity";
 import { access, manage } from "./actions";
 import "./agenda.css";
+import "./workspace.css";
 export function Frame({
   children,
   logged = false,

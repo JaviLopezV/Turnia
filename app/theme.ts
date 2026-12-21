@@ -11,21 +11,22 @@ import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 let theme = createTheme({
   palette: {
     mode: "light",
-    primary: { main: "#6D28D9" }, // violet
-    secondary: { main: "#DB2777" }, // pink
+    primary: { main: "#5040bc" }, // violet
+    secondary: { main: "#087569" },
     background: {
-      default: "#F7F7FB",
+      default: "#f5f6fc",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#0F172A",
+      primary: "#171a39",
       secondary: "#475569",
     },
     divider: "rgba(15, 23, 42, 0.10)",
   },
   shape: { borderRadius: 16 },
   typography: {
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif",
+    fontFamily:
+      "Archivo, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif",
     h1: { fontWeight: 900, letterSpacing: -0.6 },
     h2: { fontWeight: 900, letterSpacing: -0.5 },
     h3: { fontWeight: 900, letterSpacing: -0.4 },
@@ -44,7 +45,7 @@ let theme = createTheme({
         "html, body": { minHeight: "100%" },
         body: {
           backgroundImage:
-            "radial-gradient(1200px circle at 12% 8%, rgba(219,39,119,0.10), transparent 55%), radial-gradient(1100px circle at 90% 18%, rgba(109,40,217,0.10), transparent 60%)",
+            "radial-gradient(1200px circle at 12% 8%, rgba(62,197,173,0.10), transparent 55%), radial-gradient(1100px circle at 90% 18%, rgba(80,64,188,0.10), transparent 60%)",
           backgroundAttachment: "fixed",
         },
         "*": { boxSizing: "border-box" },
@@ -53,6 +54,11 @@ let theme = createTheme({
       },
     },
 
+    MuiTableCell: {
+      styleOverrides: {
+        head: { fontWeight: 700, color: "#302276", backgroundColor: "#efeffb" },
+      },
+    },
     MuiContainer: {
       defaultProps: { disableGutters: false },
       styleOverrides: {

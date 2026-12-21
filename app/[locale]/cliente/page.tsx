@@ -1,3 +1,4 @@
+import { Workspace, DateTile } from "../components/Workspace";
 import { AreaSwitch, PanelNav } from "../empresa/AreaNav";
 import PasswordInput from "../empresa/PasswordInput";
 import PrivacyPanel from "../PrivacyPanel";
@@ -441,18 +442,19 @@ export default async function CustomerPage({
       : [];
   return (
     <Frame>
-      <div className="customer">
-        <div className="row">
-          <div>
-            <small>{t("Área de clientes")}</small>
-            <h1>{me.name}</h1>
-          </div>
-          <form action={account}>
-            <SubmitButton className="light" value="logout">
-              {t("Cerrar sesión")}
-            </SubmitButton>
-          </form>
-        </div>
+      <div className={start ? "customer customerHome" : "customer"}>
+        <Workspace
+          customer
+          name={me.name}
+          caption={t("Área de clientes")}
+          action={
+            <form action={account}>
+              <SubmitButton className="light" value="logout">
+                {t("Cerrar sesión")}
+              </SubmitButton>
+            </form>
+          }
+        />
         <PanelNav
           label={t("Área de clientes")}
           current={accountTab ? "profile" : history ? "bookings" : current}
@@ -561,7 +563,7 @@ export default async function CustomerPage({
               </div>
             )}
             {!displayed.length && (
-              <p>
+              <p className="emptyCopy">
                 {L(
                   "No hay citas aquí. Abre el enlace de un negocio para reservar.",
                   "Nothing here yet. Open a business link to book.",
@@ -571,6 +573,7 @@ export default async function CustomerPage({
             )}
             {displayed.map(({ id, slot, state }) => (
               <div className="row customerRow" key={id}>
+                <DateTile date={slot.start} />
                 <div>
                   <small>{slot.business.name}</small>
                   <h3>{slot.service.title}</h3>
@@ -616,7 +619,7 @@ export default async function CustomerPage({
           <section>
             <h2>{t("Favoritos")}</h2>
             {!favorites.length && (
-              <p>
+              <p className="emptyCopy">
                 {L(
                   "Guarda un negocio desde su calendario para volver a reservar.",
                   "Save a business from its calendar to book again.",

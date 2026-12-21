@@ -30,6 +30,15 @@ export function AreaSwitch({ business = false }: { business?: boolean }) {
   );
 }
 
+const icons: Record<string, string> = {
+  inicio: "M3 10 12 3l9 7v11h-6v-7H9v7H3z",
+  turnos: "M3 6h18v15H3zM3 10h18M8 3v5m8-5v5M7 15h3",
+  servicios: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  compartir: "M12 15V3m-5 5 5-5 5 5M4 13v8h16v-8",
+  perfil: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zM13 14h4v6h-4z",
+  favorites: "M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6z",
+  profile: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
+};
 export function PanelNav({
   items,
   current,
@@ -46,6 +55,21 @@ export function PanelNav({
       href={href}
       aria-current={current === id ? "page" : undefined}
     >
+      <svg
+        aria-hidden="true"
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path
+          d={icons[id] ?? (id === "bookings" ? icons.turnos : icons.inicio)}
+        />
+      </svg>
       {title}
     </Link>
   ));

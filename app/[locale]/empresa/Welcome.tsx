@@ -4,11 +4,13 @@ import Link from "next/link";
 import Share from "./Share";
 
 export default function Welcome({
+  paused,
   slug,
   hasServices,
   reviewed,
   published,
 }: {
+  paused: boolean;
   slug: string;
   hasServices: boolean;
   reviewed: boolean;
@@ -37,7 +39,9 @@ export default function Welcome({
       <div className="row">
         <h2>
           {done === steps.length
-            ? t("Agenda configurada")
+            ? paused
+              ? t("Configuración")
+              : t("Agenda configurada")
             : t("Primeros pasos")}
         </h2>
         <strong>
@@ -61,16 +65,20 @@ export default function Welcome({
           ))}
         </ol>
       )}
-      <p>
-        {published
-          ? t(
-              "Comprueba qué horarios ven tus clientes antes de compartir el enlace.",
-            )
-          : t(
-              "El enlace ya funciona. Los clientes verán turnos cuando publiques horarios con plazas y suficiente antelación.",
-            )}
-      </p>
-      <Share slug={slug} />
+      {!paused && (
+        <>
+          <p>
+            {published
+              ? t(
+                  "Comprueba qué horarios ven tus clientes antes de compartir el enlace.",
+                )
+              : t(
+                  "El enlace ya funciona. Los clientes verán turnos cuando publiques horarios con plazas y suficiente antelación.",
+                )}
+          </p>
+          <Share slug={slug} />
+        </>
+      )}
     </section>
   );
 }
