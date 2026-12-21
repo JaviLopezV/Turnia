@@ -44,8 +44,11 @@ export async function Landing({ locale }: { locale: string }) {
           </nav>
           <div className="access">
             <LocaleSwitcher />
+            <Link href={root + "/cliente"}>{t("Área de clientes")}</Link>
             {!logged && (
-              <Link href={root + "/empresa/acceso"}>{t("Iniciar sesión")}</Link>
+              <Link href={root + "/empresa/acceso"}>
+                {t("Acceso negocios")}
+              </Link>
             )}
             <Link className="solid" href={target}>
               {logged ? t("Mi agenda") : t("Registrarse")}
@@ -162,7 +165,7 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("¿Mis clientes necesitan una cuenta?"),
                 t(
-                  "No. Verifican su correo con un código y eligen un horario. Puedes revisar las solicitudes antes de confirmarlas.",
+                  "Pueden reservar con un código por correo o crear una cuenta opcional para consultar todas sus citas y guardar negocios favoritos.",
                 ),
               ],
               [

@@ -1,3 +1,5 @@
+import { customer } from "@/app/lib/customer";
+import { account } from "../../cliente/actions";
 import { allowedBusiness, nonMedical } from "@/app/lib/sectors";
 import { currentAcceptance } from "@/app/lib/legal";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -46,7 +48,16 @@ export default async function Agenda({
   const key = "visit-" + b.id;
   const isOwner = (await owner())?.id === b.id;
   const managing = isOwner && preview !== "1";
-  const user = isOwner ? null : await guest(b.id, jar.get(key)?.value || "");
+  const me = isOwner ? null : await customer();
+  const user = isOwner
+    ? null
+    : (me ?? (await guest(b.id, jar.get(key)?.value || "")));
+  const favorite =
+    me &&
+    (await prisma.customerFavorite.findUnique({
+      where: { customerId_businessId: { customerId: me.id, businessId: b.id } },
+    }));
+  const portal = "/" + locale + "/cliente";
   const sent = !isOwner && jar.has(key + "-code");
   const businessId = b.id;
   const now = new Date();
@@ -108,7 +119,7 @@ export default async function Agenda({
   function appointment(r: (typeof mine)[number]) {
     const { start, end, service } = r.slot;
     return (
-      <article key={r.id} className="visitCard">
+      <article key={r.id} id={"visit-" + r.id} className="visitCard">
         <time className="visitDate" dateTime={start.toISOString()}>
           <span>{month.format(start).replace(".", "")}</span>
           <b>{localSlot(start).date.slice(-2)}</b>
@@ -164,7 +175,22 @@ export default async function Agenda({
     <Frame>
       <div className="bookingIntro">
         <small>{t(b.sector)}</small>
-        <h1>{b.name}</h1>
+        <div className="row">
+          <h1>{b.name}</h1>
+          {me && (
+            <form action={account}>
+              {hidden}
+              <SubmitButton
+                className="light"
+                value={favorite ? "unstar" : "star"}
+              >
+                {favorite
+                  ? "★ " + t("Quitar de favoritos")
+                  : "☆ " + t("Añadir a favoritos")}
+              </SubmitButton>
+            </form>
+          )}
+        </div>
         <p>
           {t("Contacto del centro ·")} {b.contact}
         </p>
@@ -211,6 +237,8 @@ export default async function Agenda({
         }
         slug={slug}
         verified={!!user}
+        customerName={me?.name}
+        preference={me?.calendarView}
         initial={slot}
         revision={b.revision}
         policy={rules(b, locale)}
@@ -243,8 +271,23 @@ export default async function Agenda({
                 </form>
               </div>
               <p>
-                {user.email} {t("· Acceso temporal de una hora")}
+                {user.email}{" "}
+                {me ? (
+                  <Link href={portal}>{t("Mi cuenta")} →</Link>
+                ) : (
+                  t("· Acceso temporal de una hora")
+                )}
               </p>
+              {!me && mine.length > 0 && (
+                <p className="notice">
+                  {t(
+                    "Guarda tus citas de todos los negocios en una cuenta opcional.",
+                  )}{" "}
+                  <Link href={portal + "?tab=signup&slug=" + slug}>
+                    {t("Crear cuenta")} →
+                  </Link>
+                </p>
+              )}
               <div className="visitList">
                 {mine.length ? (
                   mine.map(appointment)
@@ -273,6 +316,17 @@ export default async function Agenda({
                       "Necesitas un código para reservar o consultar tus citas. No necesitas crear una cuenta.",
                     )}
               </p>
+              {!sent && (
+                <p>
+                  <Link href={portal + "?slug=" + slug}>
+                    {t("Iniciar sesión")}
+                  </Link>{" "}
+                  ·{" "}
+                  <Link href={portal + "?tab=signup&slug=" + slug}>
+                    {t("Crear cuenta")}
+                  </Link>
+                </p>
+              )}
               <form id="guestAccess" action={guestAction} className="stack">
                 {hidden}
                 {sent ? (

@@ -29,6 +29,8 @@ export default function Calendar({
   slots,
   slug,
   verified,
+  customerName,
+  preference,
   managing,
   startOnBookings,
   demoAction,
@@ -41,6 +43,8 @@ export default function Calendar({
   slots: Slot[];
   slug: string;
   verified: boolean;
+  customerName?: string;
+  preference?: string;
   managing: boolean;
   startOnBookings: boolean;
   demoAction?: (id: string, openBookings: () => void) => ReactNode;
@@ -73,7 +77,9 @@ export default function Calendar({
     document.getElementById("tab-reservas")?.focus();
   }
   const saved = slots.find((s) => s.id === initial);
-  const [view, setView] = useState<View>("Semana");
+  const [view, setView] = useState<View>(
+    views.find((v) => v === preference) ?? "Semana",
+  );
   const [date, setDate] = useState(saved?.date ?? slots[0]?.date ?? today);
   const [id, pick] = useState(saved?.id);
   const [service, setService] = useState("");
@@ -387,6 +393,7 @@ export default function Calendar({
                       {t("Nombre")}
                       <input
                         name="name"
+                        defaultValue={customerName}
                         autoComplete="name"
                         minLength={2}
                         maxLength={90}

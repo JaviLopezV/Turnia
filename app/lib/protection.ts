@@ -127,11 +127,18 @@ export async function verify(businessId: string, nonce: string, code: string) {
     return valid.count ? session : null;
   });
 }
-export function guest(
+export async function guest(
   businessId: string,
   session: string,
   tx: Prisma.TransactionClient = prisma,
 ) {
+  if (session.startsWith("customer:")) {
+    const entry = await tx.customerSession.findFirst({
+      where: { id: hash(session.slice(9)), expires: { gt: new Date() } },
+      select: { customer: { select: { email: true } } },
+    });
+    return entry?.customer ?? null;
+  }
   return tx.guestAccess.findFirst({
     where: {
       businessId,

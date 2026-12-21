@@ -71,6 +71,62 @@ test(
       await db.end();
     });
     await t.test(
+      "customer verification is single-use, expires and stops at five attempts",
+      async () => {
+        const { consumeCode, digestCode } = await import("../app/lib/customer");
+        const { hash } = await import("../app/lib/protection");
+        const issue = (nonce: string, expires = new Date(Date.now() + 60000)) =>
+          prisma.customerCode.create({
+            data: {
+              id: hash(nonce),
+              email: "one@example.invalid",
+              purpose: "signup",
+              expires,
+              digest: digestCode(nonce, "123456"),
+            },
+          });
+        const redeem = (nonce: string, code = "123456") =>
+          prisma.$transaction((tx) => consumeCode(tx, nonce, code));
+        await issue("expired", new Date(0));
+        assert.equal(await redeem("expired"), null);
+        await issue("attempts");
+        for (let i = 0; i < 5; i++)
+          assert.equal(await redeem("attempts", "000000"), null);
+        assert.equal(await redeem("attempts"), null);
+        await issue("good");
+        const result = await Promise.all([redeem("good"), redeem("good")]);
+        assert.equal(result.filter(Boolean).length, 1);
+      },
+    );
+    await t.test(
+      "customer session resolves only the verified customer and is revoked on deletion",
+      async () => {
+        const { beginSession } = await import("../app/lib/customer");
+        const { guest, hash } = await import("../app/lib/protection");
+        const customer = await prisma.customer.create({
+          data: {
+            name: "Test",
+            email: "two@example.invalid",
+            password: "test",
+          },
+        });
+        const token = await beginSession(prisma, customer.id);
+        assert.equal(await guest("business", token), null);
+        assert.equal(
+          (await guest("business", "customer:" + token))?.email,
+          customer.email,
+        );
+        await prisma.customerSession.update({
+          where: { id: hash(token) },
+          data: { expires: new Date(0) },
+        });
+        assert.equal(await guest("business", "customer:" + token), null);
+        const another = await beginSession(prisma, customer.id);
+        await prisma.customer.delete({ where: { id: customer.id } });
+        assert.equal(await guest("business", "customer:" + another), null);
+      },
+    );
+    await t.test(
       "business signup requires one valid code, password reset revokes the session",
       async () => {
         const { issueCode, redeemCode, pendingCode } =
@@ -257,6 +313,43 @@ test(
         const id = slots[0].id;
         const { book, challenge, verify, change, guest, hash } =
           await import("../app/lib/protection");
+        await scenario.test(
+          "customer session books and cancels only its own appointments",
+          async () => {
+            const { beginSession } = await import("../app/lib/customer");
+            const customer = await prisma.customer.create({
+              data: {
+                name: "Test",
+                email: "customer@example.invalid",
+                password: "test",
+              },
+            });
+            const session =
+              "customer:" + (await beginSession(prisma, customer.id));
+            const reservation = await book(
+              a.id,
+              session,
+              slots[3].id,
+              "Test",
+              1,
+            );
+            assert(reservation);
+            assert.equal(reservation.email, customer.email);
+            assert.equal(
+              await change(b.id, reservation.id, "CANCELED", session),
+              null,
+            );
+            assert.equal(
+              (await change(a.id, reservation.id, "CANCELED", session))?.state,
+              "CANCELED",
+            );
+            await prisma.customer.delete({ where: { id: customer.id } });
+            assert.equal(
+              await book(a.id, session, slots[3].id, "Test", 1),
+              null,
+            );
+          },
+        );
         const sessions = await Promise.all(
           ["bob", "ana"].map(async (name) => {
             const ch = await challenge(a.id, name + "@test.local");

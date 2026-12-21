@@ -1,5 +1,6 @@
 "use server";
 import { getLocale } from "next-intl/server";
+import { sessionKey, logoutCustomer, customer } from "./customer";
 import { owner } from "./owner";
 import { cookies, headers } from "next/headers";
 import { NextRequest } from "next/server";
@@ -46,10 +47,14 @@ export async function guestAction(form: FormData) {
     secure: process.env.NODE_ENV === "production",
   };
   const key = "visit-" + b.id;
-  const session = jar.get(key)?.value || "";
+  const accountToken = jar.get(sessionKey)?.value;
+  const session = accountToken
+    ? "customer:" + accountToken
+    : jar.get(key)?.value || "";
   const nonce = jar.get(key + "-code")?.value || "";
   const { intent } = data;
   if (intent === "logout") {
+    if (accountToken) await logoutCustomer();
     await prisma.guestAccess.deleteMany({
       where: { businessId: b.id, sessionHash: hash(session) },
     });
@@ -72,6 +77,10 @@ export async function guestAction(form: FormData) {
     )
   )
     return out("limit");
+  if (accountToken && (intent === "send" || intent === "verify")) {
+    if (await customer()) redirect(path);
+    jar.delete(sessionKey);
+  }
   if (intent === "send") {
     const email = z
       .string()

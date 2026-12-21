@@ -1,0 +1,98 @@
+.agenda .customer {
+  max-width: 980px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.agenda .customer h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 6px 0;
+}
+.agenda .customer h2,
+.agenda .customer h3 {
+  margin: 4px 0;
+}
+.agenda .customer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 24px 0;
+}
+.agenda .customer nav a,
+.agenda .googleLink {
+  padding: 11px 16px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+.agenda .customer nav a[aria-current],
+.agenda .customer nav a:hover {
+  background: var(--turnia-violet);
+  color: white;
+}
+.agenda .customer section {
+  margin: 16px 0;
+  box-shadow: 0 12px 38px #211d5708;
+}
+.agenda .customerRow {
+  padding: 18px 0;
+  border-top: 1px solid var(--turnia-line);
+  margin-top: 12px;
+}
+.agenda .customerRow > div {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.agenda .customer time {
+  font-variant-numeric: tabular-nums;
+  color: #535b7a;
+}
+.agenda .authCard {
+  max-width: 500px;
+}
+.agenda .authCard p {
+  margin: 0;
+}
+.agenda .googleLink {
+  border: 1px solid var(--turnia-border);
+}
+@media (max-width: 600px) {
+  .agenda .customer nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .agenda .customer nav a {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+}
+.customerMonth {
+  max-width: 620px;
+  margin: 12px auto 24px;
+}
+.customerMonth .row a {
+  font-size: 24px;
+  padding: 4px 14px;
+  text-decoration: none;
+}
+.customerDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.agenda .customerDays a {
+  background: #f5f6ff;
+  padding: 10px 0;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #535b7a;
+}
+.agenda .customerDays .hasBookings {
+  background: #e2f7ef;
+  color: #116249;
+  box-shadow: inset 0 -3px #187459;
+}
+.agenda .customerDays a[aria-current] {
+  background: var(--turnia-violet);
+  color: white;
+}

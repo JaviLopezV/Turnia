@@ -735,3 +735,21 @@
 .turnia .clientDemo {
   overflow-wrap: anywhere;
 }
+@media (min-width: 901px) and (max-width: 1230px) {
+  .turnia header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 540px) {
+  .turnia header .access a {
+    font-size: 12px;
+  }
+  .turnia header .access a:first-of-type:not(.solid) {
+    margin: 0;
+  }
+  .turnia header {
+    column-gap: 8px;
+  }
+}

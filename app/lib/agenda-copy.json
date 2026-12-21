@@ -1093,5 +1093,25 @@
     "Demo only. No emails or real bookings.",
     "Demo sense correus ni reserves reals."
   ],
-  "Volver al calendario": ["Back to calendar", "Torna al calendari"]
+  "Volver al calendario": ["Back to calendar", "Torna al calendari"],
+  "Área de clientes": ["Client area", "Àrea de clients"],
+  "Acceso negocios": ["Business login", "Accés negocis"],
+  "Crear cuenta": ["Create account", "Crea un compte"],
+  "Mi cuenta": ["My account", "El meu compte"],
+  "Favoritos": ["Favorites", "Favorits"],
+  "Quitar de favoritos": ["Remove from favorites", "Treu dels favorits"],
+  "Añadir a favoritos": ["Add to favorites", "Afegeix als favorits"],
+  "Mi perfil": ["My profile", "El meu perfil"],
+  "Seguridad": ["Security", "Seguretat"],
+  "Recuperar contraseña": ["Reset password", "Recupera la contrasenya"],
+  "Guardar cambios": ["Save changes", "Desa els canvis"],
+  "Volver": ["Back", "Torna"],
+  "Guarda tus citas de todos los negocios en una cuenta opcional.": [
+    "Create an optional account to manage bookings across businesses.",
+    "Crea un compte opcional per gestionar les cites de tots els negocis."
+  ],
+  "Pueden reservar con un código por correo o crear una cuenta opcional para consultar todas sus citas y guardar negocios favoritos.": [
+    "They can book with an email code or create an optional account to see all their bookings and save favorite businesses.",
+    "Poden reservar amb un codi per correu o crear un compte opcional per consultar les cites i desar negocis preferits."
+  ]
 }

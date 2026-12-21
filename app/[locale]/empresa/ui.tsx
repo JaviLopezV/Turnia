@@ -40,6 +40,9 @@ export function Frame({
           >
             {t("Ayuda")}
           </Link>
+          {!logged && !back && (
+            <Link href={`/${locale}/cliente`}>{t("Área de clientes")}</Link>
+          )}
           {logged ? (
             <Action intent="logout">{t("Cerrar sesión")}</Action>
           ) : back ? (

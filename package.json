@@ -27,6 +27,7 @@
     "next-auth": "^4.24.13",
     "next-intl": "^4.7.0",
     "nodemailer": "^10.6.7",
+    "openid-client": "^5.7.1",
     "pg": "^8.16.3",
     "prisma": "^7.10.1",
     "qrcode.react": "^4.2.0",

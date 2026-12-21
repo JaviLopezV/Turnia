@@ -125,6 +125,7 @@ model Booking {
 }
 
 model Business {
+  favorites CustomerFavorite[]
   acceptances LegalAcceptance[]
   id String @id @default(cuid())
   slug String @unique
@@ -247,4 +248,46 @@ model LegalAcceptance {
   snapshot Json
   acceptedAt DateTime @default(now())
   @@unique([businessId, version])
+}
+
+model Customer {
+  calendarView String @default("Semana")
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  password String
+  googleId String? @unique
+  createdAt DateTime @default(now())
+  sessions CustomerSession[]
+  favorites CustomerFavorite[]
+}
+
+model CustomerSession {
+  id String @id
+  customerId String
+  customer Customer @relation(fields:[customerId], references:[id], onDelete:Cascade)
+  createdAt DateTime @default(now())
+  expires DateTime
+  @@index([customerId])
+  @@index([expires])
+}
+
+model CustomerCode {
+  id String @id
+  email String
+  purpose String
+  googleId String?
+  digest String
+  attempts Int @default(0)
+  expires DateTime
+  @@index([email])
+  @@index([expires])
+}
+
+model CustomerFavorite {
+  customerId String
+  customer Customer @relation(fields:[customerId], references:[id], onDelete:Cascade)
+  businessId String
+  business Business @relation(fields:[businessId], references:[id], onDelete:Cascade)
+  @@id([customerId,businessId])
 }
