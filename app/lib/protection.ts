@@ -271,7 +271,14 @@ export async function book(
         cancelHours: b.cancelHours,
       },
     });
-    await audit(tx, businessId, state, conditions, r.id, "Cliente");
+    await audit(
+      tx,
+      businessId,
+      state,
+      conditions,
+      r.id,
+      session.startsWith("customer:") ? "Cliente registrado" : "Invitado",
+    );
     return r;
   });
 }

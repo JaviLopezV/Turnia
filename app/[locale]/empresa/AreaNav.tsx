@@ -33,6 +33,8 @@ export function AreaSwitch({ business = false }: { business?: boolean }) {
 const icons: Record<string, string> = {
   inicio: "M3 10 12 3l9 7v11h-6v-7H9v7H3z",
   turnos: "M3 6h18v15H3zM3 10h18M8 3v5m8-5v5M7 15h3",
+  clientes:
+    "M15 21a7 7 0 0 0-14 0M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a4 4 0 0 1 0 8m1 3q5 1 5 6",
   servicios: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   compartir: "M12 15V3m-5 5 5-5 5 5M4 13v8h16v-8",
   perfil: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zM13 14h4v6h-4z",

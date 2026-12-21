@@ -1,0 +1,146 @@
+.agenda .directory h2 {
+  margin-bottom: 8px;
+}
+.clientMetrics,
+.clientTools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.agenda .clientMetrics > * {
+  padding: 16px;
+  border: 1px solid var(--turnia-line);
+  border-radius: 16px;
+  color: var(--turnia-deep);
+  background: var(--turnia-mist);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.agenda .clientMetrics > :nth-child(2) {
+  background: #e2faf3;
+}
+.agenda .clientMetrics > :nth-child(4) {
+  background: #fff1df;
+}
+.agenda .clientMetrics button:hover {
+  border-color: var(--turnia-violet);
+}
+.agenda .clientMetrics button[aria-pressed="true"] {
+  background: var(--turnia-violet);
+  color: white;
+}
+.clientMetrics strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+}
+.clientTools {
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+}
+.clientTools :is(input, select) {
+  min-width: 0;
+  height: 48px;
+}
+.agenda .clientEntry,
+.agenda .clientBooking {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  padding: 18px 10px;
+  border-top: 1px solid var(--turnia-line);
+  text-decoration: none;
+  color: var(--turnia-navy);
+}
+.agenda .clientBooking {
+  grid-template-columns: 1fr 1fr;
+}
+.clientBooking > span,
+.clientEntry > span:last-child {
+  color: var(--turnia-violet);
+  text-align: right;
+}
+.agenda :is(.clientBooking, .clientEntry):hover {
+  background: var(--turnia-mist);
+}
+.directory small {
+  display: block;
+}
+.clientAvatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
+  font-size: 20px;
+}
+.clientBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.clientBadges span {
+  background: #dbf6ed;
+  color: #145545;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.clientBadges .stop {
+  background: #ffe5ec;
+  color: #912447;
+}
+.clientBadges .wait {
+  background: #fff1df;
+  color: #784307;
+}
+.directory details {
+  margin-block: 20px;
+  padding: 14px;
+  background: var(--turnia-mist);
+  border-radius: 14px;
+}
+.directory details form {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .clientMetrics,
+  .clientTools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .clientTools label:first-child {
+    grid-column: 1/-1;
+  }
+  .agenda .clientEntry {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-inline: 0;
+  }
+  .clientEntry > div:first-of-type {
+    grid-column: 1/-1;
+  }
+  .clientEntry > span {
+    display: none;
+  }
+  .agenda .clientMetrics > * {
+    padding: 12px;
+  }
+  .agenda .clientTools select {
+    padding: 8px;
+  }
+  .agenda .clientBooking {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .clientBooking > span {
+    text-align: left;
+  }
+}

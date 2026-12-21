@@ -615,6 +615,8 @@ test(
         );
         assert.equal(slots[0].start.getUTCHours(), 8);
         const id = slots[0].id;
+        const { businessClients, clientHistory } =
+          await import("../app/lib/business-clients");
         const { book, challenge, verify, change, guest, hash } =
           await import("../app/lib/protection");
         await scenario.test(
@@ -639,6 +641,18 @@ test(
             );
             assert(reservation);
             assert.equal(reservation.email, customer.email);
+            const summary = (await businessClients(a.id)).find(
+              (c) => c.email === customer.email,
+            );
+            assert.equal(summary?.channel, "Cliente registrado");
+            assert.equal(summary?.total, 1);
+            assert.equal(summary?.next?.getTime(), slots[3].start.getTime());
+            assert.equal(await clientHistory(b.id, reservation.id, 1), null);
+            assert.equal(
+              (await clientHistory(a.id, reservation.id, 1))?.count,
+              1,
+            );
+            assert.equal((await businessClients(b.id)).length, 0);
             assert.equal(
               await change(b.id, reservation.id, "CANCELED", session),
               null,
@@ -688,6 +702,14 @@ test(
           "CANCELED",
         );
         await change(a.id, r.id, "BLOCK");
+        const blocked = (await businessClients(a.id)).find(
+          (c) => c.email === r.email,
+        );
+        assert.equal(blocked?.channel, "Invitado");
+        assert.equal(blocked?.blocked, true);
+        assert.equal(blocked?.canceled, 1);
+        assert.equal(blocked?.next, null);
+        assert.equal(await change(b.id, r.id, "UNBLOCK"), null);
         assert.equal(await book(a.id, client, id, "Test", 1), null);
         await change(a.id, r.id, "UNBLOCK");
         await prisma.business.update({
@@ -741,7 +763,14 @@ test(
             );
             assert.equal(pending?.state, "REQUESTED");
             await change(a.id, pending!.id, "DECLINED");
+            const before = await clientHistory(a.id, approved.id, 1);
+            assert.equal(before?.summary.missed, 1);
+            assert.equal(before?.summary.pending, 0);
             await change(a.id, approved.id, "ATTENDED");
+            const after = await clientHistory(a.id, approved.id, 1);
+            assert.equal(after?.summary.email, approved.email);
+            assert.equal(after?.summary.visits, 1);
+            assert.equal(after?.summary.missed, 0);
             const confirmed = await book(
               a.id,
               sessions[i],

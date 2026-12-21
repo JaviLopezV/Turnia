@@ -341,15 +341,20 @@ export async function manage(form: FormData) {
   const businessId = b.id;
   const data = Object.fromEntries(form);
   const id = String(data.id);
-  const tab =
-    new Map([
-      ["profile", "perfil"],
-      ["service", "servicios"],
-      ["publish", "horarios"],
-      ["policy", "politicas"],
-    ]).get(String(data.intent)) ??
-    (data.history === "1" ? "historial" : "turnos");
+  const fromClients =
+    data.source === "clientes" &&
+    ["BLOCK", "UNBLOCK"].includes(String(data.intent));
+  const tab = fromClients
+    ? "clientes"
+    : (new Map([
+        ["profile", "perfil"],
+        ["service", "servicios"],
+        ["publish", "horarios"],
+        ["policy", "politicas"],
+      ]).get(String(data.intent)) ??
+      (data.history === "1" ? "historial" : "turnos"));
   const context = new URLSearchParams({ tab });
+  if (fromClients) context.set("client", id);
   if (tab === "turnos" || tab === "historial" || tab === "horarios") {
     if (typeof data.page === "string" && /^[1-9]\d{0,4}$/.test(data.page))
       context.set("page", data.page);
@@ -529,4 +534,26 @@ export async function manage(form: FormData) {
     }
   }
   redirect(resultPath + "ok");
+}
+
+// Retention can remove the last reservation while an independent block remains.
+export async function releaseBlock(form: FormData) {
+  const { panel } = await paths();
+  const b = await owner();
+  if (!b) redirect(panel);
+  const email = String(form.get("email"));
+  const ok = await prisma.$transaction(async (tx) => {
+    await lock(tx, b.id);
+    const where = { businessId: b.id, email };
+    if (
+      await tx.reservation.count({
+        where: { email, slot: { businessId: b.id } },
+      })
+    )
+      return false;
+    const removed = await tx.guestBlock.deleteMany({ where });
+    if (removed.count) await audit(tx, b.id, "UNBLOCK", email);
+    return !!removed.count;
+  });
+  redirect(panel + "?tab=clientes&msg=" + (ok ? "ok" : "conflict"));
 }

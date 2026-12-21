@@ -1,4 +1,136 @@
 {
+  "Clientes": [
+    "Customers",
+    "Clients"
+  ],
+  "Cliente registrado": [
+    "Registered customer",
+    "Client registrat"
+  ],
+  "Invitado": [
+    "Guest",
+    "Convidat"
+  ],
+  "Correo verificado": [
+    "Verified email",
+    "Correu verificat"
+  ],
+  "Bloqueado": [
+    "Blocked",
+    "Bloquejat"
+  ],
+  "Por aprobar": [
+    "Awaiting approval",
+    "Pendent d’aprovació"
+  ],
+  "Todos": [
+    "All",
+    "Tots"
+  ],
+  "Nuevos · 30 días": [
+    "New · 30 days",
+    "Nous · 30 dies"
+  ],
+  "Recurrentes": [
+    "Returning",
+    "Recurrents"
+  ],
+  "Con cuenta": [
+    "With account",
+    "Amb compte"
+  ],
+  "Invitados": [
+    "Guests",
+    "Convidats"
+  ],
+  "Con próxima cita": [
+    "Upcoming booking",
+    "Amb cita pròxima"
+  ],
+  "Con ausencias": [
+    "With no-shows",
+    "Amb absències"
+  ],
+  "Bloqueados": [
+    "Blocked",
+    "Bloquejats"
+  ],
+  "Buscar": [
+    "Search",
+    "Cerca"
+  ],
+  "Nombre o correo": [
+    "Name or email",
+    "Nom o correu"
+  ],
+  "Filtrar": [
+    "Filter",
+    "Filtra"
+  ],
+  "Ordenar": [
+    "Sort",
+    "Ordena"
+  ],
+  "Pendientes y próximas citas": [
+    "Pending and upcoming",
+    "Pendents i pròximes cites"
+  ],
+  "Última visita": [
+    "Last visit",
+    "Última visita"
+  ],
+  "Más visitas": [
+    "Most visits",
+    "Més visites"
+  ],
+  "Resultados": [
+    "Results",
+    "Resultats"
+  ],
+  "Prueba con otro nombre o filtro.": [
+    "Try another name or filter.",
+    "Prova amb un altre nom o filtre."
+  ],
+  "Aquí aparecerán tus clientes cuando recibas reservas.": [
+    "Your customers will appear here when you receive bookings.",
+    "Aquí apareixeran els teus clients quan rebis reserves."
+  ],
+  "Visitas": [
+    "Visits",
+    "Visites"
+  ],
+  "Próxima cita": [
+    "Next booking",
+    "Propera cita"
+  ],
+  "Anterior": [
+    "Previous",
+    "Anterior"
+  ],
+  "Se agrupa por correo. El tipo de acceso corresponde al último registro verificable. Recurrentes son quienes han asistido al menos dos veces.": [
+    "Grouped by email. Access type reflects the latest verified record. Returning customers have attended at least twice.",
+    "S’agrupa per correu. El tipus d’accés correspon a l’últim registre verificable. Els clients recurrents hi han assistit almenys dues vegades."
+  ],
+  "Ficha no disponible": [
+    "Profile unavailable",
+    "Fitxa no disponible"
+  ],
+  "Cancelaciones": [
+    "Cancellations",
+    "Cancel·lacions"
+  ],
+  "Ausencias": [
+    "No-shows",
+    "Absències"
+  ],
+  "Podrá volver a reservar en tu negocio.": [
+    "They will be able to book again.",
+    "Podrà tornar a reservar al teu negoci."
+  ],
+  "Confirmar": [
+    "Confirm",
+    "Confirma"
+  ],
   "Si no creaste una contraseña, cierra sesión y usa «¿Has olvidado tu contraseña?» para definirla.": [
     "If you didn’t set a password, sign out and use “Forgot your password?” to set one.",
     "Si no vas crear una contrasenya, tanca la sessió i fes servir «Has oblidat la contrasenya?» per definir-la."

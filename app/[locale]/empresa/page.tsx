@@ -1,3 +1,4 @@
+import Clients from "./Clients";
 import { Workspace, Upcoming } from "../components/Workspace";
 import { googleEnabled } from "@/app/lib/customer";
 import { cookies, headers } from "next/headers";
@@ -42,6 +43,7 @@ export default async function Panel({
     filter?: string;
     slot?: string;
     page?: string;
+    client?: string;
   }>;
 }) {
   const locale = await getLocale();
@@ -78,6 +80,7 @@ export default async function Panel({
   const tabs = [
     ["inicio", t("Inicio")],
     ["turnos", t("Mi agenda")],
+    ["clientes", t("Clientes")],
     ["servicios", t("Servicios")],
     ["compartir", t("Compartir")],
     ["perfil", t("Configuración")],
@@ -268,6 +271,18 @@ export default async function Panel({
             published={!!firstSlot}
           />
         </div>
+      )}
+      {current === "clientes" && (
+        <Clients
+          businessId={businessId}
+          locale={locale}
+          client={typeof query.client === "string" ? query.client : undefined}
+          page={
+            typeof query.page === "string" && /^[1-9]\d{0,4}$/.test(query.page)
+              ? Number(query.page)
+              : 1
+          }
+        />
       )}
       {current === "compartir" && (
         <section>
@@ -595,7 +610,10 @@ export default async function Panel({
                           {r.paid && "· Cobro validado"}
                         </strong>
                         <p>
-                          {r.name} · {r.email} · {absences.get(r.email) ?? 0}{" "}
+                          <Link href={`?tab=clientes&client=${r.id}`}>
+                            {r.name}
+                          </Link>{" "}
+                          · {r.email} · {absences.get(r.email) ?? 0}{" "}
                           {t("ausencias · Ref.")} {r.id.slice(-6)}
                         </p>
                         <div className="row">

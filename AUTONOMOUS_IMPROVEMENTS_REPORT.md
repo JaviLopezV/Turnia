@@ -57,3 +57,9 @@ Se actualizaron los formularios, acciones, perfil y estilos de empresa, agenda-c
 Se unificaron la tipografía, la paleta y las superficies de Turnia. Se actualizaron la portada, las reservas, los paneles, el aviso de cookies y el tema de Material UI. El inicio de negocio consulta hasta tres turnos futuros del negocio autenticado. Cada enlace abre su detalle en la agenda. El área de cliente destaca fechas y separa citas y favoritos.
 
 Pruebas con PostgreSQL temporal y datos ficticios. A 375 px se comprobaron portada, reserva y ambos paneles. A 1280 px se abrió el detalle de un turno desde Inicio. Las 48 pruebas, TypeScript, la compilación y ESLint de los archivos editados pasaron. El lint global sigue con 119 errores y 8 avisos. En desarrollo apareció una advertencia de hidratación relacionada con el selector de idioma. Sin migraciones ni despliegue.
+
+## Clientes del negocio
+
+Directorio por correo con búsqueda local, filtros, métricas, ficha, historial paginado, enlace a cada turno y gestión de bloqueos. El negocio solo consulta sus reservas, eventos y bloqueos. Se conserva en el evento de reserva el tipo de acceso usado. Los registros antiguos con evidencia de verificación sin canal muestran «Correo verificado». La recurrencia exige dos asistencias y la antigüedad se calcula sobre el historial conservado.
+
+Se probaron la búsqueda y el bloqueo reversible en móvil con datos ficticios. Se ampliaron las comprobaciones de aislamiento, verificación y asistencia en PostgreSQL. Pasan las 48 pruebas, la compilación, TypeScript y ESLint de los archivos modificados. Sin migraciones ni publicación.
