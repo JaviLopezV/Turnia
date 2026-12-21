@@ -329,38 +329,6 @@
   font-size: clamp(28px, 4vw, 44px);
   margin: 4px 0 18px;
 }
-.agenda .businessTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 5px;
-  background: white;
-  border: 1px solid var(--turnia-line);
-  border-radius: 16px;
-  margin-bottom: 20px;
-}
-.agenda .businessTabs a {
-  flex: 1 0 auto;
-  text-align: center;
-  text-decoration: none;
-  padding: 11px 12px;
-  border-radius: 11px;
-  color: var(--turnia-navy);
-}
-.agenda .businessTabs a:hover {
-  background: var(--turnia-mist);
-}
-.agenda .businessTabs a[aria-current] {
-  background: var(--turnia-violet);
-  color: white;
-}
-@media (max-width: 640px) {
-  .agenda .businessTabs a {
-    padding: 10px 7px;
-    font-size: 14px;
-  }
-}
-
 .shareGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
@@ -415,4 +383,136 @@
 }
 .agenda .agreement .check {
   margin-top: 8px;
+}
+
+.agenda .areaSwitch,
+.agenda .panelNav {
+  padding: 5px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--turnia-line);
+  margin: 0 0 20px;
+}
+.agenda .areaSwitch,
+.agenda .panelWide,
+.agenda .panelCompact div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.agenda .areaSwitch {
+  background: var(--turnia-mist);
+}
+.agenda .authCard .areaSwitch {
+  margin-bottom: 0;
+}
+.agenda :is(.areaSwitch, .panelNav) a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--turnia-muted);
+  text-align: center;
+  border-radius: 11px;
+  padding: 10px;
+  min-height: 44px;
+  flex: 1 0 auto;
+}
+.agenda .areaSwitch a {
+  flex: 1;
+}
+.agenda .areaSwitch svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.agenda :is(.areaSwitch, .panelNav) a:hover {
+  background: var(--turnia-soft);
+}
+.agenda :is(.areaSwitch, .panelNav) a[aria-current] {
+  background: var(--turnia-violet);
+  color: white;
+}
+.agenda .panelCompact {
+  display: none;
+}
+.agenda .passwordField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.agenda .passwordField > div {
+  position: relative;
+}
+.agenda .passwordField input {
+  padding-right: 6rem;
+}
+.agenda .passwordField button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--turnia-violet);
+  font-size: 14px;
+}
+.agenda .passwordField button:hover {
+  background: var(--turnia-soft);
+}
+.agenda :is(input, select, button, summary, a):focus-visible {
+  outline: 3px solid var(--turnia-lavender);
+  outline-offset: 2px;
+}
+.agenda :is(.accountBox, .authCard) input {
+  font-size: 16px;
+}
+.agenda input[autocomplete="one-time-code"] {
+  letter-spacing: 0.25em;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) {
+  .agenda .panelWide {
+    display: none;
+  }
+  .agenda .panelCompact {
+    display: block;
+    font-size: 14px;
+  }
+  .agenda .panelCompact div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .agenda .panelCompact details {
+    margin: 4px 0 0;
+    border-top: 1px solid var(--turnia-line);
+  }
+  .agenda .panelCompact summary {
+    text-align: center;
+    min-height: 44px;
+    padding: 12px 0;
+  }
+  .agenda .panelCompact details div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agenda .panelCompact a {
+    padding: 6px 3px;
+  }
+}
+@media (max-width: 600px) {
+  .agenda header {
+    padding: 14px 0;
+    margin-bottom: 20px;
+  }
+  .agenda .areaSwitch a {
+    font-size: 14px;
+    padding: 8px 3px;
+    gap: 5px;
+  }
 }

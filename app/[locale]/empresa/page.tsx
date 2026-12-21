@@ -1,3 +1,4 @@
+import { PanelNav } from "./AreaNav";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
 import { legalVersion } from "@/app/lib/legal";
@@ -98,17 +99,11 @@ export default async function Panel({
         <small>{t(b.sector)}</small>
         <h1>{b.name}</h1>
       </div>
-      <nav className="businessTabs" aria-label={t("Panel del negocio")}>
-        {tabs.map(([key, label]) => (
-          <Link
-            key={key}
-            href={`?tab=${key}`}
-            aria-current={current === key ? "page" : undefined}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
+      <PanelNav
+        label={t("Panel del negocio")}
+        current={current}
+        items={tabs.map(([id, title]) => ({ id, title, href: "?tab=" + id }))}
+      />
       <Notice msg={msg} />
       {(!accepted || !eligible) && (
         <section>

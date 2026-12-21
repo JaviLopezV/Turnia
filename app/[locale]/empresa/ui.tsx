@@ -1,3 +1,4 @@
+import PasswordInput from "./PasswordInput";
 import Agreement from "./Agreement";
 import LocaleSwitcher from "../components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -160,17 +161,15 @@ export function Credentials({
         {t("Correo de acceso")}
         <input name="email" type="email" autoComplete="email" required />
       </label>
-      <label>
-        {t("Contraseña")}
-        <input
-          name="password"
-          type="password"
-          minLength={10}
-          required
-          autoComplete={signup ? "new-password" : "current-password"}
-          placeholder={t("Mínimo 10 caracteres")}
-        />
-      </label>
+      <PasswordInput
+        label={t("Contraseña")}
+        name="password"
+
+        minLength={10}
+        required
+        autoComplete={signup ? "new-password" : "current-password"}
+        placeholder={t("Mínimo 10 caracteres")}
+      />
       {signup && (
         <label className="check">
           <input type="checkbox" name="risk" value="yes" required />

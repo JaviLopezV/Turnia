@@ -1,3 +1,5 @@
+import { AreaSwitch, PanelNav } from "../empresa/AreaNav";
+import PasswordInput from "../empresa/PasswordInput";
 import PrivacyPanel from "../PrivacyPanel";
 import { views, localSlot, period } from "@/app/lib/booking-calendar";
 import Link from "next/link";
@@ -131,24 +133,20 @@ export default async function CustomerPage({
     </label>
   );
   const password = (
-    <label>
-      {L("Nueva contraseña", "New password", "Contrasenya nova")}
-      <input
-        name="password"
-        type="password"
-        autoComplete="new-password"
-        minLength={10}
-        maxLength={72}
-        required
-      />
-      <small>
-        {L(
-          "Mínimo 10 caracteres, máximo 72 bytes.",
-          "At least 10 characters, up to 72 bytes.",
-          "Mínim 10 caràcters, màxim 72 bytes.",
-        )}
-      </small>
-    </label>
+    <PasswordInput
+      label={L("Nueva contraseña", "New password", "Contrasenya nova")}
+      hint={L(
+        "Mínimo 10 caracteres, máximo 72 bytes.",
+        "At least 10 characters, up to 72 bytes.",
+        "Mínim 10 caràcters, màxim 72 bytes.",
+      )}
+      name="password"
+
+      autoComplete="new-password"
+      minLength={10}
+      maxLength={72}
+      required
+    />
   );
   const remove = L("Eliminar cuenta", "Delete account", "Eliminar compte");
   const warning = L(
@@ -161,7 +159,11 @@ export default async function CustomerPage({
       <Frame>
         <div className="customer authCard">
           <section className="stack">
-            <small>{t("Área de clientes")}</small>
+            {!me && !verify && !reset && !back ? (
+              <AreaSwitch />
+            ) : (
+              <small>{t("Área de clientes")}</small>
+            )}
             <h1>
               {verify
                 ? me
@@ -200,6 +202,8 @@ export default async function CustomerPage({
                       autoComplete="one-time-code"
                       inputMode="numeric"
                       pattern="[0-9]{6}"
+                      maxLength={6}
+                      placeholder="000000"
                     />
                   </label>
                   {challenge.purpose === "link" && (
@@ -254,15 +258,13 @@ export default async function CustomerPage({
                     />
                   </label>
                   {!signup && !reset && (
-                    <label>
-                      {t("Contraseña")}
-                      <input
-                        name="password"
-                        type="password"
-                        required
-                        autoComplete="current-password"
-                      />
-                    </label>
+                    <PasswordInput
+                      label={t("Contraseña")}
+                      name="password"
+
+                      required
+                      autoComplete="current-password"
+                    />
                   )}
                 </>
               )}
@@ -439,17 +441,11 @@ export default async function CustomerPage({
             </SubmitButton>
           </form>
         </div>
-        <nav>
-          {tabs.map(([id, label]) => (
-            <Link
-              aria-current={current === id ? "page" : undefined}
-              key={id}
-              href={link(id)}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <PanelNav
+          label={t("Área de clientes")}
+          current={current}
+          items={tabs.map(([id, title]) => ({ id, title, href: link(id) }))}
+        />
         {notice && (
           <p role="status" className="notice">
             {notice}
@@ -685,19 +681,17 @@ export default async function CustomerPage({
             </section>
             <section>
               <form className="stack" action={account}>
-                <label>
-                  {L(
+                <PasswordInput
+                  label={L(
                     "Contraseña actual",
                     "Current password",
                     "Contrasenya actual",
                   )}
-                  <input
-                    type="password"
-                    required
-                    name="current"
-                    autoComplete="current-password"
-                  />
-                </label>
+
+                  required
+                  name="current"
+                  autoComplete="current-password"
+                />
                 {password}
                 <SubmitButton value="password">
                   {L(

@@ -1,4 +1,8 @@
 {
+  "Mostrar": ["Show", "Mostra"],
+  "Ocultar": ["Hide", "Amaga"],
+  "Tipo de cuenta": ["Account type", "Tipus de compte"],
+  "Más opciones": ["More options", "Més opcions"],
   "Ej. Estudio de cerámica": [
     "E.g. Pottery studio",
     "P. ex. Estudi de ceràmica"

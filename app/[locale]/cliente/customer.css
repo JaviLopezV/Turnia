@@ -11,23 +11,11 @@
 .agenda .customer h3 {
   margin: 4px 0;
 }
-.agenda .customer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 24px 0;
-}
-.agenda .customer nav a,
 .agenda .googleLink {
   padding: 11px 16px;
   border-radius: 12px;
   text-align: center;
   text-decoration: none;
-}
-.agenda .customer nav a[aria-current],
-.agenda .customer nav a:hover {
-  background: var(--turnia-violet);
-  color: white;
 }
 .agenda .customer section {
   margin: 16px 0;
@@ -54,16 +42,6 @@
 }
 .agenda .googleLink {
   border: 1px solid var(--turnia-border);
-}
-@media (max-width: 600px) {
-  .agenda .customer nav {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .agenda .customer nav a {
-    padding: 10px 6px;
-    font-size: 14px;
-  }
 }
 .customerMonth {
   max-width: 620px;
