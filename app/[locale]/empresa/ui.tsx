@@ -1,3 +1,4 @@
+import PanelTheme from "./PanelTheme";
 import Agreement from "./Agreement";
 import LocaleSwitcher from "../components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -12,10 +13,12 @@ import "./agenda.css";
 export function Frame({
   children,
   logged = false,
+  initialDark = false,
   back = false,
 }: {
   children: React.ReactNode;
   logged?: boolean;
+  initialDark?: boolean;
   back?: boolean;
 }) {
   const locale = useLocale();
@@ -29,6 +32,7 @@ export function Frame({
           {platform.name}
         </Link>
         <LocaleSwitcher />
+        {logged && <PanelTheme initialDark={initialDark} locale={locale} />}
         <div className="agendaLinks">
           <Link
             className="helpLink"

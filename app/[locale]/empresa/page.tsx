@@ -1,3 +1,17 @@
+import PanelNav from "./PanelNav";
+import { cookies } from "next/headers";
+import SpaceDashboardOutlined from "@mui/icons-material/SpaceDashboardOutlined";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import HistoryOutlined from "@mui/icons-material/HistoryOutlined";
+import BarChartOutlined from "@mui/icons-material/BarChartOutlined";
+import Inventory2Outlined from "@mui/icons-material/Inventory2Outlined";
+import AccessTimeOutlined from "@mui/icons-material/AccessTimeOutlined";
+import RuleOutlined from "@mui/icons-material/RuleOutlined";
+import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
+import ShareOutlined from "@mui/icons-material/ShareOutlined";
+import VerifiedUserOutlined from "@mui/icons-material/VerifiedUserOutlined";
+import PeopleOutline from "@mui/icons-material/PeopleOutline";
+import AddRounded from "@mui/icons-material/AddRounded";
 import Report from "./Report";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
@@ -55,17 +69,17 @@ export default async function Panel({
     prisma.slot.findFirst({ where: { businessId }, select: { id: true } }),
   ]);
   const tabs = [
-    ["inicio", t("Inicio")],
-    ["turnos", t("Turnos")],
-    ["historial", t("Historial")],
-    ["informes", t("Informes")],
-    ["servicios", t("Servicios")],
-    ["horarios", t("Horarios")],
-    ["politicas", t("Políticas")],
-    ["perfil", t("Perfil")],
-    ["compartir", t("Compartir con")],
-    ["privacy", t("Privacidad")],
-  ];
+    ["inicio", t("Inicio"), SpaceDashboardOutlined],
+    ["turnos", t("Turnos"), CalendarMonthOutlined],
+    ["historial", t("Historial"), HistoryOutlined],
+    ["informes", t("Informes"), BarChartOutlined],
+    ["servicios", t("Servicios"), Inventory2Outlined],
+    ["horarios", t("Horarios"), AccessTimeOutlined],
+    ["politicas", t("Políticas"), RuleOutlined],
+    ["perfil", t("Perfil"), StorefrontOutlined],
+    ["compartir", locale === "en" ? "Share" : "Compartir", ShareOutlined],
+    ["privacy", t("Privacidad"), VerifiedUserOutlined],
+  ] as const;
   const current =
     past === "1"
       ? "historial"
@@ -97,22 +111,26 @@ export default async function Panel({
   const accepted = policy.acceptances[0];
   const eligible = allowedBusiness(b);
   return (
-    <Frame logged>
+    <Frame
+      logged
+      initialDark={(await cookies()).get("panel-theme")?.value === "dark"}
+    >
       <div className="businessHeading">
         <small>{t(b.sector)}</small>
         <h1>{b.name}</h1>
       </div>
-      <nav className="businessTabs" aria-label={t("Panel del negocio")}>
-        {tabs.map(([key, label]) => (
+      <PanelNav current={current} label={t("Panel del negocio")}>
+        {tabs.map(([key, label, Icon]) => (
           <Link
             key={key}
             href={`?tab=${key}`}
             aria-current={current === key ? "page" : undefined}
           >
+            <Icon fontSize="small" />
             {label}
           </Link>
         ))}
-      </nav>
+      </PanelNav>
       <Notice msg={msg} />
       {(!accepted || !eligible) && (
         <section>
@@ -328,26 +346,39 @@ export default async function Panel({
           <div className="row">
             <h2>{history ? t("Historial") : t("Próximos turnos")}</h2>
             {!history && (
-              <Link href="?tab=horarios">{t("Publicar horarios")}</Link>
+              <Link className="publishSlots" href="?tab=horarios">
+                <AddRounded fontSize="small" />
+                {t("Publicar horarios")}
+              </Link>
             )}
           </div>
           {!slots.length && <p>{t("No hay turnos en esta vista.")}</p>}
           {slots.map((s) => (
-            <section key={s.id} id={`turno-${s.id}`} tabIndex={-1}>
+            <section
+              className="slotCard"
+              key={s.id}
+              id={`turno-${s.id}`}
+              tabIndex={-1}
+            >
               <div className="row">
-                <div>
-                  <small>
+                <div className="slotInfo">
+                  <time dateTime={s.start.toISOString()}>
+                    <AccessTimeOutlined fontSize="small" />
                     {when(s.start, locale)} · {s.service.minutes} min
-                  </small>
-                  <h3>
-                    {s.service.title} ·{" "}
-                    {
-                      s.reservations.filter((r) =>
-                        ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
-                      ).length
-                    }
-                    /{s.service.capacity} · {price(s.service, locale)}
-                  </h3>
+                  </time>
+                  <h3>{s.service.title}</h3>
+                  <div className="slotMeta">
+                    <span>
+                      <PeopleOutline fontSize="small" />
+                      {
+                        s.reservations.filter((r) =>
+                          ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
+                        ).length
+                      }
+                      /{s.service.capacity}
+                    </span>
+                    {price(s.service, locale)}
+                  </div>
                 </div>
                 {!history && (
                   <>

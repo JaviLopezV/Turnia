@@ -2,6 +2,7 @@
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
 
+import ShareGuide from "./ShareGuide";
 import Link from "next/link";
 import { QRCodeCanvas } from "qrcode.react";
 import { useRef, useState, useSyncExternalStore } from "react";
@@ -20,6 +21,7 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
   const qr = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState("");
   const message = t("Reserva en") + " " + name;
+  const whatsapp = "https://wa.me/?text=" + encodeURIComponent(message + " " + url);
   const local = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(
     origin,
   );
@@ -27,9 +29,9 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      setStatus(t("Enlace copiado"));
+      return t("Enlace copiado");
     } catch {
-      setStatus(t("Selecciona el enlace de arriba y cópialo manualmente."));
+      return t("Selecciona el enlace de arriba y cópialo manualmente.");
     }
   }
 
@@ -61,7 +63,7 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
           <button
             type="button"
             className="light"
-            onClick={copy}
+            onClick={async () => setStatus(await copy())}
             disabled={!origin}
           >
             {t("Copiar enlace")}
@@ -88,10 +90,7 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
                 className="cta"
                 target="_blank"
                 rel="noopener noreferrer"
-                href={
-                  "https://wa.me/?text=" +
-                  encodeURIComponent(message + " " + url)
-                }
+                href={whatsapp}
               >
                 {t("Compartir por WhatsApp")}
               </a>
@@ -101,27 +100,7 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
                 </button>
               )}
             </div>
-            <details>
-              <summary>{t("Añadir a Google Maps y la Búsqueda")}</summary>
-              <ol>
-                <li>{t("Copia el enlace público de arriba.")}</li>
-                <li>
-                  {t("Abre tu Perfil de Empresa en Google y busca «Reservas».")}
-                </li>
-                <li>
-                  {t(
-                    "Si está disponible, pulsa «Añadir enlace», pega la URL y guarda los cambios.",
-                  )}
-                </li>
-              </ol>
-              <a
-                href="https://support.google.com/business/answer/6218037?hl=es"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("Ayuda de Google ↗")}
-              </a>
-            </details>
+
           </>
         )}
       </div>
@@ -140,6 +119,29 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
             {t("Descargar QR en PNG")}
           </button>
         </div>
+      )}
+      {name && origin && (
+            <ShareGuide locale={locale} name={name} url={url} whatsapp={whatsapp} copy={copy} download={download}>
+              <strong>{t("Añadir a Google Maps y la Búsqueda")}</strong>
+              <ol>
+                <li>{t("Copia el enlace público de arriba.")}</li>
+                <li>
+                  {t("Abre tu Perfil de Empresa en Google y busca «Reservas».")}
+                </li>
+                <li>
+                  {t(
+                    "Si está disponible, pulsa «Añadir enlace», pega la URL y guarda los cambios.",
+                  )}
+                </li>
+              </ol>
+              <a
+                href="https://support.google.com/business/answer/6218037?hl=es"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("Ayuda de Google ↗")}
+              </a>
+            </ShareGuide>
       )}
     </div>
   );
