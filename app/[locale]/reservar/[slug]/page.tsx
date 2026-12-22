@@ -1,3 +1,4 @@
+import CalendarDownload from "@/app/CalendarDownload";
 import DataNotice from "../../components/DataNotice";
 import { customer } from "@/app/lib/customer";
 import { account } from "../../cliente/actions";
@@ -116,6 +117,7 @@ export default async function Agenda({
   });
   const hidden = <input type="hidden" name="slug" value={slug} />;
   const booked = new Set(mine.map((r) => r.slotId));
+  const businessName = b.name;
   function appointment(r: (typeof mine)[number]) {
     const { start, end, service } = r.slot;
     return (
@@ -137,6 +139,16 @@ export default async function Agenda({
           {t(labels[r.state])}
         </span>
         <div className="visitActions">
+          <CalendarDownload
+            locale={locale}
+            now={now}
+            id={r.id}
+            state={r.state}
+            start={start}
+            end={end}
+            service={service.title}
+            business={businessName}
+          />
           {r.conditions && (
             <details>
               <summary>{t("Condiciones aceptadas")}</summary>

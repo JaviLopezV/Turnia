@@ -1,3 +1,4 @@
+import CalendarDownload from "@/app/CalendarDownload";
 import DataNotice from "../components/DataNotice";
 import BusinessSearch, { SearchBox } from "./BusinessSearch";
 import { Workspace, DateTile } from "../components/Workspace";
@@ -421,6 +422,7 @@ export default async function CustomerPage({
             slot: {
               select: {
                 start: true,
+                end: true,
                 business: { select: { name: true, slug: true } },
                 service: { select: { title: true } },
               },
@@ -606,6 +608,16 @@ export default async function CustomerPage({
                   <time dateTime={slot.start.toISOString()}>
                     {when(slot.start, locale)}
                   </time>
+                  <CalendarDownload
+                    locale={locale}
+                    now={now}
+                    id={id}
+                    state={state}
+                    start={slot.start}
+                    end={slot.end}
+                    service={slot.service.title}
+                    business={slot.business.name}
+                  />
                 </div>
                 <span className="visitStatus" data-state={state}>
                   {t(labels[state])}

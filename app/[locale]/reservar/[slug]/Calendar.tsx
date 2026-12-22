@@ -5,7 +5,12 @@ import SubmitButton from "@/app/SubmitButton";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { guestAction } from "@/app/lib/guest-actions";
-import { period, views, type View } from "@/app/lib/booking-calendar";
+import {
+  canRequest,
+  period,
+  views,
+  type View,
+} from "@/app/lib/booking-calendar";
 import "./calendar.css";
 
 type Slot = {
@@ -83,7 +88,12 @@ export default function Calendar({
   const [view, setView] = useState<View>(
     views.find((v) => v === preference) ?? "Semana",
   );
-  const [date, setDate] = useState(saved?.date ?? slots[0]?.date ?? today);
+  const [date, setDate] = useState(
+    saved?.date ??
+      (!managing ? slots.find(canRequest)?.date : undefined) ??
+      slots[0]?.date ??
+      today,
+  );
   const [id, pick] = useState(saved?.id);
   const [service, setService] = useState("");
   const [part, setPart] = useState(0);
@@ -92,6 +102,7 @@ export default function Calendar({
     return (!filter || s.service === filter) && (!range || band(s) === range);
   }
   const filtered = slots.filter((s) => matches(s, service, part));
+  const earliest = filtered.find(canRequest);
   const days = new Map<string, Slot[]>();
   for (const s of filtered) {
     if (!days.has(s.date)) days.set(s.date, []);
@@ -109,8 +120,21 @@ export default function Calendar({
     setPart(range);
     const options = slots.filter((s) => matches(s, filter, range));
     choose(
-      options.find((s) => s.date >= date)?.date ?? options[0]?.date ?? date,
+      options.find((s) => s.date >= date && (managing || canRequest(s)))
+        ?.date ??
+        (!managing ? options.find(canRequest)?.date : undefined) ??
+        options[0]?.date ??
+        date,
     );
+  }
+  function selectTime(slot: Slot) {
+    setDate(slot.date);
+    pick(slot.id);
+    requestAnimationFrame(() => {
+      const summary = document.getElementById("confirmar");
+      summary?.focus({ preventScroll: true });
+      summary?.scrollIntoView({ block: "nearest" });
+    });
   }
   function navigate(start: string) {
     const target = period(start, view);
@@ -273,8 +297,13 @@ export default function Calendar({
             <button disabled={today === date} onClick={() => choose(today)}>
               {t("Hoy")}
             </button>
-            {filtered.length > 0 && (
-              <button onClick={() => choose(filtered[0].date)}>
+            {(service || part !== 0) && (
+              <button onClick={() => changeFilter("", 0)}>
+                {t("Quitar filtros")}
+              </button>
+            )}
+            {earliest && (
+              <button onClick={() => selectTime(earliest)}>
                 {t("Primera disponibilidad")}
               </button>
             )}
@@ -304,15 +333,7 @@ export default function Calendar({
                       <button
                         key={s.id}
                         aria-pressed={selected?.id === s.id}
-                        onClick={() => {
-                          pick(s.id);
-                          requestAnimationFrame(() => {
-                            const summary =
-                              document.getElementById("confirmar");
-                            summary?.focus({ preventScroll: true });
-                            summary?.scrollIntoView({ block: "nearest" });
-                          });
-                        }}
+                        onClick={() => selectTime(s)}
                       >
                         <strong>{s.time}</strong> · {s.minutes} min
                         <span>{s.title}</span>

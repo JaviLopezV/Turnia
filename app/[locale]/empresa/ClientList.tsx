@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { withoutReturnVisit } from "@/app/lib/client-filters";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -46,6 +47,11 @@ export default function ClientList({
     ["new", "Nuevos · 30 días", (r) => !!r.first && r.first >= cutoff],
     ["repeat", "Recurrentes", (r) => r.visits >= 2],
     ["pending", "Por aprobar", (r) => r.pending > 0],
+    [
+      "inactive",
+      "Sin volver · 30 días o más",
+      (r) => withoutReturnVisit(r, cutoff),
+    ],
     ["registered", "Con cuenta", (r) => r.channel === "Cliente registrado"],
     ["guest", "Invitados", (r) => r.channel === "Invitado"],
     ["verified", "Correo verificado", (r) => !!r.channel],
@@ -141,9 +147,31 @@ export default function ClientList({
           </select>
         </label>
       </div>
-      <p role="status">
-        {t("Resultados")} · {list.length}
-      </p>
+      {filter === "inactive" && (
+        <p>
+          {t(
+            "Última asistencia hace al menos 30 días, sin próxima cita ni solicitud pendiente. Se excluyen clientes bloqueados.",
+          )}
+        </p>
+      )}
+      <div className="row">
+        <p role="status">
+          {t("Resultados")} · {list.length}
+        </p>
+        {(search || filter !== "all") && (
+          <button
+            type="button"
+            className="light"
+            onClick={() => {
+              setSearch("");
+              setFilter("all");
+              setPage(0);
+            }}
+          >
+            {t("Quitar filtros")}
+          </button>
+        )}
+      </div>
       {!list.length && (
         <p className="emptyCopy">
           {t(

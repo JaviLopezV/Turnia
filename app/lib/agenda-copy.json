@@ -1,4 +1,20 @@
 {
+  "Añadir al calendario (.ics)": [
+    "Add to calendar (.ics)",
+    "Afegeix al calendari (.ics)"
+  ],
+  "La copia no se actualiza si cambia la reserva.": [
+    "This copy won’t update if the booking changes.",
+    "La còpia no s’actualitza si canvia la reserva."
+  ],
+  "Sin volver · 30 días o más": [
+    "No return visit · 30+ days",
+    "Sense tornar · 30 dies o més"
+  ],
+  "Última asistencia hace al menos 30 días, sin próxima cita ni solicitud pendiente. Se excluyen clientes bloqueados.": [
+    "Last attended at least 30 days ago, with no upcoming appointment or pending request. Blocked clients are excluded.",
+    "Última assistència fa almenys 30 dies, sense cita propera ni sol·licitud pendent. Se n’exclouen els clients bloquejats."
+  ],
   "En pausa": [
     "Paused",
     "En pausa"

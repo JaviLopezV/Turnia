@@ -399,3 +399,18 @@
     min-height: 40px;
   }
 }
+
+.agenda .calendarDownload {
+  display: grid;
+  gap: 2px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.agenda .calendarDownload a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.picker .shortcuts {
+  flex-wrap: wrap;
+  gap: 6px;
+}

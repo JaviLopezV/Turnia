@@ -47,3 +47,11 @@ export function period(date: string, view: View) {
     offset: (new Date(first).getUTCDay() + 6) % 7,
   };
 }
+
+export function canRequest(slot: {
+  mine: boolean;
+  closed: boolean;
+  free: number;
+}) {
+  return !slot.mine && !slot.closed && slot.free > 0;
+}
