@@ -11,12 +11,14 @@ export function LoaderVisual({
   visible?: boolean;
   label?: string;
 }) {
-  const lang = usePathname()?.split("/")[1];
+  const pathname = usePathname();
+  const lang = pathname?.split("/")[1];
   const loading =
     lang === "en" ? "Loading…" : lang === "ca" ? "Carregant…" : "Cargando…";
   return (
     <div
       className="site-loader"
+      data-panel={/\/empresa\/?$/.test(pathname)}
       data-visible={visible}
       role="status"
       aria-live="polite"

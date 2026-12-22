@@ -7,6 +7,8 @@ import "./empresa/agenda.css";
 import { useState } from "react";
 import Calendar from "@mui/icons-material/CalendarMonthOutlined";
 import Reset from "@mui/icons-material/RestartAltRounded";
+import Store from "@mui/icons-material/StorefrontOutlined";
+import Person from "@mui/icons-material/PersonOutlineRounded";
 import East from "@mui/icons-material/EastRounded";
 
 const examples = [
@@ -142,33 +144,29 @@ export default function Preview({
               : t("Tu negocio en cinco pasos.")}
           </h2>
         </div>
-        <p>
-          {t(
-            "Prueba el panel del negocio o reserva como cliente. Cambia entre español, catalán e inglés desde la cabecera.",
-          )}
-        </p>
-      </div>
-      <div className="demoModes">
-        <button aria-pressed={!client} onClick={() => setClient(false)}>
-          {t("Panel del negocio")}
-        </button>
-        <button aria-pressed={client} onClick={() => setClient(true)}>
-          {t("Vista de cliente")}
-        </button>
-      </div>
-      <div className="sectors" role="group" aria-label={t("Tipo de negocio")}>
-        {examples.map((item, i) => (
-          <button
-            key={t(item.sector)}
-            aria-pressed={i === sector}
-            onClick={() => {
-              if (i !== sector) clearCustom();
-              setSector(i);
-            }}
-          >
-            {t(item.sector)}
+        <div className="demoModes">
+          <button aria-pressed={!client} onClick={() => setClient(false)}>
+            <Store fontSize="small" /> {t("Panel del negocio")}
           </button>
-        ))}
+          <button aria-pressed={client} onClick={() => setClient(true)}>
+            <Person fontSize="small" /> {t("Vista de cliente")}
+          </button>
+        </div>
+        <select
+          className="demoSector"
+          aria-label={t("Tipo de negocio")}
+          value={sector}
+          onChange={(event) => {
+            clearCustom();
+            setSector(Number(event.target.value));
+          }}
+        >
+          {examples.map((item, i) => (
+            <option key={item.sector} value={i}>
+              {t(item.sector)}
+            </option>
+          ))}
+        </select>
       </div>
       {custom && (
         <div className="tourFields customDemo">
@@ -242,6 +240,7 @@ function Simulator({
   const [time, setTime] = useState("10:30");
   const [repeat, setRepeat] = useState("4 semanas");
   const [cancel, setCancel] = useState("12 h");
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [lead, setLead] = useState("2 h");
   const [manual, setManual] = useState(true);
   const [remind, setRemind] = useState(true);
@@ -480,7 +479,20 @@ function Simulator({
             )}
           </div>
         </div>
-        <aside className="tourSummary" aria-label={t("Resumen de la agenda")}>
+        <button
+          className="summaryToggle"
+          aria-expanded={summaryOpen}
+          aria-controls="demo-summary"
+          onClick={() => setSummaryOpen(!summaryOpen)}
+        >
+          <Calendar fontSize="small" /> {t("Resumen de la agenda")}{" "}
+          {summaryOpen ? "−" : "+"}
+        </button>
+        <aside
+          id="demo-summary"
+          className="tourSummary"
+          aria-label={t("Resumen de la agenda")}
+        >
           <span className="kicker">
             <Calendar />{" "}
             {business.sector === "Otro" ? business.name : t(business.name)}

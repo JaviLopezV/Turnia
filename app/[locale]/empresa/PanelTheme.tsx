@@ -26,7 +26,9 @@ export default function PanelTheme({
       title={label}
       aria-pressed={dark}
       onClick={() => {
-        document.cookie = `panel-theme=${dark ? "light" : "dark"}; Path=/; Max-Age=31536000; SameSite=Lax`;
+        const theme = dark ? "light" : "dark";
+        document.documentElement.dataset.panelTheme = theme;
+        document.cookie = `panel-theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax`;
         setDark(!dark);
       }}
     >

@@ -438,21 +438,6 @@
   --accent: #4936aa;
   min-height: 100vh;
 }
-.agenda:has(.panelTheme[aria-pressed="true"]) {
-  color-scheme: dark;
-  --surface: #1b2036;
-  --turnia-lavender: #514692;
-  --accent: #6350cd;
-  --turnia-mist: #101426;
-  --turnia-navy: #f3f4ff;
-  --turnia-muted: #bbc2dc;
-  --turnia-line: #343b57;
-  --turnia-border: #586181;
-  --turnia-soft: #31385c;
-  --turnia-blue: #282d49;
-  --turnia-deep: #ebe8ff;
-  --turnia-violet: #baafff;
-}
 .agenda:has(.panelTheme) :is(section, input, select, textarea) {
   background-color: var(--surface);
   color: var(--turnia-navy);

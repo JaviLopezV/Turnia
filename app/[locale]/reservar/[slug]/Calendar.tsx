@@ -257,7 +257,16 @@ export default function Calendar({
                     aria-label={format(d) + ", " + count + " " + t("horarios")}
                     aria-pressed={d === date}
                     aria-current={d === today ? "date" : undefined}
-                    onClick={() => choose(d)}
+                    onClick={() => {
+                      choose(d);
+                      if (
+                        demoAction &&
+                        view === "Mes" &&
+                        window.matchMedia("(max-width: 850px)").matches
+                      ) {
+                        setView("Semana");
+                      }
+                    }}
                   >
                     {Number(d.slice(-2))}
                     {count > 0 && <i />}
@@ -276,65 +285,67 @@ export default function Calendar({
               </button>
             )}
           </div>
-          <div aria-live="polite">
-            <h3>{format(date)}</h3>
-            {!times.length && (
-              <p>
-                {!slots.length
-                  ? t("El centro aún no tiene horarios disponibles.")
-                  : !filtered.length
-                    ? t(
-                        "No hay horarios con estos filtros. Prueba otra franja o servicio.",
-                      )
-                    : t("No hay horarios disponibles este día.")}
-              </p>
-            )}
-          </div>
-          {bands.slice(1).map((label, i) => {
-            const group = times.filter((s) => band(s) === i + 1);
-            return (
-              group.length > 0 && (
-                <div className="timeGroup" key={label}>
-                  <small>{t(label)}</small>
-                  <div className="timeGrid">
-                    {group.map((s) => (
-                      <button
-                        key={s.id}
-                        aria-pressed={selected?.id === s.id}
-                        onClick={() => {
-                          pick(s.id);
-                          requestAnimationFrame(() => {
-                            const summary =
-                              document.getElementById("confirmar");
-                            summary?.focus({ preventScroll: true });
-                            summary?.scrollIntoView({ block: "nearest" });
-                          });
-                        }}
-                      >
-                        <strong>{s.time}</strong> · {s.minutes} min
-                        <span>{s.title}</span>
-                        <span>
-                          {s.closed
-                            ? t("Reservas cerradas")
-                            : s.free <= 0
-                              ? t("Completo")
-                              : s.mine
-                                ? t("Mi reserva")
-                                : s.free === 1
-                                  ? t("1 plaza libre")
-                                  : s.free + " " + t("plazas libres")}
-                        </span>
-                        <span>{s.price}</span>
-                      </button>
-                    ))}
+          <div className="calendarTimes" data-month={view === "Mes"}>
+            <div aria-live="polite">
+              <h3>{format(date)}</h3>
+              {!times.length && (
+                <p>
+                  {!slots.length
+                    ? t("El centro aún no tiene horarios disponibles.")
+                    : !filtered.length
+                      ? t(
+                          "No hay horarios con estos filtros. Prueba otra franja o servicio.",
+                        )
+                      : t("No hay horarios disponibles este día.")}
+                </p>
+              )}
+            </div>
+            {bands.slice(1).map((label, i) => {
+              const group = times.filter((s) => band(s) === i + 1);
+              return (
+                group.length > 0 && (
+                  <div className="timeGroup" key={label}>
+                    <small>{t(label)}</small>
+                    <div className="timeGrid">
+                      {group.map((s) => (
+                        <button
+                          key={s.id}
+                          aria-pressed={selected?.id === s.id}
+                          onClick={() => {
+                            pick(s.id);
+                            requestAnimationFrame(() => {
+                              const summary =
+                                document.getElementById("confirmar");
+                              summary?.focus({ preventScroll: true });
+                              summary?.scrollIntoView({ block: "nearest" });
+                            });
+                          }}
+                        >
+                          <strong>{s.time}</strong> · {s.minutes} min
+                          <span>{s.title}</span>
+                          <span>
+                            {s.closed
+                              ? t("Reservas cerradas")
+                              : s.free <= 0
+                                ? t("Completo")
+                                : s.mine
+                                  ? t("Mi reserva")
+                                  : s.free === 1
+                                    ? t("1 plaza libre")
+                                    : s.free + " " + t("plazas libres")}
+                          </span>
+                          <span>{s.price}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )
-            );
-          })}
-          <small>
-            {t("Hora peninsular española · El centro gestiona los cobros.")}
-          </small>
+                )
+              );
+            })}
+            <small>
+              {t("Hora peninsular española · El centro gestiona los cobros.")}
+            </small>
+          </div>
         </section>
         <div className="bookingSide">
           {initial && !saved && (
@@ -358,7 +369,22 @@ export default function Calendar({
                 {selected.minutes} min · {selected.price}
               </p>
               {demoAction ? (
-                demoAction(selected.id, openBookings)
+                <>
+                  {demoAction(selected.id, openBookings)}
+                  <button
+                    className="light demoReturn"
+                    onClick={() => {
+                      pick(undefined);
+                      requestAnimationFrame(() =>
+                        document
+                          .getElementById("tab-calendario")
+                          ?.focus({ preventScroll: true }),
+                      );
+                    }}
+                  >
+                    {t("Atrás")}
+                  </button>
+                </>
               ) : managing ? (
                 <Link
                   className="manageSlot"

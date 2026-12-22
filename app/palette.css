@@ -10,3 +10,20 @@
   --turnia-line: #dce0f1;
   --turnia-border: #b7bfdb;
 }
+
+html[data-panel-theme="dark"] .site-loader[data-panel="true"],
+.agenda:has(.panelTheme[aria-pressed="true"]) {
+  color-scheme: dark;
+  --surface: #1b2036;
+  --turnia-lavender: #514692;
+  --accent: #6350cd;
+  --turnia-mist: #101426;
+  --turnia-navy: #f3f4ff;
+  --turnia-muted: #bbc2dc;
+  --turnia-line: #343b57;
+  --turnia-border: #586181;
+  --turnia-soft: #31385c;
+  --turnia-blue: #282d49;
+  --turnia-deep: #ebe8ff;
+  --turnia-violet: #baafff;
+}
