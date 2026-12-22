@@ -16,7 +16,7 @@ async function alertInbox(to: string, reply = false) {
   try {
     await mail(
       to,
-      "Turnia · Privacidad / Privacy / Privacitat",
+      "BookMyHour · Privacidad / Privacy / Privacitat",
       reply
         ? "Tienes una respuesta en Privacidad. / Check Privacy for a reply. / Tens una resposta a Privacitat."
         : "Nueva solicitud en Privacidad. / New request in Privacy. / Nova sol·licitud a Privacitat.",

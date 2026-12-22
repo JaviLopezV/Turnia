@@ -16,6 +16,19 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: platform.name,
+  applicationName: platform.name,
+  openGraph: {
+    title: platform.name,
+    siteName: platform.name,
+    images: [
+      {
+        url: new URL("/og.png", platform.url),
+        width: 1200,
+        height: 630,
+        alt: platform.name,
+      },
+    ],
+  },
   description: "Gestión de citas, clases y reservas",
   manifest: "/manifest.webmanifest",
 };

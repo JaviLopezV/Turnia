@@ -1,3 +1,4 @@
+import { brandedSender } from "./platform";
 import { currentAcceptance } from "./legal";
 import { allowedBusiness, nonMedical } from "./sectors";
 import { agendaText } from "./agenda-language";
@@ -38,7 +39,7 @@ export async function mail(to: string, subject: string, text: string) {
       connectionTimeout: 8000,
       socketTimeout: 10000,
     })
-    .sendMail({ from, to, subject, text });
+    .sendMail({ from: brandedSender(from), to, subject, text });
 }
 export async function notifyReservation(id: string, reminder = false) {
   const r = await prisma.reservation.findUniqueOrThrow({
@@ -76,7 +77,7 @@ export async function notifyReservation(id: string, reminder = false) {
   );
   await mail(
     r.email,
-    reminder ? subject : "Turnia · " + t(labels[r.state]),
+    reminder ? subject : "BookMyHour · " + t(labels[r.state]),
     [
       b.name,
       t(labels[r.state]),

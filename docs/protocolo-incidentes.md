@@ -1,4 +1,4 @@
-# Protocolo de incidentes de Turnia
+# Protocolo de incidentes de BookMyHour
 
 El titular coordina la respuesta y asigna suplente y responsable técnico. Mantener fuera del repositorio un directorio de emergencia con responsables de cada negocio, proveedores, asesoría y DPD si procede. Ante compromiso del correo usar un canal alternativo verificado.
 

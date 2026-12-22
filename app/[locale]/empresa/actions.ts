@@ -99,7 +99,7 @@ async function sendCode(
               : "Restablece tu contraseña";
       await mail(
         address,
-        "Turnia · " + title,
+        "BookMyHour · " + title,
         locale === "en"
           ? `${title} using this code: ${issued.code}\n\nExpires in 10 minutes. Do not share it. Ignore this message if you did not request it.`
           : locale === "ca"
@@ -290,10 +290,10 @@ async function welcome(
     await mail(
       result.email,
       locale === "en"
-        ? "Welcome to Turnia"
+        ? "Welcome to BookMyHour"
         : locale === "ca"
-          ? "Benvingut a Turnia"
-          : "Turnia · Bienvenido a Turnia",
+          ? "Benvingut a BookMyHour"
+          : "BookMyHour · Bienvenido a BookMyHour",
       [
         locale === "en"
           ? "Your schedule is active. Create your first service and publish slots before sharing your link."

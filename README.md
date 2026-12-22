@@ -1,4 +1,4 @@
-# Turnia · plantilla de reservas
+# BookMyHour · plantilla de reservas
 
 La portada está en `/es`. Las empresas se registran en `/es/empresa/registro` y comparten `/es/reservar/{identificador}`. Los clientes reservan sin cuenta. Los propietarios gestionan disponibilidad, cancelaciones y validaciones de cobro. Cada cliente verifica su correo antes de reservar.
 

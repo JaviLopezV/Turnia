@@ -11,7 +11,7 @@ test("cron rejects unauthenticated requests before accessing reservations", asyn
 });
 
 test("production validation rejects missing secrets and test senders without logging values", () => {
-  const url = "https://turnia.invalid";
+  const url = "https://bookmyhour.invalid";
   const config = {
     NEXTAUTH_URL: url,
     NEXT_PUBLIC_SITE_URL: url,
@@ -20,14 +20,14 @@ test("production validation rejects missing secrets and test senders without log
     NEXTAUTH_SECRET: "a".repeat(32),
     CRON_SECRET: "b".repeat(32),
     NEXT_PUBLIC_LEGAL_OWNER: "Test",
-    NEXT_PUBLIC_PLATFORM_NAME: "Turnia",
+    NEXT_PUBLIC_PLATFORM_NAME: "BookMyHour",
     NEXT_PUBLIC_CONTACT_EMAIL: "contact@test.invalid",
     UPSTASH_REDIS_REST_URL: "https://redis.invalid",
     UPSTASH_REDIS_REST_TOKEN: "test",
     SMTP_HOST: "smtp.resend.com",
     SMTP_PORT: "465",
     SMTP_SECURE: "true",
-    SMTP_FROM: "Turnia <test@test.invalid>",
+    SMTP_FROM: "BookMyHour <test@test.invalid>",
     SMTP_USER: "resend",
     SMTP_PASS: "test",
   };

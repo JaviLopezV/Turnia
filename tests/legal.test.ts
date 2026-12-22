@@ -55,7 +55,7 @@ test("business evidence includes the complete localised terms and storage invent
 test("offline worker removes legacy caches and never serves private pages from storage", async () => {
   const handlers: Record<string, (event: unknown) => void> = {};
   const deleted: string[] = [];
-  const origin = "https://turnia.example";
+  const origin = "https://bookmyhour.example";
   runInNewContext(readFileSync("public/sw.js", "utf8"), {
     URL,
     Response,

@@ -1,3 +1,4 @@
+import { brandedSender } from "./platform";
 import "server-only";
 import nodemailer from "nodemailer";
 
@@ -54,7 +55,7 @@ export async function sendResetCodeEmail(opts: {
       `;
 
   await transporter.sendMail({
-    from,
+    from: brandedSender(from),
     to: opts.to,
     subject,
     text,
@@ -108,7 +109,7 @@ export async function sendVerifyEmailCodeEmail(opts: {
       `;
 
   await transporter.sendMail({
-    from,
+    from: brandedSender(from),
     to: opts.to,
     subject,
     text,

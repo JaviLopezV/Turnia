@@ -47,7 +47,7 @@ export function appointmentCalendar(event: Appointment, now: Date) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Turnia//Agenda//ES",
+    "PRODID:-//BookMyHour//Agenda//ES",
     "BEGIN:VEVENT",
     "UID:" + encodeURIComponent(event.id) + "@turnia",
     "DTSTAMP:" + stamp(now),

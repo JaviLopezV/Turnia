@@ -17,7 +17,7 @@ export default function DataNotice({
       <strong>{business?.name ?? operator.owner}</strong>{" "}
       {business
         ? t(
-            "gestiona tus reservas, asistencia y avisos. Turnia trata estos datos por cuenta del centro. Para acceder, corregir o suprimir tus datos, contacta con el centro.",
+            "gestiona tus reservas, asistencia y avisos. BookMyHour trata estos datos por cuenta del centro. Para acceder, corregir o suprimir tus datos, contacta con el centro.",
           )
         : t(
             "gestiona tu cuenta, verifica el acceso y previene abusos. Si eliges Google, se usarán tu correo e identificador. Puedes solicitar acceso, rectificación y supresión.",

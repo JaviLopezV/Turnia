@@ -260,7 +260,7 @@ export async function book(
       price(s.service, locale),
       b.name,
       b.contact,
-      "Turnia v" + legalVersion.slice(0, 10),
+      "BookMyHour v" + legalVersion.slice(0, 10),
     ].join(" · ");
     const r = await tx.reservation.create({
       data: {

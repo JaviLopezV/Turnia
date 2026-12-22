@@ -254,7 +254,7 @@ export default async function Panel({
             <>
               <p>
                 {t(
-                  "Turnia solo admite actividades no sanitarias. Si el nombre o la actividad son incorrectos, corrígelos en el perfil y guarda los cambios. Si prestas servicios sanitarios, la pausa se mantendrá.",
+                  "BookMyHour solo admite actividades no sanitarias. Si el nombre o la actividad son incorrectos, corrígelos en el perfil y guarda los cambios. Si prestas servicios sanitarios, la pausa se mantendrá.",
                 )}
               </p>
               <Link href="?tab=perfil#perfil">{t("Revisar perfil")} →</Link>
@@ -340,7 +340,7 @@ export default async function Panel({
             googleEnabled && (
               <p>
                 {t(
-                  "Para vincular Google, cierra sesión y elige «Continuar con Google» con el correo de tu negocio. Necesitarás tu contraseña de Turnia.",
+                  "Para vincular Google, cierra sesión y elige «Continuar con Google» con el correo de tu negocio. Necesitarás tu contraseña de BookMyHour.",
                 )}
               </p>
             )

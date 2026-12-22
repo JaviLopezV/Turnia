@@ -27,9 +27,9 @@
     "Your business is hidden from search. You can manage existing appointments, but cannot publish slots or approve requests.",
     "El negoci no apareix al cercador. Pots gestionar les cites existents, però no publicar torns ni aprovar sol·licituds."
   ],
-  "Turnia solo admite actividades no sanitarias. Si el nombre o la actividad son incorrectos, corrígelos en el perfil y guarda los cambios. Si prestas servicios sanitarios, la pausa se mantendrá.": [
-    "Turnia only supports non-healthcare activities. If your name or activity is incorrect, correct it in your profile and save. Healthcare services will remain paused.",
-    "Turnia només admet activitats no sanitàries. Si el nom o l’activitat són incorrectes, corregeix-los al perfil i desa els canvis. Si prestes serveis sanitaris, la pausa es mantindrà."
+  "BookMyHour solo admite actividades no sanitarias. Si el nombre o la actividad son incorrectos, corrígelos en el perfil y guarda los cambios. Si prestas servicios sanitarios, la pausa se mantendrá.": [
+    "BookMyHour only supports non-healthcare activities. If your name or activity is incorrect, correct it in your profile and save. Healthcare services will remain paused.",
+    "BookMyHour només admet activitats no sanitàries. Si el nom o l’activitat són incorrectes, corregeix-los al perfil i desa els canvis. Si prestes serveis sanitaris, la pausa es mantindrà."
   ],
   "El enlace permanente contiene un término sanitario. Si se trata de un error, contacta con soporte para revisarlo.": [
     "The permanent link contains a healthcare term. If this is a mistake, contact support for review.",
@@ -95,9 +95,9 @@
     "The terms have changed. Review the current version before booking again.",
     "Les condicions han canviat. Revisa la versió actual abans de tornar a reservar."
   ],
-  "gestiona tus reservas, asistencia y avisos. Turnia trata estos datos por cuenta del centro. Para acceder, corregir o suprimir tus datos, contacta con el centro.": [
-    "manages your bookings, attendance and notifications. Turnia processes these data on its behalf. Contact the business to access, correct or erase your data.",
-    "gestiona les reserves, l’assistència i els avisos. Turnia tracta les dades per compte del centre. Per accedir-hi, corregir-les o suprimir-les, contacta amb el centre."
+  "gestiona tus reservas, asistencia y avisos. BookMyHour trata estos datos por cuenta del centro. Para acceder, corregir o suprimir tus datos, contacta con el centro.": [
+    "manages your bookings, attendance and notifications. BookMyHour processes these data on its behalf. Contact the business to access, correct or erase your data.",
+    "gestiona les reserves, l’assistència i els avisos. BookMyHour tracta les dades per compte del centre. Per accedir-hi, corregir-les o suprimir-les, contacta amb el centre."
   ],
   "gestiona tu cuenta, verifica el acceso y previene abusos. Si eliges Google, se usarán tu correo e identificador. Puedes solicitar acceso, rectificación y supresión.": [
     "manages your account, verifies access and prevents abuse. If you choose Google, your email and ID are used. You may request access, correction and erasure.",
@@ -107,9 +107,9 @@
     "Book with obligation to pay",
     "Reserva amb obligació de pagament"
   ],
-  "Si se confirma la reserva, pagarás la tarifa al centro. Turnia no realiza el cobro.": [
-    "If confirmed, you pay the fee to the business. Turnia does not collect payment.",
-    "Si es confirma la reserva, pagaràs la tarifa al centre. Turnia no fa el cobrament."
+  "Si se confirma la reserva, pagarás la tarifa al centro. BookMyHour no realiza el cobro.": [
+    "If confirmed, you pay the fee to the business. BookMyHour does not collect payment.",
+    "Si es confirma la reserva, pagaràs la tarifa al centre. BookMyHour no fa el cobrament."
   ],
   "Prueba los dos lados de una reserva.": [
     "Try both sides of a booking.",
@@ -279,9 +279,9 @@
     "If you didn’t set a password, sign out and use “Forgot your password?” to set one.",
     "Si no vas crear una contrasenya, tanca la sessió i fes servir «Has oblidat la contrasenya?» per definir-la."
   ],
-  "Para vincular Google, cierra sesión y elige «Continuar con Google» con el correo de tu negocio. Necesitarás tu contraseña de Turnia.": [
-    "To link Google, sign out and choose “Continue with Google” using your business email. You’ll need your Turnia password.",
-    "Per vincular Google, tanca la sessió i tria «Continua amb Google» amb el correu del negoci. Necessitaràs la contrasenya de Turnia."
+  "Para vincular Google, cierra sesión y elige «Continuar con Google» con el correo de tu negocio. Necesitarás tu contraseña de BookMyHour.": [
+    "To link Google, sign out and choose “Continue with Google” using your business email. You’ll need your BookMyHour password.",
+    "Per vincular Google, tanca la sessió i tria «Continua amb Google» amb el correu del negoci. Necessitaràs la contrasenya de BookMyHour."
   ],
   "Google vinculado": ["Google linked", "Google vinculat"],
   "Google se ha vinculado a tu negocio.": [
@@ -298,9 +298,9 @@
   ],
   "Continuar sin Google": ["Continue without Google", "Continua sense Google"],
   "Cambiar cuenta": ["Switch account", "Canvia de compte"],
-  "Ya hay un negocio con este correo. Confirma su contraseña de Turnia para vincular Google.": [
-    "A business already uses this email. Confirm its Turnia password to link Google.",
-    "Ja hi ha un negoci amb aquest correu. Confirma la contrasenya de Turnia per vincular Google."
+  "Ya hay un negocio con este correo. Confirma su contraseña de BookMyHour para vincular Google.": [
+    "A business already uses this email. Confirm its BookMyHour password to link Google.",
+    "Ja hi ha un negoci amb aquest correu. Confirma la contrasenya de BookMyHour per vincular Google."
   ],
   "Completa los datos de tu negocio. Te enviaremos un código para confirmar el correo.": [
     "Complete your business details. We’ll send you a code to verify your email.",
@@ -1420,9 +1420,9 @@
     "Open the business link and select My bookings. Verify your email for one hour of access. You can see active bookings and up to 20 past appointments or cancellations. Check the terms before confirming a cancellation.",
     "Obre l’enllaç del negoci i entra a «Les meves reserves». Verifica el correu per accedir-hi durant una hora. Hi veuràs les cites actives i fins a 20 cites o cancel·lacions a l’historial. Abans de cancel·lar, revisa les condicions i confirma l’acció."
   ],
-  "¿Puedo usar Turnia para citas sanitarias?": [
-    "Can I use Turnia for healthcare appointments?",
-    "Puc fer servir Turnia per a cites sanitàries?"
+  "¿Puedo usar BookMyHour para citas sanitarias?": [
+    "Can I use BookMyHour for healthcare appointments?",
+    "Puc fer servir BookMyHour per a cites sanitàries?"
   ],
   "Solo se admiten actividades no sanitarias. Si la tuya no aparece, elige «Otro» y escribe la actividad. No incluyas información médica.": [
     "Only non-healthcare businesses are supported. If your activity is missing, choose Other and enter it. Do not include medical information.",

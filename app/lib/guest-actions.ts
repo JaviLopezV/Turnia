@@ -97,10 +97,10 @@ export async function guestAction(form: FormData) {
       await mail(
         email.data,
         locale === "en"
-          ? "Turnia · Verify your email"
+          ? "BookMyHour · Verify your email"
           : locale === "ca"
-            ? "Turnia · Verifica el correu"
-            : "Turnia · Verifica tu correo",
+            ? "BookMyHour · Verifica el correu"
+            : "BookMyHour · Verifica tu correo",
         locale === "en"
           ? `Access code for /${slug}: ${request.code}. Expires in 10 minutes. Do not share it. Ignore this message if you did not request it.`
           : locale === "ca"

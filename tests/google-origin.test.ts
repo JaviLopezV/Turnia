@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { googleStartRedirect } from "../app/lib/google-origin";
 
 const path = "/api/customer/google/callback";
-const callback = "https://turnia-topaz.vercel.app" + path;
-const alias = "https://turnia-fvzo2bl0i-arrow-apps.vercel.app" + path;
+const callback = "https://bookmyhour.vercel.app" + path;
+const alias = "https://bookmyhour-fvzo2bl0i-arrow-apps.vercel.app" + path;
 
 test("business OAuth starts on the callback host before setting cookies", () => {
   const request = new URL(

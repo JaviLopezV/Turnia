@@ -195,7 +195,7 @@ export default async function Account({
                     "Completa los datos de tu negocio. Te enviaremos un código para confirmar el correo.",
                   )
               : t(
-                  "Ya hay un negocio con este correo. Confirma su contraseña de Turnia para vincular Google.",
+                  "Ya hay un negocio con este correo. Confirma su contraseña de BookMyHour para vincular Google.",
                 )
             : signup
               ? t("Te enviaremos un código por correo para activar tu agenda.")

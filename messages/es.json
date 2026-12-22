@@ -3,7 +3,7 @@
     "shortButton": "Instalar",
     "insecure": "Para instalar la aplicación, abre esta página con una conexión segura (HTTPS). Si estás accediendo desde el móvil mediante una IP local con HTTP, la instalación automática no está disponible.",
     "button": "Instalar aplicación",
-    "title": "Instala Turnia",
+    "title": "Instala BookMyHour",
     "ios": "Abre esta página en Safari, pulsa Compartir y selecciona «Añadir a la pantalla de inicio». Si aparece «Abrir como app web», actívalo y pulsa «Añadir».",
     "android": "Abre esta página en Chrome y busca «Instalar aplicación» o «Añadir a la pantalla de inicio» en el menú ⋮. Si no aparece, la instalación no está disponible en este navegador o la aplicación ya está instalada.",
     "close": "Entendido"
@@ -149,7 +149,7 @@
       "cookies": "Cookies",
       "useTerms": "Términos de uso",
       "termsAndConditions": "Términos y condiciones",
-      "copyright": "© {year} Turnia"
+      "copyright": "© {year} BookMyHour"
     }
   },
   "foLayout": {
@@ -162,11 +162,11 @@
       "bookings": "Mis reservas",
       "openMenuAria": "open navigation menu"
     },
-    "brand": "Turnia",
+    "brand": "BookMyHour",
     "mobileNavigation": "Navegación principal"
   },
   "boLayout": {
-    "drawerTitle": "Turnia",
+    "drawerTitle": "BookMyHour",
     "nav": {
       "users": "Usuarios",
       "pages": "Páginas",
@@ -673,8 +673,8 @@
     "bookingTitle": "Condiciones de reserva",
     "notice": [
       [
-        "Qué ofrece Turnia",
-        "Turnia permite a negocios publicar horarios, gestionar solicitudes y registrar asistencia y pagos validados. Cada centro presta sus servicios y publica su propio contacto. El portal de clases funciona por separado."
+        "Qué ofrece BookMyHour",
+        "BookMyHour permite a negocios publicar horarios, gestionar solicitudes y registrar asistencia y pagos validados. Cada centro presta sus servicios y publica su propio contacto. El portal de clases funciona por separado."
       ],
       [
         "Servicio gratuito",
@@ -688,7 +688,7 @@
     "privacy": [
       [
         "Responsables y bases jurídicas",
-        "El titular gestiona el alta, acceso, soporte y avisos necesarios para prestar el servicio contratado (art. 6.1.b RGPD). Trata contactos profesionales, IP, intentos y registros por interés legítimo en gestionar la relación y prevenir fraude (6.1.f), y atiende obligaciones legales (6.1.c). El negocio identificado en la agenda decide sobre las reservas y Turnia sigue sus instrucciones. El centro debe informar de su propia base jurídica, normalmente medidas precontractuales o ejecución del servicio solicitado. Sin los datos obligatorios no se puede verificar el acceso ni tramitar la reserva."
+        "El titular gestiona el alta, acceso, soporte y avisos necesarios para prestar el servicio contratado (art. 6.1.b RGPD). Trata contactos profesionales, IP, intentos y registros por interés legítimo en gestionar la relación y prevenir fraude (6.1.f), y atiende obligaciones legales (6.1.c). El negocio identificado en la agenda decide sobre las reservas y BookMyHour sigue sus instrucciones. El centro debe informar de su propia base jurídica, normalmente medidas precontractuales o ejecución del servicio solicitado. Sin los datos obligatorios no se puede verificar el acceso ni tramitar la reserva."
       ],
       [
         "Datos del negocio",
@@ -716,11 +716,11 @@
       ],
       [
         "Cuenta de cliente opcional",
-        "Turnia gestiona tu cuenta para mostrar las reservas asociadas a tu correo verificado en distintos negocios. Conserva tu nombre, correo, hash de contraseña, preferencias, favoritos e identificador opcional de Google hasta que elimines la cuenta. Google interviene en el acceso si eliges esa opción. Eliminar la cuenta cierra las sesiones y conserva las citas y los registros que gestionan los negocios."
+        "BookMyHour gestiona tu cuenta para mostrar las reservas asociadas a tu correo verificado en distintos negocios. Conserva tu nombre, correo, hash de contraseña, preferencias, favoritos e identificador opcional de Google hasta que elimines la cuenta. Google interviene en el acceso si eliges esa opción. Eliminar la cuenta cierra las sesiones y conserva las citas y los registros que gestionan los negocios."
       ],
       [
         "Solicitudes de privacidad",
-        "Usa Privacidad en tu panel o escribe al responsable. Turnia gestiona las cuentas y cada negocio sus reservas. El destinatario recibe tu correo y petición. Conservamos el expediente, las fechas y la respuesta para cumplir y acreditar las obligaciones legales, incluso tras la baja mientras puedan exigirse responsabilidades. Evita datos sensibles. Los negocios pueden programar el bloqueo y la destrucción del historial."
+        "Usa Privacidad en tu panel o escribe al responsable. BookMyHour gestiona las cuentas y cada negocio sus reservas. El destinatario recibe tu correo y petición. Conservamos el expediente, las fechas y la respuesta para cumplir y acreditar las obligaciones legales, incluso tras la baja mientras puedan exigirse responsabilidades. Evita datos sensibles. Los negocios pueden programar el bloqueo y la destrucción del historial."
       ],
       [
         "Respuesta y reclamaciones",
@@ -728,7 +728,7 @@
       ],
       [
         "Acceso con Google",
-        "Si eliges Google para acceder como cliente o negocio, Google recibe la petición de acceso. Turnia utiliza el identificador de Google, el correo, su verificación y, en negocios, el dominio de organización si consta para autenticarte, crear o vincular la cuenta solicitada. El identificador se conserva mientras exista la vinculación. También puedes acceder con correo. Revocar el acceso en Google no elimina tu cuenta de Turnia."
+        "Si eliges Google para acceder como cliente o negocio, Google recibe la petición de acceso. BookMyHour utiliza el identificador de Google, el correo, su verificación y, en negocios, el dominio de organización si consta para autenticarte, crear o vincular la cuenta solicitada. El identificador se conserva mientras exista la vinculación. También puedes acceder con correo. Revocar el acceso en Google no elimina tu cuenta de BookMyHour."
       ],
       [
         "Directorio de cada negocio",
@@ -764,7 +764,7 @@
       ],
       [
         "Alcance",
-        "Turnia registra operaciones de agenda. Los pagos, bonos y devoluciones se gestionan directamente con el centro. Estas condiciones no limitan los derechos que reconozca la legislación aplicable."
+        "BookMyHour registra operaciones de agenda. Los pagos, bonos y devoluciones se gestionan directamente con el centro. Estas condiciones no limitan los derechos que reconozca la legislación aplicable."
       ],
       [
         "Ámbito y baja",
@@ -772,7 +772,7 @@
       ],
       [
         "Cuenta de cliente opcional",
-        "Turnia gestiona tu cuenta para mostrar las reservas asociadas a tu correo verificado en distintos negocios. Conserva tu nombre, correo, hash de contraseña, preferencias, favoritos e identificador opcional de Google hasta que elimines la cuenta. Google interviene en el acceso si eliges esa opción. Eliminar la cuenta cierra las sesiones y conserva las citas y los registros que gestionan los negocios."
+        "BookMyHour gestiona tu cuenta para mostrar las reservas asociadas a tu correo verificado en distintos negocios. Conserva tu nombre, correo, hash de contraseña, preferencias, favoritos e identificador opcional de Google hasta que elimines la cuenta. Google interviene en el acceso si eliges esa opción. Eliminar la cuenta cierra las sesiones y conserva las citas y los registros que gestionan los negocios."
       ],
       [
         "Información que debe ofrecer el negocio",
@@ -794,7 +794,7 @@
       ],
       [
         "Cobros",
-        "El centro gestiona los cobros y devoluciones. Turnia no cobra penalizaciones automáticas. Las condiciones del negocio deben respetar los derechos aplicables y no imponer indemnizaciones desproporcionadas."
+        "El centro gestiona los cobros y devoluciones. BookMyHour no cobra penalizaciones automáticas. Las condiciones del negocio deben respetar los derechos aplicables y no imponer indemnizaciones desproporcionadas."
       ],
       [
         "Revisión y justificante",
@@ -929,9 +929,9 @@
     "privacy": "Privacidad",
     "terms": "Términos y condiciones",
     "home": {
-      "eyebrow": "Turnia",
+      "eyebrow": "BookMyHour",
       "title": "Portal de clases",
-      "body": "Este portal tiene cuentas y saldos propios. Para reservar con un negocio de Turnia, abre el enlace que te envió el centro."
+      "body": "Este portal tiene cuentas y saldos propios. Para reservar con un negocio de BookMyHour, abre el enlace que te envió el centro."
     },
     "services": {
       "eyebrow": "Nuestros servicios",
@@ -952,8 +952,8 @@
     },
     "about": {
       "eyebrow": "Sobre nosotros",
-      "title": "Sobre Turnia",
-      "body": "Turnia permite publicar horarios y gestionar reservas. Las agendas de empresa se abren desde el enlace de cada negocio y funcionan de forma independiente del portal de clases."
+      "title": "Sobre BookMyHour",
+      "body": "BookMyHour permite publicar horarios y gestionar reservas. Las agendas de empresa se abren desde el enlace de cada negocio y funcionan de forma independiente del portal de clases."
     },
     "contact": {
       "eyebrow": "Hablemos",

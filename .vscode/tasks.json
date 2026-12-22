@@ -30,7 +30,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Vercel · Vincular Turnia",
+      "label": "Vercel · Vincular BookMyHour",
       "type": "process",
       "command": "npx",
       "args": [

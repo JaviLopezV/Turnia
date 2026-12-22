@@ -1,4 +1,4 @@
-# Turnia · Activación del servicio de reservas
+# BookMyHour · Activación del servicio de reservas
 
 Revisión de diseño para negocios no sanitarios en España. La revisión de documentación pública no acredita contratos suscritos ni las regiones reales de las cuentas. El titular debe validar las condiciones y completar las comprobaciones antes de abrir el servicio.
 

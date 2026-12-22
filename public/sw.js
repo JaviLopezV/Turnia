@@ -1,5 +1,5 @@
 // Never persist navigations, RSC payloads, API responses or account data.
-const CACHE = "turnia-static-v6";
+const CACHE = "bookmyhour-static-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -14,7 +14,7 @@ self.addEventListener("activate", (event) => {
           .filter(
             (key) =>
               key !== CACHE &&
-              /^(?:static-v|runtime-v|turnia-static-v)\d/.test(key),
+              /^(?:static-v|runtime-v|turnia-static-v|bookmyhour-static-v)\d/.test(key),
           )
           .map((key) => caches.delete(key)),
       );

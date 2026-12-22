@@ -3,7 +3,7 @@
     "shortButton": "Install",
     "insecure": "To install the app, open this page over a secure connection (HTTPS). Automatic installation is unavailable when accessing a local IP address over HTTP from your phone.",
     "button": "Install app",
-    "title": "Install Turnia",
+    "title": "Install BookMyHour",
     "ios": "Open this page in Safari, tap Share and select “Add to Home Screen”. If “Open as Web App” appears, enable it and tap “Add”.",
     "android": "Open this page in Chrome and look for “Install app” or “Add to Home screen” in the ⋮ menu. If neither appears, installation is unavailable in this browser or the app is already installed.",
     "close": "Got it"
@@ -149,7 +149,7 @@
       "cookies": "Cookies",
       "useTerms": "Terms of use",
       "termsAndConditions": "Terms and conditions",
-      "copyright": "© {year} Turnia"
+      "copyright": "© {year} BookMyHour"
     }
   },
   "foLayout": {
@@ -162,11 +162,11 @@
       "bookings": "My bookings",
       "openMenuAria": "open navigation menu"
     },
-    "brand": "Turnia",
+    "brand": "BookMyHour",
     "mobileNavigation": "Main navigation"
   },
   "boLayout": {
-    "drawerTitle": "Turnia",
+    "drawerTitle": "BookMyHour",
     "nav": {
       "users": "Users",
       "pages": "Pages",
@@ -673,7 +673,7 @@
     "bookingTitle": "Booking conditions",
     "notice": [
       [
-        "About Turnia",
+        "About BookMyHour",
         "Businesses publish schedules, manage requests and record attendance and payment checks. Each business provides its own services and publishes its contact details. The class portal operates separately."
       ],
       [
@@ -688,7 +688,7 @@
     "privacy": [
       [
         "Controllers and legal bases",
-        "The operator handles registration, access, support and notices to perform the contract (GDPR 6(1)(b)), business contacts, IPs, attempts and logs for legitimate interests in relationship management and fraud prevention (f), and legal obligations (c). The business on the schedule controls bookings and Turnia acts on instructions. The centre must disclose its own legal basis, usually steps requested before or performance of a contract. Required data is needed to verify access and book."
+        "The operator handles registration, access, support and notices to perform the contract (GDPR 6(1)(b)), business contacts, IPs, attempts and logs for legitimate interests in relationship management and fraud prevention (f), and legal obligations (c). The business on the schedule controls bookings and BookMyHour acts on instructions. The centre must disclose its own legal basis, usually steps requested before or performance of a contract. Required data is needed to verify access and book."
       ],
       [
         "Accounts and bookings",
@@ -712,11 +712,11 @@
       ],
       [
         "Optional customer account",
-        "Turnia manages your account to provide access to bookings associated with your verified email across businesses. Your name, email, password hash, preferences, favorites and optional Google identifier are kept until you delete your account. Google handles sign-in if you choose it. Deletion ends sessions but does not cancel bookings or erase records managed by businesses."
+        "BookMyHour manages your account to provide access to bookings associated with your verified email across businesses. Your name, email, password hash, preferences, favorites and optional Google identifier are kept until you delete your account. Google handles sign-in if you choose it. Deletion ends sessions but does not cancel bookings or erase records managed by businesses."
       ],
       [
         "Privacy requests",
-        "Use Privacy in your dashboard or contact the controller by email. Turnia handles accounts and each business handles its bookings. The recipient receives your email and request. We keep the case, dates and reply to fulfil legal duties and demonstrate compliance, including after account deletion while liability periods apply. Avoid sensitive data. Businesses can schedule restriction and destruction of booking history."
+        "Use Privacy in your dashboard or contact the controller by email. BookMyHour handles accounts and each business handles its bookings. The recipient receives your email and request. We keep the case, dates and reply to fulfil legal duties and demonstrate compliance, including after account deletion while liability periods apply. Avoid sensitive data. Businesses can schedule restriction and destruction of booking history."
       ],
       [
         "Response and complaints",
@@ -724,7 +724,7 @@
       ],
       [
         "Google sign-in",
-        "If you choose Google as a customer or business, Google receives the sign-in request. Turnia uses your Google ID, email, verification status and, for businesses, the organisation domain if supplied to authenticate you, create or link your requested account. The ID is kept while linked. Email access is available. Revoking access at Google does not delete the Turnia account."
+        "If you choose Google as a customer or business, Google receives the sign-in request. BookMyHour uses your Google ID, email, verification status and, for businesses, the organisation domain if supplied to authenticate you, create or link your requested account. The ID is kept while linked. Email access is available. Revoking access at Google does not delete the BookMyHour account."
       ],
       [
         "Business directory",
@@ -764,7 +764,7 @@
       ],
       [
         "Optional customer account",
-        "Turnia manages your account to provide access to bookings associated with your verified email across businesses. Your name, email, password hash, preferences, favorites and optional Google identifier are kept until you delete your account. Google handles sign-in if you choose it. Deletion ends sessions but does not cancel bookings or erase records managed by businesses."
+        "BookMyHour manages your account to provide access to bookings associated with your verified email across businesses. Your name, email, password hash, preferences, favorites and optional Google identifier are kept until you delete your account. Google handles sign-in if you choose it. Deletion ends sessions but does not cancel bookings or erase records managed by businesses."
       ],
       [
         "Information the business must provide",
@@ -786,7 +786,7 @@
       ],
       [
         "Payments",
-        "The business manages payments and refunds. Turnia does not automatically charge penalties. Business rules must respect applicable rights and must not impose disproportionate compensation."
+        "The business manages payments and refunds. BookMyHour does not automatically charge penalties. Business rules must respect applicable rights and must not impose disproportionate compensation."
       ],
       [
         "Review and receipt",
@@ -921,9 +921,9 @@
     "privacy": "Privacy",
     "terms": "Terms and conditions",
     "home": {
-      "eyebrow": "Turnia",
+      "eyebrow": "BookMyHour",
       "title": "Class portal",
-      "body": "This portal has separate accounts and credits. To book with a Turnia business, open the link sent by the business."
+      "body": "This portal has separate accounts and credits. To book with a BookMyHour business, open the link sent by the business."
     },
     "services": {
       "eyebrow": "Our services",
@@ -944,8 +944,8 @@
     },
     "about": {
       "eyebrow": "About us",
-      "title": "About Turnia",
-      "body": "Turnia helps businesses publish schedules and manage bookings. Each business has its own link and calendar separate from the class portal."
+      "title": "About BookMyHour",
+      "body": "BookMyHour helps businesses publish schedules and manage bookings. Each business has its own link and calendar separate from the class portal."
     },
     "contact": {
       "eyebrow": "Let’s talk",

@@ -622,7 +622,7 @@ test(
             const find = (q: string, free = false, at = new Date()) =>
               searchBusinesses("viewer", "es", q, free, 1, at);
             assert.equal(
-              searchText("https://turnia.example/es/reservar/norte?slot=1"),
+              searchText("https://bookmyhour.example/es/reservar/norte?slot=1"),
               "norte",
             );
             assert.deepEqual(await find("inexistente-xyz"), {

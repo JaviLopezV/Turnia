@@ -3,7 +3,7 @@
     "shortButton": "Instal·lar",
     "insecure": "Per instal·lar l'aplicació, obre aquesta pàgina amb una connexió segura (HTTPS). Si hi accedeixes des del mòbil mitjançant una IP local amb HTTP, la instal·lació automàtica no està disponible.",
     "button": "Instal·lar aplicació",
-    "title": "Instal·la Turnia",
+    "title": "Instal·la BookMyHour",
     "ios": "Obre aquesta pàgina a Safari, prem Compartir i selecciona «Afegir a la pantalla d'inici». Si apareix «Obrir com a app web», activa-ho i prem «Afegir».",
     "android": "Obre aquesta pàgina a Chrome i busca «Instal·lar aplicació» o «Afegir a la pantalla d'inici» al menú ⋮. Si no apareix, la instal·lació no està disponible en aquest navegador o l'aplicació ja està instal·lada.",
     "close": "Entesos"
@@ -149,7 +149,7 @@
       "cookies": "Galetes",
       "useTerms": "Termes d'ús",
       "termsAndConditions": "Termes i condicions",
-      "copyright": "© {year} Turnia"
+      "copyright": "© {year} BookMyHour"
     }
   },
   "foLayout": {
@@ -162,11 +162,11 @@
       "bookings": "Les meves reserves",
       "openMenuAria": "Obrir el menú de navegació"
     },
-    "brand": "Turnia",
+    "brand": "BookMyHour",
     "mobileNavigation": "Navegació principal"
   },
   "boLayout": {
-    "drawerTitle": "Turnia",
+    "drawerTitle": "BookMyHour",
     "nav": {
       "users": "Usuaris",
       "pages": "Pàgines",
@@ -673,7 +673,7 @@
     "bookingTitle": "Condicions de reserva",
     "notice": [
       [
-        "Què ofereix Turnia",
+        "Què ofereix BookMyHour",
         "Els negocis publiquen horaris, gestionen sol·licituds i registren assistència i pagaments validats. Cada centre presta els serveis i publica el seu contacte. El portal de classes funciona per separat."
       ],
       [
@@ -688,7 +688,7 @@
     "privacy": [
       [
         "Responsables i bases jurídiques",
-        "El titular gestiona altes, accés, suport i avisos per executar el contracte (RGPD 6.1.b), contactes professionals, IP, intents i registres per interès legítim a gestionar la relació i evitar frau (f), i obligacions legals (c). El negoci de l’agenda decideix sobre reserves i Turnia segueix instruccions. El centre ha d’informar de la base pròpia, normalment mesures precontractuals o execució del servei. Sense les dades obligatòries no es pot verificar l’accés ni reservar."
+        "El titular gestiona altes, accés, suport i avisos per executar el contracte (RGPD 6.1.b), contactes professionals, IP, intents i registres per interès legítim a gestionar la relació i evitar frau (f), i obligacions legals (c). El negoci de l’agenda decideix sobre reserves i BookMyHour segueix instruccions. El centre ha d’informar de la base pròpia, normalment mesures precontractuals o execució del servei. Sense les dades obligatòries no es pot verificar l’accés ni reservar."
       ],
       [
         "Compte i reserves",
@@ -712,11 +712,11 @@
       ],
       [
         "Compte de client opcional",
-        "Turnia gestiona el compte per mostrar les reserves associades al correu verificat als diferents negocis. Conserva el nom, el correu, el hash de la contrasenya, les preferències, els favorits i l’identificador opcional de Google fins que eliminis el compte. Google gestiona l’accés si el tries. Eliminar el compte tanca les sessions però no cancel·la les cites ni esborra els registres dels negocis."
+        "BookMyHour gestiona el compte per mostrar les reserves associades al correu verificat als diferents negocis. Conserva el nom, el correu, el hash de la contrasenya, les preferències, els favorits i l’identificador opcional de Google fins que eliminis el compte. Google gestiona l’accés si el tries. Eliminar el compte tanca les sessions però no cancel·la les cites ni esborra els registres dels negocis."
       ],
       [
         "Sol·licituds de privacitat",
-        "Utilitza Privacitat al panell o escriu al responsable. Turnia gestiona els comptes i cada negoci les seves reserves. El destinatari rep el correu i la petició. Conservem l’expedient, les dates i la resposta per complir i acreditar les obligacions legals, fins i tot després de la baixa mentre hi pugui haver responsabilitats. Evita dades sensibles. Els negocis poden programar el bloqueig i la destrucció de l’historial."
+        "Utilitza Privacitat al panell o escriu al responsable. BookMyHour gestiona els comptes i cada negoci les seves reserves. El destinatari rep el correu i la petició. Conservem l’expedient, les dates i la resposta per complir i acreditar les obligacions legals, fins i tot després de la baixa mentre hi pugui haver responsabilitats. Evita dades sensibles. Els negocis poden programar el bloqueig i la destrucció de l’historial."
       ],
       [
         "Resposta i reclamacions",
@@ -724,7 +724,7 @@
       ],
       [
         "Accés amb Google",
-        "Si tries Google com a client o negoci, Google rep la petició d’accés. Turnia utilitza l’identificador de Google, el correu, la verificació i, per a negocis, el domini d’organització si consta per autenticar-te, crear o vincular el compte sol·licitat. Conserva l’identificador mentre hi hagi vinculació. Pots accedir amb correu. Revocar l’accés a Google no elimina el compte de Turnia."
+        "Si tries Google com a client o negoci, Google rep la petició d’accés. BookMyHour utilitza l’identificador de Google, el correu, la verificació i, per a negocis, el domini d’organització si consta per autenticar-te, crear o vincular el compte sol·licitat. Conserva l’identificador mentre hi hagi vinculació. Pots accedir amb correu. Revocar l’accés a Google no elimina el compte de BookMyHour."
       ],
       [
         "Directori de cada negoci",
@@ -764,7 +764,7 @@
       ],
       [
         "Compte de client opcional",
-        "Turnia gestiona el compte per mostrar les reserves associades al correu verificat als diferents negocis. Conserva el nom, el correu, el hash de la contrasenya, les preferències, els favorits i l’identificador opcional de Google fins que eliminis el compte. Google gestiona l’accés si el tries. Eliminar el compte tanca les sessions però no cancel·la les cites ni esborra els registres dels negocis."
+        "BookMyHour gestiona el compte per mostrar les reserves associades al correu verificat als diferents negocis. Conserva el nom, el correu, el hash de la contrasenya, les preferències, els favorits i l’identificador opcional de Google fins que eliminis el compte. Google gestiona l’accés si el tries. Eliminar el compte tanca les sessions però no cancel·la les cites ni esborra els registres dels negocis."
       ],
       [
         "Informació que ha d’oferir el negoci",
@@ -786,7 +786,7 @@
       ],
       [
         "Cobraments",
-        "El centre gestiona cobraments i devolucions. Turnia no cobra penalitzacions automàtiques. Les normes han de respectar els drets aplicables i evitar indemnitzacions desproporcionades."
+        "El centre gestiona cobraments i devolucions. BookMyHour no cobra penalitzacions automàtiques. Les normes han de respectar els drets aplicables i evitar indemnitzacions desproporcionades."
       ],
       [
         "Revisió i justificant",
@@ -921,9 +921,9 @@
     "privacy": "Privacitat",
     "terms": "Termes i condicions",
     "home": {
-      "eyebrow": "Turnia",
+      "eyebrow": "BookMyHour",
       "title": "Portal de classes",
-      "body": "Aquest portal té comptes i saldos propis. Per reservar amb un negoci de Turnia, obre l’enllaç que t’ha enviat el centre."
+      "body": "Aquest portal té comptes i saldos propis. Per reservar amb un negoci de BookMyHour, obre l’enllaç que t’ha enviat el centre."
     },
     "services": {
       "eyebrow": "Els nostres serveis",
@@ -944,8 +944,8 @@
     },
     "about": {
       "eyebrow": "Sobre nosaltres",
-      "title": "Sobre Turnia",
-      "body": "Turnia permet publicar horaris i gestionar reserves. Cada negoci té un enllaç propi i una agenda independent del portal de classes."
+      "title": "Sobre BookMyHour",
+      "body": "BookMyHour permet publicar horaris i gestionar reserves. Cada negoci té un enllaç propi i una agenda independent del portal de classes."
     },
     "contact": {
       "eyebrow": "Parlem",

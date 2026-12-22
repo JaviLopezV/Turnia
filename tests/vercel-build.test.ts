@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { buildCommand } from "../vercel.json";
 
 test("Vercel migrates only production and stops on failure", (t) => {
-  const cwd = mkdtempSync(resolve(tmpdir(), "turnia-build-"));
+  const cwd = mkdtempSync(resolve(tmpdir(), "bookmyhour-build-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const bin = resolve(cwd, "node_modules/.bin");
   mkdirSync(bin, { recursive: true });

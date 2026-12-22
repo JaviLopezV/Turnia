@@ -15,7 +15,7 @@ export default function CalendarDownload({
   return (
     <div className="calendarDownload">
       <a
-        download={"turnia-" + event.start.toISOString().slice(0, 10) + ".ics"}
+        download={"bookmyhour-" + event.start.toISOString().slice(0, 10) + ".ics"}
         href={
           "data:text/calendar;charset=utf-8," + encodeURIComponent(calendar)
         }

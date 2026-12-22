@@ -472,7 +472,7 @@ export default function Calendar({
                     {selected.payable && (
                       <small>
                         {t(
-                          "Si se confirma la reserva, pagarás la tarifa al centro. Turnia no realiza el cobro.",
+                          "Si se confirma la reserva, pagarás la tarifa al centro. BookMyHour no realiza el cobro.",
                         )}
                       </small>
                     )}

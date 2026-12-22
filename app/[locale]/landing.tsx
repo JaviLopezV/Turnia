@@ -26,7 +26,7 @@ export async function Landing({ locale }: { locale: string }) {
     <div className="turnia">
       <div className="cover">
         <Image
-          src="/turnia-studio.webp"
+          src="/bookmyhour-studio.webp"
           alt=""
           fill
           preload
@@ -163,7 +163,7 @@ export async function Landing({ locale }: { locale: string }) {
                 ),
               ],
               [
-                t("¿Puedo usar Turnia para citas sanitarias?"),
+                t("¿Puedo usar BookMyHour para citas sanitarias?"),
                 t(
                   "Solo se admiten actividades no sanitarias. Si la tuya no aparece, elige «Otro» y escribe la actividad. No incluyas información médica.",
                 ),
