@@ -1,3 +1,4 @@
+import { calculatorCopy } from "@/app/lib/seo";
 import { getNow } from "next-intl/server";
 import LocaleSwitcher from "./components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -139,6 +140,11 @@ export async function Landing({ locale }: { locale: string }) {
               );
             })}
           </div>
+          <p>
+            <Link className="help" href={root + "/calculadora"}>
+              {calculatorCopy[locale === "en" || locale === "ca" ? locale : "es"][0]} →
+            </Link>
+          </p>
           <a className="help" href="#como-funciona">
             {t("Volver al simulador ↑")}
           </a>

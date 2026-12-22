@@ -1,0 +1,63 @@
+.capacity {
+  padding-block: 3rem;
+}
+.capacity p {
+  max-width: 70ch;
+  line-height: 1.65;
+}
+.capacity .planner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+  background: var(--paper);
+  padding: clamp(16px, 4vw, 48px);
+  border-radius: 24px;
+  border: 1px solid var(--turnia-line);
+}
+.planner .light {
+  margin: 0 6px 10px 0;
+}
+.planner .inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.planner label {
+  font-size: 0.92rem;
+  min-width: 0;
+}
+.planner input {
+  display: block;
+  margin-top: 5px;
+}
+.planner dl {
+  background: var(--turnia-soft);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 0;
+}
+.planner dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.planner dd {
+  margin: 0;
+  font:
+    700 2rem Archivo,
+    sans-serif;
+}
+.planner details {
+  margin: 18px 0;
+}
+.planner summary {
+  cursor: pointer;
+}
+.planner ol {
+  max-height: 14rem;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
