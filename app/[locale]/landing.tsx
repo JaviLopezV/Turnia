@@ -1,3 +1,4 @@
+import { sectors, sectorLanguage, sectorLabels } from "@/app/lib/sector-pages";
 import { calculatorCopy } from "@/app/lib/seo";
 import { getNow } from "next-intl/server";
 import LocaleSwitcher from "./components/LocaleSwitcher";
@@ -17,6 +18,7 @@ import "./landing.css";
 import "./demo.css";
 export async function Landing({ locale }: { locale: string }) {
   const t = agendaText(locale);
+  const lang = sectorLanguage(locale);
 
   const logged = await owner();
   const root = "/" + locale;
@@ -142,12 +144,31 @@ export async function Landing({ locale }: { locale: string }) {
           </div>
           <p>
             <Link className="help" href={root + "/calculadora"}>
-              {calculatorCopy[locale === "en" || locale === "ca" ? locale : "es"][0]} →
+              {
+                calculatorCopy[
+                  locale === "en" || locale === "ca" ? locale : "es"
+                ][0]
+              }{" "}
+              →
             </Link>
           </p>
           <a className="help" href="#como-funciona">
             {t("Volver al simulador ↑")}
           </a>
+        </section>
+        <section id="sectores">
+          <h2>{sectorLabels[lang][0]}</h2>
+          <div className="sectorLinks">
+            {sectors.map((s) => (
+              <Link key={s.slug} href={root + "/" + s.slug}>
+                <strong>{s[lang][0]}</strong>
+                <span aria-hidden="true">↗</span>
+                <small>
+                  {s[lang][3]} · {s[lang][4]}
+                </small>
+              </Link>
+            ))}
+          </div>
         </section>
         <section id="preguntas">
           <div>

@@ -1,0 +1,20 @@
+.sectorPage h1 {
+  max-width: 22ch;
+  margin: 1.75rem 0 1rem;
+}
+.sectorPage h2 {
+  margin: 3rem 0 1rem;
+}
+.sectorPage h3 {
+  margin: 1.75rem 0 0.5rem;
+}
+.sectorPage p {
+  margin: 0 0 1.4rem;
+}
+.sectorPage > a:first-child {
+  color: var(--ink-accent);
+}
+.sectorPage .planner button[aria-pressed="true"] {
+  background: var(--turnia-violet);
+  color: white;
+}

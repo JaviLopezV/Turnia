@@ -66,25 +66,36 @@ export function publicMetadata(page: "home" | "help" | "calculator") {
     const lang =
       routing.locales.find((l) => l === locale) ?? routing.defaultLocale;
     const [heading, description] = copy[lang][page];
-    const title = heading + " | " + platform.name;
-    const languages = pageUrls(
+    return metadataFor(
+      lang,
       page === "home" ? "" : page === "calculator" ? "/calculadora" : "/ayuda",
+      heading,
+      description,
     );
-    const url = languages[lang];
-    return {
+  };
+}
+export function metadataFor(
+  lang: string,
+  path: string,
+  heading: string,
+  description: string,
+): Metadata {
+  const title = heading + " | " + platform.name;
+  const languages = pageUrls(path);
+  const url = languages[lang];
+  return {
+    title,
+    description,
+    robots: { index: true, follow: true },
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: "website",
+      siteName: platform.name,
       title,
       description,
-      robots: { index: true, follow: true },
-      alternates: { canonical: url, languages },
-      openGraph: {
-        type: "website",
-        siteName: platform.name,
-        title,
-        description,
-        url,
-        images: [origin + "/og.png"],
-      },
-    };
+      url,
+      images: [origin + "/og.png"],
+    },
   };
 }
 

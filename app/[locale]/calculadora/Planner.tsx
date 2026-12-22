@@ -60,14 +60,19 @@ function clock(n: number) {
 export default function Planner({
   locale,
   initial,
+  presets,
 }: {
   locale: keyof typeof labels;
   initial: string[];
+  presets?: { name: string; values: string[] }[];
 }) {
   const t = labels[locale];
   const [values, set] = useState(initial);
   const [message, notify] = useState("");
   const result = capacity(values);
+  const examples =
+    presets ??
+    t.examples.map((name, i) => ({ name, values: i ? group : salon }));
   function update(next: string[]) {
     set(next);
     notify("");
@@ -85,11 +90,12 @@ export default function Planner({
   return (
     <div className="planner">
       <div>
-        {t.examples.map((name, i) => (
+        {examples.map(({ name, values: example }) => (
           <button
             className="light"
             key={name}
-            onClick={() => update(i ? group : salon)}
+            aria-pressed={example.every((v, i) => v === values[i])}
+            onClick={() => update(example)}
           >
             {name}
           </button>

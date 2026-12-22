@@ -777,3 +777,9 @@
 .turnia .simulator {
   box-shadow: 0 24px 70px #31277112;
 }
+
+.turnia #sectores{background:var(--turnia-mist);color:var(--ink)}
+.turnia .sectorLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.turnia .sectorLinks a{display:grid;grid-template-columns:1fr auto;gap:12px;padding:26px;border-radius:20px;border:1px solid var(--turnia-line);background:var(--paper);font-size:1.25rem}
+.turnia .sectorLinks a:is(:hover,:focus-visible){background:var(--turnia-soft)}
+.turnia .sectorLinks small{grid-column:1/-1;color:var(--turnia-muted);line-height:1.5;font-size:1rem}
