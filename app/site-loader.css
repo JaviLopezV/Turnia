@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   background: var(--turnia-mist);
-  color: var(--turnia-navy);
+  color: var(--ink);
   pointer-events: none;
   transition:
     opacity 160ms ease,
@@ -39,7 +39,7 @@
   box-sizing: border-box;
   width: 1em;
   height: 1em;
-  border: 0.285em solid var(--turnia-violet);
+  border: 0.285em solid var(--ink-accent);
   border-radius: 50% 50% 50% 14%;
   transform: rotate(-20deg);
 }
@@ -59,7 +59,7 @@
   width: 40%;
   height: 100%;
   border-radius: inherit;
-  background: var(--turnia-violet);
+  background: var(--ink-accent);
   animation: turnia-progress 1.2s ease-in-out infinite alternate;
 }
 
@@ -102,7 +102,7 @@
   padding: 0;
   border: 0;
   border-radius: 22px;
-  background: white;
+  background: var(--paper);
   box-shadow: 0 20px 70px #12173530;
 }
 .turnia-progress-dialog::backdrop {
