@@ -1,127 +1,54 @@
-/* eslint-disable no-restricted-globals */
+const CACHE = "turnia-static-v6";
 
-// Cambia versión cuando quieras invalidar caché
-const VERSION = "v5.1.0";
+self.addEventListener("install", (event) => event.waitUntil(self.skipWaiting()));
 
-const STATIC_CACHE = `static-${VERSION}`;
-const RUNTIME_CACHE = `runtime-${VERSION}`;
-
-// Rutas mínimas que siempre estarán disponibles offline
-const PRECACHE_URLS = ["/offline"];
-
-/* ===========================
-   INSTALL
-=========================== */
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)),
-  );
-  self.skipWaiting();
-});
-
-/* ===========================
-   ACTIVATE
-=========================== */
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key))
-            .map((key) => caches.delete(key)),
-        ),
-      ),
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((key) => /^(static|runtime)-v\d+\.\d+\.\d+$/.test(key))
+      .map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-/* ===========================
-   FETCH
-=========================== */
+const offline = {
+  es: ["Sin conexión", "Conéctate para comprobar tus reservas antes de volver a reservar.", "Reintentar"],
+  en: ["You're offline", "Reconnect and check your bookings before booking again.", "Retry"],
+  ca: ["Sense connexió", "Connecta’t i comprova les teves reserves abans de tornar a reservar.", "Torna-ho a provar"],
+};
+
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  const url = new URL(req.url);
-  if (/\/(empresa|reservar|cliente|api\/customer)(\/|$)/.test(url.pathname))
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request).catch(() => {
+      const prefix = url.pathname.split("/")[1];
+      const lang = Object.hasOwn(offline, prefix) ? prefix : "es";
+      const [title, message, retry] = offline[lang];
+      return new Response(`<!doctype html><html lang="${lang}"><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>${title}</title><main style="font:1.15rem/1.6 system-ui;color:#121735;max-width:30rem;margin:10vh auto;padding:1rem">
+        <h1>${title}</h1><p>${message}</p><a href="">${retry}</a></main></html>`, {
+        status: 503,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }));
     return;
+  }
 
-  // ✅ NO cachear ni interceptar métodos que no sean GET
-  // (Cache.put no soporta POST y revienta: "Request method 'POST' is unsupported")
-  if (req.method !== "GET") return;
-
-  // Solo peticiones del mismo dominio
-  if (url.origin !== self.location.origin) return;
-
-  // Helper: cache.put solo si respuesta OK
-  const safePut = async (cacheName, request, response) => {
-    try {
-      if (!response || !response.ok) return;
-      const cache = await caches.open(cacheName);
-      await cache.put(request, response);
-    } catch {
-      // Silenciar errores de cache (no deben romper la app)
+  if (!url.pathname.startsWith("/_next/static/")) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE).catch(() => null);
+    const cached = await cache?.match(request).catch(() => null);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (cache && response.ok && !response.redirected &&
+        !/private|no-store/i.test(response.headers.get("Cache-Control") || "")) {
+      await cache.put(request, response.clone()).catch(() => {});
     }
-  };
-
-  // HTML / navegación: network-first + fallback offline
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          // Ojo: cache.put necesita un Response clonable
-          safePut(RUNTIME_CACHE, req, res.clone());
-          return res;
-        })
-        .catch(async () => {
-          const cached = await caches.match(req);
-          return cached || (await caches.match("/offline"));
-        }),
-    );
-    return;
-  }
-
-  // JS / CSS / _next/static → cache-first
-  if (
-    url.pathname.startsWith("/_next/static/") ||
-    url.pathname.endsWith(".js") ||
-    url.pathname.endsWith(".css")
-  ) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((res) => {
-          safePut(STATIC_CACHE, req, res.clone());
-          return res;
-        });
-      }),
-    );
-    return;
-  }
-
-  // Imágenes → stale-while-revalidate
-  if (req.destination === "image") {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const network = fetch(req)
-          .then((res) => {
-            safePut(RUNTIME_CACHE, req, res.clone());
-            return res;
-          })
-          .catch(() => cached);
-        return cached || network;
-      }),
-    );
-    return;
-  }
-
-  // Todo lo demás → network-first suave
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        safePut(RUNTIME_CACHE, req, res.clone());
-        return res;
-      })
-      .catch(() => caches.match(req)),
-  );
+    return response;
+  })());
 });
