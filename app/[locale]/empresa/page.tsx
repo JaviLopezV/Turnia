@@ -1,3 +1,4 @@
+import Report from "./Report";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
 import { legalVersion } from "@/app/lib/legal";
@@ -25,12 +26,14 @@ export default async function Panel({
     history?: string;
     result?: string;
     tab?: string;
+    year?: string;
+    month?: string;
   }>;
 }) {
   const locale = await getLocale();
   const t = agendaText(locale);
 
-  const { msg, history: past, tab } = await searchParams;
+  const { msg, history: past, tab, year, month } = await searchParams;
   const b = await owner();
   if (!b) redirect(`/${locale}/empresa/acceso`);
   const businessId = b.id;
@@ -55,6 +58,7 @@ export default async function Panel({
     ["inicio", t("Inicio")],
     ["turnos", t("Turnos")],
     ["historial", t("Historial")],
+    ["informes", t("Informes")],
     ["servicios", t("Servicios")],
     ["horarios", t("Horarios")],
     ["politicas", t("Políticas")],
@@ -129,6 +133,14 @@ export default async function Panel({
             </form>
           )}
         </section>
+      )}
+      {current === "informes" && (
+        <Report
+          businessId={businessId}
+          locale={locale}
+          year={year}
+          month={month}
+        />
       )}
       {current === "inicio" && (
         <Welcome

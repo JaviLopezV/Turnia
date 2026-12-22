@@ -416,3 +416,55 @@
 .agenda .agreement .check {
   margin-top: 8px;
 }
+
+.agenda .reportFilters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.reportFilters label {
+  flex: 1 1 130px;
+}
+.reportStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+.reportStats div {
+  background: var(--turnia-mist);
+  border-radius: 14px;
+  padding: 14px;
+}
+.reportStats dt {
+  font-size: 14px;
+  color: var(--turnia-muted);
+}
+.reportStats dd {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+.reportBars {
+  list-style: none;
+  padding: 0;
+}
+.reportBars li {
+  display: grid;
+  grid-template-columns: minmax(95px, 28%) 1fr 4ch;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.reportBars strong {
+  text-align: right;
+}
+.reportBars div {
+  height: 12px;
+  background: var(--turnia-soft);
+  border-radius: 8px;
+}
+.reportBars div div {
+  background: var(--turnia-violet);
+}

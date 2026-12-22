@@ -1113,5 +1113,32 @@
   "Pueden reservar con un código por correo o crear una cuenta opcional para consultar todas sus citas y guardar negocios favoritos.": [
     "They can book with an email code or create an optional account to see all their bookings and save favorite businesses.",
     "Poden reservar amb un codi per correu o crear un compte opcional per consultar les cites i desar negocis preferits."
+  ],
+  "Informes": ["Reports", "Informes"],
+  "Clientes únicos": ["Unique customers", "Clients únics"],
+  "Clientes recurrentes": ["Repeat customers", "Clients recurrents"],
+  "Asistencias": ["Attended", "Assistències"],
+  "Ausencias": ["No-shows", "Absències"],
+  "Cancelaciones": ["Cancellations", "Cancel·lacions"],
+  "Reservas por mes": ["Monthly bookings", "Reserves per mes"],
+  "Servicios más reservados": ["Most booked services", "Serveis més reservats"],
+  "Periodo": ["Period", "Període"],
+  "Detalle": ["Detail", "Detall"],
+  "Total": ["Total", "Total"],
+  "Descargar CSV": ["Download CSV", "Descarrega el CSV"],
+  "Año": ["Year", "Any"],
+  "Todo el año": ["Full year", "Tot l’any"],
+  "Ver informe": ["View report", "Mostra l’informe"],
+  "Por fecha del turno (Madrid). Las reservas incluyen confirmadas, asistencias y ausencias. Las cancelaciones se cuentan aparte.": [
+    "By appointment date (Madrid). Bookings include confirmed appointments, attendance and no-shows. Cancellations are counted separately.",
+    "Per data del torn (Madrid). Les reserves inclouen les confirmades, les assistències i les absències. Les cancel·lacions es compten a part."
+  ],
+  "Cada correo cuenta como un cliente. Con dos o más reservas en el periodo se considera recurrente.": [
+    "Each email counts as one customer. Repeat customers have at least two bookings in the period.",
+    "Cada correu compta com un client. Amb dues reserves o més en el període es considera recurrent."
+  ],
+  "No hay reservas en este periodo.": [
+    "No bookings in this period.",
+    "No hi ha reserves en aquest període."
   ]
 }
