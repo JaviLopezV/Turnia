@@ -1,14 +1,15 @@
+import { getLocale } from "next-intl/server";
 import SiteLoader from "./site-loader";
 import "./palette.css";
 import "./site-loader.css";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang={await getLocale()} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

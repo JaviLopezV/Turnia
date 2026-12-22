@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/app/lib/seo";
 import { Landing } from "./landing";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
@@ -28,3 +29,5 @@ export default async function Home({ params }: Props) {
   redirect(`/${locale}/home`);
   // redirect(`/home`);
 }
+
+export const generateMetadata = publicMetadata("home");

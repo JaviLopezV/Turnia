@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/app/lib/seo";
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
 import Link from "next/link";
@@ -127,3 +128,5 @@ export default function Help() {
     </Frame>
   );
 }
+
+export const generateMetadata = publicMetadata("help");

@@ -16,6 +16,7 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: platform.name,
+  robots: { index: false, follow: false },
   applicationName: platform.name,
   openGraph: {
     title: platform.name,
