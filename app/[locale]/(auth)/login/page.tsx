@@ -10,7 +10,7 @@ import {
   TextField,
   Typography,
 } from "@jlopvil/mui-kit";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { signIn, getSession } from "next-auth/react";
 import { useParams } from "next/navigation";
 import { useRouter } from "@/app/use-loading-router";
@@ -27,7 +27,6 @@ import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { useTranslations } from "next-intl";
-import { hideLegalFooter, showLegalFooter } from "@/app/stores/sharedStore";
 
 export default function LoginPage() {
   const t = useTranslations("login");
@@ -35,9 +34,6 @@ export default function LoginPage() {
   const router = useRouter();
   const params = useParams();
   const locale = (params?.locale as string) || "es";
-  useEffect(() => {
-    showLegalFooter();
-  }, []);
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -54,24 +50,25 @@ export default function LoginPage() {
         redirect: false,
       });
 
-      if (res?.error) {
+      if (!res?.ok || res.error) {
         setError(
-          res.error === "ACCOUNT_DISABLED"
+          res?.error === "ACCOUNT_DISABLED"
             ? "accountDisabled"
             : "invalidCredentials",
         );
         return;
       }
 
-      // Leer sesión ya actualizada y redirigir por role
       const session = await getSession();
-      const role = (session?.user as any)?.role;
+      if (!session?.user) {
+        setError("errorGeneric");
+        return;
+      }
+      const { role } = session.user as { role?: string };
 
-      hideLegalFooter();
-      console.log("Redirigiendo según role:", role);
-      router.push(
-        role === "ADMIN" || role === "SUPERADMIN"
-          ? `/${locale}/bo/classes`
+      router.replace(
+        role === "SUPERADMIN" ? `/${locale}/bo`
+          : role === "ADMIN" ? `/${locale}/bo/classes`
           : `/${locale}`,
       );
       router.refresh();
@@ -169,7 +166,7 @@ export default function LoginPage() {
                   <Divider />
 
                   <Button
-                    component={Link as any}
+                    component={Link}
                     href="/forgot-password"
                     variant="text"
                   >

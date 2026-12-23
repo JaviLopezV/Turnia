@@ -59,10 +59,25 @@ export async function publish(
       !allowedBusiness(service.business) ||
       !nonMedical(service.title)
     )
-      return false;
+      return "invalid";
     const dates = await tx.$queryRaw<
-      { epoch: number }[]
-    >`SELECT (EXTRACT(EPOCH FROM ((${local}::timestamp + i * interval '7 days') AT TIME ZONE 'Europe/Madrid')) * 1000)::float8 AS epoch FROM generate_series(0,${weeks}::int-1) i`;
+      { epoch: number; unambiguous: boolean }[]
+    >`
+      WITH weekly AS (
+        SELECT ${local}::timestamp + i * interval '7 days' AS wall_time
+        FROM generate_series(0, ${weeks}::int - 1) i
+      ), madrid AS (
+        SELECT wall_time, wall_time AT TIME ZONE 'Europe/Madrid' AS instant
+        FROM weekly
+      )
+      SELECT (EXTRACT(EPOCH FROM instant) * 1000)::float8 AS epoch,
+        (instant AT TIME ZONE 'Europe/Madrid') = wall_time
+        AND ((instant - interval '1 hour') AT TIME ZONE 'Europe/Madrid') <> wall_time
+        AND ((instant + interval '1 hour') AT TIME ZONE 'Europe/Madrid') <> wall_time
+        AS unambiguous
+      FROM madrid
+    `;
+    if (dates.some(({ unambiguous }) => !unambiguous)) return "clockChange";
     const slots = dates.flatMap(({ epoch }) =>
       Array.from({ length: count }, (_, i) => ({
         businessId,
@@ -84,8 +99,8 @@ export async function publish(
         },
       }))
     )
-      return false;
+      return "overlap";
     await tx.slot.createMany({ data: slots });
-    return true;
+    return "ok";
   });
 }

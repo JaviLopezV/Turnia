@@ -17,10 +17,8 @@ export default async function Home({ params }: Props) {
 
   const role = (session.user as { role?: string })?.role;
 
-  // Ajusta estas rutas a las reales de tu proyecto
-  if (role === "ADMIN" || role === "SUPERADMIN") {
-    redirect(`/${locale}/bo/classes`);
-  }
+  if (role === "SUPERADMIN") redirect(`/${locale}/bo`);
+  if (role === "ADMIN") redirect(`/${locale}/bo/classes`);
 
   // CLIENT (o cualquier otro caso)
   // Home ahora se puede controlar desde BO (ACTIVE / UNDER_CONSTRUCTION / INACTIVE)

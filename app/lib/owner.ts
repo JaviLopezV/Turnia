@@ -3,6 +3,14 @@ import { createHash } from "node:crypto";
 import { prisma } from "./prisma";
 export const digest = (token: string) =>
   createHash("sha256").update(token).digest("hex");
+
+export async function revokeOwnerSession(token: string) {
+  await prisma.business.updateMany({
+    where: { sessionHash: digest(token) },
+    data: { sessionHash: null, expires: null },
+  });
+}
+
 export async function owner() {
   const token = (await cookies()).get("agenda-owner")?.value;
   if (!token) return null;

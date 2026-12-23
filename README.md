@@ -11,6 +11,8 @@ Las altas nuevas requieren un código por correo antes de crear la agenda. El co
 3. En una base nueva o con las migraciones anteriores aplicadas, ejecuta `npx prisma migrate deploy`, `npx prisma generate` y `npm run dev`. No hace falta ejecutar el seed. Usa `npm test` para probar con PostgreSQL temporal.
 4. Registra una empresa, crea un servicio y publica turnos. Para cambiar una tarifa crea otro servicio. Cierra los turnos antiguos y elimina solo los que estén vacíos. La cancelación conserva el historial y libera la plaza.
 
+Los horarios semanales conservan la hora de inicio de Madrid. Si esa hora se salta o se repite por el cambio de hora en alguna de las semanas seleccionadas, el panel pide elegir otra hora y no publica ningún turno de esa serie.
+
 ## Verificación y prevención de ausencias
 
 En desarrollo sin SMTP, consulta el buzón local con `tail -f .local/mail.jsonl`. Es privado y contiene códigos y datos de prueba. No lo compartas. El acceso dura una hora y solo sirve en el negocio verificado. El código caduca en diez minutos o tras cinco intentos. Para enviar mensajes reales configura SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS y SMTP_FROM. Si no hay SMTP fuera de desarrollo, se rechaza el envío del código.
@@ -23,7 +25,7 @@ Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las re
 
 Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. España peninsular, euros e interfaz nueva en castellano. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación ni verificación de identidad empresarial. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
 
-El portal anterior en `/es/home` y su administración conservan sus propios usuarios, clases y saldos. No se asignan a ninguna de las empresas nuevas. Las instrucciones siguientes corresponden al portal anterior.
+El portal anterior conserva sus propios usuarios, clases y saldos. El acceso está en `/es/login` y los usuarios con sesión pueden consultar su resumen en `/es/home`. Las instrucciones siguientes corresponden al portal anterior.
 
 ## 🧱 Stack Tecnológico
 
@@ -81,12 +83,14 @@ Implementado con **NextAuth (Credentials Provider)**
 
 ### Redirecciones
 
-- Sin sesión → `/[locale]/home`, con acceso a inicio de sesión y registro.
-- Navegación pública: `/home`, `/services`, `/about` y `/contact` (español e inglés).
-- `/auth` redirige a `/home`; `/privacy-policy` y `/terms` reutilizan las páginas legales existentes.
-- Home conserva el resumen de cuenta para usuarios con sesión. Las páginas públicas no dependen del estado de las páginas privadas en base de datos.
-- ADMIN/SUPERADMIN → `/[locale]/bo/classes`
+- El backoffice redirige a `/[locale]/login` cuando se abre sin sesión. `/auth` también lleva al login.
+- Las antiguas páginas públicas `/services`, `/about` y `/contact` redirigen a la portada localizada. `/home` lleva a la portada si se abre sin sesión.
+- `/privacy-policy` y `/terms` reutilizan las páginas legales existentes.
+- SUPERADMIN → `/[locale]/bo`, con métricas de activación, listado de negocios y filtro de solicitudes pendientes.
+- ADMIN → `/[locale]/bo/classes`. Las herramientas del portal de clases siguen disponibles para ambos roles.
 - CLIENT → sección Frontoffice
+
+El panel global es de consulta y comprueba el rol y el estado de la cuenta en PostgreSQL. Las métricas se calculan sobre los registros conservados. «Con reservas aceptadas» cuenta negocios con al menos una reserva confirmada, atendida o con ausencia registrada. «Con turnos abiertos futuros» indica que hay un turno abierto cuya hora de inicio aún no ha llegado. Una solicitud se muestra como pendiente si su turno aún no ha empezado.
 
 ---
 

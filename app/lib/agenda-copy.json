@@ -373,6 +373,10 @@
     "Hi ha horaris passats o solapats. No s’ha publicat cap torn."
   ],
   "Cambios guardados.": ["Changes saved.", "Canvis desats."],
+  "La hora de inicio de alguna semana se salta o se repite por el cambio de hora. Elige otra hora de inicio. No se ha publicado ningún turno.": [
+    "Daylight saving time skips or repeats the start time in one of the weeks. Choose a different start time. No slots were published.",
+    "El canvi d’hora fa que l’hora d’inici d’alguna setmana se salti o es repeteixi. Tria una altra hora d’inici. No s’ha publicat cap torn."
+  ],
   "La plaza ya no está disponible o ya has reservado con este correo.": [
     "This place is no longer available or you already booked with this email.",
     "La plaça ja no està disponible o ja has reservat amb aquest correu."

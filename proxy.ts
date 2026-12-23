@@ -2,15 +2,14 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
+import { hasLocale } from "next-intl";
 
 const intlMiddleware = createMiddleware(routing);
 
 function getLocaleFromPath(pathname: string) {
   const seg = pathname.split("/").filter(Boolean);
   const maybe = seg[0];
-  return routing.locales.includes(maybe as any)
-    ? (maybe as (typeof routing.locales)[number])
-    : routing.defaultLocale;
+  return hasLocale(routing.locales, maybe) ? maybe : routing.defaultLocale;
 }
 
 export default async function proxy(req: NextRequest) {
@@ -27,8 +26,8 @@ export default async function proxy(req: NextRequest) {
     return intlMiddleware(req);
   }
 
-  const isBO = pathname.startsWith(`/${locale}/bo`);
-  const isAccount = pathname.startsWith(`/${locale}/account`);
+  const isBO = pathname === `/${locale}/bo` || pathname.startsWith(`/${locale}/bo/`);
+  const isAccount = pathname === `/${locale}/account` || pathname.startsWith(`/${locale}/account/`);
 
   // Solo protegemos estas zonas (ajusta si quieres más)
   const isProtected = isBO || isAccount;
@@ -36,21 +35,27 @@ export default async function proxy(req: NextRequest) {
   if (isProtected) {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
 
-    // No logueado -> /{locale}/auth
     if (!token) {
       const url = req.nextUrl.clone();
-      url.pathname = `/${locale}/auth`;
+      url.pathname = `/${locale}/login`;
       url.search = "";
       return NextResponse.redirect(url);
     }
 
     // BO solo ADMIN
-    const role = (token as any)?.role;
+    const role = token.role;
     const isAdmin = role === "ADMIN" || role === "SUPERADMIN";
 
     if (isBO && !isAdmin) {
       const url = req.nextUrl.clone();
-      url.pathname = `/${locale}/auth`; // o `/${locale}`
+      url.pathname = `/${locale}`;
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+
+    if (role === "ADMIN" && (pathname === `/${locale}/bo` || pathname === `/${locale}/bo/`)) {
+      const url = req.nextUrl.clone();
+      url.pathname = `/${locale}/bo/classes`;
       url.search = "";
       return NextResponse.redirect(url);
     }

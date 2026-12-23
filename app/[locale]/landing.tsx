@@ -212,7 +212,7 @@ export async function Landing({ locale }: { locale: string }) {
       </main>
       <footer>
         <strong>{platform.name}</strong>
-        <Link href={root + "/home"}>{t("Portal de clases")}</Link>
+        <Link href={root + "/login"}>{t("Portal de clases")}</Link>
         <Link href={root + "/legal/privacy"}>{t("Privacidad")}</Link>
         <Link href={root + "/legal/legal-notice"}>{t("Aviso legal")}</Link>
         <Link href={root + "/legal/cookies"}>{t("Cookies")}</Link>

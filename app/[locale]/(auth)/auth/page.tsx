@@ -5,5 +5,5 @@ export default async function AuthPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  redirect(`/${locale}/home`);
+  redirect(`/${locale}/login`);
 }

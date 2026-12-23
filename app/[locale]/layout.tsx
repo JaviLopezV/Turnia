@@ -1,11 +1,15 @@
 import { platform, platformMessages } from "@/app/lib/platform";
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 
+import "../palette.css";
+import "../site-loader.css";
 import "../globals.css";
 import { Providers } from "../providers";
-import ThemeRegistry from "../ThemeRegistry";
+import SiteLoader from "../site-loader";
 import MuiProviders from "../MuiProviders"; // ajusta ruta
 import IntlProvider from "./IntlProvider";
 import CookieBanner from "./components/CookieBanner";
@@ -34,22 +38,28 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as any)) notFound();
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
   // 👇 Cargamos los mensajes del idioma para el provider cliente
-  const messages = await platformMessages(locale);
+  const [messages, jar] = await Promise.all([platformMessages(locale), cookies()]);
+  const dark = jar.get("panel-theme")?.value === "dark";
 
   return (
-    <Providers>
-      <MuiProviders>
-        <IntlProvider locale={locale} messages={messages}>
-          <RegisterSW />
-          {children}
-          <LegalFooter />
-          <CookieBanner />
-        </IntlProvider>
-      </MuiProviders>
-    </Providers>
+    <html lang={locale} data-panel-theme={dark ? "dark" : "light"}>
+      <body>
+        <SiteLoader />
+        <Providers>
+          <MuiProviders>
+            <IntlProvider locale={locale} messages={messages}>
+              <RegisterSW />
+              {children}
+              <LegalFooter />
+              <CookieBanner />
+            </IntlProvider>
+          </MuiProviders>
+        </Providers>
+      </body>
+    </html>
   );
 }

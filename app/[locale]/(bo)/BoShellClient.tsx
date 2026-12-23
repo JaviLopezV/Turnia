@@ -8,6 +8,8 @@ import {
   Drawer,
   Toolbar,
   List,
+  ListSubheader,
+  Stack,
   ListItemButton,
   ListItemText,
   IconButton,
@@ -16,7 +18,7 @@ import {
   useTheme,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
 import LogoutButton from "../components/LogoutButton";
 import LocaleSwitcher from "../components/LocaleSwitcher";
@@ -28,12 +30,15 @@ const drawerWidth = 260;
 
 export default function BoShellClient({
   children,
-  session,
+  userName,
+  isSuperadmin,
 }: {
   children: React.ReactNode;
-  session: any;
+  userName?: string | null;
+  isSuperadmin: boolean;
 }) {
   const t = useTranslations("boLayout");
+  const pathname = usePathname();
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -47,15 +52,29 @@ export default function BoShellClient({
       <Toolbar />
       <Box sx={{ px: 1 }}>
         <Typography sx={{ px: 2, py: 1, fontWeight: 800 }}>
-          {session?.user?.name}
+          {userName}
         </Typography>
 
         <Divider sx={{ mb: 1 }} />
 
-        <List>
+        {isSuperadmin && (
+          <List>
+            <ListItemButton
+              onClick={!isDesktop ? toggleDrawer : undefined}
+              component={Link}
+              href="/bo"
+              selected={pathname === "/bo"}
+              aria-current={pathname === "/bo" ? "page" : undefined}
+            >
+              <ListItemText primary={t("nav.businesses")} />
+            </ListItemButton>
+          </List>
+        )}
+
+        <List subheader={<ListSubheader disableSticky>{t("legacyPortal")}</ListSubheader>}>
           <ListItemButton
             onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link as any}
+            component={Link}
             href="/bo/pages"
           >
             <ListItemText primary={t("nav.pages")} />
@@ -63,7 +82,7 @@ export default function BoShellClient({
 
           <ListItemButton
             onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link as any}
+            component={Link}
             href="/bo/classes"
           >
             <ListItemText primary={t("nav.classes")} />
@@ -71,7 +90,7 @@ export default function BoShellClient({
 
           <ListItemButton
             onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link as any}
+            component={Link}
             href="/bo/users"
           >
             <ListItemText primary={t("nav.users")} />
@@ -79,20 +98,17 @@ export default function BoShellClient({
 
           <ListItemButton
             onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link as any}
+            component={Link}
             href="/bo/account/settings"
           >
             <ListItemText primary={t("nav.settings")} />
           </ListItemButton>
 
-          <ListItemButton>
-            <LogoutButton />
-          </ListItemButton>
-
-          <ListItemButton>
-            <LocaleSwitcher />
-          </ListItemButton>
         </List>
+        <Stack spacing={1} alignItems="start" sx={{ px: 2, py: 1 }}>
+          <LogoutButton />
+          <LocaleSwitcher />
+        </Stack>
       </Box>
     </Box>
   );

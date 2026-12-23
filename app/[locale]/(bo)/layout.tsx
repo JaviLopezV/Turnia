@@ -14,10 +14,14 @@ export default async function BoLayout({
   const { locale } = await params;
 
   const session = await getServerSession(authOptions);
-  const role = (session?.user as any)?.role;
+  const role = (session?.user as { role?: string } | undefined)?.role;
 
   if (!session) redirect(`/${locale}/login`);
   if (role !== "ADMIN" && role !== "SUPERADMIN") redirect(`/${locale}`);
 
-  return <BoShellClient session={session}>{children}</BoShellClient>;
+  return (
+    <BoShellClient userName={session.user?.name} isSuperadmin={role === "SUPERADMIN"}>
+      {children}
+    </BoShellClient>
+  );
 }

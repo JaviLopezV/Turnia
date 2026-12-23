@@ -463,41 +463,44 @@
   color: #d0d4ed;
   max-width: 38ch;
 }
-.turnia #preguntas {
+.turnia main > #preguntas {
   display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 5vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(32px, 4vw, 64px);
 }
 .turnia #preguntas h2 {
-  font-size: clamp(32px, 4vw, 70px);
-  margin-top: 18px;
+  font-size: clamp(28px, 3vw, 46px);
+  margin-top: 8px;
 }
 .turnia #preguntas .help {
   color: var(--turnia-violet);
   display: inline-block;
-  margin-top: 24px;
+  margin-top: 14px;
 }
-.turnia details {
+.turnia #preguntas details {
   border-bottom: 1px solid var(--turnia-border);
-  padding: 20px 0;
 }
-.turnia summary {
+.turnia #preguntas summary {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 9px;
   cursor: pointer;
-  font-size: 19px;
+  font-size: clamp(15px, 1.25vw, 17px);
   font-weight: 650;
-  line-height: 1.25;
+  line-height: 1.35;
 }
-.turnia summary:after {
+.turnia #preguntas summary::after {
   content: "+";
 }
-.turnia details[open] summary:after {
+.turnia #preguntas details[open] summary::after {
   content: "−";
 }
-.turnia details p {
-  margin-top: 16px;
+.turnia #preguntas details p {
+  margin: 0 24px 12px 0;
   color: var(--turnia-muted);
 }
 .turnia footer {
@@ -547,8 +550,9 @@
   .turnia {
     --edge: 5vw;
   }
-  .turnia #preguntas {
+  .turnia main > #preguntas {
     grid-template-columns: 100%;
+    gap: 16px;
   }
   .turnia .heroImage {
     object-position: 76% 32%;

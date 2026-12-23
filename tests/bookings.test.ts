@@ -423,7 +423,7 @@ test(
         assert(accepts(form));
         for (const field of Object.keys(form))
           assert(!accepts({ ...form, [field]: "" }));
-        assert.equal(await publish(a.id, service.id, local, 1, 1), false);
+        assert.equal(await publish(a.id, service.id, local, 1, 1), "invalid");
         for (const business of [a, b])
           await prisma.legalAcceptance.create({
             data: {
@@ -435,14 +435,36 @@ test(
           where: { id: a.id },
           data: { sector: "Clínica dental" },
         });
-        assert.equal(await publish(a.id, service.id, local, 1, 1), false);
+        assert.equal(await publish(a.id, service.id, local, 1, 1), "invalid");
         await prisma.business.update({
           where: { id: a.id },
           data: { sector: "Yoga" },
         });
-        assert.equal(await publish(b.id, service.id, local, 1, 1), false);
-        assert.equal(await publish(a.id, service.id, local, 2, 2), true);
-        assert.equal(await publish(a.id, service.id, local, 1, 1), false);
+        assert.equal(await publish(b.id, service.id, local, 1, 1), "invalid");
+        await scenario.test("owner logout only revokes the submitted session", async () => {
+          const { digest, revokeOwnerSession } = await import("../app/lib/owner");
+          const current = "synthetic-new-session";
+          await prisma.business.update({
+            where: { id: a.id },
+            data: { sessionHash: digest(current), expires: new Date("2090-01-01") },
+          });
+          await revokeOwnerSession("synthetic-stale-session");
+          assert.equal(await prisma.business.count({
+            where: { id: a.id, sessionHash: digest(current), expires: { not: null } },
+          }), 1);
+          await revokeOwnerSession(current);
+          assert.equal(await prisma.business.count({
+            where: { id: a.id, sessionHash: null, expires: null },
+          }), 1);
+        });
+        await scenario.test("weekly series rejects skipped and repeated start times atomically", async () => {
+          for (const beforeChange of ["2090-03-19T02:30", "2090-10-22T02:30"]) {
+            assert.equal(await publish(a.id, service.id, beforeChange, 2, 1), "clockChange");
+          }
+          assert.equal(await prisma.slot.count({ where: { businessId: a.id } }), 0);
+        });
+        assert.equal(await publish(a.id, service.id, local, 2, 2), "ok");
+        assert.equal(await publish(a.id, service.id, local, 1, 1), "overlap");
         const slots = await prisma.slot.findMany({ orderBy: { start: "asc" } });
         assert.equal(slots.length, 4);
         assert.equal(slots[0].start.getUTCHours(), 8);
@@ -876,6 +898,82 @@ test(
         });
       },
     );
+    await t.test("platform overview enforces the current role and counts retained booking records", async () => {
+      const { businessOverview, platformBusinessDetail } = await import("../app/lib/business-overview");
+      const [superadmin, admin] = await Promise.all([
+        prisma.user.create({ data: { email: "platform-super@example.invalid", role: "SUPERADMIN" } }),
+        prisma.user.create({ data: { email: "platform-admin@example.invalid", role: "ADMIN" } }),
+      ]);
+      const search = { query: "sandbox overview", filter: "all", page: 1 } as const;
+      const now = new Date();
+      const before = await businessOverview(superadmin.id, search, now);
+      assert(before);
+      assert.equal(await businessOverview(admin.id, search, now), null);
+      assert.equal(await businessOverview("unknown", search, now), null);
+      const [configured, empty] = await Promise.all(["a", "b"].map(suffix =>
+        prisma.business.create({ data: {
+          name: "Sandbox overview " + suffix,
+          slug: "platform-overview-" + suffix,
+          sector: "Yoga",
+          email: suffix + "@platform.example.invalid",
+          contact: "Private contact",
+          password: "synthetic",
+        } }),
+      ));
+      const service = await prisma.service.create({ data: {
+        businessId: configured.id, title: "Test", minutes: 30, capacity: 2, cents: 0, payment: "Gratis",
+      } });
+      await prisma.slot.create({ data: {
+        businessId: configured.id, serviceId: service.id,
+        start: new Date(+now + 3600000), end: new Date(+now + 5400000),
+        reservations: { create: [
+          { email: "one@example.invalid", name: "Pending", state: "REQUESTED" },
+          { email: "two@example.invalid", name: "Confirmed", state: "CONFIRMED" },
+        ] },
+      } });
+      await prisma.slot.create({ data: {
+        businessId: configured.id, serviceId: service.id,
+        start: new Date(+now - 5400000), end: new Date(+now - 3600000),
+        reservations: { create: { email: "past@example.invalid", name: "Past", state: "REQUESTED" } },
+      } });
+      const after = await businessOverview(superadmin.id, { ...search, filter: "pending", page: 10 }, now);
+      assert(after);
+      assert.equal(after.registered, before.registered + 2);
+      assert.equal(after.withServices, before.withServices + 1);
+      assert.equal(after.withSlots, before.withSlots + 1);
+      assert.equal(after.withReservations, before.withReservations + 1);
+      assert.equal(after.upcomingBusinesses, before.upcomingBusinesses + 1);
+      assert.equal(after.pendingBusinesses, before.pendingBusinesses + 1);
+      assert.equal(after.matching, 1);
+      assert.equal(after.currentPage, 1);
+      assert.deepEqual(after.businesses, [{
+        id: configured.id, name: configured.name, slug: configured.slug,
+        sector: configured.sector, services: 1, upcomingSlots: 1, pendingReview: true,
+      }]);
+      const unconfigured = await businessOverview(superadmin.id, { ...search, filter: "withoutSlots" }, now);
+      assert.deepEqual(unconfigured?.businesses.map(business => business.id), [empty.id]);
+      const byEmail = await businessOverview(superadmin.id, { ...search, query: "A@PLATFORM.EXAMPLE.INVALID" }, now);
+      assert.equal(byEmail?.matching, 1);
+      assert.equal(byEmail?.businesses[0].slug, configured.slug);
+      assert.equal((await businessOverview(superadmin.id, { ...search, query: "%" }, now))?.matching, 0);
+      assert.equal((await platformBusinessDetail(admin.id, configured.slug, now)).status, "forbidden");
+      assert.equal((await platformBusinessDetail(superadmin.id, "missing-business", now)).status, "missing");
+      const detail = await platformBusinessDetail(superadmin.id, configured.slug, now);
+      assert.equal(detail.status, "ok");
+      if (detail.status === "ok") {
+        assert.equal(detail.business.pending, 1);
+        assert.equal(detail.business.accepted, 1);
+        assert.equal(detail.business.openSlots, 1);
+        assert.equal(detail.business.email, configured.email);
+        assert.equal(detail.business.acceptedAt, undefined);
+        assert(!Object.hasOwn(detail.business, "terms"));
+      }
+      await prisma.user.update({ where: { id: superadmin.id }, data: { disabled: true } });
+      assert.equal(await businessOverview(superadmin.id, search, now), null);
+      assert.equal((await platformBusinessDetail(superadmin.id, configured.slug, now)).status, "forbidden");
+      await prisma.user.update({ where: { id: superadmin.id }, data: { disabled: false, role: "ADMIN" } });
+      assert.equal(await businessOverview(superadmin.id, search, now), null);
+    });
     await t.test("interval boundaries and wallet selection", () => {
       const a = { startsAt: new Date(0), endsAt: new Date(100) };
       assert.equal(

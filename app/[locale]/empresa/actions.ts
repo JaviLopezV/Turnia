@@ -13,7 +13,7 @@ import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
-import { digest, owner } from "@/app/lib/owner";
+import { digest, owner, revokeOwnerSession } from "@/app/lib/owner";
 import { rateLimitOr429 } from "@/app/lib/rateLimit";
 import { audit, change, lock, rules } from "@/app/lib/protection";
 import { issueCode, pendingCode, redeemCode } from "@/app/lib/business-codes";
@@ -251,6 +251,14 @@ export async function confirmAccount(form: FormData) {
 export async function manage(form: FormData) {
   const { panel, locale } = await paths();
 
+  if (form.get("intent") === "logout") {
+    const jar = await cookies();
+    const token = jar.get("agenda-owner")?.value;
+    if (token) await revokeOwnerSession(token);
+    jar.delete("agenda-owner");
+    redirect("/" + locale);
+  }
+
   const b = await owner();
   if (!b) redirect(panel);
   const businessId = b.id;
@@ -295,13 +303,6 @@ export async function manage(form: FormData) {
       });
       redirect(panel + "?tab=perfil&msg=ok");
     }
-    case "logout":
-      await prisma.business.update({
-        where: { id: businessId },
-        data: { sessionHash: null, expires: null },
-      });
-      (await cookies()).delete("agenda-owner");
-      redirect("/" + locale);
     case "profile": {
       const p = profile.safeParse(data);
       if (!p.success) redirect(invalid);
@@ -342,16 +343,14 @@ export async function manage(form: FormData) {
         })
         .safeParse(data);
       if (!p.success) redirect(invalid);
-      if (
-        !(await publish(
-          businessId,
-          id,
-          p.data.local,
-          p.data.weeks,
-          p.data.count,
-        ))
-      )
-        redirect(resultPath + "overlap");
+      const result = await publish(
+        businessId,
+        id,
+        p.data.local,
+        p.data.weeks,
+        p.data.count,
+      );
+      if (result !== "ok") redirect(resultPath + result);
       break;
     }
     case "close":

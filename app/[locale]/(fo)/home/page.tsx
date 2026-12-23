@@ -1,4 +1,3 @@
-import PublicHome from "../../components/public/PublicHome";
 import {
   Avatar,
   Box,
@@ -45,7 +44,7 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations("fo.home");
 
   const session = await getServerSession(authOptions);
-  if (!session) return <PublicHome />;
+  if (!session) redirect(`/${locale}`);
   await enforceFoPageStatus({ locale, path: "/home" });
 
   const userId = (session.user as { id?: string } | undefined)?.id;

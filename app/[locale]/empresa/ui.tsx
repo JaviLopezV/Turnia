@@ -215,6 +215,8 @@ const messages: Record<string, string> = {
   taken: "Ese correo o enlace ya está registrado.",
   login: "Correo o contraseña incorrectos.",
   overlap: "Hay horarios pasados o solapados. No se ha publicado ningún turno.",
+  clockChange:
+    "La hora de inicio de alguna semana se salta o se repite por el cambio de hora. Elige otra hora de inicio. No se ha publicado ningún turno.",
   ok: "Cambios guardados.",
   full: "La plaza ya no está disponible o ya has reservado con este correo.",
 };
