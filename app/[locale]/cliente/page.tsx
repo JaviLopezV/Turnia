@@ -1,3 +1,4 @@
+import AgendaPasswordField from "../components/AgendaPasswordField";
 import PrivacyPanel from "../PrivacyPanel";
 import { views, localSlot, period } from "@/app/lib/booking-calendar";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import { isRestaurant } from "@/app/lib/sectors";
 import { when } from "@/app/lib/agenda";
 import { customer, codeKey, googleEnabled } from "@/app/lib/customer";
 import { account } from "./actions";
+import CalendarDownload from "../components/CalendarDownload";
 import "./customer.css";
 import "../reservar/[slug]/calendar.css";
 
@@ -132,24 +134,19 @@ export default async function CustomerPage({
     </label>
   );
   const password = (
-    <label>
-      {L("Nueva contraseña", "New password", "Contrasenya nova")}
-      <input
-        name="password"
-        type="password"
-        autoComplete="new-password"
-        minLength={10}
-        maxLength={72}
-        required
-      />
-      <small>
-        {L(
-          "Mínimo 10 caracteres, máximo 72 bytes.",
-          "At least 10 characters, up to 72 bytes.",
-          "Mínim 10 caràcters, màxim 72 bytes.",
-        )}
-      </small>
-    </label>
+    <AgendaPasswordField
+      label={t("Nueva contraseña")}
+      name="password"
+      autoComplete="new-password"
+      minLength={10}
+      maxLength={72}
+      required
+      hint={L(
+        "Mínimo 10 caracteres, máximo 72 bytes.",
+        "At least 10 characters, up to 72 bytes.",
+        "Mínim 10 caràcters, màxim 72 bytes.",
+      )}
+    />
   );
   const remove = L("Eliminar cuenta", "Delete account", "Eliminar compte");
   const warning = L(
@@ -201,6 +198,7 @@ export default async function CustomerPage({
                       autoComplete="one-time-code"
                       inputMode="numeric"
                       pattern="[0-9]{6}"
+                      maxLength={6}
                     />
                   </label>
                   {challenge.purpose === "link" && (
@@ -255,15 +253,12 @@ export default async function CustomerPage({
                     />
                   </label>
                   {!signup && !reset && (
-                    <label>
-                      {t("Contraseña")}
-                      <input
-                        name="password"
-                        type="password"
-                        required
-                        autoComplete="current-password"
-                      />
-                    </label>
+                    <AgendaPasswordField
+                      label={t("Contraseña")}
+                      name="password"
+                      required
+                      autoComplete="current-password"
+                    />
                   )}
                 </>
               )}
@@ -390,9 +385,11 @@ export default async function CustomerPage({
             id: true,
             state: true,
             partySize: true,
+            createdAt: true,
             slot: {
               select: {
                 start: true,
+                end: true,
                 business: { select: { name: true, slug: true, sector: true } },
                 service: { select: { title: true } },
               },
@@ -406,6 +403,10 @@ export default async function CustomerPage({
       const key = localSlot(r.slot.start).date;
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
+  const calendarDate = new Intl.DateTimeFormat(locale, {
+    dateStyle: "full",
+    timeZone: "UTC",
+  });
   const displayed = calendar
     ? rows.filter((r) => localSlot(r.slot.start).date === dateKey)
     : rows.slice(0, 10);
@@ -441,7 +442,7 @@ export default async function CustomerPage({
             </SubmitButton>
           </form>
         </div>
-        <nav>
+        <nav aria-label={t("Área de clientes")}>
           {tabs.map(([id, label]) => (
             <Link
               aria-current={current === id ? "page" : undefined}
@@ -488,7 +489,7 @@ export default async function CustomerPage({
               <div className="customerMonth">
                 <div className="row">
                   <Link
-                    aria-label={t("Atrás")}
+                    aria-label={t("Periodo anterior")}
                     href={showMonth(month.previous)}
                   >
                     ‹
@@ -501,7 +502,7 @@ export default async function CustomerPage({
                     })}
                   </strong>
                   <Link
-                    aria-label={t("Siguiente")}
+                    aria-label={t("Periodo siguiente")}
                     href={showMonth(month.next)}
                   >
                     ›
@@ -519,22 +520,22 @@ export default async function CustomerPage({
                   ].map((d) => (
                     <small key={d}>{t(d).slice(0, 2)}</small>
                   ))}
-                  {month.days.map((day, i) => (
-                    <Link
-                      key={day}
-                      href={showMonth(day)}
-                      aria-current={day === dateKey ? "date" : undefined}
-                      style={
-                        i === 0
-                          ? { gridColumnStart: month.offset + 1 }
-                          : undefined
-                      }
-                      className={counts.has(day) ? "hasBookings" : ""}
-                      aria-label={day + " · " + (counts.get(day) ?? 0)}
-                    >
-                      {Number(day.slice(-2))}
-                    </Link>
-                  ))}
+                  {month.days.map((day, i) => {
+                    const count = counts.get(day) ?? 0;
+                    const label = calendarDate.format(new Date(day));
+                    return (
+                      <Link
+                        key={day}
+                        href={showMonth(day)}
+                        aria-current={day === dateKey ? "date" : undefined}
+                        style={i === 0 ? { gridColumnStart: month.offset + 1 } : undefined}
+                        className={count ? "hasBookings" : undefined}
+                        aria-label={`${label} · ${count} ${t(count === 1 ? "cita" : "citas")}`}
+                      >
+                        {Number(day.slice(-2))}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -547,7 +548,7 @@ export default async function CustomerPage({
                 )}
               </p>
             )}
-            {displayed.map(({ id, slot, state, partySize }) => (
+            {displayed.map(({ id, slot, state, partySize, createdAt }) => (
               <div className="row customerRow" key={id}>
                 <div>
                   <small>{slot.business.name}</small>
@@ -562,6 +563,19 @@ export default async function CustomerPage({
                 <span className="visitStatus" data-state={state}>
                   {t(labels[state])}
                 </span>
+                {state === "CONFIRMED" && slot.start > now && (
+                  <CalendarDownload
+                    locale={locale}
+                    event={{
+                      id,
+                      start: slot.start,
+                      end: slot.end,
+                      createdAt,
+                      title: slot.service.title,
+                      business: slot.business.name,
+                    }}
+                  />
+                )}
                 <Link
                   href={
                     root +
@@ -690,19 +704,12 @@ export default async function CustomerPage({
             </section>
             <section>
               <form className="stack" action={account}>
-                <label>
-                  {L(
-                    "Contraseña actual",
-                    "Current password",
-                    "Contrasenya actual",
-                  )}
-                  <input
-                    type="password"
-                    required
-                    name="current"
-                    autoComplete="current-password"
-                  />
-                </label>
+                <AgendaPasswordField
+                  label={L("Contraseña actual", "Current password", "Contrasenya actual")}
+                  required
+                  name="current"
+                  autoComplete="current-password"
+                />
                 {password}
                 <SubmitButton value="password">
                   {L(

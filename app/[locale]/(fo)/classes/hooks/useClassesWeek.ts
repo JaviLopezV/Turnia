@@ -23,6 +23,7 @@ type State = {
 export function useClassesWeek(weekStart: Date) {
   const now = useNowTickEveryMinute(1000);
   const operationInProgress = React.useRef(false);
+  const activeRequest = React.useRef<AbortController | null>(null);
   const [state, setState] = React.useState<State>({
     balances: null,
     isAdmin: false,
@@ -32,36 +33,55 @@ export function useClassesWeek(weekStart: Date) {
     busyId: null,
   });
 
-  const loadForWeek = React.useCallback(async (start: Date) => {
-    setState((s) => ({ ...s, err: null, loading: true }));
-    try {
-      const from = isoLocalStartOfDay(start);
-      const to = isoLocalEndOfDay(addDays(start, 6));
+  const loadForWeek = React.useCallback(
+    async (start: Date, background = false) => {
+      if (background && activeRequest.current) return;
+      activeRequest.current?.abort();
+      const request = new AbortController();
+      activeRequest.current = request;
+      if (!background) setState((s) => ({ ...s, err: null, loading: true }));
+      try {
+        const from = isoLocalStartOfDay(start);
+        const to = isoLocalEndOfDay(addDays(start, 6));
 
-      const res = await fetch(
-        `/api/classes?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
-        { cache: "no-store" },
-      );
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error || "LOAD_FAILED");
+        const res = await fetch(
+          `/api/classes?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+          { cache: "no-store", signal: request.signal },
+        );
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || "LOAD_FAILED");
 
-      setState((s) => ({
-        ...s,
-        items: data.sessions || [],
-        balances: data.balances,
-        isAdmin: data.isAdmin,
-      }));
-    } catch (e: any) {
-      setState((s) => ({ ...s, err: e?.message || "LOAD_FAILED" }));
-    } finally {
-      setState((s) => ({ ...s, loading: false }));
-    }
-  }, []);
+        if (request.signal.aborted) return;
+        setState((s) => ({
+          ...s,
+          err: null,
+          items: data.sessions || [],
+          balances: data.balances,
+          isAdmin: data.isAdmin,
+        }));
+      } catch (error) {
+        if (!request.signal.aborted && !background)
+          setState((s) => ({
+            ...s,
+            err: error instanceof Error ? error.message : "LOAD_FAILED",
+          }));
+      } finally {
+        if (activeRequest.current === request) {
+          activeRequest.current = null;
+          setState((s) => ({ ...s, loading: false }));
+        }
+      }
+    },
+    [],
+  );
 
   React.useEffect(() => {
-    loadForWeek(weekStart);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weekStart.getTime()]);
+    void loadForWeek(weekStart);
+    return () => {
+      activeRequest.current?.abort();
+      activeRequest.current = null;
+    };
+  }, [loadForWeek, weekStart]);
 
   const book = React.useCallback(
     async (sessionId: string) => {
@@ -77,9 +97,12 @@ export function useClassesWeek(weekStart: Date) {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error || "BOOK_FAILED");
         await loadForWeek(weekStart);
-      } catch (e: any) {
+      } catch (error) {
         await loadForWeek(weekStart);
-        setState((s) => ({ ...s, err: e?.message || "BOOK_FAILED" }));
+        setState((s) => ({
+          ...s,
+          err: error instanceof Error ? error.message : "BOOK_FAILED",
+        }));
       } finally {
         operationInProgress.current = false;
         setState((s) => ({ ...s, busyId: null }));
@@ -100,9 +123,12 @@ export function useClassesWeek(weekStart: Date) {
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error || "CANCEL_FAILED");
         await loadForWeek(weekStart);
-      } catch (e: any) {
+      } catch (error) {
         await loadForWeek(weekStart);
-        setState((s) => ({ ...s, err: e?.message || "CANCEL_FAILED" }));
+        setState((s) => ({
+          ...s,
+          err: error instanceof Error ? error.message : "CANCEL_FAILED",
+        }));
       } finally {
         operationInProgress.current = false;
         setState((s) => ({ ...s, busyId: null }));
@@ -113,7 +139,7 @@ export function useClassesWeek(weekStart: Date) {
 
   React.useEffect(() => {
     const refresh = () => {
-      if (!operationInProgress.current) void loadForWeek(weekStart);
+      if (!operationInProgress.current) void loadForWeek(weekStart, true);
     };
     window.addEventListener("focus", refresh);
     return () => window.removeEventListener("focus", refresh);

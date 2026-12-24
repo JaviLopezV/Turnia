@@ -79,7 +79,7 @@
   margin: 22px 0;
 }
 .agenda .picker select {
-  font-size: 14px;
+  font-size: 16px;
   padding: 11px;
   text-overflow: ellipsis;
 }
@@ -142,6 +142,12 @@
 .agenda .picker h3 {
   margin: 0 0 12px;
   font-size: 20px;
+}
+.agenda .picker .resetFilters {
+  width: auto;
+  margin-bottom: 12px;
+  padding-inline: 14px;
+  border: 1px solid var(--turnia-line);
 }
 .picker .timeGrid {
   display: grid;
@@ -331,6 +337,7 @@
 .agenda .visitActions details[open] {
   flex-basis: 100%;
 }
+.agenda .visitActions > a,
 .agenda .visitActions summary,
 .agenda .visitHistory > summary {
   display: flex;
@@ -397,5 +404,8 @@
   }
   .agenda .visitActions summary {
     min-height: 40px;
+  }
+  .agenda .visitActions > a {
+    min-height: 44px;
   }
 }

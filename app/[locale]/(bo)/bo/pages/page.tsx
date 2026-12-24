@@ -1,3 +1,4 @@
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { prisma } from "@/app/lib/prisma";
 import { ensureFoPagesExist } from "@/app/lib/pages";
 import { getTranslations } from "next-intl/server";
@@ -15,6 +16,7 @@ type PageRow = {
 
 export default async function BoPagesPage({ params }: Props) {
   const { locale } = await params;
+  await requireBoUser(locale);
   const t = await getTranslations("bo.pages");
 
   // crea/actualiza registros para reflejar las páginas FO actuales

@@ -177,7 +177,7 @@
       "classes": "Clases"
     },
     "topbarTitle": "Admin",
-    "openMenuAria": "open navigation menu"
+    "openMenuAria": "Abrir menú de administración"
   },
   "platformAdmin": {
     "title": "Administración de BookMyHour",
@@ -209,6 +209,7 @@
     "reminders": "Recordatorios",
     "enabled": "Activados",
     "disabled": "Desactivados",
+    "leadTime": "Antelación mínima para reservar",
     "hours": "{count, plural, one {# hora} other {# horas}}",
     "operationalStatus": "Estado operativo",
     "detailNote": "Los turnos abiertos pueden estar completos o fuera del plazo de reserva. El titular gestiona las solicitudes desde su panel.",
@@ -223,11 +224,26 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "page": "Página {current} de {total}",
+    "moderation": {
+      "title": "Moderación del negocio",
+      "status": "Suspendido",
+      "since": "Suspendido desde el {date}",
+      "suspend": "Suspender negocio",
+      "reactivate": "Reactivar negocio",
+      "confirmSuspend": "Confirmar suspensión",
+      "confirmReactivate": "Confirmar reactivación",
+      "suspendHelp": "La agenda dejará de aceptar reservas nuevas y aprobaciones. Las citas ya confirmadas se conservan y se pueden cancelar.",
+      "reactivateHelp": "La agenda volverá a aceptar reservas si hay turnos disponibles y el negocio cumple los requisitos.",
+      "suspended": "Negocio suspendido.",
+      "reactivated": "Negocio reactivado.",
+      "stale": "El estado del negocio cambió. Revisa la ficha antes de confirmar."
+    },
     "filters": {
       "all": "Todos",
       "withoutSlots": "Sin turnos guardados",
       "upcoming": "Con turnos abiertos futuros",
-      "pending": "Con solicitudes pendientes"
+      "pending": "Con solicitudes pendientes",
+      "suspended": "Suspendidos"
     }
   },
   "fo": {

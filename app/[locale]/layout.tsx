@@ -48,6 +48,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} data-panel-theme={dark ? "dark" : "light"}>
       <body>
+        <a className="skip-link" href="#main-content">
+          {locale === "en" ? "Skip to content" : locale === "ca" ? "Ves al contingut" : "Saltar al contenido"}
+        </a>
         <SiteLoader />
         <Providers>
           <MuiProviders>

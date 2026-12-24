@@ -1,4 +1,42 @@
 {
+  "Limpiar filtros": ["Clear filters", "Neteja els filtres"],
+  "Cargando…": ["Loading…", "Carregant…"],
+  "Vista del calendario": [
+    "Calendar view",
+    "Vista del calendari"
+  ],
+  "horario": [
+    "time slot",
+    "horari"
+  ],
+  "cita": [
+    "appointment",
+    "cita"
+  ],
+  "citas": [
+    "appointments",
+    "cites"
+  ],
+  "Estás sin conexión": [
+    "You’re offline",
+    "No tens connexió"
+  ],
+  "Cuando vuelvas a tener internet, recarga la página.": [
+    "Reload the page when you’re back online.",
+    "Quan tornis a tenir internet, torna a carregar la pàgina."
+  ],
+  "La plataforma ha suspendido las reservas nuevas de tu negocio. Puedes gestionar las citas existentes.": [
+    "The platform has paused new bookings for your business. You can manage existing appointments.",
+    "La plataforma ha suspès les reserves noves del teu negoci. Pots gestionar les cites existents."
+  ],
+  "Contactar con soporte": ["Contact support", "Contacta amb suport"],
+  "Negocio suspendido": ["Business suspended", "Negoci suspès"],
+  "Negocio reactivado": ["Business reactivated", "Negoci reactivat"],
+  "Plataforma": ["Platform", "Plataforma"],
+  "Añadir al calendario (.ics)": [
+    "Add to calendar (.ics)",
+    "Afegeix al calendari (.ics)"
+  ],
   "Restaurante": ["Restaurant", "Restaurant"],
   "Número de comensales": ["Number of diners", "Nombre de comensals"],
   "Aforo por turno": ["Capacity per time slot", "Aforament per torn"],
@@ -1125,6 +1163,24 @@
     "Poden reservar amb un codi per correu o crear un compte opcional per consultar les cites i desar negocis preferits."
   ],
   "Informes": ["Reports", "Informes"],
+  "Agenda no encontrada": ["Booking page not found", "Agenda no trobada"],
+  "Comprueba el enlace o pide al negocio su agenda actual.": [
+    "Check the link or ask the business for its current booking page.",
+    "Comprova l’enllaç o demana al negoci la seva agenda actual."
+  ],
+  "Consulta horarios y reserva con tu correo, sin crear una cuenta.": [
+    "Check availability and book with your email. No account needed.",
+    "Consulta els horaris i reserva amb el teu correu, sense crear cap compte."
+  ],
+  "Consulta la agenda del negocio.": [
+    "View the business’s booking page.",
+    "Consulta l’agenda del negoci."
+  ],
+  "Comensales reservados": ["Booked diners", "Comensals reservats"],
+  "Los comensales reservados suman las plazas de esas reservas, incluidas las ausencias.": [
+    "Booked diners are the seats on those bookings, including no-shows.",
+    "Els comensals reservats són les places d’aquestes reserves, incloses les absències."
+  ],
   "Clientes únicos": ["Unique customers", "Clients únics"],
   "Clientes recurrentes": ["Repeat customers", "Clients recurrents"],
   "Asistencias": ["Attended", "Assistències"],

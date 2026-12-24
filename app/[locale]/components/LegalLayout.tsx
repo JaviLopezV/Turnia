@@ -17,7 +17,7 @@ export default function LegalLayout({
   const router = useRouter();
 
   return (
-    <Container maxWidth="md" sx={{ py: { xs: 3, sm: 6 } }}>
+    <Container component="main" id="main-content" tabIndex={-1} maxWidth="md" sx={{ py: { xs: 3, sm: 6 } }}>
       <Button
         onClick={() => {
           if (window.history.length > 1) {
@@ -46,7 +46,7 @@ export default function LegalLayout({
         {t("back")}
       </Button>
 
-      <Typography variant="h4" fontWeight={800} gutterBottom>
+      <Typography component="h1" variant="h4" fontWeight={800} gutterBottom>
         {title}
       </Typography>
 

@@ -4,6 +4,7 @@ import { mkdtemp, readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "node:net";
+import { setTimeout as delay } from "node:timers/promises";
 import EmbeddedPostgres from "embedded-postgres";
 import {
   balanceField,
@@ -69,6 +70,31 @@ test(
     t.after(async () => {
       await prisma.$disconnect();
       await db.end();
+    });
+    await t.test("legacy sessions use the current role and reject inactive accounts", async () => {
+      const { authOptions } = await import("../app/lib/auth");
+      const resolveSession = authOptions.callbacks?.session;
+      assert.ok(resolveSession);
+      const user = await prisma.user.create({
+        data: { email: "legacy-session@example.invalid", role: "SUPERADMIN" },
+      });
+      const resolve = async (id = user.id) => resolveSession({
+        session: { user: { id, role: "SUPERADMIN" }, expires: new Date().toISOString() },
+        token: { id, role: "SUPERADMIN" },
+        user: { ...user, emailVerified: null },
+        newSession: undefined,
+        trigger: "update",
+      });
+
+      const identity = { id: user.id, name: user.name, email: user.email };
+      assert.deepEqual((await resolve()).user, { ...identity, role: "SUPERADMIN" });
+      await prisma.user.update({ where: { id: user.id }, data: { role: "CLIENT" } });
+      assert.deepEqual((await resolve()).user, { ...identity, role: "CLIENT" });
+      await prisma.user.update({ where: { id: user.id }, data: { disabled: true } });
+      await assert.rejects(() => resolve(), /ACCOUNT_INACTIVE/);
+      await prisma.user.update({ where: { id: user.id }, data: { disabled: false, deleted: true } });
+      await assert.rejects(() => resolve(), /ACCOUNT_INACTIVE/);
+      await assert.rejects(() => resolve("unknown"), /ACCOUNT_INACTIVE/);
     });
     await t.test("restaurant bookings reserve and release seats by party size", async () => {
       const { book, change, hash } = await import("../app/lib/protection");
@@ -137,6 +163,45 @@ test(
       await change(business.id, lastSeats!.id, "CANCELED");
       const competing = await reserve(other, 3);
       assert.equal(competing?.state, "REQUESTED");
+      const {
+        rows: [{ pid }],
+      } = await client.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
+      await client.query("BEGIN");
+      let approval: ReturnType<typeof change> | undefined;
+      try {
+        await client.query('UPDATE "Slot" SET open = false WHERE id = $1', [
+          slot.id,
+        ]);
+        approval = change(business.id, pending!.id, "CONFIRMED");
+        // Wait until approval attempts to lock the slot already being closed.
+        const deadline = Date.now() + 2000;
+        let waiting = false;
+        while (!waiting && Date.now() < deadline) {
+          const [activity] = await prisma.$queryRaw<{ waiting: boolean }[]>`
+            SELECT EXISTS (
+              SELECT 1 FROM pg_stat_activity
+              WHERE datname = current_database()
+                AND ${pid} = ANY(pg_blocking_pids(pid))
+            ) AS waiting
+          `;
+          waiting = activity.waiting;
+          if (!waiting) await delay(10);
+        }
+        assert.equal(waiting, true);
+        await client.query("COMMIT");
+      } catch (error) {
+        await client.query("ROLLBACK");
+        await approval;
+        throw error;
+      }
+      assert.equal(await approval, null);
+      assert.equal(
+        (await prisma.reservation.findUniqueOrThrow({
+          where: { id: pending!.id },
+        })).state,
+        "REQUESTED",
+      );
+      await prisma.slot.update({ where: { id: slot.id }, data: { open: true } });
       assert.equal((await change(business.id, pending!.id, "CONFIRMED"))?.state, "CONFIRMED");
       assert.equal(await change(business.id, competing!.id, "CONFIRMED"), null);
       await change(business.id, pending!.id, "CANCELED");
@@ -1028,7 +1093,7 @@ test(
       assert.equal(after.currentPage, 1);
       assert.deepEqual(after.businesses, [{
         id: configured.id, name: configured.name, slug: configured.slug,
-        sector: configured.sector, services: 1, upcomingSlots: 1, pendingReview: true,
+        sector: configured.sector, suspendedAt: null, services: 1, upcomingSlots: 1, pendingReview: true,
       }]);
       const unconfigured = await businessOverview(superadmin.id, { ...search, filter: "withoutSlots" }, now);
       assert.deepEqual(unconfigured?.businesses.map(business => business.id), [empty.id]);
@@ -1053,6 +1118,75 @@ test(
       assert.equal((await platformBusinessDetail(superadmin.id, configured.slug, now)).status, "forbidden");
       await prisma.user.update({ where: { id: superadmin.id }, data: { disabled: false, role: "ADMIN" } });
       assert.equal(await businessOverview(superadmin.id, search, now), null);
+    });
+    await t.test("only an active superadmin can suspend bookings, and reactivation keeps the schedule", async () => {
+      const { businessOverview, setBusinessSuspension } = await import("../app/lib/business-overview");
+      const { book, change, hash } = await import("../app/lib/protection");
+      const { evidence } = await import("../app/lib/legal");
+      const [superadmin, admin, disabled] = await prisma.$transaction([
+        prisma.user.create({ data: { email: "moderator@example.invalid", role: "SUPERADMIN" } }),
+        prisma.user.create({ data: { email: "moderation-admin@example.invalid", role: "ADMIN" } }),
+        prisma.user.create({ data: { email: "moderation-disabled@example.invalid", role: "SUPERADMIN", disabled: true } }),
+      ]);
+      const business = await prisma.business.create({
+        data: {
+          slug: "moderation-test", name: "Moderation test", contact: "office",
+          sector: "Yoga", email: "moderation-business@example.invalid", password: "synthetic",
+        },
+      });
+      await prisma.legalAcceptance.create({
+        data: { businessId: business.id, ...evidence("es", business.email, business) },
+      });
+      const service = await prisma.service.create({
+        data: { businessId: business.id, title: "Yoga", minutes: 30, capacity: 3, cents: 0, payment: "Gratis" },
+      });
+      const confirmedEmail = "moderation-confirmed@example.invalid";
+      const slot = await prisma.slot.create({
+        data: {
+          businessId: business.id, serviceId: service.id,
+          start: new Date("2090-05-01T18:00Z"), end: new Date("2090-05-01T18:30Z"),
+          reservations: { create: [
+            { email: confirmedEmail, name: "Confirmed", state: "CONFIRMED" },
+            { email: "moderation-pending@example.invalid", name: "Pending", state: "REQUESTED" },
+          ] },
+        },
+        include: { reservations: true },
+      });
+      const [confirmed, pending] = ["CONFIRMED", "REQUESTED"].map(state =>
+        slot.reservations.find(reservation => reservation.state === state)!,
+      );
+      await prisma.guestAccess.createMany({
+        data: [
+          { email: confirmedEmail, sessionHash: hash("moderation-cancel") },
+          { email: "moderation-new@example.invalid", sessionHash: hash("moderation-book") },
+        ].map(guest => ({
+          ...guest, businessId: business.id, expires: new Date(Date.now() + 60000),
+        })),
+      });
+      const reserve = () => book(business.id, "moderation-book", slot.id, "Client", business.revision);
+
+      for (const actor of [admin, disabled])
+        assert.equal(await setBusinessSuspension(actor.id, business.slug, null), "forbidden");
+      const duplicate = await Promise.all([
+        setBusinessSuspension(superadmin.id, business.slug, null),
+        setBusinessSuspension(superadmin.id, business.slug, null),
+      ]);
+      assert.deepEqual(duplicate.sort(), ["stale", "suspended"]);
+      assert.equal(await reserve(), null);
+      assert.equal(await change(business.id, pending.id, "CONFIRMED"), null);
+      assert.equal((await prisma.reservation.findUniqueOrThrow({ where: { id: pending.id } })).state, "REQUESTED");
+      assert.equal((await change(business.id, confirmed.id, "CANCELED", "moderation-cancel"))?.state, "CANCELED");
+      const directory = await businessOverview(superadmin.id, { query: business.slug, filter: "suspended", page: 1 });
+      const suspendedAt = directory?.businesses[0]?.suspendedAt;
+      assert.ok(suspendedAt);
+      assert.equal(await setBusinessSuspension(superadmin.id, business.slug, suspendedAt.toISOString()), "reactivated");
+      assert.equal((await reserve())?.state, "CONFIRMED");
+      assert.equal((await change(business.id, pending.id, "CONFIRMED"))?.state, "CONFIRMED");
+      assert.equal((await prisma.slot.findUniqueOrThrow({ where: { id: slot.id } })).open, true);
+      const events = await prisma.agendaEvent.findMany({
+        where: { businessId: business.id, platformActorId: superadmin.id },
+      });
+      assert.deepEqual(events.map(event => event.action).sort(), ["BUSINESS_REACTIVATED", "BUSINESS_SUSPENDED"]);
     });
     await t.test("interval boundaries and wallet selection", () => {
       const a = { startsAt: new Date(0), endsAt: new Date(100) };

@@ -12,5 +12,5 @@ export default function AuthLayout({
     showLegalFooter();
   }, []);
 
-  return <main>{children}</main>;
+  return <main id="main-content" tabIndex={-1}>{children}</main>;
 }

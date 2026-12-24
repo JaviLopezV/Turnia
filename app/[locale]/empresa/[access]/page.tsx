@@ -1,3 +1,4 @@
+import AgendaPasswordField from "../../components/AgendaPasswordField";
 import { agendaText } from "@/app/lib/agenda-language";
 import { cookies } from "next/headers";
 import SubmitButton from "@/app/SubmitButton";
@@ -92,27 +93,21 @@ export default async function Account({
             </label>
             {!signup && (
               <>
-                <label>
-                  {t("Nueva contraseña")}
-                  <input
-                    type="password"
-                    name="password"
-                    required
-                    minLength={10}
-                    autoComplete="new-password"
-                    placeholder={t("Mínimo 10 caracteres")}
-                  />
-                </label>
-                <label>
-                  {t("Repite la contraseña")}
-                  <input
-                    type="password"
-                    name="repeat"
-                    required
-                    minLength={10}
-                    autoComplete="new-password"
-                  />
-                </label>
+                <AgendaPasswordField
+                  label={t("Nueva contraseña")}
+                  name="password"
+                  required
+                  minLength={10}
+                  autoComplete="new-password"
+                  hint={t("Mínimo 10 caracteres")}
+                />
+                <AgendaPasswordField
+                  label={t("Repite la contraseña")}
+                  name="repeat"
+                  required
+                  minLength={10}
+                  autoComplete="new-password"
+                />
               </>
             )}
             <SubmitButton value={signup ? "activate" : "updatePassword"}>

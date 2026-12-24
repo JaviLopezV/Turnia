@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 type Props = {
@@ -20,6 +21,8 @@ export default function BoPage({
   maxWidth,
   children,
 }: Props) {
+  const t = useTranslations("common");
+
   return (
     <Stack spacing={3} sx={maxWidth ? { maxWidth } : undefined}>
       <Stack
@@ -32,17 +35,17 @@ export default function BoPage({
           {backHref ? (
             <Link
               href={backHref}
-              aria-label="back"
+              aria-label={t("back")}
               style={{ display: "inline-flex", alignItems: "center" }}
             >
-              <IconButton component="span" aria-label="back" size="small">
+              <IconButton component="span" size="small">
                 <ArrowBackIcon />
               </IconButton>
             </Link>
           ) : null}
 
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="h4" fontWeight={800}>
+            <Typography component="h1" variant="h4" fontWeight={800}>
               {title}
             </Typography>
             {subtitle ? (

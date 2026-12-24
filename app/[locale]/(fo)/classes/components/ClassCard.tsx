@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "next-intl";
+
 import { Button, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box, Chip, CircularProgress } from "@mui/material";
@@ -15,6 +17,7 @@ type Props = {
 };
 
 export function ClassCard({ s, busyId, onBook, onCancel, t }: Props) {
+  const locale = useLocale();
   const start = new Date(s.startsAt);
   const end = new Date(s.endsAt);
 
@@ -31,7 +34,7 @@ export function ClassCard({ s, busyId, onBook, onCancel, t }: Props) {
         />
       )}
       <Typography fontWeight={800}>
-        {fmtTime(start)}–{fmtTime(end)}
+        {fmtTime(start, locale)}–{fmtTime(end, locale)}
       </Typography>
 
       <Typography fontWeight={800} sx={{ mt: 0.25 }}>

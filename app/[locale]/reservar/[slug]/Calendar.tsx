@@ -2,7 +2,7 @@
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
 import SubmitButton from "@/app/SubmitButton";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { guestAction } from "@/app/lib/guest-actions";
 import { period, views, type View } from "@/app/lib/booking-calendar";
@@ -74,9 +74,11 @@ export default function Calendar({
     });
   }
   const [bookings, setBookings] = useState(!managing && startOnBookings);
+  const summary = useRef<HTMLElement>(null);
+  const selectedControl = useRef<HTMLButtonElement>(null);
   function openBookings() {
     setBookings(true);
-    document.getElementById("tab-reservas")?.focus();
+    requestAnimationFrame(() => document.getElementById("reservas")?.focus());
   }
   const saved = slots.find((s) => s.id === initial);
   const [view, setView] = useState<View>(
@@ -107,13 +109,18 @@ export default function Calendar({
     setService(filter);
     setPart(range);
     const options = slots.filter((s) => matches(s, filter, range));
-    choose(
-      options.find((s) => s.date >= date)?.date ?? options[0]?.date ?? date,
-    );
+    if (options.some((slot) => slot.id === id)) return;
+    choose(options.find((slot) => slot.date >= date)?.date ?? options[0]?.date ?? date);
   }
   function navigate(start: string) {
     const target = period(start, view);
     choose(target.days.find((d) => days.has(d)) ?? start);
+  }
+  function slotStatus(slot: Slot) {
+    if (slot.mine) return t("Mi reserva");
+    if (slot.closed) return t("Reservas cerradas");
+    if (slot.free <= 0) return t("Completo");
+    return slot.free === 1 ? t("1 plaza libre") : slot.free + " " + t("plazas libres");
   }
   const heading =
     view === "Día"
@@ -176,7 +183,7 @@ export default function Calendar({
         <section className="picker" aria-label={t("Disponibilidad")}>
           <div className="row">
             <h2>{managing ? t("Gestionar turnos") : t("Elige tu horario")}</h2>
-            <div className="viewSwitch">
+            <div className="viewSwitch" role="group" aria-label={t("Vista del calendario")}>
               {views.map((v) => (
                 <button
                   key={v}
@@ -256,7 +263,7 @@ export default function Calendar({
                       i === 0 ? { gridColumnStart: offset + 1 } : undefined
                     }
                     disabled={!count}
-                    aria-label={format(d) + ", " + count + " " + t("horarios")}
+                    aria-label={format(d) + ", " + count + " " + t(count === 1 ? "horario" : "horarios")}
                     aria-pressed={d === date}
                     aria-current={d === today ? "date" : undefined}
                     onClick={() => {
@@ -302,6 +309,11 @@ export default function Calendar({
                 </p>
               )}
             </div>
+            {!filtered.length && (service || part !== 0) ? (
+              <button type="button" className="resetFilters" onClick={() => changeFilter("", 0)}>
+                {t("Limpiar filtros")}
+              </button>
+            ) : null}
             {bands.slice(1).map((label, i) => {
               const group = times.filter((s) => band(s) === i + 1);
               return (
@@ -313,29 +325,18 @@ export default function Calendar({
                         <button
                           key={s.id}
                           aria-pressed={selected?.id === s.id}
-                          onClick={() => {
+                          onClick={(event) => {
+                            selectedControl.current = event.currentTarget;
                             pick(s.id);
                             requestAnimationFrame(() => {
-                              const summary =
-                                document.getElementById("confirmar");
-                              summary?.focus({ preventScroll: true });
-                              summary?.scrollIntoView({ block: "nearest" });
+                              summary.current?.focus({ preventScroll: true });
+                              summary.current?.scrollIntoView({ block: "nearest" });
                             });
                           }}
                         >
                           <strong>{s.time}</strong> · {s.minutes} min
                           <span>{s.title}</span>
-                          <span>
-                            {s.closed
-                              ? t("Reservas cerradas")
-                              : s.free <= 0
-                                ? t("Completo")
-                                : s.mine
-                                  ? t("Mi reserva")
-                                  : s.free === 1
-                                    ? t("1 plaza libre")
-                                    : s.free + " " + t("plazas libres")}
-                          </span>
+                          <span>{slotStatus(s)}</span>
                           <span>{s.price}</span>
                         </button>
                       ))}
@@ -358,6 +359,7 @@ export default function Calendar({
           {selected && (
             <section
               id="confirmar"
+              ref={summary}
               tabIndex={-1}
               aria-label={t("Tu selección")}
               key={selected.id}
@@ -377,11 +379,7 @@ export default function Calendar({
                     className="light demoReturn"
                     onClick={() => {
                       pick(undefined);
-                      requestAnimationFrame(() =>
-                        document
-                          .getElementById("tab-calendario")
-                          ?.focus({ preventScroll: true }),
-                      );
+                      requestAnimationFrame(() => selectedControl.current?.focus());
                     }}
                   >
                     {t("Atrás")}
@@ -394,14 +392,19 @@ export default function Calendar({
                 >
                   {t("Gestionar turno →")}
                 </Link>
+              ) : !selected.mine && (selected.closed || selected.free <= 0) ? (
+                <p role="status">{slotStatus(selected)}</p>
               ) : !verified ? (
                 <>
-                  <input
-                    form="guestAccess"
-                    name="slot"
-                    type="hidden"
-                    value={selected.id}
-                  />
+                  {["guestAccess", "guestReset"].map((form) => (
+                    <input
+                      key={form}
+                      form={form}
+                      name="slot"
+                      type="hidden"
+                      value={selected.id}
+                    />
+                  ))}
                   <button type="button" onClick={openBookings}>
                     {t("Verifica tu correo para continuar")}
                   </button>
@@ -496,6 +499,7 @@ export default function Calendar({
           className="bookingLayout"
           role="tabpanel"
           id="reservas"
+          tabIndex={0}
           aria-labelledby="tab-reservas"
           hidden={!bookings}
         >

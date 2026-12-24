@@ -1,20 +1,9 @@
 .site-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 1600;
   display: grid;
   place-items: center;
+  min-height: 65svh;
   background: var(--turnia-mist);
   color: var(--turnia-navy);
-  pointer-events: none;
-  transition:
-    opacity 160ms ease,
-    visibility 160ms ease;
-}
-
-.site-loader[data-visible="false"] {
-  opacity: 0;
-  visibility: hidden;
 }
 
 .site-loader__content {
@@ -63,10 +52,6 @@
   animation: turnia-progress 1.2s ease-in-out infinite alternate;
 }
 
-.site-loader[data-visible="false"] .site-loader__track::after {
-  animation: none;
-}
-
 .site-loader__label {
   color: var(--turnia-muted);
   font-size: 14px;
@@ -83,9 +68,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-loader {
-    transition: none;
-  }
   .site-loader__track::after {
     animation: none;
     width: 100%;
@@ -98,22 +80,31 @@
   }
 }
 
-.turnia-progress-dialog {
-  padding: 0;
-  border: 0;
-  border-radius: 22px;
-  background: var(--surface, white);
-  box-shadow: 0 20px 70px #12173530;
+.navigation-progress[data-visible="true"] {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 auto;
+  z-index: 2100;
+  height: 3px;
+  pointer-events: none;
+  background: var(--turnia-blue);
 }
-.turnia-progress-dialog::backdrop {
-  background: #12173545;
-  backdrop-filter: blur(3px);
+
+.navigation-progress[data-visible="true"]::before {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--turnia-violet);
+  animation: turnia-progress 1s ease-in-out infinite alternate;
 }
-.turnia-progress-dialog .site-loader {
-  position: static;
-  background: transparent;
-  min-width: min(280px, 85vw);
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-progress[data-visible="true"]::before {
+    width: 100%;
+    animation: none;
+  }
 }
+
 .agenda button[aria-busy="true"] {
   cursor: progress;
 }

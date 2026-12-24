@@ -568,7 +568,7 @@
   }
   .turnia .hero {
     align-items: flex-end;
-    padding-block: 28svh max(7svh, 42px);
+    padding-block: clamp(32px, 12svh, 96px) max(6svh, 36px);
   }
   .turnia .pitch p {
     font-size: 17px;
@@ -736,21 +736,41 @@
   max-width: none;
 }
 @media (max-width: 540px) {
+  .turnia header {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .turnia header .access {
     display: contents;
   }
   .turnia header .brand {
-    margin-right: auto;
+    grid-column: span 2;
+    justify-self: start;
+  }
+  .turnia header .turniaLocale {
+    justify-self: end;
   }
   .turnia header .access a {
-    order: 2;
-  }
-  .turnia header .access a:first-of-type:not(.solid) {
-    margin-right: auto;
+    order: 1;
+    justify-content: center;
+    text-align: center;
   }
   .turnia header nav {
+    order: 2;
+    grid-column: 1 / -1;
+    width: 100%;
     flex-wrap: wrap;
-    row-gap: 10px;
+    gap: 2px 8px;
+  }
+  .turnia header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  .turnia header .access a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
   .turnia .demoModes {
     display: flex;
@@ -779,9 +799,6 @@
 @media (max-width: 540px) {
   .turnia header .access a {
     font-size: 12px;
-  }
-  .turnia header .access a:first-of-type:not(.solid) {
-    margin: 0;
   }
   .turnia header {
     column-gap: 8px;

@@ -1,6 +1,7 @@
 import "server-only";
 import type { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import { cache } from "react";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
@@ -9,6 +10,13 @@ const LoginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1),
 });
+
+const activeUser = cache((id: string) =>
+  prisma.user.findUnique({
+    where: { id, disabled: false, deleted: false },
+    select: { id: true, name: true, email: true, role: true },
+  }),
+);
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
@@ -25,11 +33,10 @@ export const authOptions: NextAuthOptions = {
 
         const { email, password } = parsed.data;
 
-        // ✅ mejor con Prisma para evitar líos de columnas
         const user = await prisma.user.findUnique({ where: { email } });
         if (!user?.password) return null;
 
-        if ((user as any).disabled || (user as any).deleted) {
+        if (user.disabled || user.deleted) {
           throw new Error("ACCOUNT_DISABLED");
         }
 
@@ -40,20 +47,19 @@ export const authOptions: NextAuthOptions = {
           id: user.id,
           email: user.email,
           name: user.name,
-          role: (user as any).role,
-        } as any;
+        };
       },
     }),
   ],
   callbacks: {
-    async jwt({ token, user }: any) {
-      if (user?.id) token.id = user.id;
-      if (user?.role) token.role = user.role;
+    async jwt({ token, user }) {
+      if (user) token.id = user.id;
       return token;
     },
-    async session({ session, token }: any) {
-      (session.user as any).id = token.id;
-      (session.user as any).role = token.role;
+    async session({ session, token }) {
+      const user = typeof token.id === "string" ? await activeUser(token.id) : null;
+      if (!user) throw new Error("ACCOUNT_INACTIVE");
+      session.user = { ...session.user, ...user };
       return session;
     },
   },

@@ -2,9 +2,8 @@
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { LoaderVisual } from "./site-loader";
 
 const messages: Record<string, string> = {
   signup: "Enviando código…",
@@ -22,24 +21,6 @@ const messages: Record<string, string> = {
   publish: "Publicando horarios…",
   service: "Guardando servicio…",
 };
-
-function Progress({ label }: { label: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const element = dialog.current!;
-    // Keep fast operations inline. The dialog also prevents conflicting edits.
-    const timer = setTimeout(() => element.showModal(), 450);
-    return () => {
-      clearTimeout(timer);
-      element.close();
-    };
-  }, []);
-  return (
-    <dialog ref={dialog} className="turnia-progress-dialog" aria-label={label}>
-      <LoaderVisual label={label} />
-    </dialog>
-  );
-}
 
 export default function SubmitButton({
   value,
@@ -67,7 +48,9 @@ export default function SubmitButton({
       >
         {pending ? label : children}
       </button>
-      {pending && <Progress label={label} />}
+      <span className="visually-hidden" role="status">
+        {pending ? label : ""}
+      </span>
     </>
   );
 }

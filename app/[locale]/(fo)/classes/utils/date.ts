@@ -30,16 +30,16 @@ export function addDays(d: Date, days: number) {
   return x;
 }
 
-export function fmtDayHeader(d: Date) {
-  return new Intl.DateTimeFormat(undefined, {
+export function fmtDayHeader(d: Date, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
     weekday: "short",
     day: "2-digit",
     month: "2-digit",
   }).format(d);
 }
 
-export function fmtWeekRange(from: Date, to: Date) {
-  const f = new Intl.DateTimeFormat(undefined, {
+export function fmtWeekRange(from: Date, to: Date, locale: string) {
+  const f = new Intl.DateTimeFormat(locale, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -47,8 +47,8 @@ export function fmtWeekRange(from: Date, to: Date) {
   return `${f.format(from)} – ${f.format(to)}`;
 }
 
-export function fmtTime(d: Date) {
-  return new Intl.DateTimeFormat(undefined, {
+export function fmtTime(d: Date, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
     minute: "2-digit",
   }).format(d);

@@ -2,6 +2,7 @@
 
 import { Button, Stack, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
+import { useLocale } from "next-intl";
 import { Box, Paper } from "@mui/material";
 import { fmtWeekRange } from "../utils/date";
 
@@ -9,7 +10,7 @@ type Props = {
   title: string;
   weekStart: Date;
   weekEnd: Date;
-  loading: boolean;
+  navigationDisabled: boolean;
   weekOffset: number;
   onPrev: () => void;
   onThisWeek: () => void;
@@ -24,7 +25,7 @@ export function WeekHeader(props: Props) {
     title,
     weekStart,
     weekEnd,
-    loading,
+    navigationDisabled,
     weekOffset,
     onPrev,
     onThisWeek,
@@ -33,6 +34,8 @@ export function WeekHeader(props: Props) {
     tThis,
     tNext,
   } = props;
+
+  const locale = useLocale();
 
   return (
     <Paper variant="outlined">
@@ -48,9 +51,11 @@ export function WeekHeader(props: Props) {
         }}
       >
         <Box>
-          <Typography fontWeight={900}>{title}</Typography>
-          <Typography variant="body2" color="text.secondary">
-            {fmtWeekRange(weekStart, weekEnd)}
+          <Typography component="h1" variant="h5" fontWeight={900}>
+            {title}
+          </Typography>
+          <Typography variant="body2" color="text.secondary" aria-live="polite">
+            {fmtWeekRange(weekStart, weekEnd, locale)}
           </Typography>
         </Box>
 
@@ -62,24 +67,29 @@ export function WeekHeader(props: Props) {
             display: { xs: "grid", sm: "flex" },
             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
             width: { xs: "100%", sm: "auto" },
-            "& > button:nth-of-type(2)": {
-              order: { xs: 3, sm: 0 },
-              gridColumn: "1 / -1",
-            },
           }}
         >
-          <Button variant="outlined" onClick={onPrev} disabled={loading}>
+          <Button
+            variant="outlined"
+            onClick={onPrev}
+            disabled={navigationDisabled}
+          >
             {tPrev}
+          </Button>
+          <Button
+            variant="outlined"
+            onClick={onNext}
+            disabled={navigationDisabled}
+          >
+            {tNext}
           </Button>
           <Button
             variant="text"
             onClick={onThisWeek}
-            disabled={loading || weekOffset === 0}
+            disabled={navigationDisabled || weekOffset === 0}
+            sx={{ gridColumn: "1 / -1" }}
           >
             {tThis}
-          </Button>
-          <Button variant="outlined" onClick={onNext} disabled={loading}>
-            {tNext}
           </Button>
         </Stack>
       </Box>

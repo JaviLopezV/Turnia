@@ -17,34 +17,79 @@ import { guest, hour, labels, rules, active } from "@/app/lib/protection";
 import { localInbox } from "@/app/lib/guest-mail";
 import { guestAction } from "@/app/lib/guest-actions";
 import { Frame, Notice } from "../../empresa/ui";
+import { origin } from "@/app/lib/public-site";
+import { platform } from "@/app/lib/platform";
+import type { Metadata } from "next";
+import { cache } from "react";
+import CalendarDownload from "../../components/CalendarDownload";
 
-export default async function Agenda({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ slug: string }>;
+type Props = {
+  params: Promise<{ locale: string; slug: string }>;
   searchParams: Promise<{
     msg?: string;
     slot?: string;
     preview?: string;
     tab?: string;
   }>;
-}) {
-  const locale = await getLocale();
-  const t = agendaText(locale);
+};
 
-  const { slug } = await params;
-  const { msg, slot, preview, tab } = await searchParams;
-  const b = await prisma.business.findUnique({
+const findAgenda = cache(async (slug: string) =>
+  prisma.business.findUnique({
     where: { slug },
-    include: {
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      sector: true,
+      contact: true,
+      terms: true,
+      leadHours: true,
+      cancelHours: true,
+      maxActive: true,
+      maxDaily: true,
+      revision: true,
+      review: true,
+      reviewAfter: true,
+      suspendedAt: true,
       acceptances: { where: currentAcceptance.some, select: { id: true } },
     },
-  });
+  }),
+);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const b = await findAgenda(slug);
+  const robots = { index: false, follow: true };
+  if (!b?.name) {
+    return { title: agendaText(locale)("Agenda no encontrada"), robots };
+  }
+  const t = agendaText(locale);
+  const title = b.name + " | " + platform.name;
+  const description =
+    !b.suspendedAt && allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms)
+      ? t("Consulta horarios y reserva con tu correo, sin crear una cuenta.")
+      : t("Consulta la agenda del negocio.");
+  const url =
+    origin && `${origin}/${locale}/reservar/${encodeURIComponent(b.slug)}`;
+  return {
+    title,
+    description,
+    robots,
+    alternates: url ? { canonical: url } : undefined,
+    openGraph: { title, description, url, siteName: platform.name },
+  };
+}
+
+export default async function Agenda({ params, searchParams }: Props) {
+  const locale = await getLocale();
+  const t = agendaText(locale);
+  const { slug } = await params;
+  const { msg, slot, preview, tab } = await searchParams;
+  const b = await findAgenda(slug);
   if (!b?.name) notFound();
   const restaurant = isRestaurant(b.sector);
   const accepting =
-    allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
+    !b.suspendedAt && allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
   const jar = await cookies();
   const key = "visit-" + b.id;
   const isOwner = (await owner())?.id === b.id;
@@ -60,7 +105,7 @@ export default async function Agenda({
     }));
   const portal = "/" + locale + "/cliente";
   const sent = !isOwner && jar.has(key + "-code");
-  const businessId = b.id;
+  const { id: businessId, name: businessName } = b;
   const now = new Date();
   const slots = await prisma.slot.findMany({
     where: {
@@ -148,6 +193,19 @@ export default async function Agenda({
           {t(labels[r.state])}
         </span>
         <div className="visitActions">
+          {r.state === "CONFIRMED" && start > now && (
+            <CalendarDownload
+              locale={locale}
+              event={{
+                id: r.id,
+                start,
+                end,
+                createdAt: r.createdAt,
+                title: service.title,
+                business: businessName,
+              }}
+            />
+          )}
           {r.conditions && (
             <details>
               <summary>{t("Condiciones aceptadas")}</summary>
@@ -187,7 +245,7 @@ export default async function Agenda({
       <div className="bookingIntro">
         <small>{t(b.sector)}</small>
         <div className="row">
-          <h1>{b.name}</h1>
+          <h1>{businessName}</h1>
           {me && (
             <form action={account}>
               {hidden}
@@ -349,6 +407,7 @@ export default async function Agenda({
                       autoComplete="one-time-code"
                       inputMode="numeric"
                       pattern="[0-9]{6}"
+                      maxLength={6}
                       required
                     />
                   </label>
@@ -375,7 +434,7 @@ export default async function Agenda({
                 </SubmitButton>
               </form>
               {sent && (
-                <form action={guestAction}>
+                <form id="guestReset" action={guestAction}>
                   {hidden}
                   <SubmitButton value="reset" className="light">
                     {t("Cambiar correo o solicitar otro código")}

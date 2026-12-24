@@ -135,6 +135,7 @@ model Business {
   sector String
   contact String
   email String @unique
+  googleId String? @unique
   password String
   sessionHash String? @unique
   expires DateTime?
@@ -147,6 +148,7 @@ model Business {
   terms String @default("")
   revision Int @default(1)
   reminders Boolean @default(true)
+  suspendedAt DateTime?
   services Service[]
   slots Slot[]
 }
@@ -221,6 +223,7 @@ model AgendaEvent {
   businessId String
   reservationId String?
   actor String
+  platformActorId String?
   action String
   detail String
   createdAt DateTime @default(now())

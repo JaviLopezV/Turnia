@@ -4,45 +4,43 @@ import { platform } from "@/app/lib/platform";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-export function LoaderVisual({
-  visible = true,
-  label,
-}: {
-  visible?: boolean;
-  label?: string;
-}) {
+function loadingLabel(pathname: string) {
+  const language = pathname.split("/")[1];
+  return language === "en"
+    ? "Loading…"
+    : language === "ca"
+      ? "Carregant…"
+      : "Cargando…";
+}
+
+export function LoaderVisual() {
   const pathname = usePathname();
-  const lang = pathname?.split("/")[1];
-  const loading =
-    lang === "en" ? "Loading…" : lang === "ca" ? "Carregant…" : "Cargando…";
+
   return (
-    <div
+    <main
+      id="main-content"
+      tabIndex={-1}
       className="site-loader"
-      data-panel={/\/empresa\/?$/.test(pathname)}
-      data-visible={visible}
-      role="status"
-      aria-live="polite"
-      aria-hidden={!visible}
+      aria-busy="true"
     >
-      <div className="site-loader__content">
+      <div className="site-loader__content" role="status">
         <div className="site-loader__brand">
           <span className="site-loader__mark" aria-hidden="true" />
           {platform.name}
         </div>
         <span className="site-loader__track" aria-hidden="true" />
-        <span className="site-loader__label">{label ?? loading}</span>
+        <span className="site-loader__label">{loadingLabel(pathname)}</span>
       </div>
-    </div>
+    </main>
   );
 }
 
 function NavigationLoader() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [visible, setVisible] = useState(true);
-  const started = useRef(0);
+  const [visible, setVisible] = useState(false);
   const currentRoute = useRef("");
-  const finishTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+  const showTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
   const safetyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -51,11 +49,9 @@ function NavigationLoader() {
 
   useEffect(() => {
     const begin = () => {
-      clearTimeout(finishTimer.current);
+      clearTimeout(showTimer.current);
       clearTimeout(safetyTimer.current);
-      started.current = Date.now();
-      setVisible(true);
-      // A cancelled navigation or network failure must never leave an overlay behind.
+      showTimer.current = setTimeout(() => setVisible(true), 250);
       safetyTimer.current = setTimeout(() => setVisible(false), 10000);
     };
     const onClick = (event: MouseEvent) => {
@@ -94,9 +90,12 @@ function NavigationLoader() {
       currentRoute.current = nextRoute;
     };
     const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) setVisible(false);
+      if (event.persisted) {
+        clearTimeout(showTimer.current);
+        clearTimeout(safetyTimer.current);
+        setVisible(false);
+      }
     };
-    // Capture observes Next Link clicks before its handler prevents the native navigation.
     document.addEventListener("click", onClick, true);
     window.addEventListener("popstate", onPopState);
     window.addEventListener("site-navigation-start", begin);
@@ -106,49 +105,32 @@ function NavigationLoader() {
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("site-navigation-start", begin);
       window.removeEventListener("pageshow", onPageShow);
-      clearTimeout(finishTimer.current);
+      clearTimeout(showTimer.current);
       clearTimeout(safetyTimer.current);
     };
   }, []);
 
   useEffect(() => {
     currentRoute.current = window.location.pathname + window.location.search;
-    const finish = () => {
-      const minimum = window.matchMedia("(prefers-reduced-motion: reduce)")
-        .matches
-        ? 0
-        : 450;
-      finishTimer.current = setTimeout(
-        () => {
-          setVisible(false);
-          clearTimeout(safetyTimer.current);
-        },
-        Math.max(
-          0,
-          minimum - (started.current ? Date.now() - started.current : 0),
-        ),
-      );
-    };
-    if (document.readyState === "complete") finish();
-    else window.addEventListener("load", finish, { once: true });
-    return () => {
-      window.removeEventListener("load", finish);
-      clearTimeout(finishTimer.current);
-    };
+    clearTimeout(showTimer.current);
+    clearTimeout(safetyTimer.current);
+    const frame = requestAnimationFrame(() => setVisible(false));
+    return () => cancelAnimationFrame(frame);
   }, [pathname, searchParams]);
 
-  return <LoaderVisual visible={visible} />;
+  return (
+    <div className="navigation-progress" role="status" data-visible={visible}>
+      {visible && (
+        <span className="visually-hidden">{loadingLabel(pathname)}</span>
+      )}
+    </div>
+  );
 }
 
 export default function SiteLoader() {
   return (
-    <>
-      <Suspense fallback={<LoaderVisual />}>
-        <NavigationLoader />
-      </Suspense>
-      <noscript>
-        <style>{".site-loader { display: none !important; }"}</style>
-      </noscript>
-    </>
+    <Suspense fallback={null}>
+      <NavigationLoader />
+    </Suspense>
   );
 }

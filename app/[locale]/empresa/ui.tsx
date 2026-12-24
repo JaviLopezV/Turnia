@@ -1,3 +1,4 @@
+import AgendaPasswordField from "../components/AgendaPasswordField";
 import PanelTheme from "./PanelTheme";
 import Agreement from "./Agreement";
 import LocaleSwitcher from "../components/LocaleSwitcher";
@@ -56,7 +57,7 @@ export function Frame({
           )}
         </div>
       </header>
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
     </div>
   );
 }
@@ -148,7 +149,7 @@ export function Credentials({
               required
               name="slug"
               defaultValue={initialSlug}
-              placeholder="clinica-norte"
+              placeholder="estudio-norte"
               maxLength={60}
               pattern="[a-z0-9]+(-[a-z0-9]+)*"
             />
@@ -164,17 +165,14 @@ export function Credentials({
         {t("Correo de acceso")}
         <input name="email" type="email" autoComplete="email" required />
       </label>
-      <label>
-        {t("Contraseña")}
-        <input
-          name="password"
-          type="password"
-          minLength={10}
-          required
-          autoComplete={signup ? "new-password" : "current-password"}
-          placeholder={t("Mínimo 10 caracteres")}
-        />
-      </label>
+      <AgendaPasswordField
+        label={t("Contraseña")}
+        name="password"
+        minLength={10}
+        required
+        autoComplete={signup ? "new-password" : "current-password"}
+        hint={signup ? t("Mínimo 10 caracteres") : undefined}
+      />
       {signup && (
         <label className="check">
           <input type="checkbox" name="risk" value="yes" required />

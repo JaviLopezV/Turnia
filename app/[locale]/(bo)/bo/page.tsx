@@ -1,8 +1,7 @@
-import { getServerSession } from "next-auth";
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
-import { authOptions } from "@/app/lib/auth";
 import { businessFilters, businessOverview } from "@/app/lib/business-overview";
 import { Link } from "@/i18n/navigation";
 import BoCard from "../components/BoCard";
@@ -16,17 +15,14 @@ export default async function PlatformDashboard({
   searchParams: Promise<{ q?: string | string[]; status?: string; page?: string }>;
 }) {
   const { locale } = await params;
-  const session = await getServerSession(authOptions);
-  if (!session) redirect(`/${locale}/login`);
-  const viewer = session.user as { id?: string; role?: string } | undefined;
-  if (viewer?.role === "ADMIN") redirect(`/${locale}/bo/classes`);
-  if (viewer?.role !== "SUPERADMIN" || !viewer.id) redirect(`/${locale}/login`);
+  const { userId, role } = await requireBoUser(locale);
+  if (role === "ADMIN") redirect(`/${locale}/bo/classes`);
 
   const { q, status, page } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 254) : "";
   const filter = businessFilters.find(value => value === status) ?? "all";
   const requestedPage = Number(page);
-  const data = await businessOverview(viewer.id, {
+  const data = await businessOverview(userId, {
     query,
     filter,
     page: Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1,
@@ -126,6 +122,7 @@ export default async function PlatformDashboard({
                   </Typography>
                 </Box>
                 <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75 }} alignItems="center">
+                  {business.suspendedAt && <Chip size="small" color="error" label={t("moderation.status")} />}
                   {business.pendingReview && <Chip size="small" color="warning" label={t("filters.pending")} />}
                   <Link href={`/reservar/${encodeURIComponent(business.slug)}`}>
                     {t("agenda")}

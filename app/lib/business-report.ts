@@ -8,12 +8,14 @@ export const localYear = (date: Date) =>
 type Entry = {
   state: string;
   email: string;
+  partySize: number;
   slot: { start: Date; service: { id: string; title: string } };
 };
 
 function bucket() {
   return {
     bookings: 0,
+    guests: 0,
     customers: new Map<string, number>(),
     attended: 0,
     absent: 0,
@@ -29,12 +31,13 @@ function add(b: Bucket, entry: Entry) {
   }
   if (!["CONFIRMED", "ABSENT", "ATTENDED"].includes(state)) return;
   b.bookings++;
+  b.guests += entry.partySize;
   const key = email.trim().toLowerCase();
   if (key) b.customers.set(key, (b.customers.get(key) ?? 0) + 1);
   if (state === "ABSENT") b.absent++;
   if (state === "ATTENDED") b.attended++;
 }
-function totals(b: Bucket) {
+function totals(b: Bucket, includeGuests: boolean) {
   return [
     b.bookings,
     b.customers.size,
@@ -42,9 +45,14 @@ function totals(b: Bucket) {
     b.attended,
     b.absent,
     b.canceled,
+    ...(includeGuests ? [b.guests] : []),
   ];
 }
-export function businessReport(entries: Entry[], month: number) {
+export function businessReport(
+  entries: Entry[],
+  month: number,
+  includeGuests = false,
+) {
   const months = Array.from({ length: 12 }, bucket);
   const services = new Map<string, { name: string; data: Bucket }>();
   const period = bucket();
@@ -59,11 +67,15 @@ export function businessReport(entries: Entry[], month: number) {
     services.set(id, service);
   }
   return {
-    period: totals(period),
-    months: months.map(totals),
+    period: totals(period, includeGuests),
+    months: months.map((data) => totals(data, includeGuests)),
     services: [...services]
       .filter(([, s]) => s.data.bookings > 0)
-      .map(([id, s]) => ({ id, name: s.name, values: totals(s.data) }))
+      .map(([id, s]) => ({
+        id,
+        name: s.name,
+        values: totals(s.data, includeGuests),
+      }))
       .sort(
         (a, b) => b.values[0] - a.values[0] || a.name.localeCompare(b.name),
       ),

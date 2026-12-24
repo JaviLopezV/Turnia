@@ -41,24 +41,6 @@ export default async function proxy(req: NextRequest) {
       url.search = "";
       return NextResponse.redirect(url);
     }
-
-    // BO solo ADMIN
-    const role = token.role;
-    const isAdmin = role === "ADMIN" || role === "SUPERADMIN";
-
-    if (isBO && !isAdmin) {
-      const url = req.nextUrl.clone();
-      url.pathname = `/${locale}`;
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
-
-    if (role === "ADMIN" && (pathname === `/${locale}/bo` || pathname === `/${locale}/bo/`)) {
-      const url = req.nextUrl.clone();
-      url.pathname = `/${locale}/bo/classes`;
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
   }
 
   // Siempre aplicar i18n al final (o devolver redirects/rewrites de locale)

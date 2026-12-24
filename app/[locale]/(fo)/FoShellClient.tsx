@@ -258,7 +258,7 @@ export default function FoLayout({ children, pageStatuses }: Props) {
         </Container>
       </AppBar>
 
-      <Box component="main" sx={{ flex: 1, width: "100%" }}>
+      <Box component="main" id="main-content" tabIndex={-1} sx={{ flex: 1, width: "100%" }}>
         <Container
           maxWidth="lg"
           sx={{

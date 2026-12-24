@@ -26,6 +26,8 @@ export const labels: Record<string, string> = {
   POLICY: "Cambio de normas",
   PAID: "Cobro validado",
   UNPAID: "Validación retirada",
+  BUSINESS_SUSPENDED: "Negocio suspendido",
+  BUSINESS_REACTIVATED: "Negocio reactivado",
 };
 export function rules(
   b: Pick<
@@ -189,6 +191,7 @@ export async function book(
       },
     });
     if (
+      b.suspendedAt ||
       !allowedBusiness(b) ||
       (partySize !== 1 && !isRestaurant(b.sector)) ||
       !b.acceptances.length ||
@@ -292,6 +295,17 @@ export async function change(
 ) {
   return prisma.$transaction(async (tx) => {
     await lock(tx, businessId);
+    if (action === "CONFIRMED") {
+      // Owners can close a slot without taking the business lock.
+      // Wait for that write before reading whether the slot is open.
+      await tx.$queryRaw`
+        SELECT s.id
+        FROM "Slot" s
+        JOIN "Reservation" r ON r."slotId" = s.id
+        WHERE r.id = ${id} AND s."businessId" = ${businessId}
+        FOR UPDATE OF s
+      `;
+    }
     const r = await tx.reservation.findFirst({
       where: { id, slot: { businessId } },
       include: { slot: { include: { service: true } } },
@@ -341,7 +355,7 @@ export async function change(
         break;
       case "CONFIRMED": {
         const business = await tx.business.findFirst({
-          where: { id: businessId, acceptances: currentAcceptance },
+          where: { id: businessId, suspendedAt: null, acceptances: currentAcceptance },
         });
         if (
           !business ||

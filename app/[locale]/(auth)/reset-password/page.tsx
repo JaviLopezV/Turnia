@@ -126,7 +126,7 @@ export default function ResetPasswordPage() {
           <CardContent sx={{ p: { xs: 2, sm: 4 } }}>
             <Stack spacing={2.5}>
               <Stack spacing={0.5}>
-                <Typography variant="h5" fontWeight={800}>
+                <Typography component="h1" variant="h5" fontWeight={800}>
                   {t("title")}
                 </Typography>
                 <Typography color="text.secondary">{t("subtitle")}</Typography>

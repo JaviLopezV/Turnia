@@ -6,7 +6,7 @@ import bcrypt from "bcryptjs";
 import { MAX_IMPORT_BYTES, parseUserImport } from "@/app/lib/user-import";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
-import { redirect } from "next/navigation";
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { revalidatePath } from "next/cache";
 
 const RoleSchema = z.enum(["CLIENT", "ADMIN", "SUPERADMIN"]);
@@ -19,17 +19,6 @@ export type UserActionState =
       formError?: string;
       fieldErrors?: Record<string, string[]>;
     };
-
-async function requireBoUser(locale: string) {
-  const session = await getServerSession(authOptions);
-  const role = (session?.user as any)?.role as Role | undefined;
-  const userId = (session?.user as any)?.id as string | undefined;
-
-  if (!session) redirect(`/${locale}/login`);
-  if (role !== "ADMIN" && role !== "SUPERADMIN") redirect(`/${locale}`);
-
-  return { role, userId };
-}
 
 function canAdminDisableTarget(actorRole: Role, targetRole: Role) {
   if (actorRole === "SUPERADMIN") return true;

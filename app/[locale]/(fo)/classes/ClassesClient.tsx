@@ -1,5 +1,6 @@
 "use client";
 
+import { agendaText } from "@/app/lib/agenda-language";
 import CancelBookingDialog from "../../components/CancelBookingDialog";
 import { Link } from "@/i18n/navigation";
 import { Alert, Button, Stack, Typography } from "@jlopvil/mui-kit";
@@ -23,11 +24,8 @@ export default function ClassesClient() {
 
   const translateError = React.useCallback(
     (code: string) => {
-      try {
-        return t(`errors.${code}` as any);
-      } catch {
-        return t("errors.LOAD_FAILED");
-      }
+      const key = `errors.${code}`;
+      return t.has(key) ? t(key) : t("errors.LOAD_FAILED");
     },
     [t],
   );
@@ -40,7 +38,7 @@ export default function ClassesClient() {
         title={t("calendarTitle")}
         weekStart={weekStart}
         weekEnd={weekEnd}
-        loading={loading || busyId !== null}
+        navigationDisabled={busyId !== null}
         weekOffset={weekOffset}
         onPrev={() => setWeekOffset((w) => w - 1)}
         onThisWeek={() => setWeekOffset(0)}
@@ -68,7 +66,7 @@ export default function ClassesClient() {
 
       {loading ? (
         <Stack alignItems="center" py={6}>
-          <CircularProgress />
+          <CircularProgress aria-label={agendaText(locale)("Cargando…")} />
         </Stack>
       ) : null}
 
@@ -80,14 +78,14 @@ export default function ClassesClient() {
         </Paper>
       ) : null}
 
-      <Box sx={{ display: loading ? "none" : "block" }}>
+      <Box hidden={loading || items.length === 0}>
         <WeekGrid
           weekDays={weekDays}
           byDay={byDay}
           busyId={busyId}
           onBook={book}
           onCancel={setCancelId}
-          t={(k) => t(k as any)}
+          t={t}
         />
       </Box>
       <CancelBookingDialog

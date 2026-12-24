@@ -177,7 +177,7 @@
       "classes": "Classes"
     },
     "topbarTitle": "Admin",
-    "openMenuAria": "open navigation menu"
+    "openMenuAria": "Open administration menu"
   },
   "platformAdmin": {
     "title": "BookMyHour administration",
@@ -209,6 +209,7 @@
     "reminders": "Reminders",
     "enabled": "Enabled",
     "disabled": "Disabled",
+    "leadTime": "Minimum booking notice",
     "hours": "{count, plural, one {# hour} other {# hours}}",
     "operationalStatus": "Operational status",
     "detailNote": "Open slots may be full or outside the booking window. The owner manages requests from their dashboard.",
@@ -223,11 +224,26 @@
     "previous": "Previous",
     "next": "Next",
     "page": "Page {current} of {total}",
+    "moderation": {
+      "title": "Business moderation",
+      "status": "Suspended",
+      "since": "Suspended since {date}",
+      "suspend": "Suspend business",
+      "reactivate": "Reactivate business",
+      "confirmSuspend": "Confirm suspension",
+      "confirmReactivate": "Confirm reactivation",
+      "suspendHelp": "The booking page will stop accepting new bookings and approvals. Confirmed appointments are kept and can be cancelled.",
+      "reactivateHelp": "The booking page will accept bookings again if appointments are available and the business meets the requirements.",
+      "suspended": "Business suspended.",
+      "reactivated": "Business reactivated.",
+      "stale": "The business status changed. Review it before confirming."
+    },
     "filters": {
       "all": "All",
       "withoutSlots": "Without saved slots",
       "upcoming": "With upcoming open slots",
-      "pending": "With pending requests"
+      "pending": "With pending requests",
+      "suspended": "Suspended"
     }
   },
   "fo": {

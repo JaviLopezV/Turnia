@@ -1,8 +1,7 @@
 import { Button, Stack } from "@mui/material";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/app/lib/prisma";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/lib/auth";
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import ImportClassesDialog from "./ImportClassesDialog";
 import { getTranslations } from "next-intl/server";
 
@@ -15,9 +14,7 @@ export default async function ClassesAdminPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const session = await getServerSession(authOptions);
-  const actorRole =
-    (session?.user as { role?: string } | undefined)?.role ?? "CLIENT";
+  const { role: actorRole } = await requireBoUser(locale);
   const t = await getTranslations("bo.boClasses");
 
   const sessions = await prisma.classSession.findMany({

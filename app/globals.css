@@ -39,3 +39,30 @@ canvas {
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }
+
+.visually-hidden,
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: fixed;
+  z-index: 2200;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: white;
+  color: var(--turnia-navy);
+  font-weight: 700;
+}
+
+#main-content {
+  scroll-margin-top: 76px;
+}

@@ -27,15 +27,10 @@ export default function CookieBanner() {
   return (
     <Box
       sx={{
-        position: "sticky",
-        bottom: 0,
-        left: 0,
         display: "flex",
         flexDirection: { xs: "column", sm: "row" },
         alignItems: { xs: "stretch", sm: "center" },
         gap: 2,
-        maxHeight: "45dvh",
-        overflowY: "auto",
         width: "100%",
         color: "white",
         bgcolor: "var(--turnia-navy)",
@@ -43,7 +38,6 @@ export default function CookieBanner() {
         borderColor: "divider",
         p: 2,
         pb: "max(16px, env(safe-area-inset-bottom))",
-        zIndex: 2000,
       }}
     >
       <Typography variant="body2" sx={{ color: "white" }}>

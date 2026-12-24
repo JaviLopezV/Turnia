@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "next-intl";
+
 import { Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box } from "@mui/material";
@@ -14,6 +16,7 @@ export function NowIndicator({
   height: number;
   now: Date;
 }) {
+  const locale = useLocale();
   return (
     <Box
       sx={{
@@ -47,7 +50,7 @@ export function NowIndicator({
           boxShadow: "0 6px 18px rgba(0,0,0,0.10)",
         }}
       >
-        {fmtTime(now)}
+        {fmtTime(now, locale)}
       </Typography>
     </Box>
   );

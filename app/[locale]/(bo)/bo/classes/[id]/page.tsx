@@ -1,11 +1,13 @@
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
 import ClassDetailTabsClient from "./ClassDetailTabsClient";
 
-type Params = { params: Promise<{ id: string }> };
+type Params = { params: Promise<{ id: string; locale: string }> };
 
 export default async function BoClassDetailPage({ params }: Params) {
-  const { id } = await params;
+  const { id, locale } = await params;
+  await requireBoUser(locale);
 
   const cs = await prisma.classSession.findUnique({
     where: { id },

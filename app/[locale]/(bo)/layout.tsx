@@ -1,7 +1,5 @@
 import { ReactNode } from "react";
-import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
-import { authOptions } from "@/app/lib/auth";
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import BoShellClient from "./BoShellClient";
 
 export default async function BoLayout({
@@ -13,14 +11,10 @@ export default async function BoLayout({
 }) {
   const { locale } = await params;
 
-  const session = await getServerSession(authOptions);
-  const role = (session?.user as { role?: string } | undefined)?.role;
-
-  if (!session) redirect(`/${locale}/login`);
-  if (role !== "ADMIN" && role !== "SUPERADMIN") redirect(`/${locale}`);
+  const { name, role } = await requireBoUser(locale);
 
   return (
-    <BoShellClient userName={session.user?.name} isSuperadmin={role === "SUPERADMIN"}>
+    <BoShellClient userName={name} isSuperadmin={role === "SUPERADMIN"}>
       {children}
     </BoShellClient>
   );

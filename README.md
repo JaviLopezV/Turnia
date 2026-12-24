@@ -19,6 +19,10 @@ En desarrollo sin SMTP, consulta el buzón local con `tail -f .local/mail.jsonl`
 
 En el panel, abre **Protección de reservas** para definir límites, plazos y aprobación manual. Las solicitudes pendientes no ocupan plaza y vencen al empezar el turno. Una dirección puede crear hasta tres reservas por turno y hora aunque cancele. El historial permite corregir la asistencia y bloquear nuevas reservas por correo en ese negocio. No se garantiza la asistencia ni se procesan cobros. Las reservas previas a la migración no tienen aceptación registrada.
 
+En restaurantes, una reserva confirmada ocupa tantas plazas como comensales se hayan indicado. El panel **Informes** y su CSV muestran por separado las reservas y los comensales reservados. Ese total incluye las plazas de reservas confirmadas, atendidas o con ausencia registrada.
+
+Las citas futuras confirmadas ofrecen **Añadir al calendario (.ics)** desde la agenda del negocio y el área de cliente. El archivo es una copia puntual con el servicio, el negocio y el horario de la cita.
+
 Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En un despliegue hay que programar la comprobación cada cinco minutos con cron-job.org. Consulta la [guía de despliegue](docs/vercel.md).
 
 ## Alcance
@@ -79,7 +83,7 @@ Implementado con **NextAuth (Credentials Provider)**
 - Login con email/password
 - Passwords hasheadas con bcrypt
 - Sesión con JWT
-- `role` e `id` se inyectan en token y sesión
+- El token identifica al usuario. Al resolver cada sesión, NextAuth consulta el rol vigente en PostgreSQL y exige que la cuenta esté activa.
 
 ### Redirecciones
 
@@ -90,7 +94,9 @@ Implementado con **NextAuth (Credentials Provider)**
 - ADMIN → `/[locale]/bo/classes`. Las herramientas del portal de clases siguen disponibles para ambos roles.
 - CLIENT → sección Frontoffice
 
-El panel global es de consulta y comprueba el rol y el estado de la cuenta en PostgreSQL. Las métricas se calculan sobre los registros conservados. «Con reservas aceptadas» cuenta negocios con al menos una reserva confirmada, atendida o con ausencia registrada. «Con turnos abiertos futuros» indica que hay un turno abierto cuya hora de inicio aún no ha llegado. Una solicitud se muestra como pendiente si su turno aún no ha empezado.
+El panel global comprueba el rol y el estado de la cuenta en PostgreSQL. Desde la ficha de un negocio, SUPERADMIN puede suspender o reactivar la recepción de reservas. La suspensión frena las reservas nuevas y la aprobación de solicitudes. Las citas confirmadas, la configuración y los horarios se conservan. El titular mantiene el acceso a su panel y los clientes pueden consultar y cancelar sus citas. Cada cambio queda registrado en la actividad del negocio.
+
+Las métricas se calculan sobre los registros conservados. «Con reservas aceptadas» cuenta negocios con al menos una reserva confirmada, atendida o con ausencia registrada. «Con turnos abiertos futuros» indica que hay un turno abierto cuya hora de inicio aún no ha llegado. Una solicitud se muestra como pendiente si su turno aún no ha empezado.
 
 ---
 

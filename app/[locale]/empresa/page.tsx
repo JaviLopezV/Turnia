@@ -27,6 +27,7 @@ import { labels, active } from "@/app/lib/protection";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/app/lib/prisma";
+import { platform } from "@/app/lib/platform";
 import { owner } from "@/app/lib/owner";
 import { methods, price, when } from "@/app/lib/agenda";
 import { Action, Frame, Profile, Notice } from "./ui";
@@ -61,6 +62,7 @@ export default async function Panel({
       where: { id: businessId },
       select: {
         revision: true,
+        suspendedAt: true,
         acceptances: {
           where: { version: legalVersion },
           select: { acceptedAt: true, locale: true },
@@ -133,6 +135,12 @@ export default async function Panel({
         ))}
       </PanelNav>
       <Notice msg={msg} />
+      {policy.suspendedAt && (
+        <p className="notice" role="status">
+          {t("La plataforma ha suspendido las reservas nuevas de tu negocio. Puedes gestionar las citas existentes.")}{" "}
+          <a href={`mailto:${platform.email}`}>{t("Contactar con soporte")}</a>
+        </p>
+      )}
       {(!accepted || !eligible) && (
         <section>
           <h2>{t("Reservas nuevas en pausa")}</h2>
@@ -157,6 +165,7 @@ export default async function Panel({
         <Report
           businessId={businessId}
           locale={locale}
+          restaurant={restaurant}
           year={year}
           month={month}
         />
@@ -421,6 +430,7 @@ export default async function Panel({
                     </p>
                     <div className="row">
                       {pending &&
+                        !policy.suspendedAt &&
                         s.start > now &&
                         !blocked &&
                         s.open &&

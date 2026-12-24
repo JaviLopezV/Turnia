@@ -6,7 +6,7 @@ import { FO_PAGES, getFoPageStatus } from "@/app/lib/pages";
 
 export default async function FoLayout({ children }: { children: ReactNode }) {
   const session = await getServerSession(authOptions);
-  if (!session) return <main>{children}</main>;
+  if (!session) return <main id="main-content" tabIndex={-1}>{children}</main>;
 
   const entries = await Promise.all(
     FO_PAGES.map(async (p) => [p.path, await getFoPageStatus(p.path)] as const),

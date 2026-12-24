@@ -57,3 +57,86 @@ Revisar el diff local, ejecutar `npm test` con acceso a loopback y construir con
 - Pendiente la gestión de incidencias con asignación, seguimiento y auditoría, así como un histórico de activación independiente de las políticas de conservación. El panel actual es de consulta y no requiere migraciones.
 
 La siguiente revisión añadió búsqueda por correo del titular, fichas operativas y acceso directo a la cola de pendientes. Los resultados y pendientes están en el [informe del backoffice](docs/backoffice-report.md).
+
+## Ciclo 3 · reservas verificadas, aforo e informes
+
+Base local `7974d73`. Se revisaron el historial desde el ciclo 2, rutas y roles, documentación de operación y privacidad, dependencias, modelo de datos, acciones de reserva, panel de informes, caché offline y metadatos. El módulo multiempresa admite una agenda por negocio con turnos individuales, grupales y por comensales. La cuenta de cliente es opcional. El backoffice vigente permite a SUPERADMIN diagnosticar la activación de negocios y consultar sus solicitudes pendientes. El portal de clases mantiene sus roles y flujos propios.
+
+### Cambios completados
+
+- **P0. Aprobación y cierre de turnos.** La aprobación bloquea el turno antes de leer su disponibilidad. Si el cierre se confirma primero, la solicitud sigue pendiente y la aprobación se rechaza. La suma de comensales confirmados se comprueba dentro de la misma transacción.
+- **P0. Dependencias.** Prisma incluye el controlador transitivo `mysql2`. Se fijó la versión corregida 3.25.0 con un override limitado a Prisma. BookMyHour usa PostgreSQL. También se actualizaron las dos versiones transitivas afectadas de `semver` en la cadena de ESLint a 6.3.2 y 7.8.6. Revisar si el override de `mysql2` sigue siendo necesario al actualizar Prisma. [Aviso de mysql2](https://github.com/advisories/GHSA-f763-mv98-7rv9) · [Aviso de semver](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)
+- **P1. Reserva sin cuenta.** Cambiar el correo o solicitar otro código conserva el horario elegido y vuelve al formulario de acceso. El alta de negocios muestra un ejemplo de identificador coherente con las actividades admitidas.
+- **P1. Informes del titular.** Los restaurantes y negocios con reservas históricas para varias personas pueden ver y exportar el total de comensales reservados. El indicador suma plazas de reservas confirmadas, atendidas o con ausencia registrada. La tabla y el CSV mantienen el recuento de reservas como indicador independiente.
+- **P2/P3. Enlaces compartidos.** La agenda incluye título de negocio, descripción localizada y Open Graph. La canonical usa el origen configurado y la URL del idioma, sin los parámetros de selección o vista previa. Se solicita `noindex` en las agendas hasta definir publicación voluntaria. Un enlace inexistente muestra ayuda localizada y una salida a la portada.
+
+### Referencias de producto
+
+Tablein y CoverManager ofrecen reglas por tamaño de grupo, asignación de mesas y gestión de sala. BookMyHour ya puede cubrir el caso de aforo compartido por turno. Conviene validar ese caso con negocios piloto y medir su activación antes de añadir mesas, recursos o listas de espera. [Tablein](https://tablein.com/features/booking-rules) · [CoverManager](https://www.covermanager.com/en/solution/reservations)
+
+### Validación y límites
+
+- 45 pruebas aprobadas con PostgreSQL temporal. Se comprobó que la aprobación espera a un cierre en curso y respeta el estado confirmado por ese cierre. La prueba de informes cubre los totales por periodo, mes y servicio, incluidas ausencias y cancelaciones.
+- Build de producción con TypeScript y lint de los archivos TypeScript tocados. La ejecución inicial del lint global encontró 109 errores y 6 avisos previos. Tras actualizar las dependencias transitivas, `npm audit` informó de cero vulnerabilidades conocidas.
+- Chrome local con PostgreSQL sintético y buzón en disco. A 390 px se comprobó el alta por correo de un estudio de pilates, la creación de su primer servicio y la publicación de su primer turno. También se comprobó la selección de turno en un restaurante, el reinicio del correo, la verificación, una reserva para cuatro, la cancelación, la navegación por pestañas con teclado y el acceso de SUPERADMIN. En escritorio se verificó el informe del titular y su CSV.
+- En las tres agendas localizadas se comprobó Open Graph, canonical, `noindex` y `Cache-Control: no-store`. El fallo localizado se mostró con HTTP 200 al llegar tras el inicio del streaming. Queda pendiente adelantar la comprobación para emitir una respuesta 404.
+- En Chrome, tras la activación del service worker v6 desde v5.1.0, se eliminó la caché antigua de contenido y se conservó una caché ajena. La navegación a la zona de clientes sin conexión devolvió HTTP 503 en catalán sin reproducir el contenido sintético almacenado.
+- La revisión no requiere migraciones ni cambios de configuración. La mejora de captación esperada es una agenda más reconocible al compartirla y menos pérdida de selección durante la verificación. El recuento de comensales facilita planificar el turno. El impacto comercial, el tráfico y Core Web Vitals siguen sin medir.
+
+### Backlog priorizado
+
+1. **P0.** Ampliar la matriz de permisos HTTP con ADMIN, CLIENT y roles revocados. Revisar el override cuando la versión de Prisma fijada por el proyecto incluya un controlador corregido.
+2. **P1.** Servir HTTP 404 para agendas ausentes y comprobar la experiencia completa por teclado y lector de pantalla. Evaluar cambios de reserva y gestión de excepciones tras observar el uso real.
+3. **P2.** Medir el tiempo desde registro hasta el primer turno y la primera reserva aceptada con datos agregados que permitan analizar cohortes. Definir el flujo de soporte antes de añadir asignación y seguimiento al backoffice.
+4. **P3.** Confirmar el dominio y medir Core Web Vitals. Definir publicación voluntaria antes de incluir agendas y datos estructurados en la estrategia de indexación.
+
+### Revisión
+
+Los cambios están disponibles en el diff local. Para reproducirlos, ejecutar `npm test` con loopback habilitado y construir en un entorno aislado con `npm run build`. En Chrome, usar un restaurante sintético de seis plazas y el buzón local. Elegir un turno, cambiar el correo tras pedir el código, reservar cuatro plazas y comprobar **Informes** y el CSV antes de cancelar. Las comprobaciones de publicación quedan para un entorno aprobado.
+
+### Publicación del ciclo 3 · 24 de diciembre de 2026
+
+Tras la aprobación del titular, se comprobó en modo de solo lectura que las 18 migraciones existentes estaban aplicadas. Se compiló en Vercel desde una copia temporal con un script de compilación que omite migraciones. Se verificaron las tres portadas localizadas, las agendas ausentes con `noindex`, robots y la redirección del backoffice anónimo antes y después de promover el despliegue. El dominio público sirve el despliegue `dpl_6YjzMra2ihM4mgDcMKVEEyFsVBxE`. El despliegue anterior es `turnia-bezb4pis8-arrow-apps.vercel.app`. [BookMyHour](https://bookmyhour.vercel.app) · [Registro del despliegue](https://vercel.com/arrow-apps/turnia/6YjzMra2ihM4mgDcMKVEEyFsVBxE)
+
+## Ciclo 4 · permisos vigentes, enlaces de agenda y descarga de citas
+
+Base local `7974d73` más los cambios del ciclo 3 que ya estaban en el árbol de trabajo. Se revisaron el historial, el inventario de rutas, el esquema Prisma, las sesiones del portal y del módulo multiempresa, las entradas del backoffice, el flujo público de reservas y el estado de SEO. El producto admite una agenda por negocio con reservas individuales, grupales y por comensales. La cuenta de cliente es opcional. El titular dispone de publicación, enlace, QR e informes. El backoffice global es de consulta y convive con la administración del portal de clases.
+
+### Cambios completados y decisiones
+
+- **P0. Permisos vigentes.** Las sesiones del portal anterior consultan PostgreSQL al resolverse. Una cuenta deshabilitada o eliminada pierde acceso en la siguiente petición al servidor. Un cambio de rol afecta tanto al backoffice como a las APIs que consumen la sesión. El proxy conserva la comprobación inicial de que hay un token y las lecturas y acciones administrativas comparten una comprobación de rol cerca del acceso a los datos. El panel global conserva su comprobación transaccional de SUPERADMIN. La sesión depende de que PostgreSQL esté disponible y el servidor rechaza el acceso si la consulta falla. [Guía de autenticación de Next.js](https://nextjs.org/docs/app/guides/authentication)
+- **P1/P3. Agendas ausentes.** En español, inglés y catalán, los enlaces con un identificador inexistente devuelven 404 y ofrecen volver a la portada. Las pantallas de carga de servidor se limitan al área de titular y cliente para que la agenda pública pueda resolver su estado antes del streaming. El indicador de navegación sigue disponible. Las agendas válidas conservan canonical, Open Graph y `noindex` mientras se define la publicación voluntaria. [Códigos HTTP con streaming en Next.js](https://nextjs.org/docs/app/api-reference/file-conventions/loading#status-codes)
+- **P1. Calendario personal.** Los invitados verificados y los clientes con cuenta pueden descargar una copia `.ics` de una cita futura confirmada desde la agenda o el área de cliente. Incluye servicio, negocio y horario UTC. El archivo se genera en la aplicación y su importación es manual. Puede ayudar a recordar la cita sin añadir trabajo de configuración al titular. El impacto en ausencias y retención queda por medir. [Especificación iCalendar](https://www.rfc-editor.org/rfc/rfc5545.html)
+
+### Verificación local
+
+- **47 pruebas aprobadas** con PostgreSQL temporal. Se añadieron comprobaciones de cambio de rol con sesión existente, deshabilitación y borrado lógico, y del formato iCalendar con UTC, caracteres multibyte y escape de texto. TypeScript, build de producción y `git diff --check` satisfactorios. El lint global sigue pendiente con 95 errores y 6 avisos.
+- **Chrome con datos sintéticos.** A 390 px se comprobó la reserva sin cuenta, el cambio de correo, la verificación por buzón local, la descarga de la cita, el área de cliente, la cancelación, la retirada del enlace `.ics` y la navegación entre pestañas con teclado. A 1280 px se comprobó el inicio de sesión del titular y el informe y CSV de comensales.
+- **Permisos y HTTP.** Se comprobó visitante, CLIENT, ADMIN y SUPERADMIN, además de cambios de rol, deshabilitación y borrado lógico con sesión previa. Se verificaron el acceso al panel y a la ficha global, la redirección al portal de clases y las respuestas de autorización de la API de clases. En el build local, las portadas y agendas válidas devolvieron 200 y las agendas ausentes 404 con `noindex` en los tres idiomas. Se verificaron canonical, Open Graph, `Cache-Control: no-store`, robots y las tres URLs del sitemap.
+
+### Backlog priorizado
+
+1. **P0.** Completar el inventario de avisos de dependencias en cada actualización y ampliar las comprobaciones a operaciones sobre reservas ajenas y a cambios de permisos simultáneos a escrituras.
+2. **P1.** Completar la revisión con lector de pantalla y evaluar la reprogramación con reglas del titular y traslado atómico de la plaza. Setmore y Calendly permiten reprogramar desde enlaces de confirmación. [Setmore](https://support.setmore.com/en/articles/491038-customer-email-notifications-reminders) · [Calendly](https://calendly.com/blog/appointment-manager-software)
+3. **P2.** Medir por cohorte el tiempo desde registro hasta el primer turno y la primera reserva aceptada. Definir el flujo de soporte y sus necesidades de auditoría antes de ampliar el panel global.
+4. **P3.** Medir Core Web Vitals y fijar criterios de publicación voluntaria antes de indexar agendas o añadir datos estructurados.
+
+### Revisión y aprobación
+
+El diff local contiene este ciclo y conserva los cambios que ya estaban pendientes. Los puntos de entrada del ciclo son `app/lib/auth.ts`, `app/lib/backoffice-auth.ts`, `proxy.ts`, el backoffice, las rutas de titular, cliente y agenda, y el generador `app/lib/calendar-event.ts`. Ejecutar `npm test` con loopback y `npm run build` con un origen y una base de datos de pruebas. Para validar manualmente, descargar el `.ics` de una cita confirmada, cancelar esa cita y abrir un enlace de agenda inexistente. Para revisar permisos, cambiar el rol de una cuenta sintética con sesión abierta y repetir una petición al backoffice. Esta revisión queda pendiente de aprobación en el diff local y no requiere migraciones ni servicios nuevos.
+
+### Publicación del ciclo 4 · 24 de diciembre de 2026
+
+Se publicó el despliegue `dpl_KBuAFJQ3N6psmkS3Wa45Y5FjmVyZ` tras la aprobación del titular. El build de Vercel validó la configuración y omitió las migraciones. Se verificaron en el candidato y en el dominio público las tres portadas con canonical, los 404 localizados con `noindex`, robots, sitemap y la redirección del backoffice anónimo. El despliegue anterior es `dpl_6YjzMra2ihM4mgDcMKVEEyFsVBxE`. El repositorio remoto conserva su estado. [BookMyHour](https://bookmyhour.vercel.app) · [Registro del despliegue](https://vercel.com/arrow-apps/turnia/KBuAFJQ3N6psmkS3Wa45Y5FjmVyZ)
+
+## Moderación · suspensión reversible de negocios
+
+- **Cambio.** SUPERADMIN puede suspender y reactivar desde la ficha. El directorio muestra el estado y permite filtrar negocios suspendidos. El titular ve un aviso con acceso a soporte.
+- **Alcance.** Se oculta la disponibilidad pública y se bloquean las reservas nuevas y las aprobaciones. Las citas confirmadas, la configuración, los horarios y el acceso del titular se conservan. Los clientes pueden consultar y cancelar sus citas. Al reactivar, vuelven a ofrecerse los turnos que sigan disponibles.
+- **Integridad.** La escritura comprueba que el SUPERADMIN sigue activo y bloquea la misma fila de negocio que usa el flujo de reserva. La suspensión y el evento de actividad se guardan juntos. Una confirmación duplicada sobre un estado anterior se rechaza. Se reutiliza el historial de actividad y el identificador del actor queda registrado para revisión interna.
+- **Validación.** Las 48 pruebas con PostgreSQL temporal incluyen autorización, dos solicitudes simultáneas de suspensión, rechazo de nuevas reservas y aprobaciones, cancelación durante la pausa y recuperación del turno. Build de producción local y lint de los archivos TypeScript tocados correctos. En Chrome a 390 px se comprobó el filtro, la ficha, el aviso al titular y los permisos.
+- **Publicado tras aprobación.** Se aplicó únicamente la migración `20261224010000_business_suspension` y se verificó el registro y las dos columnas opcionales antes de promover el despliegue. Las comprobaciones funcionales de suspensión se hicieron con datos sintéticos.
+
+### Publicación de moderación · 24 de diciembre de 2026
+
+Se cotejaron las 19 migraciones ya aplicadas con sus archivos, incluida `20261223000000_business_google`, recuperada del commit `4c6fbda` para la copia temporal de migración. Después se aplicó la migración de suspensión y se promovió `dpl_qJzeoZr5mWiLSSsrU9m5pWniSnBi`. Las verificaciones públicas confirmaron las portadas, canonical, los 404 localizados, robots, sitemap y el redireccionamiento del backoffice anónimo. El despliegue anterior es `dpl_KBuAFJQ3N6psmkS3Wa45Y5FjmVyZ`. [BookMyHour](https://bookmyhour.vercel.app) · [Registro del despliegue](https://vercel.com/arrow-apps/turnia/qJzeoZr5mWiLSSsrU9m5pWniSnBi)

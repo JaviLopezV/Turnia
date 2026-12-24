@@ -1,13 +1,15 @@
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { getTranslations } from "next-intl/server";
 import EditClassTabsClient from "./EditClassTabsClient";
 import BoPage from "../../../../components/BoPage";
 
-type Params = { params: Promise<{ id: string }> };
+type Params = { params: Promise<{ id: string; locale: string }> };
 
 export default async function EditClassPage({ params }: Params) {
-  const { id } = await params;
+  const { id, locale } = await params;
+  await requireBoUser(locale);
   const t = await getTranslations("bo.boEditClass");
 
   const session = await prisma.classSession.findUnique({

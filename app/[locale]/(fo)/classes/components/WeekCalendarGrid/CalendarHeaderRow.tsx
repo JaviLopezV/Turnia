@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "next-intl";
+
 import { Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box } from "@mui/material";
@@ -17,6 +19,7 @@ export function CalendarHeaderRow({
   leftColPx: number;
   today: Date;
 }) {
+  const locale = useLocale();
   return (
     <>
       {/* Top-left corner (sticky) */}
@@ -67,7 +70,7 @@ export function CalendarHeaderRow({
                 color: isWeekend ? "text.secondary" : "text.primary",
               }}
             >
-              {fmtDayHeader(d)}
+              {fmtDayHeader(d, locale)}
             </Typography>
 
             {isToday ? (

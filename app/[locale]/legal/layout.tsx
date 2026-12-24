@@ -24,7 +24,7 @@ export default async function LegalPagesLayout({
         <LocaleSwitcher />
         <Link href={root + "/ayuda"}>{t("help")}</Link>
       </header>
-      <main className="legalCopy">
+      <main className="legalCopy" id="main-content" tabIndex={-1}>
         <nav className="row">
           {[
             ["legal-notice", "legalNotice"],

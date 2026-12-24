@@ -27,6 +27,12 @@ import { useTranslations } from "next-intl";
 import { showLegalFooter } from "@/app/stores/sharedStore";
 
 const drawerWidth = 260;
+const links = [
+  { href: "/bo/pages", label: "nav.pages" },
+  { href: "/bo/classes", label: "nav.classes" },
+  { href: "/bo/users", label: "nav.users" },
+  { href: "/bo/account/settings", label: "nav.settings" },
+] as const;
 
 export default function BoShellClient({
   children,
@@ -45,7 +51,7 @@ export default function BoShellClient({
   React.useEffect(() => {
     showLegalFooter();
   }, []);
-  const toggleDrawer = () => setMobileOpen(!mobileOpen);
+  const closeDrawer = () => setMobileOpen(false);
 
   const DrawerContent = (
     <Box>
@@ -57,54 +63,45 @@ export default function BoShellClient({
 
         <Divider sx={{ mb: 1 }} />
 
-        {isSuperadmin && (
-          <List>
-            <ListItemButton
-              onClick={!isDesktop ? toggleDrawer : undefined}
-              component={Link}
-              href="/bo"
-              selected={pathname === "/bo"}
-              aria-current={pathname === "/bo" ? "page" : undefined}
-            >
-              <ListItemText primary={t("nav.businesses")} />
-            </ListItemButton>
+        <Box
+          component="nav"
+          id="backoffice-navigation"
+          aria-label={t("drawerTitle")}
+        >
+          {isSuperadmin && (
+            <List>
+              <ListItemButton
+                onClick={closeDrawer}
+                component={Link}
+                href="/bo"
+                selected={
+                  pathname === "/bo" || pathname.startsWith("/bo/negocios/")
+                }
+                aria-current={pathname === "/bo" ? "page" : undefined}
+              >
+                <ListItemText primary={t("nav.businesses")} />
+              </ListItemButton>
+            </List>
+          )}
+          <List
+            subheader={
+              <ListSubheader disableSticky>{t("legacyPortal")}</ListSubheader>
+            }
+          >
+            {links.map(({ href, label }) => (
+              <ListItemButton
+                key={href}
+                onClick={closeDrawer}
+                component={Link}
+                href={href}
+                selected={pathname === href || pathname.startsWith(href + "/")}
+                aria-current={pathname === href ? "page" : undefined}
+              >
+                <ListItemText primary={t(label)} />
+              </ListItemButton>
+            ))}
           </List>
-        )}
-
-        <List subheader={<ListSubheader disableSticky>{t("legacyPortal")}</ListSubheader>}>
-          <ListItemButton
-            onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link}
-            href="/bo/pages"
-          >
-            <ListItemText primary={t("nav.pages")} />
-          </ListItemButton>
-
-          <ListItemButton
-            onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link}
-            href="/bo/classes"
-          >
-            <ListItemText primary={t("nav.classes")} />
-          </ListItemButton>
-
-          <ListItemButton
-            onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link}
-            href="/bo/users"
-          >
-            <ListItemText primary={t("nav.users")} />
-          </ListItemButton>
-
-          <ListItemButton
-            onClick={!isDesktop ? toggleDrawer : undefined}
-            component={Link}
-            href="/bo/account/settings"
-          >
-            <ListItemText primary={t("nav.settings")} />
-          </ListItemButton>
-
-        </List>
+        </Box>
         <Stack spacing={1} alignItems="start" sx={{ px: 2, py: 1 }}>
           <LogoutButton />
           <LocaleSwitcher />
@@ -119,7 +116,7 @@ export default function BoShellClient({
       <Drawer
         variant={isDesktop ? "permanent" : "temporary"}
         open={isDesktop || mobileOpen}
-        onClose={toggleDrawer}
+        onClose={closeDrawer}
         ModalProps={{ keepMounted: true }}
         sx={{
           width: { xs: 0, md: drawerWidth },
@@ -145,14 +142,20 @@ export default function BoShellClient({
               <IconButton
                 color="inherit"
                 edge="start"
-                onClick={toggleDrawer}
+                onClick={() => setMobileOpen((open) => !open)}
+                aria-expanded={mobileOpen}
+                aria-controls="backoffice-navigation"
                 aria-label={t("openMenuAria")}
                 sx={{ mr: 1 }}
               >
                 <MenuIcon />
               </IconButton>
             )}
-            <Typography variant="h6" noWrap sx={{ fontWeight: 800, flex: 1, minWidth: 0, mr: 1 }}>
+            <Typography
+              variant="h6"
+              noWrap
+              sx={{ fontWeight: 800, flex: 1, minWidth: 0, mr: 1 }}
+            >
               {t("drawerTitle")}
             </Typography>
             <InstallApp />
@@ -161,6 +164,8 @@ export default function BoShellClient({
 
         <Box
           component="main"
+          id="main-content"
+          tabIndex={-1}
           sx={{
             p: { xs: 2, sm: 3, md: 4 },
             maxWidth: 1400,

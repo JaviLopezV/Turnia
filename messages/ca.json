@@ -177,7 +177,7 @@
       "classes": "Classes"
     },
     "topbarTitle": "Administració",
-    "openMenuAria": "Obrir el menú de navegació"
+    "openMenuAria": "Obre el menú d’administració"
   },
   "platformAdmin": {
     "title": "Administració de BookMyHour",
@@ -209,6 +209,7 @@
     "reminders": "Recordatoris",
     "enabled": "Activats",
     "disabled": "Desactivats",
+    "leadTime": "Antelació mínima per reservar",
     "hours": "{count, plural, one {# hora} other {# hores}}",
     "operationalStatus": "Estat operatiu",
     "detailNote": "Els torns oberts poden estar complets o fora del termini de reserva. El titular gestiona les sol·licituds des del seu panell.",
@@ -223,11 +224,26 @@
     "previous": "Anterior",
     "next": "Següent",
     "page": "Pàgina {current} de {total}",
+    "moderation": {
+      "title": "Moderació del negoci",
+      "status": "Suspès",
+      "since": "Suspès des del {date}",
+      "suspend": "Suspendre el negoci",
+      "reactivate": "Reactivar el negoci",
+      "confirmSuspend": "Confirma la suspensió",
+      "confirmReactivate": "Confirma la reactivació",
+      "suspendHelp": "L’agenda deixarà d’acceptar reserves noves i aprovacions. Les cites confirmades es conserven i es poden cancel·lar.",
+      "reactivateHelp": "L’agenda tornarà a acceptar reserves si hi ha torns disponibles i el negoci compleix els requisits.",
+      "suspended": "Negoci suspès.",
+      "reactivated": "Negoci reactivat.",
+      "stale": "L’estat del negoci ha canviat. Revisa la fitxa abans de confirmar."
+    },
     "filters": {
       "all": "Tots",
       "withoutSlots": "Sense torns desats",
       "upcoming": "Amb torns futurs oberts",
-      "pending": "Amb sol·licituds pendents"
+      "pending": "Amb sol·licituds pendents",
+      "suspended": "Suspesos"
     }
   },
   "fo": {

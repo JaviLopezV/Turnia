@@ -9,7 +9,7 @@ import { prisma } from "@/app/lib/prisma";
 import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/lib/auth";
-import { redirect } from "next/navigation";
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { revalidatePath } from "next/cache";
 import {
   MAX_CLASS_IMPORT_BYTES,
@@ -19,16 +19,6 @@ import {
 export type ClassActionState =
   | { ok: true; classId?: string }
   | { ok: false; fieldErrors?: Record<string, string[]>; formError?: string };
-
-async function requireBoUser(locale: string) {
-  const session = await getServerSession(authOptions);
-  const role = (session?.user as any)?.role;
-
-  if (!session) redirect(`/${locale}/login`);
-  if (role !== "ADMIN" && role !== "SUPERADMIN") redirect(`/${locale}`);
-
-  return true;
-}
 
 const ClassUpsertSchema = z.object({
   title: z.string().min(1, "Título obligatorio"),

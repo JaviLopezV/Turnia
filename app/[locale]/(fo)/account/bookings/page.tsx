@@ -14,7 +14,7 @@ export default async function MyBookingsPage({ params }: Props) {
 
   return (
     <Stack spacing={2.5}>
-      <Typography variant="h4" fontWeight={800}>
+      <Typography component="h1" variant="h4" fontWeight={800}>
         {t("title")}
       </Typography>
 

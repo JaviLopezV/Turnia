@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "next-intl";
+
 import { Button, Typography } from "@jlopvil/mui-kit";
 import * as React from "react";
 import { Box, Paper, Tooltip } from "@mui/material";
@@ -27,6 +29,7 @@ export function CalendarSessionBlock({
   hourPx: number;
   layout?: LayoutInfo;
 }) {
+  const locale = useLocale();
   const start = new Date(s.startsAt);
   const end = new Date(s.endsAt);
 
@@ -69,7 +72,7 @@ export function CalendarSessionBlock({
         {s.title}
       </Typography>
       <Typography variant="caption" sx={{ display: "block" }}>
-        {fmtDayHeader(start)} · {fmtTime(start)}–{fmtTime(end)}
+        {fmtDayHeader(start, locale)} · {fmtTime(start, locale)}–{fmtTime(end, locale)}
       </Typography>
       <Typography variant="caption" sx={{ display: "block" }}>
         {t(`types.${s.type}`)}
@@ -145,7 +148,7 @@ export function CalendarSessionBlock({
           }}
         >
           <Typography variant="caption" sx={{ fontWeight: 900 }} noWrap>
-            {fmtTime(start)}–{fmtTime(end)}
+            {fmtTime(start, locale)}–{fmtTime(end, locale)}
           </Typography>
 
           <Typography

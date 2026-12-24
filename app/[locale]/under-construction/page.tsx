@@ -32,7 +32,7 @@ export default async function UnderConstructionPage() {
           />
         </Box>
 
-        <Typography variant="h3" fontWeight={900} gutterBottom>
+        <Typography component="h1" variant="h3" fontWeight={900} gutterBottom>
           {t("title")}
         </Typography>
 

@@ -1,3 +1,4 @@
+import { requireBoUser } from "@/app/lib/backoffice-auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { getTranslations } from "next-intl/server";
@@ -8,7 +9,8 @@ import UserNavTabs from "./UserNavTabs";
 type Params = { params: Promise<{ id: string; locale: string }> };
 
 export default async function ViewUserPage({ params }: Params) {
-  const { id } = await params;
+  const { id, locale } = await params;
+  await requireBoUser(locale);
   const t = await getTranslations("bo.boViewUser");
 
   const user = await prisma.user.findUnique({

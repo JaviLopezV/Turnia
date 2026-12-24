@@ -63,7 +63,9 @@ export async function guestAction(form: FormData) {
   }
   if (intent === "reset") {
     jar.delete(key + "-code");
-    redirect(path + "?tab=reservas");
+    redirect(
+      path + "?tab=reservas" + (selected ? "&slot=" + selected : "") + "#acceso",
+    );
   }
   if (
     await rateLimitOr429(

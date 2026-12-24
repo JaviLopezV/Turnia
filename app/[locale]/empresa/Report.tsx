@@ -9,6 +9,7 @@ import {
 export default async function Report(props: {
   businessId: string;
   locale: string;
+  restaurant: boolean;
   year?: string;
   month?: string;
 }) {
@@ -43,12 +44,15 @@ export default async function Report(props: {
     select: {
       state: true,
       email: true,
+      partySize: true,
       slot: {
         select: { start: true, service: { select: { id: true, title: true } } },
       },
     },
   });
-  const report = businessReport(entries, month);
+  const includeGuests =
+    props.restaurant || entries.some((entry) => entry.partySize > 1);
+  const report = businessReport(entries, month, includeGuests);
   const formatter = new Intl.DateTimeFormat(locale, {
     month: "long",
     timeZone: "Europe/Madrid",
@@ -64,6 +68,7 @@ export default async function Report(props: {
     "Asistencias",
     "Ausencias",
     "Cancelaciones",
+    ...(includeGuests ? ["Comensales reservados"] : []),
   ].map(t);
   const trend = t("Reservas por mes");
   const ranking = t("Servicios más reservados");
@@ -145,6 +150,13 @@ export default async function Report(props: {
             "Cada correo cuenta como un cliente. Con dos o más reservas en el periodo se considera recurrente.",
           )}
         </small>
+        {includeGuests && (
+          <p>
+            {t(
+              "Los comensales reservados suman las plazas de esas reservas, incluidas las ausencias.",
+            )}
+          </p>
+        )}
       </section>
       <section>
         <h2>

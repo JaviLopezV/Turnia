@@ -4,7 +4,7 @@ import { prisma } from "./prisma";
 import { currentAcceptance } from "./legal";
 import { allowedBusiness, nonMedical } from "./sectors";
 
-export const businessFilters = ["all", "withoutSlots", "upcoming", "pending"] as const;
+export const businessFilters = ["all", "withoutSlots", "upcoming", "pending", "suspended"] as const;
 export type BusinessFilter = (typeof businessFilters)[number];
 
 const pageSize = 25;
@@ -32,6 +32,7 @@ export async function businessOverview(
       withoutSlots: { slots: { none: {} } },
       upcoming: { slots: { some: upcoming } },
       pending: { slots: { some: pending } },
+      suspended: { suspendedAt: { not: null } },
     } satisfies Record<BusinessFilter, Prisma.BusinessWhereInput>;
 
     const literal = query.replace(/[\\%_]/g, "\\$&");
@@ -64,7 +65,7 @@ export async function businessOverview(
       skip: (currentPage - 1) * pageSize,
       take: pageSize,
       select: {
-        id: true, name: true, sector: true, slug: true,
+        id: true, name: true, sector: true, slug: true, suspendedAt: true,
         _count: { select: { services: true, slots: { where: upcoming } } },
         slots: { where: pending, select: { id: true }, take: 1 },
       },
@@ -99,6 +100,7 @@ export async function platformBusinessDetail(userId: string, slug: string, now =
         review: true,
         reminders: true,
         leadHours: true,
+        suspendedAt: true,
         acceptances: { where: currentAcceptance.some, select: { acceptedAt: true }, take: 1 },
         _count: { select: { services: true } },
       },
@@ -129,6 +131,7 @@ export async function platformBusinessDetail(userId: string, slug: string, now =
         review: business.review,
         reminders: business.reminders,
         leadHours: business.leadHours,
+        suspendedAt: business.suspendedAt,
         eligible: allowedBusiness(business) && nonMedical(business.terms),
         acceptedAt: business.acceptances[0]?.acceptedAt,
         services: business._count.services,
@@ -139,4 +142,44 @@ export async function platformBusinessDetail(userId: string, slug: string, now =
       },
     } as const;
   }, { isolationLevel: "RepeatableRead" });
+}
+
+export async function setBusinessSuspension(
+  userId: string,
+  slug: string,
+  expectedSuspension: string | null,
+) {
+  return prisma.$transaction(async tx => {
+    const [actor] = await tx.$queryRaw<{ id: string }[]>`
+      SELECT id FROM "User"
+      WHERE id = ${userId} AND role = 'SUPERADMIN' AND NOT disabled AND NOT deleted
+      FOR SHARE
+    `;
+    if (!actor) return "forbidden";
+
+    const [business] = await tx.$queryRaw<{ id: string; suspendedAt: Date | null }[]>`
+      SELECT id, "suspendedAt" FROM "Business"
+      WHERE slug = ${slug} AND name <> ''
+      FOR UPDATE
+    `;
+    if (!business) return "missing";
+    if ((business.suspendedAt?.toISOString() ?? null) !== expectedSuspension)
+      return "stale";
+
+    const suspendedAt = business.suspendedAt ? null : new Date();
+    await tx.business.update({
+      where: { id: business.id },
+      data: { suspendedAt },
+    });
+    await tx.agendaEvent.create({
+      data: {
+        businessId: business.id,
+        actor: "Plataforma",
+        platformActorId: actor.id,
+        action: suspendedAt ? "BUSINESS_SUSPENDED" : "BUSINESS_REACTIVATED",
+        detail: "",
+      },
+    });
+    return suspendedAt ? "suspended" : "reactivated";
+  });
 }
