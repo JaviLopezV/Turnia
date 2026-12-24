@@ -8,8 +8,13 @@ export const sectors = [
   "Fotografía",
   "Taller",
   "Yoga",
+  "Restaurante",
   "Otro",
 ] as const;
+
+export function isRestaurant(sector: string) {
+  return /^restaurantes?$/i.test(sector.trim());
+}
 
 export function nonMedical(value: string) {
   const text = value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();

@@ -1,4 +1,10 @@
 {
+  "Restaurante": ["Restaurant", "Restaurant"],
+  "Número de comensales": ["Number of diners", "Nombre de comensals"],
+  "Aforo por turno": ["Capacity per time slot", "Aforament per torn"],
+  "por comensal": ["per diner", "per comensal"],
+  "comensal": ["diner", "comensal"],
+  "comensales": ["diners", "comensals"],
   "Ej. Estudio de cerámica": [
     "E.g. Pottery studio",
     "P. ex. Estudi de ceràmica"

@@ -7,7 +7,8 @@ import { Frame } from "../empresa/ui";
 import SubmitButton from "@/app/SubmitButton";
 import { prisma } from "@/app/lib/prisma";
 import { hash, labels, active } from "@/app/lib/protection";
-import { agendaText } from "@/app/lib/agenda-language";
+import { agendaText, partyLabel } from "@/app/lib/agenda-language";
+import { isRestaurant } from "@/app/lib/sectors";
 import { when } from "@/app/lib/agenda";
 import { customer, codeKey, googleEnabled } from "@/app/lib/customer";
 import { account } from "./actions";
@@ -388,10 +389,11 @@ export default async function CustomerPage({
           select: {
             id: true,
             state: true,
+            partySize: true,
             slot: {
               select: {
                 start: true,
-                business: { select: { name: true, slug: true } },
+                business: { select: { name: true, slug: true, sector: true } },
                 service: { select: { title: true } },
               },
             },
@@ -545,7 +547,7 @@ export default async function CustomerPage({
                 )}
               </p>
             )}
-            {displayed.map(({ id, slot, state }) => (
+            {displayed.map(({ id, slot, state, partySize }) => (
               <div className="row customerRow" key={id}>
                 <div>
                   <small>{slot.business.name}</small>
@@ -553,6 +555,9 @@ export default async function CustomerPage({
                   <time dateTime={slot.start.toISOString()}>
                     {when(slot.start, locale)}
                   </time>
+                  {(isRestaurant(slot.business.sector) || partySize > 1) && (
+                    <div>{partyLabel(partySize, locale)}</div>
+                  )}
                 </div>
                 <span className="visitStatus" data-state={state}>
                   {t(labels[state])}

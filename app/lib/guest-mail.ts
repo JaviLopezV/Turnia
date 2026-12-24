@@ -1,6 +1,6 @@
 import { currentAcceptance } from "./legal";
-import { allowedBusiness, nonMedical } from "./sectors";
-import { agendaText } from "./agenda-language";
+import { allowedBusiness, isRestaurant, nonMedical } from "./sectors";
+import { agendaText, partyLabel } from "./agenda-language";
 import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
 import nodemailer from "nodemailer";
@@ -81,7 +81,10 @@ export async function notifyReservation(id: string, reminder = false) {
       b.name,
       t(labels[r.state]),
       when(start, locale) + " (" + zone + ")",
-      price(service, locale),
+      ...(isRestaurant(b.sector) || r.partySize > 1
+        ? [partyLabel(r.partySize, locale)]
+        : []),
+      price(service, locale, isRestaurant(b.sector) || r.partySize > 1),
       r.state === "REQUESTED" ? pending : "",
 
       link + " " + url.href,

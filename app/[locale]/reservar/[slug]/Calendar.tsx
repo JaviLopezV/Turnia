@@ -32,6 +32,7 @@ export default function Calendar({
   customerName,
   preference,
   managing,
+  restaurant = false,
   startOnBookings,
   demoAction,
   policy,
@@ -46,6 +47,7 @@ export default function Calendar({
   customerName?: string;
   preference?: string;
   managing: boolean;
+  restaurant?: boolean;
   startOnBookings: boolean;
   demoAction?: (id: string, openBookings: () => void) => ReactNode;
   policy: string;
@@ -426,6 +428,20 @@ export default function Calendar({
                         required
                       />
                     </label>
+                    {restaurant && (
+                      <label>
+                        {t("Número de comensales")}
+                        <input
+                          name="partySize"
+                          type="number"
+                          min={1}
+                          max={selected.free}
+                          step={1}
+                          defaultValue={1}
+                          required
+                        />
+                      </label>
+                    )}
                     <small>
                       {t(
                         "El centro recibirá tu nombre y correo para gestionar la reserva. No incluyas información médica.",

@@ -1,8 +1,8 @@
 import { customer } from "@/app/lib/customer";
 import { account } from "../../cliente/actions";
-import { allowedBusiness, nonMedical } from "@/app/lib/sectors";
+import { allowedBusiness, isRestaurant, nonMedical } from "@/app/lib/sectors";
 import { currentAcceptance } from "@/app/lib/legal";
-import { agendaText } from "@/app/lib/agenda-language";
+import { agendaText, partyLabel } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import { owner } from "@/app/lib/owner";
 import SubmitButton from "@/app/SubmitButton";
@@ -42,6 +42,7 @@ export default async function Agenda({
     },
   });
   if (!b?.name) notFound();
+  const restaurant = isRestaurant(b.sector);
   const accepting =
     allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
   const jar = await cookies();
@@ -70,17 +71,25 @@ export default async function Agenda({
     },
     include: {
       service: true,
-      _count: { select: { reservations: { where: { state: "CONFIRMED" } } } },
+      reservations: {
+        where: { state: "CONFIRMED" },
+        select: { partySize: true },
+      },
     },
     orderBy: { start: "asc" },
   });
-  const available = slots.filter(
-    (s) =>
-      managing ||
-      (accepting &&
-        nonMedical(s.service.title) &&
-        s.service.capacity > s._count.reservations),
-  );
+  const available = slots
+    .map((s) => ({
+      ...s,
+      free:
+        s.service.capacity -
+        s.reservations.reduce((sum, r) => sum + r.partySize, 0),
+    }))
+    .filter(
+      (s) =>
+        managing ||
+        (accepting && nonMedical(s.service.title) && s.free > 0),
+    );
   const include = { slot: { include: { service: true } } };
   const [mine, history] = user
     ? await Promise.all([
@@ -131,6 +140,8 @@ export default async function Agenda({
               {localSlot(start).time} – {localSlot(end).time}
             </b>{" "}
             · {weekday.format(start)} · {localSlot(start).date.slice(0, 4)}
+            {(restaurant || r.partySize > 1) &&
+              " · " + partyLabel(r.partySize, locale)}
           </span>
         </div>
         <span className="visitStatus" data-state={r.state}>
@@ -225,6 +236,7 @@ export default async function Agenda({
       )}
       <Calendar
         managing={managing}
+        restaurant={restaurant}
         startOnBookings={tab === "reservas"}
         key={
           String(tab) +
@@ -248,9 +260,9 @@ export default async function Agenda({
           service: s.serviceId,
           title: s.service.title,
           minutes: s.service.minutes,
-          price: price(s.service, locale),
+          price: price(s.service, locale, restaurant),
           closed: !s.open,
-          free: s.service.capacity - s._count.reservations,
+          free: s.free,
           mine: booked.has(s.id),
           ...localSlot(s.start),
         }))}

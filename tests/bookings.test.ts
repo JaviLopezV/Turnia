@@ -70,6 +70,83 @@ test(
       await prisma.$disconnect();
       await db.end();
     });
+    await t.test("restaurant bookings reserve and release seats by party size", async () => {
+      const { book, change, hash } = await import("../app/lib/protection");
+      const { evidence } = await import("../app/lib/legal");
+      const business = await prisma.business.create({
+        data: {
+          name: "Test Restaurant",
+          contact: "office",
+          slug: "test-restaurant",
+          email: "restaurant@example.invalid",
+          password: "test",
+          sector: "Restaurante",
+        },
+      });
+      await prisma.legalAcceptance.create({
+        data: {
+          businessId: business.id,
+          ...evidence("es", business.email, business),
+        },
+      });
+      const service = await prisma.service.create({
+        data: {
+          businessId: business.id,
+          title: "Cena",
+          minutes: 60,
+          capacity: 6,
+          cents: 0,
+          payment: "Gratis",
+        },
+      });
+      const slot = await prisma.slot.create({
+        data: {
+          businessId: business.id,
+          serviceId: service.id,
+          start: new Date("2090-05-01T18:00Z"),
+          end: new Date("2090-05-01T19:00Z"),
+        },
+      });
+      const sessions = ["party-one", "party-two"];
+      await prisma.guestAccess.createMany({
+        data: sessions.map((session) => ({
+          businessId: business.id,
+          email: session + "@example.invalid",
+          sessionHash: hash(session),
+          expires: new Date(Date.now() + 60_000),
+        })),
+      });
+      const reserve = (session: string, size?: number) =>
+        book(business.id, session, slot.id, "Test", 1, "es", size);
+
+      for (const size of [0, -1, 1.5, 7])
+        assert.equal(await reserve(sessions[0], size), null);
+      const attempts = await Promise.all(sessions.map((s) => reserve(s, 4)));
+      const confirmed = attempts.find((r) => r !== null);
+      assert.equal(attempts.filter(Boolean).length, 1);
+      assert.equal(confirmed?.partySize, 4);
+      const other = sessions[attempts.findIndex((r) => r === null)];
+      assert.equal(await reserve(other, 3), null);
+      const lastSeats = await reserve(other, 2);
+      assert.equal(lastSeats?.partySize, 2);
+
+      assert.equal((await change(business.id, confirmed!.id, "CANCELED"))?.state, "CANCELED");
+      await prisma.business.update({ where: { id: business.id }, data: { review: true } });
+      const pending = await reserve(sessions.find((s) => s !== other)!, 4);
+      assert.equal(pending?.state, "REQUESTED");
+      await change(business.id, lastSeats!.id, "CANCELED");
+      const competing = await reserve(other, 3);
+      assert.equal(competing?.state, "REQUESTED");
+      assert.equal((await change(business.id, pending!.id, "CONFIRMED"))?.state, "CONFIRMED");
+      assert.equal(await change(business.id, competing!.id, "CONFIRMED"), null);
+      await change(business.id, pending!.id, "CANCELED");
+      assert.equal((await change(business.id, competing!.id, "CONFIRMED"))?.state, "CONFIRMED");
+
+      await prisma.business.update({ where: { id: business.id }, data: { sector: "Yoga" } });
+      await change(business.id, competing!.id, "CANCELED");
+      assert.equal(await reserve(other, 2), null);
+      assert.equal((await reserve(other))?.partySize, 1);
+    });
     await t.test(
       "privacy exports, scoped replies, restriction and destruction",
       async () => {
@@ -465,7 +542,10 @@ test(
         });
         assert.equal(await publish(a.id, service.id, local, 2, 2), "ok");
         assert.equal(await publish(a.id, service.id, local, 1, 1), "overlap");
-        const slots = await prisma.slot.findMany({ orderBy: { start: "asc" } });
+        const slots = await prisma.slot.findMany({
+          where: { businessId: a.id },
+          orderBy: { start: "asc" },
+        });
         assert.equal(slots.length, 4);
         assert.equal(slots[0].start.getUTCHours(), 8);
         const id = slots[0].id;

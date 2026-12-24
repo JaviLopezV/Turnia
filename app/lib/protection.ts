@@ -1,8 +1,9 @@
 import { currentAcceptance } from "./legal";
-import { allowedBusiness, nonMedical } from "./sectors";
+import { allowedBusiness, isRestaurant, nonMedical } from "./sectors";
 import { prisma } from "./prisma";
 import type { Business, Prisma } from "@prisma/client";
 import { price, when } from "./agenda";
+import { partyLabel } from "./agenda-language";
 import { createHash, randomBytes, randomInt, createHmac } from "node:crypto";
 export const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const token = () => randomBytes(32).toString("hex");
@@ -173,7 +174,9 @@ export async function book(
   name: string,
   revision: number,
   locale = "es",
+  partySize = 1,
 ) {
+  if (!Number.isSafeInteger(partySize) || partySize < 1) return null;
   return prisma.$transaction(async (tx) => {
     await lock(tx, businessId);
     const client = await guest(businessId, session, tx);
@@ -187,6 +190,7 @@ export async function book(
     });
     if (
       !allowedBusiness(b) ||
+      (partySize !== 1 && !isRestaurant(b.sector)) ||
       !b.acceptances.length ||
       !nonMedical(b.terms) ||
       b.revision !== revision ||
@@ -212,11 +216,14 @@ export async function book(
     if (
       !s ||
       !nonMedical(s.service.title) ||
-      s.reservations.filter((r) => r.state === "CONFIRMED").length >=
-        s.service.capacity ||
       s.reservations.length >= s.service.capacity * 3
     )
       return null;
+    const occupied = s.reservations.reduce(
+      (sum, r) => sum + (r.state === "CONFIRMED" ? r.partySize : 0),
+      0,
+    );
+    if (occupied + partySize > s.service.capacity) return null;
     // Count repeated cancellations too, so one verified address cannot churn the same slot.
     if (
       (await tx.reservation.count({
@@ -257,13 +264,15 @@ export async function book(
       rules(b, locale),
       s.service.title,
       when(s.start, locale),
-      price(s.service, locale),
+      price(s.service, locale, isRestaurant(b.sector)),
+      ...(isRestaurant(b.sector) ? [partyLabel(partySize, locale)] : []),
     ].join(" · ");
     const r = await tx.reservation.create({
       data: {
         slotId: id,
         name,
         email,
+        partySize,
         state,
         acceptedAt: now,
         conditions,
@@ -347,11 +356,11 @@ export async function change(
           (await tx.guestBlock.findFirst({ where: { businessId, email } }))
         )
           return null;
-        if (
-          (await tx.reservation.count({
-            where: { slotId: s.id, state: "CONFIRMED" },
-          })) >= s.service.capacity
-        )
+        const { _sum } = await tx.reservation.aggregate({
+          where: { slotId: s.id, state: "CONFIRMED" },
+          _sum: { partySize: true },
+        });
+        if ((_sum.partySize ?? 0) + r.partySize > s.service.capacity)
           return null;
         break;
       }

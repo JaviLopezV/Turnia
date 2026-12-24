@@ -11,18 +11,24 @@ export const methods = [
   "Cuota",
   "Gratis",
 ] as const;
-export function price(s: { cents: number; payment: string }, locale = "es") {
+export function price(
+  s: { cents: number; payment: string },
+  locale = "es",
+  perDiner = false,
+) {
   const t = agendaText(locale);
+  const unit = perDiner ? " " + t("por comensal") : "";
   return s.payment === "Gratis"
     ? t("Gratis")
     : s.payment === "Bono"
-      ? t("1 crédito de bono")
+      ? t("1 crédito de bono") + unit
       : s.payment === "Cuota"
         ? t("Incluido en cuota")
         : new Intl.NumberFormat(locale === "en" ? "en-GB" : locale, {
             style: "currency",
             currency: "EUR",
           }).format(s.cents / 100) +
+          unit +
           " · " +
           t(s.payment);
 }

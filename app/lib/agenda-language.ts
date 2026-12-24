@@ -9,3 +9,7 @@ export function agendaText(locale: string) {
       ? (translations[text][index] ?? text)
       : text;
 }
+
+export function partyLabel(size: number, locale: string) {
+  return size + " " + agendaText(locale)(size === 1 ? "comensal" : "comensales");
+}

@@ -24,11 +24,10 @@ export async function guestAction(form: FormData) {
   const locale = await getLocale();
   const path = "/" + locale + "/reservar/" + slug;
   if ((await owner())?.id === b.id) redirect(path);
+  const slot = data.intent === "reserve" ? data.id : data.slot;
   const selected =
-    (data.intent === "send" || data.intent === "verify") &&
-    typeof data.slot === "string" &&
-    /^[a-zA-Z0-9_-]{1,128}$/.test(data.slot)
-      ? data.slot
+    typeof slot === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(slot)
+      ? slot
       : "";
   const out = (msg: string): never =>
     redirect(
@@ -132,8 +131,21 @@ export async function guestAction(form: FormData) {
   if (intent === "cancel") r = await change(b.id, id, "CANCELED", session);
   else if (intent === "reserve") {
     const name = z.string().trim().min(2).max(90).safeParse(data.name);
-    if (!name.success || data.accept !== "yes") return out("fields");
-    r = await book(b.id, session, id, name.data, Number(data.revision), locale);
+    const size = z
+      .string()
+      .regex(/^[1-9]\d*$/)
+      .safeParse(data.partySize ?? "1");
+    if (!name.success || !size.success || data.accept !== "yes")
+      return out("fields");
+    r = await book(
+      b.id,
+      session,
+      id,
+      name.data,
+      Number(data.revision),
+      locale,
+      Number(size.data),
+    );
   } else return out("fields");
   if (!r) return out("denied");
   try {

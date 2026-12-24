@@ -16,8 +16,8 @@ import Report from "./Report";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
 import { legalVersion } from "@/app/lib/legal";
-import { allowedBusiness } from "@/app/lib/sectors";
-import { agendaText } from "@/app/lib/agenda-language";
+import { allowedBusiness, isRestaurant } from "@/app/lib/sectors";
+import { agendaText, partyLabel } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import SubmitButton from "@/app/SubmitButton";
 import Share from "./Share";
@@ -50,6 +50,7 @@ export default async function Panel({
   const { msg, history: past, tab, year, month } = await searchParams;
   const b = await owner();
   if (!b) redirect(`/${locale}/empresa/acceso`);
+  const restaurant = isRestaurant(b.sector);
   const businessId = b.id;
   const services = await prisma.service.findMany({
     where: { businessId },
@@ -205,9 +206,9 @@ export default async function Panel({
           {services.map((s) => (
             <p key={s.id}>
               <strong>{s.title}</strong> · {s.minutes} min · {s.capacity}{" "}
-              {t("plazas")}
+              {t(restaurant ? "comensales" : "plazas")}
               <br />
-              {price(s, locale)}
+              {price(s, locale, restaurant)}
             </p>
           ))}
           <details open={!services.length}>
@@ -236,7 +237,7 @@ export default async function Panel({
                   />
                 </label>
                 <label>
-                  {t("Plazas")}
+                  {t(restaurant ? "Aforo por turno" : "Plazas")}
                   <input
                     type="number"
                     name="capacity"
@@ -371,13 +372,15 @@ export default async function Panel({
                     <span>
                       <PeopleOutline fontSize="small" />
                       {
-                        s.reservations.filter((r) =>
-                          ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
-                        ).length
+                        s.reservations
+                          .filter((r) =>
+                            ["CONFIRMED", "ATTENDED", "ABSENT"].includes(r.state),
+                          )
+                          .reduce((sum, r) => sum + r.partySize, 0)
                       }
                       /{s.service.capacity}
                     </span>
-                    {price(s.service, locale)}
+                    {price(s.service, locale, restaurant)}
                   </div>
                 </div>
                 {!history && (
@@ -411,6 +414,8 @@ export default async function Panel({
                     </strong>
                     <p>
                       {r.name} · {r.email} ·{" "}
+                      {(restaurant || r.partySize > 1) &&
+                        partyLabel(r.partySize, locale) + " · "}
                       {misses.find((x) => x.email === r.email)?._count || 0}{" "}
                       {t("ausencias · Ref.")} {r.id.slice(-6)}
                     </p>

@@ -183,6 +183,7 @@ model Reservation {
   slot Slot @relation(fields:[slotId],references:[id])
   name String
   email String
+  partySize Int @default(1)
   paid Boolean @default(false)
   state String @default("CONFIRMED")
   createdAt DateTime @default(now())
