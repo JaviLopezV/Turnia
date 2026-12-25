@@ -198,6 +198,8 @@ const messages: Record<string, string> = {
   fields: "Revisa los datos de acceso y el formato de los campos.",
   conflict:
     "No se pudo aplicar. Revisa las plazas, la hora, el bloqueo y el estado actual.",
+  slotChanged:
+    "No se pudo cambiar el turno. Revisa su estado y si tiene reservas.",
   sent: "Código enviado. Todavía no has reservado ninguna plaza.",
   wrong: "Código incorrecto, agotado o caducado. Puedes solicitar otro.",
   expired: "Vuelve a verificar tu correo.",

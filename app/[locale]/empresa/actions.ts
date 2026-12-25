@@ -354,24 +354,29 @@ export async function manage(form: FormData) {
       break;
     }
     case "close":
-    case "open":
+    case "open": {
       if (data.intent === "open") {
         const slot = await prisma.slot.findFirst({
           where: { businessId, id },
           include: { service: true },
         });
-        if (!slot || !nonMedical(slot.service.title)) redirect(invalid);
+        if (!slot || !nonMedical(slot.service.title))
+          redirect(resultPath + "slotChanged");
       }
-      await prisma.slot.updateMany({
+      const { count } = await prisma.slot.updateMany({
         where: { businessId, id },
         data: { open: data.intent === "open" },
       });
+      if (!count) redirect(resultPath + "slotChanged");
       break;
-    case "remove":
-      await prisma.slot.deleteMany({
+    }
+    case "remove": {
+      const { count } = await prisma.slot.deleteMany({
         where: { businessId, id, open: false, reservations: { none: {} } },
       });
+      if (!count) redirect(resultPath + "slotChanged");
       break;
+    }
     case "policy": {
       const int = (min: number, max: number) =>
         z.coerce.number().int().min(min).max(max);

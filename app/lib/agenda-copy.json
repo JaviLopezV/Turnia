@@ -364,6 +364,10 @@
     "Check your credentials and field formats.",
     "Revisa les dades d’accés i el format dels camps."
   ],
+  "No se pudo cambiar el turno. Revisa su estado y si tiene reservas.": [
+    "The slot could not be changed. Check its status and whether it has bookings.",
+    "No s’ha pogut canviar el torn. Revisa’n l’estat i comprova si té reserves."
+  ],
   "No se pudo aplicar. Revisa las plazas, la hora, el bloqueo y el estado actual.": [
     "Could not apply changes. Check capacity, time, blocks and current status.",
     "No s’ha pogut aplicar. Revisa les places, l’hora, el bloqueig i l’estat actual."

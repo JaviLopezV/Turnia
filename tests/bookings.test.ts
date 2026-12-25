@@ -1165,6 +1165,15 @@ test(
       });
       const reserve = () => book(business.id, "moderation-book", slot.id, "Client", business.revision);
 
+      assert.equal(await change(business.id, confirmed.id, "CANCELED", "moderation-book"), null);
+      assert.equal(await change("another-business", confirmed.id, "CANCELED", "moderation-cancel"), null);
+      assert.equal(await change(business.id, confirmed.id, "PAID", "moderation-cancel"), null);
+      assert.equal((await prisma.reservation.findUniqueOrThrow({ where: { id: confirmed.id } })).state, "CONFIRMED");
+
+      const search = { query: business.slug, filter: "upcoming", page: 1 } as const;
+      const before = await businessOverview(superadmin.id, search);
+      assert.ok(before);
+      assert.equal(before.matching, 1);
       for (const actor of [admin, disabled])
         assert.equal(await setBusinessSuspension(actor.id, business.slug, null), "forbidden");
       const duplicate = await Promise.all([
@@ -1176,10 +1185,21 @@ test(
       assert.equal(await change(business.id, pending.id, "CONFIRMED"), null);
       assert.equal((await prisma.reservation.findUniqueOrThrow({ where: { id: pending.id } })).state, "REQUESTED");
       assert.equal((await change(business.id, confirmed.id, "CANCELED", "moderation-cancel"))?.state, "CANCELED");
+      const during = await businessOverview(superadmin.id, search);
+      assert.equal(during?.matching, 0);
+      assert.equal(during?.upcomingBusinesses, before.upcomingBusinesses - 1);
       const directory = await businessOverview(superadmin.id, { query: business.slug, filter: "suspended", page: 1 });
+      assert.equal(directory?.businesses[0]?.upcomingSlots, 0);
+      assert.equal(directory?.businesses[0]?.pendingReview, true);
+      const { platformBusinessDetail } = await import("../app/lib/business-overview");
+      const detail = await platformBusinessDetail(superadmin.id, business.slug);
+      assert.equal(detail.status, "ok");
+      assert.equal(detail.business.openSlots, 0);
+      assert.equal(detail.business.nextSlot, undefined);
       const suspendedAt = directory?.businesses[0]?.suspendedAt;
       assert.ok(suspendedAt);
       assert.equal(await setBusinessSuspension(superadmin.id, business.slug, suspendedAt.toISOString()), "reactivated");
+      assert.equal((await businessOverview(superadmin.id, search))?.matching, 1);
       assert.equal((await reserve())?.state, "CONFIRMED");
       assert.equal((await change(business.id, pending.id, "CONFIRMED"))?.state, "CONFIRMED");
       assert.equal((await prisma.slot.findUniqueOrThrow({ where: { id: slot.id } })).open, true);

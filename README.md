@@ -96,7 +96,7 @@ Implementado con **NextAuth (Credentials Provider)**
 
 El panel global comprueba el rol y el estado de la cuenta en PostgreSQL. Desde la ficha de un negocio, SUPERADMIN puede suspender o reactivar la recepción de reservas. La suspensión frena las reservas nuevas y la aprobación de solicitudes. Las citas confirmadas, la configuración y los horarios se conservan. El titular mantiene el acceso a su panel y los clientes pueden consultar y cancelar sus citas. Cada cambio queda registrado en la actividad del negocio.
 
-Las métricas se calculan sobre los registros conservados. «Con reservas aceptadas» cuenta negocios con al menos una reserva confirmada, atendida o con ausencia registrada. «Con turnos abiertos futuros» indica que hay un turno abierto cuya hora de inicio aún no ha llegado. Una solicitud se muestra como pendiente si su turno aún no ha empezado.
+Las métricas se calculan sobre los registros conservados. «Con reservas aceptadas» cuenta negocios con al menos una reserva confirmada, atendida o con ausencia registrada. «Con turnos abiertos futuros» cuenta negocios sin suspensión que tienen un turno abierto cuya hora de inicio aún no ha llegado. Una solicitud se muestra como pendiente si su turno aún no ha empezado, incluso si el negocio está suspendido.
 
 ---
 

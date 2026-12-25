@@ -79,7 +79,7 @@ export default async function PrivacyPanel({
             : r.recipient
               ? (centers.find((c) => c.id === r.recipient)?.name ??
                 l("Centro", "Business", "Centre"))
-              : "Turnia"}{" "}
+              : platform.name}{" "}
           ·{" "}
           {r.closedAt
             ? l("Respuesta", "Answered", "Resposta") + " " + date(r.closedAt)
@@ -187,7 +187,7 @@ export default async function PrivacyPanel({
           <label>
             {l("Responsable", "Controller", "Responsable")}
             <select name="recipient">
-              <option value="">Turnia</option>
+              <option value="">{platform.name}</option>
               {centers.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} · {c.slug}
@@ -288,9 +288,9 @@ export default async function PrivacyPanel({
             <summary>{labels.close}</summary>
             <p>
               {l(
-                "Descarga tu copia antes. Turnia verificará tu identidad y acordará la devolución o supresión y las citas pendientes antes del cierre.",
-                "Download a copy first. Turnia will verify identity, agree on return or deletion and handle outstanding bookings before closing.",
-                "Descarrega la còpia abans. Turnia verificarà la identitat i acordarà la devolució o supressió i les cites pendents abans del tancament.",
+                `Descarga tu copia antes. ${platform.name} verificará tu identidad y acordará la devolución o supresión y las citas pendientes antes del cierre.`,
+                `Download a copy first. ${platform.name} will verify identity, agree on return or deletion and handle outstanding bookings before closing.`,
+                `Descarrega la còpia abans. ${platform.name} verificarà la identitat i acordarà la devolució o supressió i les cites pendents abans del tancament.`,
               )}
             </p>
             <form action={privacyAction}>

@@ -13,16 +13,19 @@ import { rateLimitOr429 } from "./rateLimit";
 
 export async function guestAction(form: FormData) {
   const data = Object.fromEntries(form);
-  const slug = z
+  const parsedSlug = z
     .string()
     .regex(/^[a-z0-9-]{1,60}$/)
-    .parse(data.slug);
-  const b = await prisma.business.findUniqueOrThrow({
+    .safeParse(data.slug);
+  const locale = await getLocale();
+  if (!parsedSlug.success) redirect("/" + locale);
+  const slug = parsedSlug.data;
+  const path = "/" + locale + "/reservar/" + slug;
+  const b = await prisma.business.findUnique({
     where: { slug },
     select: { id: true },
   });
-  const locale = await getLocale();
-  const path = "/" + locale + "/reservar/" + slug;
+  if (!b) redirect(path);
   if ((await owner())?.id === b.id) redirect(path);
   const slot = data.intent === "reserve" ? data.id : data.slot;
   const selected =

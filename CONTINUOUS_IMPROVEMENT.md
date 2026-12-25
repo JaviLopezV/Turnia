@@ -140,3 +140,32 @@ Se publicó el despliegue `dpl_KBuAFJQ3N6psmkS3Wa45Y5FjmVyZ` tras la aprobación
 ### Publicación de moderación · 24 de diciembre de 2026
 
 Se cotejaron las 19 migraciones ya aplicadas con sus archivos, incluida `20261223000000_business_google`, recuperada del commit `4c6fbda` para la copia temporal de migración. Después se aplicó la migración de suspensión y se promovió `dpl_qJzeoZr5mWiLSSsrU9m5pWniSnBi`. Las verificaciones públicas confirmaron las portadas, canonical, los 404 localizados, robots, sitemap y el redireccionamiento del backoffice anónimo. El despliegue anterior es `dpl_KBuAFJQ3N6psmkS3Wa45Y5FjmVyZ`. [BookMyHour](https://bookmyhour.vercel.app) · [Registro del despliegue](https://vercel.com/arrow-apps/turnia/qJzeoZr5mWiLSSsrU9m5pWniSnBi)
+
+## Ciclo 5 · coherencia de disponibilidad y avisos de reservas
+
+Base local `a272935`. Se revisaron el historial, README, inventario de rutas, modelo Prisma y pruebas, con foco en los flujos de agenda, titular y SUPERADMIN. El producto admite una agenda por negocio con reservas individuales, grupales y por comensales, acceso verificado por correo, QR, informes y moderación reversible. El portal de clases mantiene sus propios roles. El embudo global se calcula sobre registros conservados.
+
+### Cambios completados
+
+- **P1. Gestión de turnos.** El titular recibe un aviso en español, inglés o catalán cuando un turno ya no se puede abrir, cerrar o eliminar. Por ejemplo, si se reabre en otra pestaña antes de que llegue la solicitud de borrado, se conserva y el panel muestra el estado actualizado.
+- **P1. Formularios de reserva.** Un formulario antiguo que apunta a una agenda inexistente lleva al 404 localizado. Un identificador inválido lleva a la portada del idioma. La validación ocurre antes de operar sobre la agenda.
+- **P1/P2. Backoffice.** Al suspender un negocio, sus turnos dejan de aparecer en la métrica, el filtro y la ficha como abiertos. Las solicitudes futuras siguen en la cola y la reactivación recupera los turnos que sigan abiertos. El indicador operativo puede incluir turnos llenos o fuera del plazo de reserva.
+- **P0. Regresión de permisos.** Las pruebas cubren la cancelación con otra identidad, el alcance por negocio y el rechazo de acciones reservadas al titular cuando actúa un cliente. Square también separa la recepción pública de reservas de la gestión interna de citas. [Square Appointments](https://squareup.com/help/us/en/article/5351-manage-your-square-appointments-account-settings)
+
+### Validación y límites
+
+- 48 pruebas aprobadas con PostgreSQL temporal. Build de producción con TypeScript en una copia sin archivos de entorno del proyecto. Lint de los archivos TypeScript tocados y `git diff --check` correctos. El lint global detectó 88 errores y 6 avisos fuera de los archivos modificados. `npm audit` no pudo resolver el registro npm.
+- Chrome con datos sintéticos. Se comprobó el intento de eliminar un turno reabierto desde otra pestaña, la retirada y recuperación del negocio en el filtro de abiertos, la reserva sin cuenta, la cancelación, el informe y su CSV. El flujo de agenda y el backoffice se probaron a 390 px y el informe a 1280 px. También se verificaron los envíos con identificador inválido o agenda inexistente, y el 404, canonical, Open Graph, `noindex` y `no-store` de las agendas en los tres idiomas.
+- Este ciclo mejora la fiabilidad de los avisos y la lectura del embudo. El efecto en captación, reservas completadas y retención queda por medir.
+- La revisión queda en el diff local y no requiere migraciones ni servicios nuevos. Para aprobar, revisar el diff y repetir `npm test` con loopback y `npm run build` en un entorno aislado. En el panel, cerrar un turno vacío, abrirlo desde otra pestaña y solicitar su eliminación en la primera. En el backoffice, suspender y reactivar un negocio de pruebas con un turno futuro y comprobar el filtro de abiertos.
+
+### Backlog priorizado
+
+1. **P0.** Completar la auditoría de dependencias con acceso al registro. Ampliar la validación de cambios de rol simultáneos a escrituras administrativas.
+2. **P1.** Evaluar reprogramación con traslado atómico de la plaza y comprobar agenda, formularios y paneles con lector de pantalla.
+3. **P2.** Medir el tiempo desde registro hasta publicación y primera reserva por cohorte. Definir el flujo de soporte antes de añadir asignación y seguimiento al backoffice.
+4. **P3.** Medir Core Web Vitals y definir publicación voluntaria antes de indexar agendas o añadir datos estructurados.
+
+### Publicación del ciclo 5 · 25 de diciembre de 2026
+
+Tras la aprobación del titular, Vercel compiló y promovió `dpl_2Q2ZLPWchyj9PQhqJN4sompoPkXF`. El build validó el entorno y omitió las migraciones. Se verificaron en el candidato y en el dominio público las tres portadas con canonical, los 404 localizados con `noindex`, robots, sitemap y la redirección del backoffice anónimo. El dominio público apunta al nuevo despliegue. El despliegue anterior es `dpl_937ZW5UYA73AU3JnkyYZsAvaroLw`. [BookMyHour](https://bookmyhour.vercel.app) · [Registro del despliegue](https://vercel.com/arrow-apps/turnia/2Q2ZLPWchyj9PQhqJN4sompoPkXF)

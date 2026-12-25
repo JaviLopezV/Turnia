@@ -30,7 +30,7 @@ export async function businessOverview(
     const stages = {
       all: {},
       withoutSlots: { slots: { none: {} } },
-      upcoming: { slots: { some: upcoming } },
+      upcoming: { suspendedAt: null, slots: { some: upcoming } },
       pending: { slots: { some: pending } },
       suspended: { suspendedAt: { not: null } },
     } satisfies Record<BusinessFilter, Prisma.BusinessWhereInput>;
@@ -77,7 +77,7 @@ export async function businessOverview(
       businesses: businesses.map(({ _count, slots, ...business }) => ({
         ...business,
         services: _count.services,
-        upcomingSlots: _count.slots,
+        upcomingSlots: business.suspendedAt ? 0 : _count.slots,
         pendingReview: slots.length > 0,
       })),
     };
@@ -111,8 +111,8 @@ export async function platformBusinessDetail(userId: string, slug: string, now =
     const future = { ...slot, start: { gt: now } };
     const upcoming = { ...future, open: true };
     const [openSlots, nextSlot, pending, accepted] = await Promise.all([
-      tx.slot.count({ where: upcoming }),
-      tx.slot.findFirst({
+      business.suspendedAt ? 0 : tx.slot.count({ where: upcoming }),
+      business.suspendedAt ? null : tx.slot.findFirst({
         where: upcoming,
         orderBy: { start: "asc" },
         select: { start: true },
