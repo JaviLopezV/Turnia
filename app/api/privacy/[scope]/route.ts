@@ -25,7 +25,7 @@ export async function GET(
   return Response.json(await exportData(scope, user.id), {
     headers: {
       ...headers,
-      "Content-Disposition": 'attachment; filename="turnia-' + scope + '.json"',
+      "Content-Disposition": 'attachment; filename="bookmyhour-' + scope + '.json"',
     },
   });
 }

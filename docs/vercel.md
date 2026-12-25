@@ -1,11 +1,11 @@
-# Publicar Turnia
+# Publicar BookMyHour
 
 Usa un proyecto nuevo en Vercel (Hobby solo para pruebas personales sin uso comercial) con el repositorio JaviLopezV/Turnia. Mantén separado personal-and-pilates y sus credenciales. Importar el proyecto puede iniciar el primer despliegue. Hazlo cuando vayas a publicar.
 
 ## Antes del primer despliegue
 
-1. Prepara un dominio, un PostgreSQL vacío dedicado a Turnia con copias de seguridad y una base Redis de Upstash. Elige regiones cercanas entre sí. Para las funciones usa la conexión PostgreSQL con pool y TLS en DATABASE_URL.
-2. Para Gmail activa la verificación en dos pasos y genera una [contraseña de aplicación](https://myaccount.google.com/apppasswords) para Turnia. Usa smtp.gmail.com, puerto 465 y SMTP_SECURE=true. En SMTP_USER escribe la dirección completa y en SMTP_FROM usa el formato `Turnia <usuario@gmail.com>` con esa misma dirección. Guarda la contraseña de aplicación sin espacios en SMTP_PASS. Nunca uses la contraseña habitual. En Vercel introduce los valores sin comillas exteriores.
+1. Prepara un dominio, un PostgreSQL vacío dedicado a BookMyHour con copias de seguridad y una base Redis de Upstash. Elige regiones cercanas entre sí. Para las funciones usa la conexión PostgreSQL con pool y TLS en DATABASE_URL.
+2. Para Gmail activa la verificación en dos pasos y genera una [contraseña de aplicación](https://myaccount.google.com/apppasswords) para BookMyHour. Usa smtp.gmail.com, puerto 465 y SMTP_SECURE=true. En SMTP_USER escribe la dirección completa y en SMTP_FROM usa el formato `BookMyHour <usuario@gmail.com>` con esa misma dirección. Guarda la contraseña de aplicación sin espacios en SMTP_PASS. Nunca uses la contraseña habitual. En Vercel introduce los valores sin comillas exteriores.
 3. Genera NEXTAUTH*SECRET y CRON_SECRET por separado ejecutando dos veces `openssl rand -hex 32`. Configura las tres URL públicas con el mismo origen HTTPS sin barra final. Completa el titular y correo de contacto reales y revisa los textos legales. Solo las variables NEXT_PUBLIC* son públicas.
 4. Incluye las migraciones de prisma/migrations en Git junto con los cambios de esquema. Verifica la rama de Neon y las copias de seguridad antes de publicar.
 
@@ -25,7 +25,7 @@ Para revertir la aplicación recupera el despliegue anterior compatible con el e
 
 El despliegue no crea tareas automáticas. Configura una sola tarea por entorno cuando dispongas de una URL HTTPS accesible desde Internet. En desarrollo local sigue funcionando instrumentation.ts.
 
-1. En [cron-job.org](https://cron-job.org/) crea una tarea llamada Turnia con método GET y URL `https://<dominio>/api/cron/reminders`. Usa el dominio definitivo sin redirecciones.
+1. En [cron-job.org](https://cron-job.org/) crea una tarea llamada BookMyHour con método GET y URL `https://<dominio>/api/cron/reminders`. Usa el dominio definitivo sin redirecciones.
 2. Selecciona cada cinco minutos (`*/5 * * * *`). En las opciones avanzadas añade la cabecera `Authorization` con valor `Bearer <CRON_SECRET>`. Sustituye el marcador por el secreto del entorno, sin los signos angulares. El programador almacenará esa credencial. Nunca la incluyas en la URL. Si cambias de proveedor, rótala.
 3. Activa los avisos de error. Prueba primero con datos de prueba. Una ejecución autenticada puede enviar correos reales. Espera HTTP 200 con processed, failed y pending. Un 401 indica que falta autorización y un 503 indica fallos de envío.
 4. Comprueba el historial tras cinco minutos. Si desactivas el entorno, pausa también la tarea.

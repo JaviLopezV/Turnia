@@ -103,7 +103,7 @@ export default async function Report(props: {
           </h2>
           <a
             className="cta light"
-            download={`turnia-${year}${month ? "-" + month : ""}.csv`}
+            download={`bookmyhour-${year}${month ? "-" + month : ""}.csv`}
             href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
           >
             {t("Descargar CSV")}

@@ -125,7 +125,7 @@ export async function sendCustomerCode(
   try {
     await mail(
       email,
-      "Turnia · " + operation,
+      operation,
       operation + " · " + code + ". " + warning,
     );
   } catch {

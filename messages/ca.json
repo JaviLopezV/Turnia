@@ -3,7 +3,7 @@
     "shortButton": "Instal·lar",
     "insecure": "Per instal·lar l'aplicació, obre aquesta pàgina amb una connexió segura (HTTPS). Si hi accedeixes des del mòbil mitjançant una IP local amb HTTP, la instal·lació automàtica no està disponible.",
     "button": "Instal·lar aplicació",
-    "title": "Instal·la Turnia",
+    "title": "Instal·la BookMyHour",
     "ios": "Obre aquesta pàgina a Safari, prem Compartir i selecciona «Afegir a la pantalla d'inici». Si apareix «Obrir com a app web», activa-ho i prem «Afegir».",
     "android": "Obre aquesta pàgina a Chrome i busca «Instal·lar aplicació» o «Afegir a la pantalla d'inici» al menú ⋮. Si no apareix, la instal·lació no està disponible en aquest navegador o l'aplicació ja està instal·lada.",
     "close": "Entesos"
@@ -149,7 +149,7 @@
       "cookies": "Galetes",
       "useTerms": "Termes d'ús",
       "termsAndConditions": "Termes i condicions",
-      "copyright": "© {year} Turnia"
+      "copyright": "© {year} BookMyHour"
     }
   },
   "foLayout": {
@@ -162,12 +162,12 @@
       "bookings": "Les meves reserves",
       "openMenuAria": "Obrir el menú de navegació"
     },
-    "brand": "Turnia",
+    "brand": "BookMyHour",
     "mobileNavigation": "Navegació principal"
   },
   "boLayout": {
     "legacyPortal": "Portal de classes",
-    "drawerTitle": "Turnia",
+    "drawerTitle": "BookMyHour",
     "nav": {
       "businesses": "Negocis",
       "users": "Usuaris",
@@ -954,9 +954,9 @@
     "privacy": "Privacitat",
     "terms": "Termes i condicions",
     "home": {
-      "eyebrow": "Turnia",
+      "eyebrow": "BookMyHour",
       "title": "Portal de classes",
-      "body": "Aquest portal té comptes i saldos propis. Per reservar amb un negoci de Turnia, obre l’enllaç que t’ha enviat el centre."
+      "body": "Aquest portal té comptes i saldos propis. Per reservar amb un negoci de BookMyHour, obre l’enllaç que t’ha enviat el centre."
     },
     "services": {
       "eyebrow": "Els nostres serveis",
@@ -977,8 +977,8 @@
     },
     "about": {
       "eyebrow": "Sobre nosaltres",
-      "title": "Sobre Turnia",
-      "body": "Turnia permet publicar horaris i gestionar reserves. Cada negoci té un enllaç propi i una agenda independent del portal de classes."
+      "title": "Sobre BookMyHour",
+      "body": "BookMyHour permet publicar horaris i gestionar reserves. Cada negoci té un enllaç propi i una agenda independent del portal de classes."
     },
     "contact": {
       "eyebrow": "Parlem",

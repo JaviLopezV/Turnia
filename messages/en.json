@@ -3,7 +3,7 @@
     "shortButton": "Install",
     "insecure": "To install the app, open this page over a secure connection (HTTPS). Automatic installation is unavailable when accessing a local IP address over HTTP from your phone.",
     "button": "Install app",
-    "title": "Install Turnia",
+    "title": "Install BookMyHour",
     "ios": "Open this page in Safari, tap Share and select “Add to Home Screen”. If “Open as Web App” appears, enable it and tap “Add”.",
     "android": "Open this page in Chrome and look for “Install app” or “Add to Home screen” in the ⋮ menu. If neither appears, installation is unavailable in this browser or the app is already installed.",
     "close": "Got it"
@@ -149,7 +149,7 @@
       "cookies": "Cookies",
       "useTerms": "Terms of use",
       "termsAndConditions": "Terms and conditions",
-      "copyright": "© {year} Turnia"
+      "copyright": "© {year} BookMyHour"
     }
   },
   "foLayout": {
@@ -162,12 +162,12 @@
       "bookings": "My bookings",
       "openMenuAria": "open navigation menu"
     },
-    "brand": "Turnia",
+    "brand": "BookMyHour",
     "mobileNavigation": "Main navigation"
   },
   "boLayout": {
     "legacyPortal": "Class portal",
-    "drawerTitle": "Turnia",
+    "drawerTitle": "BookMyHour",
     "nav": {
       "businesses": "Businesses",
       "users": "Users",
@@ -954,9 +954,9 @@
     "privacy": "Privacy",
     "terms": "Terms and conditions",
     "home": {
-      "eyebrow": "Turnia",
+      "eyebrow": "BookMyHour",
       "title": "Class portal",
-      "body": "This portal has separate accounts and credits. To book with a Turnia business, open the link sent by the business."
+      "body": "This portal has separate accounts and credits. To book with a BookMyHour business, open the link sent by the business."
     },
     "services": {
       "eyebrow": "Our services",
@@ -977,8 +977,8 @@
     },
     "about": {
       "eyebrow": "About us",
-      "title": "About Turnia",
-      "body": "Turnia helps businesses publish schedules and manage bookings. Each business has its own link and calendar separate from the class portal."
+      "title": "About BookMyHour",
+      "body": "BookMyHour helps businesses publish schedules and manage bookings. Each business has its own link and calendar separate from the class portal."
     },
     "contact": {
       "eyebrow": "Let’s talk",

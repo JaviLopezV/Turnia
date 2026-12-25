@@ -169,3 +169,9 @@ Base local `a272935`. Se revisaron el historial, README, inventario de rutas, mo
 ### Publicación del ciclo 5 · 25 de diciembre de 2026
 
 Tras la aprobación del titular, Vercel compiló y promovió `dpl_2Q2ZLPWchyj9PQhqJN4sompoPkXF`. El build validó el entorno y omitió las migraciones. Se verificaron en el candidato y en el dominio público las tres portadas con canonical, los 404 localizados con `noindex`, robots, sitemap y la redirección del backoffice anónimo. El dominio público apunta al nuevo despliegue. El despliegue anterior es `dpl_937ZW5UYA73AU3JnkyYZsAvaroLw`. [BookMyHour](https://bookmyhour.vercel.app) · [Registro del despliegue](https://vercel.com/arrow-apps/turnia/2Q2ZLPWchyj9PQhqJN4sompoPkXF)
+
+## Unificación de marca
+
+- Los correos automáticos de la agenda usan el nombre configurado de la plataforma, con BookMyHour como valor predeterminado. Se revisaron también los textos visibles, los nombres de descarga y la configuración de ejemplo.
+- Se preservan las claves internas de cookies y caché para mantener la compatibilidad con los navegadores instalados. Las traducciones jurídicas se actualizan al mostrarse y se conserva el contenido fuente usado por la versión de aceptación.
+- Pasaron 48 pruebas, el build de producción, TypeScript y el lint de los archivos TypeScript tocados. En Chrome se verificaron páginas públicas en español, inglés y catalán y el manifiesto. El flujo de restablecimiento de un negocio sintético generó en el buzón local el asunto «BookMyHour · Restablece tu contraseña».

@@ -1,3 +1,4 @@
+import { platform } from "./platform";
 import { currentAcceptance } from "./legal";
 import { allowedBusiness, isRestaurant, nonMedical } from "./sectors";
 import { agendaText, partyLabel } from "./agenda-language";
@@ -10,11 +11,12 @@ import { hour, labels } from "./protection";
 export const localInbox =
   process.env.NODE_ENV === "development" && !process.env.SMTP_HOST;
 export async function mail(to: string, subject: string, text: string) {
+  const brandedSubject = `${platform.name} · ${subject}`;
   if (localInbox) {
     await mkdir(".local", { mode: 0o700, recursive: true });
     await appendFile(
       ".local/mail.jsonl",
-      JSON.stringify({ date: new Date(), to, subject, text }) + "\n",
+      JSON.stringify({ date: new Date(), to, subject: brandedSubject, text }) + "\n",
       { mode: 0o600 },
     );
     return;
@@ -38,7 +40,7 @@ export async function mail(to: string, subject: string, text: string) {
       connectionTimeout: 8000,
       socketTimeout: 10000,
     })
-    .sendMail({ from, to, subject, text });
+    .sendMail({ from, to, subject: brandedSubject, text });
 }
 export async function notifyReservation(id: string, reminder = false) {
   const r = await prisma.reservation.findUniqueOrThrow({
@@ -76,7 +78,7 @@ export async function notifyReservation(id: string, reminder = false) {
   );
   await mail(
     r.email,
-    reminder ? subject : "Turnia · " + t(labels[r.state]),
+    reminder ? subject : t(labels[r.state]),
     [
       b.name,
       t(labels[r.state]),

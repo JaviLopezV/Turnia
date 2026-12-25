@@ -1,3 +1,4 @@
+import { platform } from "@/app/lib/platform";
 import AgendaPasswordField from "../components/AgendaPasswordField";
 import PrivacyPanel from "../PrivacyPanel";
 import { views, localSlot, period } from "@/app/lib/booking-calendar";
@@ -204,9 +205,9 @@ export default async function CustomerPage({
                   {challenge.purpose === "link" && (
                     <p>
                       {L(
-                        "Introduce el código para vincular Google a tu cuenta de Turnia.",
-                        "Enter your code to link Google to your Turnia account.",
-                        "Introdueix el codi per vincular Google al compte de Turnia.",
+                        `Introduce el código para vincular Google a tu cuenta de ${platform.name}.`,
+                        `Enter your code to link Google to your ${platform.name} account.`,
+                        `Introdueix el codi per vincular Google al compte de ${platform.name}.`,
                       )}
                     </p>
                   )}

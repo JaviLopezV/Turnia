@@ -1,8 +1,8 @@
-# Turnia · Registro de actividades de tratamiento · v1
+# BookMyHour · Registro de actividades de tratamiento · v1
 
 Documento de trabajo para la beta española. El titular Javier López Villanueva mantiene este registro y el inventario privado de contratos. Contacto y domicilio vigentes en el aviso legal. Registrar en el expediente interno fecha de aprobación, suplente, representante y DPD si proceden, revisión de necesidad de DPD y EIPD, cambios y próxima revisión. Revisar trimestralmente y antes de incorporar proveedores, nuevas finalidades, sectores o países. No incluir expedientes personales en Git.
 
-## Turnia como responsable
+## BookMyHour como responsable
 
 Inventario inicial conforme al [art. 30.1 RGPD](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679). Las bases propuestas deben validarse para cada relación.
 
@@ -13,7 +13,7 @@ Inventario inicial conforme al [art. 30.1 RGPD](https://eur-lex.europa.eu/legal-
 | Seguridad y prevención de abuso       | Visitantes y usuarios, IP, marcas de tiempo, intentos, cookies y registros técnicos                    | Interés legítimo sujeto a ponderación y medidas de seguridad. Infraestructura y limitador                                                           | Ventanas según ruta. Revisar TTL real de Redis y registros con proveedores. Cron retira autenticación vencida                  |
 | Derechos y gestión de brechas propios | Solicitantes y afectados, correo, identificador, hechos, fechas, actuaciones y respuesta               | Obligación legal. Personal autorizado y autoridad competente cuando proceda                                                                         | Revisar al cerrar, minimizar y fijar fecha de bloqueo y destrucción individual. Expedientes cerrados requieren revisión manual |
 
-## Turnia como encargado
+## BookMyHour como encargado
 
 [Arts. 28 y 30.2 RGPD](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679). Mantener una ficha restringida por cada responsable con razón social, domicilio, contacto, representante, DPD si existe, jurisdicción, referencia del contrato, instrucciones, fechas, medidas y transferencias. Partir de Business y LegalAcceptance, comprobar identidad y poderes aparte. No dar por válidas aceptaciones históricas ausentes.
 

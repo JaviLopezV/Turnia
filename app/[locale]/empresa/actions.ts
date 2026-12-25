@@ -84,7 +84,7 @@ async function sendCode(
               : "Restablece tu contraseña";
       await mail(
         address,
-        "Turnia · " + title,
+        title,
         locale === "en"
           ? `${title} using this code: ${issued.code}\n\nExpires in 10 minutes. Do not share it. Ignore this message if you did not request it.`
           : locale === "ca"
@@ -229,10 +229,10 @@ export async function confirmAccount(form: FormData) {
     await mail(
       result.email,
       locale === "en"
-        ? "Welcome to Turnia"
+        ? "Welcome"
         : locale === "ca"
-          ? "Benvingut a Turnia"
-          : "Turnia · Bienvenido a Turnia",
+          ? "Et donem la benvinguda"
+          : "Te damos la bienvenida",
       [
         locale === "en"
           ? "Your schedule is active. Create your first service and publish slots before sharing your link."

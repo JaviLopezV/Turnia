@@ -39,7 +39,7 @@ export default function Share({ slug, name }: { slug: string; name?: string }) {
     if (!qr.current) return;
     const link = document.createElement("a");
     link.href = qr.current.toDataURL("image/png");
-    link.download = "turnia-" + slug + ".png";
+    link.download = "bookmyhour-" + slug + ".png";
     link.click();
   }
 
