@@ -15,6 +15,7 @@ type Slot = {
   title: string;
   price: string;
   service: string;
+  capacity: number;
   minutes: number;
   free: number;
   mine: boolean;
@@ -27,6 +28,7 @@ function band(s: Slot) {
 
 export default function Calendar({
   slots,
+  business,
   slug,
   verified,
   customerName,
@@ -41,6 +43,7 @@ export default function Calendar({
   children,
 }: {
   slots: Slot[];
+  business: string;
   slug: string;
   verified: boolean;
   customerName?: string;
@@ -83,9 +86,13 @@ export default function Calendar({
   );
   const [date, setDate] = useState(saved?.date ?? slots[0]?.date ?? today);
   const [id, pick] = useState(saved?.id);
-  const [service, setService] = useState("");
+  const [service, setService] = useState(saved?.service ?? "");
+  const [search, setSearch] = useState("");
+  const [name, setName] = useState(customerName ?? "");
   const [part, setPart] = useState(0);
-  const services = new Map(slots.map((s) => [s.service, s.title]));
+  const services = new Map<string, Slot>();
+  for (const s of slots)
+    if (!services.has(s.service)) services.set(s.service, s);
   function matches(s: Slot, filter: string, range: number) {
     return (!filter || s.service === filter) && (!range || band(s) === range);
   }
@@ -107,7 +114,11 @@ export default function Calendar({
     setPart(range);
     const options = slots.filter((s) => matches(s, filter, range));
     if (options.some((slot) => slot.id === id)) return;
-    choose(options.find((slot) => slot.date >= date)?.date ?? options[0]?.date ?? date);
+    choose(
+      options.find((slot) => slot.date >= date)?.date ??
+        options[0]?.date ??
+        date,
+    );
   }
   function navigate(start: string) {
     const target = period(start, view);
@@ -117,7 +128,9 @@ export default function Calendar({
     if (slot.mine) return t("Mi reserva");
     if (slot.closed) return t("Reservas cerradas");
     if (slot.free <= 0) return t("Completo");
-    return slot.free === 1 ? t("1 plaza libre") : slot.free + " " + t("plazas libres");
+    return slot.free === 1
+      ? t("1 plaza libre")
+      : slot.free + " " + t("plazas libres");
   }
   const heading =
     view === "Día"
@@ -177,10 +190,83 @@ export default function Calendar({
         role={managing ? undefined : "tabpanel"}
         aria-labelledby={managing ? undefined : "tab-calendario"}
       >
+        {services.size > 0 && (
+          <div className="catalog">
+            <div className="row">
+              <h2>{t("Servicios")}</h2>
+              {service && (
+                <button
+                  className="light"
+                  onClick={() => changeFilter("", part)}
+                >
+                  {t("Todos los servicios")}
+                </button>
+              )}
+            </div>
+            {services.size > 5 && (
+              <input
+                type="search"
+                aria-label={t("Buscar servicio")}
+                placeholder={t("Buscar servicio")}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            )}
+            <div className="serviceOptions">
+              {Array.from(
+                services,
+                ([key, s]) =>
+                  s.title
+                    .toLocaleLowerCase(locale)
+                    .includes(search.trim().toLocaleLowerCase(locale)) && (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={key === service}
+                      onClick={() =>
+                        changeFilter(service === key ? "" : key, part)
+                      }
+                    >
+                      <b>{s.title}</b>
+                      <span>
+                        {s.minutes} min ·{" "}
+                        {restaurant
+                          ? s.capacity +
+                            " " +
+                            t(s.capacity === 1 ? "comensal" : "comensales")
+                          : s.capacity === 1
+                            ? t("Individual")
+                            : t("Clase grupal")}
+                      </span>
+                      <strong>{s.price}</strong>
+                      <small>
+                        {format(s.date, {
+                          weekday: "short",
+                          day: "numeric",
+                          month: "short",
+                        })}{" "}
+                        · {s.time} · {slotStatus(s)}
+                      </small>
+                    </button>
+                  ),
+              )}
+            </div>
+            {search &&
+              ![...services.values()].some((s) =>
+                s.title
+                  .toLocaleLowerCase(locale)
+                  .includes(search.trim().toLocaleLowerCase(locale)),
+              ) && <p role="status">{t("Sin resultados")}</p>}
+          </div>
+        )}
         <section className="picker" aria-label={t("Disponibilidad")}>
           <div className="row">
             <h2>{managing ? t("Gestionar turnos") : t("Elige tu horario")}</h2>
-            <div className="viewSwitch" role="group" aria-label={t("Vista del calendario")}>
+            <div
+              className="viewSwitch"
+              role="group"
+              aria-label={t("Vista del calendario")}
+            >
               {views.map((v) => (
                 <button
                   key={v}
@@ -193,20 +279,11 @@ export default function Calendar({
             </div>
           </div>
           <div className="filters">
-            <label>
-              {t("Servicio")}
-              <select
-                value={service}
-                onChange={(e) => changeFilter(e.target.value, part)}
-              >
-                <option value="">{t("Todos los servicios")}</option>
-                {Array.from(services, ([key, title]) => (
-                  <option key={key} value={key}>
-                    {title}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <strong>
+              {service
+                ? services.get(service)?.title
+                : t("Todos los servicios")}
+            </strong>
             <label>
               {t("Franja horaria")}
               <select
@@ -260,7 +337,13 @@ export default function Calendar({
                       i === 0 ? { gridColumnStart: offset + 1 } : undefined
                     }
                     disabled={!count}
-                    aria-label={format(d) + ", " + count + " " + t(count === 1 ? "horario" : "horarios")}
+                    aria-label={
+                      format(d) +
+                      ", " +
+                      count +
+                      " " +
+                      t(count === 1 ? "horario" : "horarios")
+                    }
                     aria-pressed={d === date}
                     aria-current={d === today ? "date" : undefined}
                     onClick={() => choose(d)}
@@ -298,7 +381,11 @@ export default function Calendar({
               )}
             </div>
             {!filtered.length && (service || part !== 0) ? (
-              <button type="button" className="resetFilters" onClick={() => changeFilter("", 0)}>
+              <button
+                type="button"
+                className="resetFilters"
+                onClick={() => changeFilter("", 0)}
+              >
                 {t("Limpiar filtros")}
               </button>
             ) : null}
@@ -317,11 +404,15 @@ export default function Calendar({
                             pick(s.id);
                             requestAnimationFrame(() => {
                               summary.current?.focus({ preventScroll: true });
-                              summary.current?.scrollIntoView({ block: "nearest" });
+                              summary.current?.scrollIntoView({
+                                block: "nearest",
+                              });
                             });
                           }}
                         >
-                          <strong>{s.time}</strong> · {s.minutes} min
+                          <div>
+                            <strong>{s.time}</strong> · {s.minutes} min
+                          </div>
                           <span>{s.title}</span>
                           <span>{slotStatus(s)}</span>
                           <span>{s.price}</span>
@@ -351,7 +442,9 @@ export default function Calendar({
               aria-label={t("Tu selección")}
               key={selected.id}
             >
-              <small>{t("Tu selección")}</small>
+              <small>
+                {business} · {t("Tu selección")}
+              </small>
               <h2>{selected.title}</h2>
               <strong>
                 {format(date)} · {selected.time}
@@ -398,7 +491,8 @@ export default function Calendar({
                       {t("Nombre")}
                       <input
                         name="name"
-                        defaultValue={customerName}
+                        value={name}
+                        onChange={(event) => setName(event.target.value)}
                         autoComplete="name"
                         minLength={2}
                         maxLength={90}
@@ -458,13 +552,12 @@ export default function Calendar({
               )}
             </section>
           )}
-          {!managing &&
-            (!verified || !selected || selected.mine) && (
-              <details>
-                <summary>{t("Normas de reserva y cancelación")}</summary>
-                <p className="policyText">{policy}</p>
-              </details>
-            )}
+          {!managing && (!verified || !selected || selected.mine) && (
+            <details>
+              <summary>{t("Normas de reserva y cancelación")}</summary>
+              <p className="policyText">{policy}</p>
+            </details>
+          )}
         </div>
       </div>
       {!managing && (

@@ -26,6 +26,7 @@ export default function CookieBanner() {
 
   return (
     <Box
+      component="aside"
       sx={{
         display: "flex",
         flexDirection: { xs: "column", sm: "row" },

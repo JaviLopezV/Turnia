@@ -29,9 +29,7 @@ export async function guestAction(form: FormData) {
   if ((await owner())?.id === b.id) redirect(path);
   const slot = data.intent === "reserve" ? data.id : data.slot;
   const selected =
-    typeof slot === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(slot)
-      ? slot
-      : "";
+    typeof slot === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(slot) ? slot : "";
   const out = (msg: string): never =>
     redirect(
       path +
@@ -67,7 +65,10 @@ export async function guestAction(form: FormData) {
   if (intent === "reset") {
     jar.delete(key + "-code");
     redirect(
-      path + "?tab=reservas" + (selected ? "&slot=" + selected : "") + "#acceso",
+      path +
+        "?tab=reservas" +
+        (selected ? "&slot=" + selected : "") +
+        "#acceso",
     );
   }
   if (
@@ -158,5 +159,9 @@ export async function guestAction(form: FormData) {
   } catch {
     return out("saved");
   }
-  redirect(path + "?tab=reservas");
+  redirect(
+    path +
+      "?tab=reservas" +
+      (intent === "reserve" ? "&slot=" + selected + "#reservas" : ""),
+  );
 }

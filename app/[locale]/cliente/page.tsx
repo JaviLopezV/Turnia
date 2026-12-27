@@ -1,3 +1,4 @@
+import PanelNav from "../empresa/PanelNav";
 import { platform } from "@/app/lib/platform";
 import AgendaPasswordField from "../components/AgendaPasswordField";
 import PrivacyPanel from "../PrivacyPanel";
@@ -423,7 +424,7 @@ export default async function CustomerPage({
       : [];
   return (
     <Frame>
-      <div className="customer">
+      <div className="customer" data-home={start}>
         <div className="row">
           <div>
             <small>{t("Área de clientes")}</small>
@@ -435,7 +436,7 @@ export default async function CustomerPage({
             </SubmitButton>
           </form>
         </div>
-        <nav aria-label={t("Área de clientes")}>
+        <PanelNav className="accountTabs" current={current} label={t("Área de clientes")}>
           {tabs.map(([id, label]) => (
             <Link
               aria-current={current === id ? "page" : undefined}
@@ -445,7 +446,7 @@ export default async function CustomerPage({
               {label}
             </Link>
           ))}
-        </nav>
+        </PanelNav>
         {notice && (
           <p role="status" className="notice">
             {notice}
@@ -543,6 +544,7 @@ export default async function CustomerPage({
             )}
             {displayed.map(({ id, slot, state, partySize, createdAt }) => (
               <div className="row customerRow" key={id}>
+                <span className="dateTile" aria-hidden="true">{slot.start.toLocaleDateString(locale,{month:"short", timeZone:"Europe/Madrid"})}<b>{localSlot(slot.start).date.slice(-2)}</b></span>
                 <div>
                   <small>{slot.business.name}</small>
                   <h3>{slot.service.title}</h3>

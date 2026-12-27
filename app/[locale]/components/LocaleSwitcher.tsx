@@ -46,7 +46,7 @@ export default function LocaleSwitcher() {
         },
       }}
       value={locale}
-      label={t("language")}
+      label={locale.toUpperCase()+" · "+t("language")}
       disabled={isPending}
       options={routing.locales.map((value) => ({
         value,

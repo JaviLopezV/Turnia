@@ -1,3 +1,4 @@
+import BusinessCover from "../../components/BusinessCover";
 import { customer } from "@/app/lib/customer";
 import { account } from "../../cliente/actions";
 import { allowedBusiness, isRestaurant, nonMedical } from "@/app/lib/sectors";
@@ -13,7 +14,14 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { price } from "@/app/lib/agenda";
-import { guest, hour, currentReservations, reservationLabel, rules, active } from "@/app/lib/protection";
+import {
+  guest,
+  hour,
+  currentReservations,
+  reservationLabel,
+  rules,
+  active,
+} from "@/app/lib/protection";
 import { localInbox } from "@/app/lib/guest-mail";
 import { guestAction } from "@/app/lib/guest-actions";
 import { Frame, Notice } from "../../empresa/ui";
@@ -66,7 +74,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = agendaText(locale);
   const title = b.name + " | " + platform.name;
   const description =
-    !b.suspendedAt && allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms)
+    !b.suspendedAt &&
+    allowedBusiness(b) &&
+    b.acceptances.length > 0 &&
+    nonMedical(b.terms)
       ? t("Consulta horarios y reserva con tu correo, sin crear una cuenta.")
       : t("Consulta la agenda del negocio.");
   const url =
@@ -89,7 +100,10 @@ export default async function Agenda({ params, searchParams }: Props) {
   if (!b?.name) notFound();
   const restaurant = isRestaurant(b.sector);
   const accepting =
-    !b.suspendedAt && allowedBusiness(b) && b.acceptances.length > 0 && nonMedical(b.terms);
+    !b.suspendedAt &&
+    allowedBusiness(b) &&
+    b.acceptances.length > 0 &&
+    nonMedical(b.terms);
   const jar = await cookies();
   const key = "visit-" + b.id;
   const isOwner = (await owner())?.id === b.id;
@@ -132,8 +146,7 @@ export default async function Agenda({ params, searchParams }: Props) {
     }))
     .filter(
       (s) =>
-        managing ||
-        (accepting && nonMedical(s.service.title) && s.free > 0),
+        managing || (accepting && nonMedical(s.service.title) && s.free > 0),
     );
   const include = { slot: { include: { service: true } } };
   const [mine, history] = user
@@ -180,6 +193,8 @@ export default async function Agenda({ params, searchParams }: Props) {
         </time>
         <div className="visitInfo">
           <h3>{service.title}</h3>
+          <small>{price(service, locale, restaurant)}</small>
+          <br />
           <span>
             <b>
               {localSlot(start).time} – {localSlot(end).time}
@@ -242,28 +257,30 @@ export default async function Agenda({ params, searchParams }: Props) {
   }
   return (
     <Frame>
-      <div className="bookingIntro">
-        <small>{t(b.sector)}</small>
-        <div className="row">
-          <h1>{businessName}</h1>
-          {me && (
-            <form action={account}>
-              {hidden}
-              <SubmitButton
-                className="light"
-                value={favorite ? "unstar" : "star"}
-              >
-                {favorite
-                  ? "★ " + t("Quitar de favoritos")
-                  : "☆ " + t("Añadir a favoritos")}
-              </SubmitButton>
-            </form>
-          )}
+      <BusinessCover sector={b.sector}>
+        <div className="bookingIntro">
+          <small>{t(b.sector)}</small>
+          <div className="row">
+            <h1>{businessName}</h1>
+            {me && (
+              <form action={account}>
+                {hidden}
+                <SubmitButton
+                  className="light"
+                  value={favorite ? "unstar" : "star"}
+                >
+                  {favorite
+                    ? "★ " + t("Quitar de favoritos")
+                    : "☆ " + t("Añadir a favoritos")}
+                </SubmitButton>
+              </form>
+            )}
+          </div>
+          <p>
+            {t("Contacto del centro ·")} {b.contact}
+          </p>
         </div>
-        <p>
-          {t("Contacto del centro ·")} {b.contact}
-        </p>
-      </div>
+      </BusinessCover>
       <Notice msg={msg} />
       {!accepting && (
         <p className="notice">
@@ -293,6 +310,7 @@ export default async function Agenda({ params, searchParams }: Props) {
         </div>
       )}
       <Calendar
+        business={businessName}
         managing={managing}
         restaurant={restaurant}
         startOnBookings={tab === "reservas"}
@@ -309,7 +327,11 @@ export default async function Agenda({ params, searchParams }: Props) {
         verified={!!user}
         customerName={me?.name}
         preference={me?.calendarView}
-        initial={slot}
+        initial={
+          tab === "reservas" && mine.some((r) => r.slotId === slot)
+            ? undefined
+            : slot
+        }
         revision={b.revision}
         policy={rules(b, locale)}
         today={localSlot(now).date}
@@ -317,6 +339,7 @@ export default async function Agenda({ params, searchParams }: Props) {
           id: s.id,
           service: s.serviceId,
           title: s.service.title,
+          capacity: s.service.capacity,
           minutes: s.service.minutes,
           price: price(s.service, locale, restaurant),
           closed: !s.open,
@@ -358,6 +381,46 @@ export default async function Agenda({ params, searchParams }: Props) {
                   </Link>
                 </p>
               )}
+              {mine
+                .filter((r) => r.slotId === slot)
+                .map((r) => (
+                  <div
+                    key={r.id}
+                    role="status"
+                    className="receiptBanner"
+                    data-pending={r.state === "REQUESTED"}
+                  >
+                    <h2>{t(reservationLabel(r.state, r.slot.start, now))}</h2>
+                    <strong>
+                      {businessName} · {r.slot.service.title}
+                    </strong>
+                    <p>
+                      {r.slot.start.toLocaleDateString(locale, {
+                        ...dateOptions,
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}{" "}
+                      · {localSlot(r.slot.start).time} ·{" "}
+                      {price(r.slot.service, locale, restaurant)}
+                    </p>
+                    {r.state === "REQUESTED" && (
+                      <p>
+                        {t(
+                          "Una solicitud pendiente no ocupa plaza. Comprueba el estado en Mis reservas.",
+                        )}
+                      </p>
+                    )}
+                    {r.conditions && (
+                      <details>
+                        <summary>{t("Condiciones aceptadas")}</summary>
+                        <p className="policyText">{r.conditions}</p>
+                      </details>
+                    )}
+                    <a href={"#visit-" + r.id}>{t("Mi reserva")} ↓</a>
+                  </div>
+                ))}
               <div className="visitList">
                 {mine.length ? (
                   mine.map(appointment)

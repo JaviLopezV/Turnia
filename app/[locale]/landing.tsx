@@ -55,12 +55,12 @@ export async function Landing({ locale }: { locale: string }) {
             </Link>
           </div>
         </header>
-        <div className="hero" id="main-content" tabIndex={-1}>
+        <div className="hero" role="region" aria-labelledby="landing-title" id="main-content" tabIndex={-1}>
           <div className="pitch">
             <span className="kicker">
               <i /> {t("Citas y clases para negocios no sanitarios")}
             </span>
-            <h1>
+            <h1 id="landing-title">
               {t("Reservas online")}
               <br />
               <em>{t("para tu negocio")}</em>

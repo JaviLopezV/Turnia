@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import Link from "next/link";
 import Book from "@mui/icons-material/EventAvailableOutlined";
+import BusinessCover from "./components/BusinessCover";
 import Store from "@mui/icons-material/StorefrontOutlined";
 import Person from "@mui/icons-material/PhoneIphoneOutlined";
 import Pilates from "@mui/icons-material/SelfImprovementOutlined";
@@ -213,8 +214,7 @@ function Experience({
         )}
 
         <div className={styles.panel}>
-          <div className={styles.panelTitle}>
-            <Book aria-hidden="true" />
+          <BusinessCover sector={business.sector}>
             <div>
               <h3>{name}</h3>
               <p>
@@ -226,9 +226,9 @@ function Experience({
                 · {t("Datos ficticios")}
               </p>
             </div>
-          </div>
+          </BusinessCover>
 
-          <div className={styles.agenda}>
+          <div className={styles.agenda} data-owner={mode==="business"}>
             <div>
               <ul className={styles.slots}>
                 {slots.map((slot) => {

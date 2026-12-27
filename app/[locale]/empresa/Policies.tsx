@@ -45,77 +45,86 @@ export default async function Policies({ businessId }: { businessId: string }) {
       <details>
         <summary>{t("Configurar límites y cancelaciones")}</summary>
         <form className="stack" action={manage}>
-          <div className="pair">
-            {fields.map(([name, title, min, max]) => (
-              <label key={name}>
-                {t(title)}
-                <input
-                  name={name}
-                  type="number"
-                  defaultValue={b[name]}
-                  min={min}
-                  max={max}
-                  required
-                />
-              </label>
-            ))}
-          </div>
-          <small>
-            {t(
-              "Los límites se aplican por correo en este negocio. Con 0 horas de antelación se permite reservar hasta el inicio. Con 0 horas de aviso ninguna cancelación previa se marca como tardía.",
-            )}
-          </small>
-          <label className="check">
-            <input
-              type="checkbox"
-              name="review"
-              value="yes"
-              defaultChecked={b.review}
-            />
-            {t("Revisar todas las solicitudes antes de confirmar")}
-          </label>
-          <small>
-            {t(
-              "Las pendientes cuentan para los límites del cliente y no ocupan plaza. Si desactivas esta opción, se confirman automáticamente las reservas que cumplen los requisitos, salvo cuando se alcanza el umbral de ausencias.",
-            )}
-          </small>
-          <label className="check">
-            <input
-              type="checkbox"
-              name="reminders"
-              value="yes"
-              defaultChecked={b.reminders}
-            />
-            {t("Enviar un recordatorio en las 24 horas previas")}
-          </label>
-          <small>
-            {t(
-              "Solo para reservas confirmadas creadas hace más de una hora. El envío depende del correo y del proceso de recordatorios. No sustituye a la confirmación.",
-            )}
-          </small>
-          <label>
-            {t("Condiciones adicionales visibles para el cliente")}
-            <textarea
-              name="terms"
-              maxLength={500}
-              defaultValue={b.terms}
-              rows={4}
-              placeholder={t(
-                "Explica cómo gestionar pagos, cambios o devoluciones con el centro.",
+          <fieldset className="stack">
+            <legend>{t("Reservas")}</legend>
+            <div className="pair">
+              {fields.map(([name, title, min, max]) => (
+                <label key={name}>
+                  {t(title)}
+                  <input
+                    name={name}
+                    type="number"
+                    defaultValue={b[name]}
+                    min={min}
+                    max={max}
+                    required
+                  />
+                </label>
+              ))}
+            </div>
+            <small>
+              {t(
+                "Los límites se aplican por correo en este negocio. Con 0 horas de antelación se permite reservar hasta el inicio. Con 0 horas de aviso ninguna cancelación previa se marca como tardía.",
               )}
-            />
-          </label>
-          <small>
-            {t(
-              "Los cambios se aplican a nuevas reservas. Las cancelaciones tardías quedan registradas. No se cobran penalizaciones ni se emiten reembolsos.",
-            )}
-          </small>
-          <label className="check">
-            <input required type="checkbox" name="ack" value="yes" />
-            {t(
-              "Entiendo que la verificación no garantiza la asistencia y que el centro gestiona los cobros.",
-            )}
-          </label>
+            </small>
+            <label className="check">
+              <input
+                type="checkbox"
+                name="review"
+                value="yes"
+                defaultChecked={b.review}
+              />
+              {t("Revisar todas las solicitudes antes de confirmar")}
+            </label>
+            <small>
+              {t(
+                "Las pendientes cuentan para los límites del cliente y no ocupan plaza. Si desactivas esta opción, se confirman automáticamente las reservas que cumplen los requisitos, salvo cuando se alcanza el umbral de ausencias.",
+              )}
+            </small>
+          </fieldset>
+          <fieldset className="stack">
+            <legend>{t("Avisos y recordatorios")}</legend>
+            <label className="check">
+              <input
+                type="checkbox"
+                name="reminders"
+                value="yes"
+                defaultChecked={b.reminders}
+              />
+              {t("Enviar un recordatorio en las 24 horas previas")}
+            </label>
+            <small>
+              {t(
+                "Solo para reservas confirmadas creadas hace más de una hora. El envío depende del correo y del proceso de recordatorios. No sustituye a la confirmación.",
+              )}
+            </small>
+          </fieldset>
+          <fieldset className="stack">
+            <legend>{t("Condiciones de reserva")}</legend>
+            <label>
+              {t("Condiciones adicionales visibles para el cliente")}
+              <textarea
+                name="terms"
+                maxLength={500}
+                defaultValue={b.terms}
+                rows={4}
+                placeholder={t(
+                  "Explica cómo gestionar pagos, cambios o devoluciones con el centro.",
+                )}
+              />
+            </label>
+            <small>
+              {t(
+                "Los cambios se aplican a nuevas reservas. Las cancelaciones tardías quedan registradas. No se cobran penalizaciones ni se emiten reembolsos.",
+              )}
+            </small>
+            <label className="check">
+              <input required type="checkbox" name="ack" value="yes" />
+              {t(
+                "Entiendo que la verificación no garantiza la asistencia y que el centro gestiona los cobros.",
+              )}
+            </label>
+          </fieldset>
           <SubmitButton value="policy">{t("Guardar políticas")}</SubmitButton>
         </form>
       </details>

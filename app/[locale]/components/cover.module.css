@@ -1,0 +1,62 @@
+.cover {
+  --sand: #f3ebdf;
+  --sun: #df8b60;
+  --hill: #c6c9aa;
+  --ridge: #769384;
+  --ink: #224d44;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 38px);
+  background: var(--sand);
+  color: var(--ink);
+}
+.cover[data-variant="1"] {
+  --sand: #fbedeb;
+  --sun: #ffad69;
+  --hill: #efbdad;
+  --ridge: #bf6861;
+  --ink: #702e48;
+}
+.cover[data-variant="2"] {
+  --sand: #ecebff;
+  --sun: #ffb35f;
+  --hill: #c1bafc;
+  --ridge: #7767ce;
+  --ink: #392983;
+}
+.cover > div {
+  max-width: 57%;
+}
+.cover > svg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 45%;
+  height: 100%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+.cover > div :is(p, small) {
+  color: inherit;
+}
+@media (max-width: 640px) {
+  .cover {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  .cover > div {
+    max-width: 100%;
+  }
+  .cover > svg {
+    width: 37%;
+    height: 68px;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 48%),
+      linear-gradient(0deg, transparent, #000 55%);
+    mask-composite: intersect;
+  }
+  .cover > div :is(h1, h3, small) {
+    max-width: 76%;
+  }
+}

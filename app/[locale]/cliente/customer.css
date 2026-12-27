@@ -96,3 +96,73 @@
   background: var(--turnia-violet);
   color: white;
 }
+.agenda .customer nav {
+  gap: 4px;
+  padding-block: 6px;
+  border-block: 1px solid var(--turnia-line);
+  margin: 18px 0;
+}
+.agenda .customer nav a {
+  font-size: 14px;
+  border-radius: 24px;
+  min-height: 44px;
+}
+.agenda .customer section {
+  box-shadow: var(--shadow);
+}
+.agenda .customerRow .dateTile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 60px;
+  padding: 8px;
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+.dateTile b {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.agenda .customer[data-home="true"] section:first-of-type {
+  background: linear-gradient(105deg, #ede9ff, #fffbf6);
+  border: 0;
+}
+.agenda .customer[data-home="true"] .dateTile {
+  background: white;
+}
+.agenda .customer[data-home="true"] .customerRow h3 {
+  font-size: 24px;
+}
+.agenda .customerRow > a:last-child {
+  padding: 10px 14px;
+  background: var(--turnia-violet);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .agenda .customer nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: 6px;
+  }
+  .agenda .customer nav a {
+    flex: none;
+    padding-inline: 14px;
+  }
+  .agenda .customer .customerRow > div {
+    flex: 1 1 55%;
+  }
+  .agenda .customer .customerRow {
+    gap: 12px;
+  }
+  .agenda .customer h2 {
+    font-size: 21px;
+  }
+}

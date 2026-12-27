@@ -1,0 +1,82 @@
+"use client";
+import { useActionState } from "react";
+import Link from "next/link";
+import { useLocale } from "next-intl";
+import { agendaText } from "@/app/lib/agenda-language";
+import { searchDirectory } from "./directory-actions";
+
+type Results = Awaited<ReturnType<typeof searchDirectory>>;
+
+export default function Directory({ initial }: { initial: Results }) {
+  const t = agendaText(useLocale());
+  const [{ index, more, q, customers }, submit, pending] = useActionState(
+    async (_: Results, data: FormData) => searchDirectory(data),
+    initial,
+  );
+  return (
+    <section className="directory" aria-busy={pending}>
+      <h2>{t("Clientes")}</h2>
+      <form
+        id="directorySearch"
+        action={submit}
+        role="search"
+        className="tools"
+      >
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          maxLength={90}
+          autoComplete="off"
+          aria-label={t("Nombre o correo")}
+          placeholder={t("Nombre o correo")}
+        />
+        <button className="light" disabled={pending}>
+          {pending ? t("Cargando…") : t("Buscar")}
+        </button>
+      </form>
+      {!customers.length && <p role="status">{t("Sin resultados")}</p>}
+      {customers.map(({ name, email, visits }) => (
+        <details key={email}>
+          <summary>
+            {name} · {visits.length}
+            <small>{email}</small>
+          </summary>
+          {visits.map((visit) => (
+            <Link className="summaryLine" key={visit.id} href={visit.href}>
+              <span>
+                {visit.title}
+                <small>{visit.date}</small>
+              </span>
+              {visit.state} →
+            </Link>
+          ))}
+        </details>
+      ))}
+      <div className="row">
+        {index > 0 && (
+          <button
+            form="directorySearch"
+            name="page"
+            value={index - 1}
+            className="light"
+            disabled={pending}
+          >
+            ← {t("Atrás")}
+          </button>
+        )}
+        {more && (
+          <button
+            form="directorySearch"
+            name="page"
+            value={index + 1}
+            className="light"
+            disabled={pending}
+          >
+            {t("Siguiente")} →
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}

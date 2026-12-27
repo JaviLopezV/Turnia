@@ -57,7 +57,9 @@ export function Frame({
           )}
         </div>
       </header>
-      <main id="main-content" tabIndex={-1}>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
     </div>
   );
 }
@@ -72,14 +74,24 @@ export function Action({
   history?: boolean;
   children: React.ReactNode;
 }) {
-  return (
+  const t = agendaText(useLocale());
+  const sensitive = ["BLOCK", "DECLINED", "remove", "UNPAID"].includes(intent);
+  const form = (
     <form action={manage}>
       {history && <input type="hidden" name="history" value="1" />}
       <input type="hidden" name="id" value={id} />
       <SubmitButton className="light" value={intent}>
-        {children}
+        {sensitive ? t("Confirmar") : children}
       </SubmitButton>
     </form>
+  );
+  return sensitive ? (
+    <details className="confirmAction">
+      <summary>{children}</summary>
+      {form}
+    </details>
+  ) : (
+    form
   );
 }
 export function Profile({
@@ -225,7 +237,25 @@ export function Notice({ msg }: { msg?: string }) {
   const t = agendaText(locale);
 
   return msg && Object.hasOwn(messages, msg) ? (
-    <p className="notice" role="status">
+    <p
+      className="notice"
+      role="status"
+      data-error={[
+        "invalid",
+        "denied",
+        "mail",
+        "conflict",
+        "full",
+        "slotChanged",
+        "fields",
+        "wrong",
+        "overlap",
+        "expired",
+        "login",
+        "limit",
+        "clockChange",
+      ].includes(msg)}
+    >
       {t(messages[msg])}
     </p>
   ) : null;

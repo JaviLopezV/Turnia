@@ -3,10 +3,12 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 export default function PanelNav({
+  className = "businessTabs",
   label,
   current,
   children,
 }: {
+  className?: string;
   label: string;
   current: string;
   children: ReactNode;
@@ -29,7 +31,7 @@ export default function PanelNav({
   }, [current]);
 
   return (
-    <nav ref={ref} className="businessTabs" aria-label={label}>
+    <nav ref={ref} className={className} aria-label={label}>
       {children}
     </nav>
   );
