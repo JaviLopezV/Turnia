@@ -34,7 +34,6 @@ export default function Calendar({
   managing,
   restaurant = false,
   startOnBookings,
-  demoAction,
   policy,
   revision,
   initial,
@@ -49,7 +48,6 @@ export default function Calendar({
   managing: boolean;
   restaurant?: boolean;
   startOnBookings: boolean;
-  demoAction?: (id: string, openBookings: () => void) => ReactNode;
   policy: string;
   revision: number;
   initial?: string;
@@ -75,7 +73,6 @@ export default function Calendar({
   }
   const [bookings, setBookings] = useState(!managing && startOnBookings);
   const summary = useRef<HTMLElement>(null);
-  const selectedControl = useRef<HTMLButtonElement>(null);
   function openBookings() {
     setBookings(true);
     requestAnimationFrame(() => document.getElementById("reservas")?.focus());
@@ -266,16 +263,7 @@ export default function Calendar({
                     aria-label={format(d) + ", " + count + " " + t(count === 1 ? "horario" : "horarios")}
                     aria-pressed={d === date}
                     aria-current={d === today ? "date" : undefined}
-                    onClick={() => {
-                      choose(d);
-                      if (
-                        demoAction &&
-                        view === "Mes" &&
-                        window.matchMedia("(max-width: 850px)").matches
-                      ) {
-                        setView("Semana");
-                      }
-                    }}
+                    onClick={() => choose(d)}
                   >
                     {Number(d.slice(-2))}
                     {count > 0 && <i />}
@@ -325,8 +313,7 @@ export default function Calendar({
                         <button
                           key={s.id}
                           aria-pressed={selected?.id === s.id}
-                          onClick={(event) => {
-                            selectedControl.current = event.currentTarget;
+                          onClick={() => {
                             pick(s.id);
                             requestAnimationFrame(() => {
                               summary.current?.focus({ preventScroll: true });
@@ -372,20 +359,7 @@ export default function Calendar({
               <p>
                 {selected.minutes} min · {selected.price}
               </p>
-              {demoAction ? (
-                <>
-                  {demoAction(selected.id, openBookings)}
-                  <button
-                    className="light demoReturn"
-                    onClick={() => {
-                      pick(undefined);
-                      requestAnimationFrame(() => selectedControl.current?.focus());
-                    }}
-                  >
-                    {t("Atrás")}
-                  </button>
-                </>
-              ) : managing ? (
+              {managing ? (
                 <Link
                   className="manageSlot"
                   href={`/${locale}/empresa?tab=turnos#turno-${selected.id}`}
@@ -484,8 +458,7 @@ export default function Calendar({
               )}
             </section>
           )}
-          {!demoAction &&
-            !managing &&
+          {!managing &&
             (!verified || !selected || selected.mine) && (
               <details>
                 <summary>{t("Normas de reserva y cancelación")}</summary>

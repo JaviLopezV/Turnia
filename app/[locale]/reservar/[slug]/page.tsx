@@ -13,7 +13,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
 import { price } from "@/app/lib/agenda";
-import { guest, hour, labels, rules, active } from "@/app/lib/protection";
+import { guest, hour, currentReservations, reservationLabel, rules, active } from "@/app/lib/protection";
 import { localInbox } from "@/app/lib/guest-mail";
 import { guestAction } from "@/app/lib/guest-actions";
 import { Frame, Notice } from "../../empresa/ui";
@@ -141,8 +141,8 @@ export default async function Agenda({ params, searchParams }: Props) {
         prisma.reservation.findMany({
           where: {
             email: user.email,
-            state: { in: active },
-            slot: { businessId, end: { gt: now } },
+            ...currentReservations(now),
+            slot: { businessId },
           },
           include,
           orderBy: { slot: { start: "asc" } },
@@ -151,7 +151,7 @@ export default async function Agenda({ params, searchParams }: Props) {
           where: {
             email: user.email,
             slot: { businessId },
-            OR: [{ state: { notIn: active } }, { slot: { end: { lte: now } } }],
+            NOT: currentReservations(now),
           },
           include,
           orderBy: { slot: { start: "desc" } },
@@ -190,7 +190,7 @@ export default async function Agenda({ params, searchParams }: Props) {
           </span>
         </div>
         <span className="visitStatus" data-state={r.state}>
-          {t(labels[r.state])}
+          {t(reservationLabel(r.state, start, now))}
         </span>
         <div className="visitActions">
           {r.state === "CONFIRMED" && start > now && (

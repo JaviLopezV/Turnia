@@ -711,6 +711,21 @@ test(
           requests.map((x) => change(a.id, x!.id, "CONFIRMED")),
         );
         assert.equal(approvals.filter(Boolean).length, 1);
+        await scenario.test("unapproved requests expire at the start, confirmed visits stay until the end", async () => {
+          const { currentReservations, reservationLabel } = await import("../app/lib/protection");
+          const pending = requests[approvals.findIndex((r) => !r)]!;
+          const { start, end } = await prisma.slot.findUniqueOrThrow({ where: { id } });
+          const count = (now: Date) => prisma.reservation.count({
+            where: { slotId: id, ...currentReservations(now) },
+          });
+          assert.equal(await count(new Date(+start - 1)), 2);
+          assert.equal(await count(start), 1);
+          assert.equal(await count(end), 0);
+          assert.equal(reservationLabel(pending.state, start, start), "Solicitud vencida");
+          assert.equal(await prisma.reservation.count({
+            where: { id: pending.id, NOT: currentReservations(start) },
+          }), 1);
+        });
         await scenario.test(
           "absence triggers review and correcting attendance restores automatic confirmation",
           async () => {
@@ -723,6 +738,8 @@ test(
                 end: new Date(Date.now() - 3600000),
               },
             });
+            const expired = requests[approvals.findIndex((r) => !r)]!;
+            assert.equal(await change(a.id, expired.id, "DECLINED"), null);
             await prisma.business.update({
               where: { id: a.id },
               data: { review: false, reviewAfter: 1, revision: 3 },

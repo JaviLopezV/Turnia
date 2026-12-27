@@ -58,23 +58,23 @@ export async function Landing({ locale }: { locale: string }) {
         <div className="hero" id="main-content" tabIndex={-1}>
           <div className="pitch">
             <span className="kicker">
-              <i /> {t("Reservas online para negocios no sanitarios")}
+              <i /> {t("Citas y clases para negocios no sanitarios")}
             </span>
             <h1>
-              {t("Más tiempo")}
+              {t("Reservas online")}
               <br />
-              {t("para")} <em>{t("lo tuyo.")}</em>
+              <em>{t("para tu negocio")}</em>
             </h1>
             <p>
               {t(
-                "Comparte un enlace para que tus clientes elijan día y hora. Gestiona servicios, plazas y cancelaciones desde tu panel.",
+                "Comparte tus horarios por WhatsApp con un enlace. Tus clientes eligen cuándo venir y tú ves las reservas en tu agenda.",
               )}
             </p>
             <div className="heroLinks">
               <Link className="solid" href={target}>
                 {logged ? t("Ir a mi agenda") : t("Crear mi agenda")} ↗
               </Link>
-              <a href="#como-funciona">{t("Probar la demo ↓")}</a>
+              <a href="#como-funciona">{t("Probar la demo sin registro ↓")}</a>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("Agenda online"),
                 t(
-                  "Organiza citas y clases en pestañas. Publica hasta 12 semanas y consulta la disponibilidad por día, semana o mes.",
+                  "Publica hasta 12 semanas de citas y clases. Tus clientes pueden buscar por servicio, día y franja horaria.",
                 ),
               ],
               [
@@ -134,7 +134,7 @@ export async function Landing({ locale }: { locale: string }) {
             })}
           </div>
           <a className="help" href="#como-funciona">
-            {t("Volver al simulador ↑")}
+            {t("Volver a la demo ↑")}
           </a>
         </section>
         <section id="preguntas">
@@ -153,7 +153,7 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("¿Cómo consulto o cancelo una cita?"),
                 t(
-                  "Abre el enlace del negocio y entra en «Mis reservas». Verifica tu correo para acceder durante una hora. Verás tus citas activas y hasta 20 citas o cancelaciones en el historial. Antes de cancelar, revisa las condiciones y confirma la acción.",
+                  "Abre «Mis reservas» desde el enlace del negocio y verifica tu correo. Puedes cancelar antes del inicio. Si la cancelación es tardía, verás un aviso. Para cambiar el horario, contacta con el negocio.",
                 ),
               ],
               [
@@ -183,19 +183,13 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("¿Una solicitud pendiente ocupa plaza?"),
                 t(
-                  "No. Solo se descuenta una plaza cuando el centro confirma la reserva. Si eliges aprobación manual, revisa las solicitudes antes de que empiece el turno.",
+                  "No. El aforo solo cambia cuando el negocio confirma la reserva. Si eliges aprobación manual, revisa las solicitudes antes de que empiece el turno.",
                 ),
               ],
               [
                 t("¿Qué ocurre si alguien no se presenta?"),
                 t(
                   "Puedes registrar la ausencia, exigir revisión manual tras varias faltas o bloquear nuevas reservas de ese correo. Verificar el correo no garantiza la asistencia. No se cobran penalizaciones automáticas.",
-                ),
-              ],
-              [
-                t("Soy cliente, ¿cómo reservo o cancelo?"),
-                t(
-                  "Abre el enlace que te ha enviado tu centro. Verifica tu correo para ver y cancelar tus reservas. Para cambios, contacta con el centro.",
                 ),
               ],
             ].map(([q, a]) => (

@@ -15,6 +15,8 @@ Importa la raíz con Next.js, Node 24 y npm ci. En Production configura las vari
 
 El comando de vercel.json valida el entorno y ejecuta prisma migrate deploy solo cuando VERCEL_ENV es production y VERCEL_TARGET_ENV, si está definido, también es production. Mantén activas las variables de sistema de Vercel. Si falla la migración, se detiene el despliegue. Después se ejecuta npm run build, que genera el cliente y compila Next.js. Una compilación fallida no revierte migraciones aplicadas.
 
+Si solo cambia el correo público del mismo titular, actualiza NEXT_PUBLIC_CONTACT_EMAIL y guarda el correo anterior en LEGAL_PREVIOUS_CONTACT_EMAIL para que se reconozcan los acuerdos ya aceptados con esa dirección. Las altas nuevas usan el contacto vigente. Para habilitar la bandeja de privacidad, configura PRIVACY_OPERATOR_CUSTOMER_ID con el identificador de la cuenta verificada que corresponda al nuevo correo.
+
 Para Preview usa otra base migrada, Redis separado, otras claves, un dominio de pruebas estable y SMTP de pruebas. Las vistas previas y npm run build local omiten las migraciones. Promover una vista previa sin recompilar no ejecuta el script.
 
 Comprueba registro y acceso de empresa, creación de servicio y horario, código de reserva, confirmación y cancelación con datos de prueba. Comprueba la recepción en el buzón de prueba. Antes de abrir al público revisa también las rutas del portal antiguo y la política de conservación de datos.

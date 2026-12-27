@@ -13,6 +13,20 @@ export const riskNotice =
   "Entiendo que verificar el correo no garantiza la asistencia. Mi negocio define las condiciones de reserva, gestiona cobros y devoluciones y decide si acepta reservas sin anticipo.";
 export const hour = 3600000;
 export const active = ["REQUESTED", "CONFIRMED"];
+// Requests expire at the start. Confirmed visits stay visible until the end.
+export function currentReservations(now: Date): Prisma.ReservationWhereInput {
+  return {
+    OR: [
+      { state: "REQUESTED", slot: { start: { gt: now } } },
+      { state: "CONFIRMED", slot: { end: { gt: now } } },
+    ],
+  };
+}
+
+export function reservationLabel(state: string, start: Date, now: Date) {
+  return state === "REQUESTED" && start <= now ? "Solicitud vencida" : labels[state];
+}
+
 export const labels: Record<string, string> = {
   REQUESTED: "Pendiente de aprobación",
   CONFIRMED: "Confirmada",
@@ -238,7 +252,7 @@ export async function book(
       where: {
         email,
         OR: [
-          { state: { in: active }, slot: { businessId, end: { gt: now } } },
+          { ...currentReservations(now), slot: { businessId } },
           {
             state: { in: ["ATTENDED", "ABSENT", "CONFIRMED"] },
             slot: {
@@ -379,7 +393,7 @@ export async function change(
         break;
       }
       case "DECLINED":
-        if (r.state !== "REQUESTED") return null;
+        if (r.state !== "REQUESTED" || +s.start <= now) return null;
         break;
       case "ATTENDED":
       case "ABSENT":

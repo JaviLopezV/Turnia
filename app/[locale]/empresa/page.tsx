@@ -15,7 +15,7 @@ import AddRounded from "@mui/icons-material/AddRounded";
 import Report from "./Report";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
-import { legalVersion } from "@/app/lib/legal";
+import { currentAcceptance } from "@/app/lib/legal";
 import { allowedBusiness, isRestaurant } from "@/app/lib/sectors";
 import { agendaText, partyLabel } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
@@ -23,7 +23,7 @@ import SubmitButton from "@/app/SubmitButton";
 import Share from "./Share";
 import Welcome from "./Welcome";
 import Policies from "./Policies";
-import { labels, active } from "@/app/lib/protection";
+import { reservationLabel, active } from "@/app/lib/protection";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/app/lib/prisma";
@@ -64,8 +64,10 @@ export default async function Panel({
         revision: true,
         suspendedAt: true,
         acceptances: {
-          where: { version: legalVersion },
-          select: { acceptedAt: true, locale: true },
+          where: currentAcceptance.some,
+          orderBy: { acceptedAt: "desc" },
+          take: 1,
+          select: { acceptedAt: true, locale: true, version: true },
         },
       },
     }),
@@ -80,7 +82,7 @@ export default async function Panel({
     ["horarios", t("Horarios"), AccessTimeOutlined],
     ["politicas", t("Políticas"), RuleOutlined],
     ["perfil", t("Perfil"), StorefrontOutlined],
-    ["compartir", locale === "en" ? "Share" : "Compartir", ShareOutlined],
+    ["compartir", t("Compartir"), ShareOutlined],
     ["privacy", t("Privacidad"), VerifiedUserOutlined],
   ] as const;
   const current =
@@ -198,7 +200,7 @@ export default async function Panel({
           {accepted && (
             <p>
               <Link href={`/${accepted.locale}/legal/processing`}>
-                {t("Acuerdos aceptados")} · v{legalVersion.slice(0, 10)}
+                {t("Acuerdos aceptados")} · v{accepted.version.slice(0, 10)}
               </Link>{" "}
               · {when(accepted.acceptedAt, locale)}
             </p>
@@ -416,10 +418,8 @@ export default async function Panel({
                 return (
                   <div key={r.id} className="reservation">
                     <strong>
-                      {pending && s.start <= now
-                        ? t("Solicitud vencida")
-                        : t(labels[r.state])}{" "}
-                      {r.paid && "· Cobro validado"}
+                      {t(reservationLabel(r.state, s.start, now))}{" "}
+                      {r.paid && t("· Cobro validado")}
                     </strong>
                     <p>
                       {r.name} · {r.email} ·{" "}
@@ -435,7 +435,7 @@ export default async function Panel({
                         !blocked &&
                         s.open &&
                         action("CONFIRMED", t("Aprobar"))}
-                      {pending && action("DECLINED", t("Rechazar"))}
+                      {pending && s.start > now && action("DECLINED", t("Rechazar"))}
                       {s.end <= now &&
                         ["CONFIRMED", "ATTENDED", "ABSENT"].includes(
                           r.state,

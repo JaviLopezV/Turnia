@@ -8,7 +8,7 @@ import { getLocale } from "next-intl/server";
 import { Frame } from "../empresa/ui";
 import SubmitButton from "@/app/SubmitButton";
 import { prisma } from "@/app/lib/prisma";
-import { hash, labels, active } from "@/app/lib/protection";
+import { hash, currentReservations, reservationLabel } from "@/app/lib/protection";
 import { agendaText, partyLabel } from "@/app/lib/agenda-language";
 import { isRestaurant } from "@/app/lib/sectors";
 import { when } from "@/app/lib/agenda";
@@ -365,16 +365,8 @@ export default async function CustomerPage({
           where: {
             email: me.email,
             ...(history
-              ? {
-                  OR: [
-                    { state: { notIn: active } },
-                    { slot: { end: { lte: now } } },
-                  ],
-                }
-              : {
-                  state: { in: active },
-                  slot: { end: { gt: now }, ...range },
-                }),
+              ? { NOT: currentReservations(now) }
+              : { ...currentReservations(now), slot: range }),
           },
           orderBy: [
             { slot: { start: history ? "desc" : "asc" } },
@@ -562,7 +554,7 @@ export default async function CustomerPage({
                   )}
                 </div>
                 <span className="visitStatus" data-state={state}>
-                  {t(labels[state])}
+                  {t(reservationLabel(state, slot.start, now))}
                 </span>
                 {state === "CONFIRMED" && slot.start > now && (
                   <CalendarDownload

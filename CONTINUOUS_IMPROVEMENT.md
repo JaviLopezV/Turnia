@@ -175,3 +175,7 @@ Tras la aprobación del titular, Vercel compiló y promovió `dpl_2Q2ZLPWchyj9PQ
 - Los correos automáticos de la agenda usan el nombre configurado de la plataforma, con BookMyHour como valor predeterminado. Se revisaron también los textos visibles, los nombres de descarga y la configuración de ejemplo.
 - Se preservan las claves internas de cookies y caché para mantener la compatibilidad con los navegadores instalados. Las traducciones jurídicas se actualizan al mostrarse y se conserva el contenido fuente usado por la versión de aceptación.
 - Pasaron 48 pruebas, el build de producción, TypeScript y el lint de los archivos TypeScript tocados. En Chrome se verificaron páginas públicas en español, inglés y catalán y el manifiesto. El flujo de restablecimiento de un negocio sintético generó en el buzón local el asunto «BookMyHour · Restablece tu contraseña».
+
+## Cambio de correo de contacto
+
+El remitente SMTP se cambió a `bookmyhour.app@gmail.com` y Vercel verificó la autenticación sin enviar correos. En el despliegue `dpl_4Pu98fuJLGMHuDKZBKXVE8gAjqA1`, la misma dirección pasó a ser el contacto de soporte y privacidad. Se verificaron ayuda, aviso legal y privacidad en los tres idiomas. Se mantiene la validez de los acuerdos firmados con el contacto anterior mediante `LEGAL_PREVIOUS_CONTACT_EMAIL`. Pasaron 48 pruebas y el build se hizo sin migraciones. El acceso a la bandeja de privacidad sigue pendiente de una cuenta de cliente verificada para la dirección nueva. [Despliegue en Vercel](https://vercel.com/arrow-apps/turnia/4Pu98fuJLGMHuDKZBKXVE8gAjqA1)

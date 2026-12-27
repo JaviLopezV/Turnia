@@ -24,12 +24,27 @@ export const identified = Boolean(
   !operator.address.includes("@"),
 );
 const documents = { es: es.legalDocs, ca: ca.legalDocs, en: en.legalDocs };
-export const legalVersion =
-  "1-" +
-  createHash("sha256")
-    .update(JSON.stringify({ operator, documents }))
-    .digest("hex");
-export const currentAcceptance = { some: { version: legalVersion } };
+function versionForContact(contact: string) {
+  return (
+    "1-" +
+    createHash("sha256")
+      .update(JSON.stringify({ operator: { ...operator, contact }, documents }))
+      .digest("hex")
+  );
+}
+
+export const legalVersion = versionForContact(operator.contact);
+// A contact-only change keeps acceptances for the same operator and documents valid.
+const previousContact = process.env.LEGAL_PREVIOUS_CONTACT_EMAIL?.trim();
+export const currentAcceptance = {
+  some: {
+    version: {
+      in: previousContact && previousContact !== operator.contact
+        ? [legalVersion, versionForContact(previousContact)]
+        : [legalVersion],
+    },
+  },
+};
 
 export function evidence(
   locale: string,

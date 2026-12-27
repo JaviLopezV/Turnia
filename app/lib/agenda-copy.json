@@ -1210,5 +1210,189 @@
   "No hay reservas en este periodo.": [
     "No bookings in this period.",
     "No hi ha reserves en aquest període."
+  ],
+  "Demo interactiva": [
+    "Interactive demo",
+    "Demo interactiva"
+  ],
+  "Así se llena tu agenda desde un enlace": [
+    "See how a booking link fills your calendar",
+    "Així s’omple la teva agenda des d’un enllaç"
+  ],
+  "Elige un negocio de ejemplo, haz una reserva y comprueba cómo aparece en la agenda.": [
+    "Choose a sample business, make a booking and see it appear in the calendar.",
+    "Tria un negoci d’exemple, fes una reserva i comprova com apareix a l’agenda."
+  ],
+  "Entrenamiento personal": [
+    "Personal training",
+    "Entrenament personal"
+  ],
+  "Sesión individual": [
+    "One-to-one session",
+    "Sessió individual"
+  ],
+  "Valoración inicial": [
+    "Initial assessment",
+    "Valoració inicial"
+  ],
+  "Estudio Brisa": [
+    "Brisa Studio",
+    "Estudi Brisa"
+  ],
+  "Yoga suave": [
+    "Gentle yoga",
+    "Ioga suau"
+  ],
+  "Yoga dinámico": [
+    "Dynamic yoga",
+    "Ioga dinàmic"
+  ],
+  "Segunda sesión": [
+    "Second session",
+    "Segona sessió"
+  ],
+  "Perspectiva de la demo": [
+    "Demo perspective",
+    "Perspectiva de la demo"
+  ],
+  "Soy un cliente": [
+    "I’m a customer",
+    "Soc client"
+  ],
+  "Soy un negocio": [
+    "I run a business",
+    "Tinc un negoci"
+  ],
+  "Visita guiada": [
+    "Guided tour",
+    "Visita guiada"
+  ],
+  "1 de 4 · En la vista de cliente, elige un horario disponible y confirma.": [
+    "1 of 4 · In the customer view, choose an available time and confirm.",
+    "1 de 4 · A la vista de client, tria un horari disponible i confirma’l."
+  ],
+  "2 de 4 · Abre la vista del negocio para ver la reserva que acabas de hacer.": [
+    "2 of 4 · Open the business view to see the booking you just made.",
+    "2 de 4 · Obre la vista del negoci per veure la reserva que acabes de fer."
+  ],
+  "3 de 4 · Cancela la reserva y comprueba que la plaza vuelve a estar disponible.": [
+    "3 of 4 · Cancel the booking and see the spot become available again.",
+    "3 de 4 · Cancel·la la reserva i comprova que la plaça torna a estar disponible."
+  ],
+  "4 de 4 · Cuando tengas tu agenda, comparte el enlace por WhatsApp o desde tu web.": [
+    "4 of 4 · Once you have your own calendar, share the link on WhatsApp or your website.",
+    "4 de 4 · Quan tinguis la teva agenda, comparteix-ne l’enllaç per WhatsApp o des del teu web."
+  ],
+  "Agenda del negocio": [
+    "Business calendar",
+    "Agenda del negoci"
+  ],
+  "Página de reservas": [
+    "Booking page",
+    "Pàgina de reserves"
+  ],
+  "Datos ficticios": [
+    "Sample data",
+    "Dades fictícies"
+  ],
+  "plaza libre": [
+    "spot available",
+    "plaça lliure"
+  ],
+  "Elegir": [
+    "Select",
+    "Tria"
+  ],
+  "Reserva de prueba confirmada": [
+    "Test booking confirmed",
+    "Reserva de prova confirmada"
+  ],
+  "¡Nueva reserva recibida!": [
+    "New booking received!",
+    "Nova reserva rebuda!"
+  ],
+  "Reserva cancelada. Plaza liberada.": [
+    "Booking cancelled. Spot available again.",
+    "Reserva cancel·lada. Plaça alliberada."
+  ],
+  "Ver en el negocio": [
+    "View in business calendar",
+    "Mostra a l’agenda del negoci"
+  ],
+  "Ahora imagina esto con tu propio negocio.": [
+    "Imagine this with your own business.",
+    "Ara imagina-ho amb el teu negoci."
+  ],
+  "Publica tus horarios y comparte tu enlace por WhatsApp, correo o desde tu web.": [
+    "Publish your availability and share your link on WhatsApp, by email or on your website.",
+    "Publica els teus horaris i comparteix l’enllaç per WhatsApp, correu o des del teu web."
+  ],
+  "Demo sin registro, correos ni pagos. Los cambios se borran al reiniciar, cambiar de sector o salir.": [
+    "No signup, emails or payments in the demo. Changes clear when you reset, change sectors or leave.",
+    "Demo sense registre, correus ni pagaments. Els canvis s’esborren en reiniciar, canviar de sector o sortir."
+  ],
+  "Explorar cómo se configura una agenda": [
+    "Explore how to set up a calendar",
+    "Explora com es configura una agenda"
+  ],
+  "Reservas online": [
+    "Online bookings",
+    "Reserves en línia"
+  ],
+  "para tu negocio": [
+    "for your business",
+    "per al teu negoci"
+  ],
+  "Probar sin registrarme ↓": [
+    "Try without signing up ↓",
+    "Prova-ho sense registrar-te ↓"
+  ],
+  "No. El aforo solo cambia cuando el negocio confirma la reserva. Si eliges aprobación manual, revisa las solicitudes antes de que empiece el turno.": [
+    "No. Capacity only changes when the business confirms the booking. If you choose manual approval, review requests before the appointment starts.",
+    "No. L’aforament només canvia quan el negoci confirma la reserva. Si tries l’aprovació manual, revisa les sol·licituds abans que comenci el torn."
+  ],
+  "Compartir": [
+    "Share",
+    "Comparteix"
+  ],
+  "Abre «Mis reservas» desde el enlace del negocio y verifica tu correo. Puedes cancelar antes del inicio. Si la cancelación es tardía, verás un aviso. Para cambiar el horario, contacta con el negocio.": [
+    "Open “My bookings” from the business link and verify your email. You can cancel before the appointment starts. You will see a warning if it counts as a late cancellation. Contact the business to change the time.",
+    "Obre «Les meves reserves» des de l’enllaç del negoci i verifica el correu. Pots cancel·lar abans que comenci el torn. Veuràs un avís si la cancel·lació és tardana. Per canviar l’horari, contacta amb el negoci."
+  ],
+  "Elige una hora": [
+    "Choose a time",
+    "Tria una hora"
+  ],
+  "En la demo, Dani ya ha verificado su correo. Elige un turno para reservar en su nombre.": [
+    "In this demo, Dani has already verified their email. Pick a slot to try booking for them.",
+    "A la demo, en Dani ja ha verificat el correu. Tria un torn per provar de reservar."
+  ],
+  "Dani ha reservado desde tu enlace mientras atendías a otro cliente.": [
+    "Dani used your link to book while you were with another customer.",
+    "En Dani ha reservat des del teu enllaç mentre atenies un altre client."
+  ],
+  "Reservar como cliente": [
+    "Book as a customer",
+    "Reserva com a client"
+  ],
+  "Citas y clases para negocios no sanitarios": [
+    "Appointments and classes for non-healthcare businesses",
+    "Cites i classes per a negocis no sanitaris"
+  ],
+  "Comparte tus horarios por WhatsApp con un enlace. Tus clientes eligen cuándo venir y tú ves las reservas en tu agenda.": [
+    "Share your availability with a link on WhatsApp. Customers choose a time and you see their bookings in your calendar.",
+    "Comparteix els horaris per WhatsApp amb un enllaç. Els clients trien quan venir i tu veus les reserves a l’agenda."
+  ],
+  "Publica hasta 12 semanas de citas y clases. Tus clientes pueden buscar por servicio, día y franja horaria.": [
+    "Publish up to 12 weeks of appointments and classes. Customers can filter by service, date and time of day.",
+    "Publica fins a 12 setmanes de cites i classes. Els clients poden cercar per servei, dia i franja horària."
+  ],
+  "Probar la demo sin registro ↓": [
+    "Try the demo without signing up ↓",
+    "Prova la demo sense registre ↓"
+  ],
+  "Volver a la demo ↑": [
+    "Back to the demo ↑",
+    "Torna a la demo ↑"
   ]
 }
