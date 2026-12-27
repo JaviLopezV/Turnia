@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { email, password, name } = parsed.data;
-  const locale = (parsed.data as any).locale || "es";
+  const locale = parsed.data.locale || "es";
 
   const exists = await db.query('SELECT id FROM "User" WHERE email=$1', [
     email,

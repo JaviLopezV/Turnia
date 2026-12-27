@@ -15,10 +15,7 @@ export default function BoCard({
   return (
     <Paper
       variant="outlined"
-      sx={{
-        p,
-        ...(sx as any),
-      }}
+      sx={[{ p }, ...(Array.isArray(sx) ? sx : [sx])]}
       {...rest}
     >
       {children}

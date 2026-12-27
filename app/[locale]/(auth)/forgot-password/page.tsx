@@ -125,12 +125,12 @@ export default function ForgotPasswordPage() {
 
               <Divider />
 
-              <Button component={Link as any} href="/login" variant="text">
+              <Button component={Link} href="/login" variant="text">
                 {t("backToLogin")}
               </Button>
 
               <Button
-                component={Link as any}
+                component={Link}
                 href="/reset-password"
                 variant="text"
               >

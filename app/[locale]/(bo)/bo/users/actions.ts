@@ -1,5 +1,6 @@
 "use server";
 
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/app/lib/prisma";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
@@ -17,7 +18,7 @@ export type UserActionState =
   | {
       ok: false;
       formError?: string;
-      fieldErrors?: Record<string, string[]>;
+      fieldErrors?: Partial<Record<string, string[]>>;
     };
 
 function canAdminDisableTarget(actorRole: Role, targetRole: Role) {
@@ -101,7 +102,7 @@ export async function createUser(
 
   if (!parsed.success) {
     const flat = parsed.error.flatten();
-    return { ok: false, fieldErrors: flat.fieldErrors as any };
+    return { ok: false, fieldErrors: flat.fieldErrors };
   }
 
   if (!canAdminCreateRole(actorRole, parsed.data.role)) {
@@ -119,7 +120,7 @@ export async function createUser(
       email,
       name: parsed.data.name ? String(parsed.data.name).trim() : null,
       notes: parsed.data.notes ? String(parsed.data.notes).trim() : null,
-      role: parsed.data.role as any,
+      role: parsed.data.role,
       disabled: parsed.data.disabled === "true",
       availableClasses: parsed.data.availableClasses,
       availablePrivateClasses: parsed.data.availablePrivateClasses,
@@ -143,7 +144,7 @@ export async function updateUser(
     name: formData.get("name"),
     notes: formData.get("notes"),
     role: formData.get("role") || undefined,
-    disabled: (formData.get("disabled") as any) || undefined,
+    disabled: formData.get("disabled") || undefined,
     availableClasses: formData.get("availableClasses"),
     availablePrivateClasses: formData.get("availablePrivateClasses"),
     password: formData.get("password") ?? undefined,
@@ -151,7 +152,7 @@ export async function updateUser(
 
   if (!parsed.success) {
     const flat = parsed.error.flatten();
-    return { ok: false, fieldErrors: flat.fieldErrors as any };
+    return { ok: false, fieldErrors: flat.fieldErrors };
   }
 
   if (parsed.data.password) {
@@ -184,7 +185,7 @@ export async function updateUser(
 
   const isSelf = actorId && actorId === userId;
 
-  const data: any = {
+  const data: Prisma.UserUpdateInput = {
     name: parsed.data.name ? String(parsed.data.name).trim() : null,
     notes: parsed.data.notes ? String(parsed.data.notes).trim() : null,
     availableClasses: parsed.data.availableClasses,
@@ -284,7 +285,7 @@ export async function setUserRole(
 
   await prisma.user.update({
     where: { id: userId },
-    data: { role: newRole as any },
+    data: { role: newRole },
     select: { id: true },
   });
 

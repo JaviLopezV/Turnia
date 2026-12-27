@@ -62,15 +62,18 @@ export default function InstallApp() {
       setVisible(false);
       setHelpOpen(false);
     };
-    setIos(isIos);
-    setSecureContext(window.isSecureContext);
-    updateVisibility();
+    const initialFrame = requestAnimationFrame(() => {
+      setIos(isIos);
+      setSecureContext(window.isSecureContext);
+      updateVisibility();
+    });
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     standalone.addEventListener("change", updateVisibility);
     mobileViewport.addEventListener("change", updateVisibility);
     touchInput.addEventListener("change", updateVisibility);
     return () => {
+      cancelAnimationFrame(initialFrame);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
       standalone.removeEventListener("change", updateVisibility);

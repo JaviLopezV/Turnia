@@ -143,14 +143,15 @@ function BookingList({ items }: { items: BookingDto[] }) {
 export default function ViewUserClient({
   user,
   bookings,
+  now,
 }: {
   user: UserDto;
   bookings: BookingDto[];
+  now: number;
 }) {
   const t = useTranslations("bo.boViewUser");
   const [tab, setTab] = React.useState<"details" | "history">("details");
 
-  const now = Date.now();
   const upcoming = bookings
     .filter((b) => new Date(b.session.startsAt).getTime() >= now)
     .sort(

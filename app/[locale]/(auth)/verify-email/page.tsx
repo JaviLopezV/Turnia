@@ -8,7 +8,7 @@ import {
   TextField,
   Typography,
 } from "@jlopvil/mui-kit";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/app/use-loading-router";
 import { Link } from "@/i18n/navigation";
@@ -32,16 +32,12 @@ export default function VerifyEmailPage() {
   const search = useSearchParams();
   const locale = (params?.locale as string) || "es";
 
-  const [email, setEmail] = useState("");
+  const [editedEmail, setEmail] = useState<string>();
+  const email = editedEmail ?? search.get("email") ?? "";
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    const fromQuery = search?.get("email");
-    if (fromQuery) setEmail(fromQuery);
-  }, [search]);
 
   async function verify(e: React.FormEvent) {
     e.preventDefault();
@@ -186,7 +182,7 @@ export default function VerifyEmailPage() {
                     {t("resend")}
                   </Button>
 
-                  <Button component={Link as any} href="/login" variant="text">
+                  <Button component={Link} href="/login" variant="text">
                     {t("backToLogin")}
                   </Button>
                 </Stack>

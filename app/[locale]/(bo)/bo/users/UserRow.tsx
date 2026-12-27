@@ -91,7 +91,7 @@ export default function UserRow({ locale, actorRole, actorId, user }: Props) {
         >
           <Chip
             size="small"
-            label={t(roleLabelKey(user.role) as any)}
+            label={t(roleLabelKey(user.role))}
             variant="outlined"
           />
           <Chip

@@ -87,7 +87,7 @@ export default function NewClassPage() {
               select
               required
               value={type}
-              onChange={(e) => setType(e.target.value as any)}
+              onChange={(e) => setType(e.target.value as typeof type)}
               error={state.ok === false && !!state.fieldErrors?.type}
               helperText={
                 state.ok === false
@@ -110,7 +110,7 @@ export default function NewClassPage() {
                 select
                 required
                 value={recurrence}
-                onChange={(e) => setRecurrence(e.target.value as any)}
+                onChange={(e) => setRecurrence(e.target.value as typeof recurrence)}
                 error={state.ok === false && !!state.fieldErrors?.recurrence}
                 helperText={
                   state.ok === false

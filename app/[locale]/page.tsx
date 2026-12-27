@@ -2,7 +2,6 @@ import { Landing } from "./landing";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/app/lib/auth";
-import { enforceFoPageStatus } from "@/app/lib/pages";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -13,18 +12,12 @@ export default async function Home({ params }: Props) {
 
   const session = await getServerSession(authOptions);
 
-  if (!session) return <Landing locale={locale} />;
-
-  const role = (session.user as { role?: string })?.role;
+  const role = (session?.user as { role?: string })?.role;
 
   if (role === "SUPERADMIN") redirect(`/${locale}/bo`);
   if (role === "ADMIN") redirect(`/${locale}/bo/classes`);
 
-  // CLIENT (o cualquier otro caso)
-  // Home ahora se puede controlar desde BO (ACTIVE / UNDER_CONSTRUCTION / INACTIVE)
-  await enforceFoPageStatus({ locale, path: "/home" });
-  redirect(`/${locale}/home`);
-  // redirect(`/home`);
+  return <Landing locale={locale} />;
 }
 
 import { homepages } from "@/app/lib/public-site";

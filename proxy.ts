@@ -27,12 +27,7 @@ export default async function proxy(req: NextRequest) {
   }
 
   const isBO = pathname === `/${locale}/bo` || pathname.startsWith(`/${locale}/bo/`);
-  const isAccount = pathname === `/${locale}/account` || pathname.startsWith(`/${locale}/account/`);
-
-  // Solo protegemos estas zonas (ajusta si quieres más)
-  const isProtected = isBO || isAccount;
-
-  if (isProtected) {
+  if (isBO) {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
 
     if (!token) {

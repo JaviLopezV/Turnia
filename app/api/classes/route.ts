@@ -25,7 +25,7 @@ export async function GET(req: Request) {
 
   // sesión opcional (para saber si el usuario ya reservó)
   const session = await getServerSession(authOptions);
-  const userId = (session?.user as any)?.id as string | undefined;
+  const userId = session?.user?.id;
 
   const sessions = await prisma.classSession.findMany({
     where: {
@@ -129,7 +129,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
-  const role = (session?.user as any)?.role;
+  const role = session?.user?.role;
 
   if (!session) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });

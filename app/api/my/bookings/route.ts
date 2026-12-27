@@ -6,7 +6,7 @@ import { authOptions } from "@/app/lib/auth";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  const userId = (session?.user as any)?.id as string | undefined;
+  const userId = session?.user?.id;
 
   if (!session || !userId) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });

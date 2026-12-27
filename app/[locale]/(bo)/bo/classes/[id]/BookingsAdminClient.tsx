@@ -43,7 +43,6 @@ export default function BookingsAdminClient({
   const [busyAttendId, setBusyAttendId] = React.useState<string | null>(null);
 
   async function handleCancel(bookingId: string) {
-    // eslint-disable-next-line no-alert
     if (!confirm("¿Cancelar la reserva de este cliente?")) return;
 
     setBusyCancelId(bookingId);

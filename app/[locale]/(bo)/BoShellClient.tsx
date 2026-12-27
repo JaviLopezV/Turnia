@@ -28,7 +28,6 @@ import { showLegalFooter } from "@/app/stores/sharedStore";
 
 const drawerWidth = 260;
 const links = [
-  { href: "/bo/pages", label: "nav.pages" },
   { href: "/bo/classes", label: "nav.classes" },
   { href: "/bo/users", label: "nav.users" },
   { href: "/bo/account/settings", label: "nav.settings" },

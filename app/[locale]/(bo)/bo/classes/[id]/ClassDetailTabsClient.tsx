@@ -43,7 +43,7 @@ export default function ClassDetailTabsClient({
 
   return (
     <Stack spacing={3} maxWidth={1000}>
-      <ViewClassHeader cs={headerCs as any} />
+      <ViewClassHeader cs={headerCs} />
 
       <Paper variant="outlined">
         <Tabs

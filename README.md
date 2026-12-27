@@ -31,7 +31,7 @@ Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las re
 
 Una cuenta y una agenda por negocio, una sesión de acceso activa por cuenta. Hora peninsular española, euros e interfaz en castellano, catalán e inglés. El precio es por plaza. Bonos y cuotas son etiquetas de validación manual. No hay pasarela, facturación ni verificación de identidad empresarial. No almacenar historias clínicas. Antes de abrir el registro público, revisar la verificación de identidad, prevención de reservas falsas y políticas de conservación de datos.
 
-El portal anterior conserva sus propios usuarios, clases y saldos. El acceso está en `/es/login` y los usuarios con sesión pueden consultar su resumen en `/es/home`. Las instrucciones siguientes corresponden al portal anterior.
+La gestión interna de clases conserva sus usuarios, clases y saldos y se accede desde `/es/login`. Los clientes de BookMyHour acceden desde `/es/cliente`. Las cuentas y reservas anteriores se conservan en su modelo original.
 
 ## 🧱 Stack Tecnológico
 
@@ -54,11 +54,11 @@ El portal anterior conserva sus propios usuarios, clases y saldos. El acceso est
 
 ## 🎯 Funcionalidades principales
 
-### Frontoffice (clientes)
+### Área de clientes de BookMyHour
 
-- Acceso por idioma (`/es`, `/en`)
-- Visualización de clases
-- Gestión de reservas
+- Acceso en castellano, catalán e inglés
+- Calendario y reserva desde el enlace del negocio
+- Consulta y gestión de citas en `/[locale]/cliente`
 - PWA con soporte offline
 
 ### Backoffice (administración)
@@ -90,11 +90,11 @@ Implementado con **NextAuth (Credentials Provider)**
 ### Redirecciones
 
 - El backoffice redirige a `/[locale]/login` cuando se abre sin sesión. `/auth` también lleva al login.
-- Las antiguas páginas públicas `/services`, `/about` y `/contact` redirigen a la portada localizada. `/home` lleva a la portada si se abre sin sesión.
+- Las antiguas páginas públicas `/services`, `/about` y `/contact` redirigen a la portada localizada. `/home` y `/classes` también llevan a la portada. Las antiguas páginas de cuenta llevan a `/cliente`.
 - `/privacy-policy` y `/terms` reutilizan las páginas legales existentes.
 - SUPERADMIN → `/[locale]/bo`, con métricas de activación, listado de negocios y filtro de solicitudes pendientes.
 - ADMIN → `/[locale]/bo/classes`. Las herramientas del portal de clases siguen disponibles para ambos roles.
-- CLIENT → sección Frontoffice
+- CLIENT → `/[locale]/cliente`, con su propio acceso.
 
 El panel global comprueba el rol y el estado de la cuenta en PostgreSQL. Desde la ficha de un negocio, SUPERADMIN puede suspender o reactivar la recepción de reservas. La suspensión frena las reservas nuevas y la aprobación de solicitudes. Las citas confirmadas, la configuración y los horarios se conservan. El titular mantiene el acceso a su panel y los clientes pueden consultar y cancelar sus citas. Cada cambio queda registrado en la actividad del negocio.
 
@@ -140,7 +140,7 @@ POST /api/auth/register
 Archivo:
 
 ```
-prisma/seed.js
+prisma/seed.mjs
 ```
 
 Crea o actualiza un usuario **SUPERADMIN**.
@@ -231,7 +231,7 @@ app/
 
 prisma/
  ├─ schema.prisma
- ├─ seed.js
+ ├─ seed.mjs
 ```
 
 ---

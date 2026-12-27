@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".local/**", // Local mail and scratch scripts are outside the repository.
   ]),
 ]);
 

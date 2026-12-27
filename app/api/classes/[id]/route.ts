@@ -22,7 +22,7 @@ export async function PATCH(req: Request, { params }: Params) {
   const { id } = await params;
 
   const session = await getServerSession(authOptions);
-  const role = (session?.user as any)?.role;
+  const role = session?.user?.role;
 
   if (!session)
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
@@ -103,7 +103,7 @@ export async function DELETE(_req: Request, { params }: Params) {
   const { id } = await params;
 
   const session = await getServerSession(authOptions);
-  const role = (session?.user as any)?.role;
+  const role = session?.user?.role;
 
   if (!session)
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });

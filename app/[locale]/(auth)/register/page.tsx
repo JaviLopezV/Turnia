@@ -202,7 +202,7 @@ export default function RegisterPage() {
                   <Divider />
 
                   <Button
-                    component={Link as any}
+                    component={Link}
                     href={`/login`}
                     variant="text"
                   >

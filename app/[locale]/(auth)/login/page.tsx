@@ -69,7 +69,7 @@ export default function LoginPage() {
       router.replace(
         role === "SUPERADMIN" ? `/${locale}/bo`
           : role === "ADMIN" ? `/${locale}/bo/classes`
-          : `/${locale}`,
+          : `/${locale}/cliente`,
       );
       router.refresh();
     } catch {

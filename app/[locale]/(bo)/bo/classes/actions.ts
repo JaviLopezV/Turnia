@@ -219,8 +219,8 @@ export async function createClassSession(
     });
 
     return { ok: true, classId: created.id };
-  } catch (e: any) {
-    const msg = typeof e?.message === "string" ? e.message : "";
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "";
     if (msg === "PAST_DAY") {
       return {
         ok: false,
@@ -307,8 +307,8 @@ export async function updateClassSession(
     });
 
     return { ok: true, classId };
-  } catch (e: any) {
-    const msg = typeof e?.message === "string" ? e.message : "";
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "";
     if (msg === "PAST_DAY") {
       return {
         ok: false,
@@ -389,8 +389,8 @@ export async function createBookingAsAdmin(
     await reserveClass(sessionId, userId, true);
 
     return { ok: true };
-  } catch (e: any) {
-    const msg = typeof e?.message === "string" ? e.message : "BOOKING_FAILED";
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "BOOKING_FAILED";
     return { ok: false, error: msg };
   }
 }
@@ -455,7 +455,6 @@ export async function importClasses(locale: string, formData: FormData) {
     );
     if (result.ok) {
       revalidatePath(`/${locale}/bo/classes`);
-      revalidatePath(`/${locale}/classes`);
     }
     return result;
   } catch {

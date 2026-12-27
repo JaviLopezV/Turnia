@@ -19,7 +19,7 @@ export default function BoTableCard({
   return (
     <Paper
       variant="outlined"
-      sx={{ overflow: "hidden", ...(sx as any) }}
+      sx={[{ overflow: "hidden" }, ...(Array.isArray(sx) ? sx : [sx])]}
       {...rest}
     >
       {header ? (

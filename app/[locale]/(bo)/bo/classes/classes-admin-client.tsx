@@ -231,7 +231,7 @@ export default function ClassesAdminClient({
         <Select
           value={availability}
           label={t("capacity")}
-          onChange={(e) => setAvailability(e.target.value as any)}
+          onChange={(e) => setAvailability(e.target.value as typeof availability)}
         >
           <MenuItem value="all">{t("all")}</MenuItem>
           <MenuItem value="spots">{t("hasSpots")}</MenuItem>
@@ -264,7 +264,7 @@ export default function ClassesAdminClient({
         <Select
           value={sort}
           label={t("sort")}
-          onChange={(e) => setSort(e.target.value as any)}
+          onChange={(e) => setSort(e.target.value as typeof sort)}
         >
           <MenuItem value="startsAsc">{t("sortAsc")}</MenuItem>
           <MenuItem value="startsDesc">{t("sortDesc")}</MenuItem>

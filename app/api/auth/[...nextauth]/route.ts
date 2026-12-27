@@ -10,7 +10,7 @@ type RouteContext = {
 };
 
 export async function GET(req: NextRequest, context: RouteContext) {
-  return handler(req as any, context as any);
+  return handler(req, context);
 }
 
 export async function POST(req: NextRequest, context: RouteContext) {
@@ -27,5 +27,5 @@ export async function POST(req: NextRequest, context: RouteContext) {
     if (limited) return limited;
   }
 
-  return handler(req as any, context as any);
+  return handler(req, context);
 }

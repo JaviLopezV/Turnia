@@ -52,6 +52,8 @@ export default async function ViewUserPage({ params }: Params) {
     orderBy: { session: { startsAt: "desc" } },
   });
 
+  const now = new Date();
+
   return (
     <BoPage
       title={t("title")}
@@ -61,13 +63,12 @@ export default async function ViewUserPage({ params }: Params) {
       actions={<UserNavTabs id={id} active="view" />}
     >
       <ViewUserClient
-        user={
-          {
-            ...user,
-            createdAt: user.createdAt.toISOString(),
-            updatedAt: user.updatedAt.toISOString(),
-          } as any
-        }
+        now={now.getTime()}
+        user={{
+          ...user,
+          createdAt: user.createdAt.toISOString(),
+          updatedAt: user.updatedAt.toISOString(),
+        }}
         bookings={
           bookings.map((b) => ({
             ...b,
@@ -78,7 +79,7 @@ export default async function ViewUserPage({ params }: Params) {
               startsAt: b.session.startsAt.toISOString(),
               endsAt: b.session.endsAt.toISOString(),
             },
-          })) as any
+          }))
         }
       />
     </BoPage>

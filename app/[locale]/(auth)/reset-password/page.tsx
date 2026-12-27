@@ -192,7 +192,7 @@ export default function ResetPasswordPage() {
                     <Divider />
 
                     <Button
-                      component={Link as any}
+                      component={Link}
                       href="/forgot-password"
                       variant="text"
                     >
@@ -200,7 +200,7 @@ export default function ResetPasswordPage() {
                     </Button>
 
                     <Button
-                      component={Link as any}
+                      component={Link}
                       href="/login"
                       variant="text"
                     >

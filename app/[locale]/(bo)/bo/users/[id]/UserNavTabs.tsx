@@ -22,13 +22,13 @@ export default function UserNavTabs({ id, active }: Props) {
       <Tab
         value="view"
         label={t("nav.view")}
-        component={Link as any}
+        component={Link}
         href={`/bo/users/${id}`}
       />
       <Tab
         value="edit"
         label={t("nav.edit")}
-        component={Link as any}
+        component={Link}
         href={`/bo/users/${id}/edit`}
       />
     </Tabs>

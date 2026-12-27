@@ -67,7 +67,6 @@ export default function EditClassForm({ session }: Props) {
 
   async function handleDelete() {
     // confirm simple (sin modal)
-    // eslint-disable-next-line no-alert
     if (!confirm("¿Eliminar esta clase?")) return;
 
     await deleteClassSession(locale, session.id);

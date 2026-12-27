@@ -36,7 +36,6 @@ export default function DeleteAccountCard() {
 
     try {
       const res = await fetch("/api/account", { method: "DELETE" });
-      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         setErr("DELETE_FAILED");

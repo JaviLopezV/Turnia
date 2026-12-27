@@ -4,7 +4,6 @@ import { authOptions } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/prisma";
 import { rateLimitOr429 } from "@/app/lib/rateLimit";
 
-const MODE: "anonymize" | "delete" = "anonymize";
 
 export async function DELETE(req: NextRequest) {
   // ✅ 3 deletes / hora / IP
@@ -16,7 +15,7 @@ export async function DELETE(req: NextRequest) {
   if (limited) return limited;
 
   const session = await getServerSession(authOptions);
-  const userId = (session?.user as any)?.id as string | undefined;
+  const userId = session?.user?.id;
 
   if (!userId) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });

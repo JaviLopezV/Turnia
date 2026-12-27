@@ -93,19 +93,19 @@ export default function UsersAdminClient({
       [
         {
           value: "ALL" as const,
-          label: `${t(roleLabelKey("ALL") as any)}: ${stats.total}`,
+          label: `${t(roleLabelKey("ALL"))}: ${stats.total}`,
         },
         {
           value: "SUPERADMIN" as const,
-          label: `${t(roleLabelKey("SUPERADMIN") as any)}: ${stats.byRole.SUPERADMIN}`,
+          label: `${t(roleLabelKey("SUPERADMIN"))}: ${stats.byRole.SUPERADMIN}`,
         },
         {
           value: "ADMIN" as const,
-          label: `${t(roleLabelKey("ADMIN") as any)}: ${stats.byRole.ADMIN}`,
+          label: `${t(roleLabelKey("ADMIN"))}: ${stats.byRole.ADMIN}`,
         },
         {
           value: "CLIENT" as const,
-          label: `${t(roleLabelKey("CLIENT") as any)}: ${stats.byRole.CLIENT}`,
+          label: `${t(roleLabelKey("CLIENT"))}: ${stats.byRole.CLIENT}`,
         },
         {
           value: "DISABLED" as const,
