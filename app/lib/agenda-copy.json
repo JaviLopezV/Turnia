@@ -239,6 +239,10 @@
     "L’enllaç ja funciona. Els clients veuran torns quan publiquis horaris amb places i prou antelació."
   ],
   "Inicio": ["Home", "Inici"],
+  "Ajustes": ["Settings", "Ajustos"],
+  "Próximos": ["Upcoming", "Propers"],
+  "Ver": ["View", "Veure"],
+  "Ver página de reservas": ["View booking page", "Veure la pàgina de reserves"],
   "Turnos": ["Slots", "Torns"],
   "Citas activas": ["Active bookings", "Cites actives"],
   "Últimas 20 citas y cancelaciones": [
@@ -807,17 +811,17 @@
     "How do I set up appointments or groups?",
     "Com configuro cites o grups?"
   ],
-  "En Servicios y tarifas, añade un servicio. Pon una plaza para una cita individual o indica el aforo del grupo. Define la duración, el método de pago y el precio por persona. Para cambiar una tarifa, crea otro servicio y úsalo en nuevos turnos.": [
-    "Add a service under Services. Set one place or the group capacity, duration, payment method and price per person. Create a new service to change the price for future slots.",
-    "A Serveis afegeix un servei. Defineix una plaça o l’aforament del grup, la durada, el mètode de pagament i el preu per persona. Per canviar el preu crea un servei nou per als torns futurs."
+  "En Ajustes, abre Servicios y añade un servicio. Pon una plaza para una cita individual o indica el aforo del grupo. Define la duración, el método de pago y el precio por persona. Para cambiar una tarifa, crea otro servicio y úsalo en nuevos turnos.": [
+    "Open Settings and select Services to add a service. Set one place or the group capacity, duration, payment method and price per person. Create a new service to change the price for future slots.",
+    "A Ajustos, obre Serveis i afegeix un servei. Defineix una plaça o l’aforament del grup, la durada, el mètode de pagament i el preu per persona. Per canviar el preu crea un servei nou per als torns futurs."
   ],
   "¿Cómo publico horarios?": [
     "How do I publish slots?",
     "Com publico horaris?"
   ],
-  "En Turnos, pulsa un día del calendario o entra en Horarios. Elige el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.": [
-    "In Slots, click a day on the calendar or go to Schedule. Choose the service and start time in mainland Spain. Chain up to 12 slots for up to 12 weeks. Past or overlapping slots prevent publication. Each business has one schedule.",
-    "A Torns, prem un dia del calendari o ves a Horaris. Tria el servei i l’hora d’inici en hora peninsular. Encadena fins a 12 torns durant fins a 12 setmanes. Si un torn se solapa o ha passat no es publica la sèrie. Cada negoci té una agenda."
+  "En Turnos, pulsa un día del calendario o elige «Publicar horarios». Indica el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.": [
+    "In Slots, select a day on the calendar or choose Publish slots. Set the service and start time in mainland Spain. Chain up to 12 slots for up to 12 weeks. Past or overlapping slots prevent publication. Each business has one schedule.",
+    "A Torns, prem un dia del calendari o tria «Publica horaris». Indica el servei i l’hora d’inici en hora peninsular. Encadena fins a 12 torns durant fins a 12 setmanes. Si un torn se solapa o ha passat no es publica la sèrie. Cada negoci té una agenda."
   ],
   "¿Por qué no aparece un turno?": [
     "Why is a slot missing?",
@@ -839,17 +843,17 @@
     "How can I reduce no-shows?",
     "Com redueixo les absències?"
   ],
-  "En Protección de reservas, limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.": [
-    "In Policies set active and daily limits per email and the no-show threshold or review all requests. Pending requests count towards limits but only confirmed ones take places. Decide before the start.",
-    "A Polítiques limita les reserves actives i diàries per correu i tria el llindar d’absències o revisa totes les peticions. Les pendents compten per als límits però només les confirmades ocupen plaça. Decideix abans de l’inici."
+  "En Ajustes, abre Políticas y limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.": [
+    "Under Settings, open Policies and set active and daily limits per email and the no-show threshold or review all requests. Pending requests count towards limits but only confirmed ones take places. Decide before the start.",
+    "A Ajustos, obre Polítiques i limita les reserves actives i diàries per correu i tria el llindar d’absències o revisa totes les peticions. Les pendents compten per als límits però només les confirmades ocupen plaça. Decideix abans de l’inici."
   ],
   "¿Cómo registro o corrijo la asistencia?": [
     "How do I record or correct attendance?",
     "Com registro o corregeixo l’assistència?"
   ],
-  "Al terminar el turno, entra en Ver historial. Marca «Asistió» o «No se presentó». Puedes cambiarlo si hubo un error. En Condiciones y gestión del cliente puedes bloquear o desbloquear ese correo en tu negocio. El bloqueo conserva las reservas ya confirmadas.": [
-    "After the slot, open History. Choose Attended or No-show. You can correct mistakes and block or unblock an email in customer management. Blocking keeps confirmed appointments.",
-    "Quan acabi el torn obre Historial. Marca si hi ha assistit o no. Pots corregir errors i bloquejar o desbloquejar el correu a gestió del client. El bloqueig manté les cites confirmades."
+  "Al terminar el turno, entra en Turnos y abre Historial. Marca «Asistió» o «No se presentó». Puedes cambiarlo si hubo un error. En Condiciones y gestión del cliente puedes bloquear o desbloquear ese correo en tu negocio. El bloqueo conserva las reservas ya confirmadas.": [
+    "After the slot, go to Slots and open History. Choose Attended or No-show. You can correct mistakes and block or unblock an email in customer management. Blocking keeps confirmed appointments.",
+    "Quan acabi el torn, ves a Torns i obre Historial. Marca si hi ha assistit o no. Pots corregir errors i bloquejar o desbloquejar el correu a gestió del client. El bloqueig manté les cites confirmades."
   ],
   "¿Qué ocurre con los avisos?": [
     "How do notifications work?",

@@ -16,11 +16,11 @@ const businesses = [
   ],
   [
     "¿Cómo configuro citas o grupos?",
-    "En Servicios y tarifas, añade un servicio. Pon una plaza para una cita individual o indica el aforo del grupo. Define la duración, el método de pago y el precio por persona. Para cambiar una tarifa, crea otro servicio y úsalo en nuevos turnos.",
+    "En Ajustes, abre Servicios y añade un servicio. Pon una plaza para una cita individual o indica el aforo del grupo. Define la duración, el método de pago y el precio por persona. Para cambiar una tarifa, crea otro servicio y úsalo en nuevos turnos.",
   ],
   [
     "¿Cómo publico horarios?",
-    "En Turnos, pulsa un día del calendario o entra en Horarios. Elige el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.",
+    "En Turnos, pulsa un día del calendario o elige «Publicar horarios». Indica el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.",
   ],
   [
     "¿Por qué no aparece un turno?",
@@ -32,11 +32,11 @@ const businesses = [
   ],
   [
     "¿Cómo reduzco las ausencias?",
-    "En Protección de reservas, limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.",
+    "En Ajustes, abre Políticas y limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.",
   ],
   [
     "¿Cómo registro o corrijo la asistencia?",
-    "Al terminar el turno, entra en Ver historial. Marca «Asistió» o «No se presentó». Puedes cambiarlo si hubo un error. En Condiciones y gestión del cliente puedes bloquear o desbloquear ese correo en tu negocio. El bloqueo conserva las reservas ya confirmadas.",
+    "Al terminar el turno, entra en Turnos y abre Historial. Marca «Asistió» o «No se presentó». Puedes cambiarlo si hubo un error. En Condiciones y gestión del cliente puedes bloquear o desbloquear ese correo en tu negocio. El bloqueo conserva las reservas ya confirmadas.",
   ],
   [
     "¿Qué ocurre con los avisos?",

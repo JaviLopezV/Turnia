@@ -5,20 +5,10 @@ import SlotFields from "./SlotFields";
 import Overview from "./Overview";
 import Directory from "./Directory";
 import { localSlot } from "@/app/lib/booking-calendar";
-import PanelNav from "./PanelNav";
+import { BusinessSidebar, SectionNav, businessTab } from "./BusinessNavigation";
 import { cookies } from "next/headers";
-import SpaceDashboardOutlined from "@mui/icons-material/SpaceDashboardOutlined";
-import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
-import HistoryOutlined from "@mui/icons-material/HistoryOutlined";
-import BarChartOutlined from "@mui/icons-material/BarChartOutlined";
-import Inventory2Outlined from "@mui/icons-material/Inventory2Outlined";
 import AccessTimeOutlined from "@mui/icons-material/AccessTimeOutlined";
-import RuleOutlined from "@mui/icons-material/RuleOutlined";
-import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
-import ShareOutlined from "@mui/icons-material/ShareOutlined";
-import VerifiedUserOutlined from "@mui/icons-material/VerifiedUserOutlined";
 import PeopleOutline from "@mui/icons-material/PeopleOutline";
-import AddRounded from "@mui/icons-material/AddRounded";
 import Report from "./Report";
 import PrivacyPanel from "../PrivacyPanel";
 import Agreement from "./Agreement";
@@ -85,23 +75,7 @@ export default async function Panel({
     }),
     prisma.slot.findFirst({ where: { businessId }, select: { id: true } }),
   ]);
-  const tabs = [
-    ["inicio", t("Inicio"), SpaceDashboardOutlined],
-    ["turnos", t("Turnos"), CalendarMonthOutlined],
-    ["historial", t("Historial"), HistoryOutlined],
-    ["clientes", t("Clientes"), PeopleOutline],
-    ["informes", t("Informes"), BarChartOutlined],
-    ["servicios", t("Servicios"), Inventory2Outlined],
-    ["horarios", t("Horarios"), AccessTimeOutlined],
-    ["politicas", t("Políticas"), RuleOutlined],
-    ["perfil", t("Perfil"), StorefrontOutlined],
-    ["compartir", t("Compartir"), ShareOutlined],
-    ["privacy", t("Privacidad"), VerifiedUserOutlined],
-  ] as const;
-  const current =
-    past === "1"
-      ? "historial"
-      : (tabs.find(([key]) => key === tab)?.[0] ?? "inicio");
+  const current = past === "1" ? "historial" : businessTab(tab);
   const history = current === "historial";
   const showSlots = current === "turnos" || history;
   const slots = showSlots
@@ -133,31 +107,9 @@ export default async function Panel({
       initialDark={(await cookies()).get("panel-theme")?.value === "dark"}
     >
       <div className="desk">
-        <aside aria-label={b.name}>
-          <div className="businessHeading">
-            <small>{t(b.sector)}</small>
-            <h1>{b.name}</h1>
-          </div>
-          <PanelNav current={current} label={t("Panel del negocio")}>
-            {tabs.map(([key, label, Icon]) => (
-              <Link
-                key={key}
-                href={`?tab=${key}`}
-                aria-current={current === key ? "page" : undefined}
-              >
-                <Icon fontSize="small" />
-                {label}
-              </Link>
-            ))}
-          </PanelNav>
-          <Link
-            className="publicLink"
-            href={`/${locale}/reservar/${b.slug}?preview=1`}
-          >
-            {t("Página de reservas")} ↗
-          </Link>
-        </aside>
+        <BusinessSidebar business={b} current={current} />
         <div className="deskBody">
+          <SectionNav current={current} />
           <Notice msg={msg} />
           {policy.suspendedAt && (
             <p className="notice" role="status">
@@ -349,15 +301,9 @@ export default async function Panel({
           )}
           {showSlots && (
             <>
-              <div className="row">
-                <h2>{history ? t("Historial") : t("Próximos turnos")}</h2>
-                {!history && (
-                  <Link className="publishSlots" href="?tab=horarios">
-                    <AddRounded fontSize="small" />
-                    {t("Publicar horarios")}
-                  </Link>
-                )}
-              </div>
+              <h2 className="visually-hidden">
+                {history ? t("Historial") : t("Próximos turnos")}
+              </h2>
               {history && !slots.length ? (
                 <p>{t("No hay turnos en esta vista.")}</p>
               ) : (

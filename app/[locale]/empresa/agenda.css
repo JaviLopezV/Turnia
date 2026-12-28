@@ -496,30 +496,6 @@
   margin-bottom: 28px;
   padding: 18px 0;
 }
-.agenda .businessTabs {
-  display: grid;
-  gap: 4px;
-}
-.agenda .businessTabs a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-decoration: none;
-  padding: 11px 2px;
-  border-radius: 12px;
-  color: var(--turnia-muted);
-  font-size: 13px;
-}
-.agenda .businessTabs a:hover {
-  background: var(--turnia-mist);
-}
-.agenda .businessTabs a[aria-current] {
-  background: var(--turnia-soft);
-  color: var(--turnia-violet);
-  box-shadow: inset 0 -3px var(--turnia-violet);
-}
 .agenda:has(.panelTheme) :focus-visible {
   outline: 2px solid var(--turnia-violet);
   outline-offset: 2px;
@@ -800,50 +776,116 @@
 }
 .desk {
   display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 56px);
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: clamp(20px, 2.3vw, 40px);
 }
-.desk aside {
+.businessSidebar {
   position: sticky;
   top: 16px;
   align-self: start;
   max-height: calc(100dvh - 32px);
   overflow: auto;
-  padding: 5px;
-}
-.agenda .desk .businessHeading h1 {
-  font-size: 21px;
-  margin-bottom: 18px;
-}
-.agenda .desk .businessTabs {
-  grid-template-columns: 1fr;
-  background: none;
-  border: 0;
-  padding: 0;
-  box-shadow: none;
-  margin: 0 0 16px;
-}
-.agenda .desk .businessTabs a,
-.agenda .publicLink {
-  flex-direction: row;
-  justify-content: start;
-  padding: 11px 12px;
-  gap: 12px;
-  font-size: 14px;
-  border-radius: 10px;
-  box-shadow: none;
-}
-.agenda .desk .businessTabs a:hover {
-  background: var(--surface);
-}
-.agenda .desk .businessTabs a:nth-child(6) {
-  margin-top: 16px;
-}
-.agenda .publicLink {
-  display: block;
+  padding: 12px;
   border: 1px solid var(--turnia-line);
+  border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.businessHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 18px;
+}
+.agenda .businessHeading > svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
+}
+.agenda .businessHeading h1 {
+  margin: 0 0 3px;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.agenda .businessSidebar small {
+  display: block;
+  font-size: 13px;
+}
+.businessTabs {
+  display: grid;
+  gap: 4px;
+}
+.agenda .businessSidebar a,
+.agenda .sectionNav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
   text-decoration: none;
+  font-size: 14px;
+}
+.agenda .businessSidebar a,
+.agenda .sectionNav a:not(.publishSlots) {
+  color: var(--turnia-muted);
+}
+.agenda .businessSidebar a:hover,
+.agenda .sectionNav a:not(.publishSlots):hover {
+  background: var(--turnia-mist);
+  color: var(--turnia-violet);
+}
+.agenda .businessSidebar a[aria-current] {
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
+}
+.bookingActions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+  border-top: 1px solid var(--turnia-line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.agenda .bookingActions small {
+  grid-column: 1 / -1;
+  padding-inline: 8px;
+}
+.agenda .bookingActions a {
+  justify-content: center;
+  padding-inline: 8px;
+  gap: 6px;
+  font-size: 13px;
+  border: 1px solid var(--turnia-line);
+}
+.sectionNav {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--turnia-line);
+}
+.agenda .sectionNav a:not(.publishSlots) {
+  justify-content: center;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.agenda .sectionNav a[aria-current]:not(.publishSlots) {
+  color: var(--turnia-violet);
+  border-color: currentColor;
+}
+.agenda .sectionNav .publishSlots {
+  margin: 0 0 8px auto;
+  gap: 5px;
+}
+.agenda .sectionNav .publishSlots[aria-current] {
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
 }
 .agenda .deskBody > section:first-child {
   margin-top: 0;
@@ -1146,39 +1188,68 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .desk aside {
+  .businessSidebar {
     position: static;
     max-height: none;
     min-width: 0;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+    gap: 8px;
+    padding: 8px;
   }
-  .agenda .desk .businessHeading h1 {
-    margin-bottom: 8px;
+  .businessHeading {
+    padding: 0 4px;
   }
-  .agenda .desk .businessTabs {
+  .businessTabs {
     grid-row: 2;
-    grid-column: 1/-1;
-    display: flex;
-    overflow: auto;
-    margin: 4px 0;
-    position: relative;
-    padding: 4px;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .agenda .desk .businessTabs a {
-    flex-direction: column;
-    gap: 5px;
-    flex: 0 0 auto;
-    padding: 10px;
-    font-size: 13px;
+  .agenda .businessTabs a {
+    justify-content: center;
+    padding-inline: 0;
   }
-  .agenda .desk .businessTabs a:nth-child(6) {
+  .bookingActions {
     margin: 0;
+    padding: 0;
+    border: 0;
   }
-  .agenda .publicLink {
-    font-size: 12px;
-    max-width: 128px;
+  .agenda .bookingActions small {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .agenda .businessHeading h1 {
+    font-size: 16px;
+  }
+  .agenda .bookingActions a {
+    width: 44px;
+  }
+  .bookingActions span {
+    display: none;
+  }
+  .businessTabs {
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+    gap: 0;
+  }
+  .agenda .businessTabs a {
+    flex-direction: column;
+    padding-inline: 3px;
+    gap: 3px;
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+  .agenda .sectionNav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .agenda .sectionNav a {
+    padding-inline: 5px;
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
+  .agenda .sectionNav .publishSlots {
+    padding-inline: 8px;
+    gap: 2px;
   }
 }
 @media (max-width: 960px) {
@@ -1258,17 +1329,11 @@
     padding: 10px 0;
     margin-bottom: 10px;
   }
-  .agenda .desk .businessTabs a {
-    padding: 8px 10px;
-  }
   .agenda .planner .tools {
     padding: 10px;
   }
   .agenda .planner .tools input {
     min-height: 44px;
-  }
-  .agenda .desk .businessHeading h1 {
-    font-size: 18px;
   }
 }
 .agenda .notice[data-error="true"] {
