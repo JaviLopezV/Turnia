@@ -8,6 +8,7 @@ import {
 import { nonMedical, allowedBusiness } from "@/app/lib/sectors";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { refresh } from "next/cache";
 import { NextRequest } from "next/server";
 import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
@@ -248,6 +249,31 @@ export async function confirmAccount(form: FormData) {
   }
   redirect(panel + "?msg=activated");
 }
+
+async function publishSlots(businessId: string, form: FormData) {
+  const parsed = z
+    .object({
+      id: z.string().min(1),
+      local: z.iso
+        .datetime({ local: true, precision: -1 })
+        .refine((v) => v.length === 16),
+      weeks: z.coerce.number().int().min(1).max(12),
+      count: z.coerce.number().int().min(1).max(12),
+    })
+    .safeParse(Object.fromEntries(form));
+  if (!parsed.success) return "invalid";
+  const { id, local, weeks, count } = parsed.data;
+  return publish(businessId, id, local, weeks, count);
+}
+
+export async function publishFromCalendar(form: FormData) {
+  const b = await owner();
+  if (!b) redirect((await paths()).panel + "/acceso");
+  const result = await publishSlots(b.id, form);
+  if (result === "ok") refresh();
+  return result;
+}
+
 export async function manage(form: FormData) {
   const { panel, locale } = await paths();
 
@@ -333,23 +359,7 @@ export async function manage(form: FormData) {
       break;
     }
     case "publish": {
-      const p = z
-        .object({
-          local: z.iso
-            .datetime({ local: true, precision: -1 })
-            .refine((v) => v.length === 16),
-          weeks: z.coerce.number().int().min(1).max(12),
-          count: z.coerce.number().int().min(1).max(12),
-        })
-        .safeParse(data);
-      if (!p.success) redirect(invalid);
-      const result = await publish(
-        businessId,
-        id,
-        p.data.local,
-        p.data.weeks,
-        p.data.count,
-      );
+      const result = await publishSlots(businessId, form);
       if (result !== "ok") redirect(resultPath + result);
       break;
     }

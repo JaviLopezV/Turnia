@@ -1,6 +1,7 @@
 import { searchDirectory } from "./directory-actions";
 import Pricing from "./Pricing";
 import Planner from "./Planner";
+import SlotFields from "./SlotFields";
 import Overview from "./Overview";
 import Directory from "./Directory";
 import { localSlot } from "@/app/lib/booking-calendar";
@@ -64,6 +65,10 @@ export default async function Panel({
     where: { businessId },
     orderBy: { title: "asc" },
   });
+  const serviceOptions = services.map((s) => ({
+    id: s.id,
+    label: `${s.title} · ${s.minutes} min · ${price(s, locale, restaurant)}`,
+  }));
   const [policy, firstSlot] = await Promise.all([
     prisma.business.findUniqueOrThrow({
       where: { id: businessId },
@@ -322,49 +327,12 @@ export default async function Panel({
               <h2>{t("Disponibilidad")}</h2>
               {services.length ? (
                 <form action={manage} className="stack">
-                  <label>
-                    {t("Servicio")}
-                    <select name="id">
-                      {services.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.title} · {s.minutes} min · {price(s, locale)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    {t("Primer turno · hora peninsular española")}
-                    <input required name="local" type="datetime-local" />
-                  </label>
-                  <div className="pair">
+                  <SlotFields services={serviceOptions}>
                     <label>
-                      {t("Turnos seguidos")}
-                      <input
-                        type="number"
-                        name="count"
-                        min={1}
-                        max={12}
-                        required
-                        defaultValue={1}
-                      />
+                      {t("Primer turno · hora peninsular española")}
+                      <input required name="local" type="datetime-local" />
                     </label>
-                    <label>
-                      {t("Semanas")}
-                      <input
-                        name="weeks"
-                        type="number"
-                        min={1}
-                        max={12}
-                        defaultValue={1}
-                        required
-                      />
-                    </label>
-                  </div>
-                  <small>
-                    {t(
-                      "Se repite el mismo día y a la misma hora cada semana. Una agenda admite un servicio a la vez. Si un turno ya ha pasado o se solapa, no se publica la serie.",
-                    )}
-                  </small>
+                  </SlotFields>
                   <SubmitButton value="publish">
                     {t("Publicar horarios")}
                   </SubmitButton>
@@ -390,10 +358,12 @@ export default async function Panel({
                   </Link>
                 )}
               </div>
-              {!slots.length && <p>{t("No hay turnos en esta vista.")}</p>}
-              {!!slots.length && (
+              {history && !slots.length ? (
+                <p>{t("No hay turnos en esta vista.")}</p>
+              ) : (
                 <Planner
                   key={current + String(filter)}
+                  services={history ? [] : serviceOptions}
                   pendingOnly={!history && filter === "pending"}
                   now={now.toISOString()}
                   history={history}

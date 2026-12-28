@@ -20,7 +20,7 @@ const businesses = [
   ],
   [
     "¿Cómo publico horarios?",
-    "En Disponibilidad, elige el servicio y el inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.",
+    "En Turnos, pulsa un día del calendario o entra en Horarios. Elige el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.",
   ],
   [
     "¿Por qué no aparece un turno?",

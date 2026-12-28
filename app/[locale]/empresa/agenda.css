@@ -993,7 +993,53 @@
   background: var(--turnia-soft);
   color: var(--turnia-violet);
 }
+.agenda .planner :is(.weekBoard, .planList) > div {
+  position: relative;
+}
+.agenda .planner h3:has(.addSlot) {
+  padding: 0;
+}
+.agenda .desk .planner button.addSlot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-transform: inherit;
+}
+.agenda .planner .addSlot svg {
+  color: var(--turnia-violet);
+}
+/* Extend the day button across empty space, behind the existing slots. */
+.agenda .planner .addSlot:active {
+  filter: none;
+}
+.agenda .planner .addSlot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.agenda .planner .addSlot:is(:hover, :focus-visible)::after {
+  background: color-mix(in srgb, var(--turnia-violet) 5%, transparent);
+  box-shadow: inset 0 0 0 1px var(--turnia-violet);
+}
+.agenda .desk .planner .planList button.addSlot {
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+.agenda .planner .slotFields {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+}
 .agenda .desk .event {
+  position: relative;
   --tone: #138a71;
   display: grid;
   width: 100%;
@@ -1144,8 +1190,15 @@
     min-height: 0;
     border: 0;
   }
-  .weekBoard > div[data-empty="true"] {
+  .weekBoard > div[data-empty="true"]:not(:has(.addSlot)) {
     display: none;
+  }
+  .agenda .desk .planner .weekBoard button.addSlot {
+    justify-content: space-between;
+    padding-inline: 16px;
+  }
+  .agenda .weekBoard > div[data-empty="true"] h3 {
+    margin-bottom: -5px;
   }
   .agenda .weekBoard .event {
     display: grid;

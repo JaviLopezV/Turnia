@@ -274,6 +274,19 @@
   "Añadir servicio": ["Add service", "Afegeix servei"],
   "Disponibilidad": ["Availability", "Disponibilitat"],
   "Servicio": ["Service", "Servei"],
+  "Crear turno": ["Create slot", "Crea un torn"],
+  "Pulsa un día para crear un turno.": [
+    "Select a day to create a slot.",
+    "Prem un dia per crear un torn."
+  ],
+  "Hora de inicio · hora peninsular española": [
+    "Start time · mainland Spain time",
+    "Hora d’inici · hora peninsular"
+  ],
+  "Revisa el servicio y los acuerdos del negocio antes de publicar.": [
+    "Check the service and business agreements before publishing.",
+    "Revisa el servei i els acords del negoci abans de publicar."
+  ],
   "Primer turno · hora peninsular española": [
     "First slot · mainland Spain time",
     "Primer torn · hora peninsular"
@@ -802,9 +815,9 @@
     "How do I publish slots?",
     "Com publico horaris?"
   ],
-  "En Disponibilidad, elige el servicio y el inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.": [
-    "Under Schedule select the service and start time in mainland Spain. Chain up to 12 slots for up to 12 weeks. Past or overlapping slots prevent publication. Each business has one schedule.",
-    "A Horaris tria el servei i l’inici en hora peninsular. Encadena fins a 12 torns durant fins a 12 setmanes. Si un torn se solapa o ha passat no es publica la sèrie. Cada negoci té una agenda."
+  "En Turnos, pulsa un día del calendario o entra en Horarios. Elige el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.": [
+    "In Slots, click a day on the calendar or go to Schedule. Choose the service and start time in mainland Spain. Chain up to 12 slots for up to 12 weeks. Past or overlapping slots prevent publication. Each business has one schedule.",
+    "A Torns, prem un dia del calendari o ves a Horaris. Tria el servei i l’hora d’inici en hora peninsular. Encadena fins a 12 torns durant fins a 12 setmanes. Si un torn se solapa o ha passat no es publica la sèrie. Cada negoci té una agenda."
   ],
   "¿Por qué no aparece un turno?": [
     "Why is a slot missing?",

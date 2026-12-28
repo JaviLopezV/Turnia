@@ -6,6 +6,9 @@ import { localSlot, period, shift } from "@/app/lib/booking-calendar";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import Close from "@mui/icons-material/Close";
+import AddRounded from "@mui/icons-material/AddRounded";
+import NewSlot from "./NewSlot";
+import type { ServiceOption } from "./SlotFields";
 
 type EventRow = {
   id: string;
@@ -25,12 +28,14 @@ type EventRow = {
 
 export default function Planner({
   events,
+  services,
   history,
   now,
   pendingOnly,
 }: {
   pendingOnly: boolean;
   events: EventRow[];
+  services: ServiceOption[];
   history: boolean;
   now: string;
 }) {
@@ -44,6 +49,7 @@ export default function Planner({
   const [query, setQuery] = useState(""),
     [status, setStatus] = useState(pendingOnly ? "pending" : "");
   const [selected, select] = useState("");
+  const [newDate, setNewDate] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const previous = useRef(now);
   useEffect(() => {
@@ -71,8 +77,8 @@ export default function Planner({
   }, [events]);
   const visibleId = active?.id;
   useEffect(() => {
-    if (visibleId) dialog.current?.showModal();
-  }, [visibleId]);
+    if (visibleId || newDate) dialog.current?.showModal();
+  }, [visibleId, newDate]);
   const range = period(week ?? today.date, "Semana");
   const groups = new Map<string, EventRow[]>();
   if (week)
@@ -167,17 +173,35 @@ export default function Planner({
             : t("Todos los turnos")}
         </strong>
         <small aria-live="polite">
-          {count} · {t("Turnos")}{" "}
+          {!count && week && !history && range.next > today.date
+            ? t("Pulsa un día para crear un turno.")
+            : count + " · " + t("Turnos")}
           {!history && " · " + t("Ahora") + " " + today.time}
         </small>
       </div>
-      {!count && (
-        <p className="emptyPlan">{t("No hay turnos en esta vista.")}</p>
-      )}
+      {!count &&
+        (!week || history || range.next <= today.date || query || status) && (
+          <p className="emptyPlan">{t("No hay turnos en esta vista.")}</p>
+        )}
       <div className={week ? "weekBoard" : "planList"}>
         {Array.from(groups, ([d, rows]) => (
           <div key={d} data-empty={!rows.length} data-today={d === today.date}>
-            <h3>{dateLabel(d)}</h3>
+            <h3>
+              {!history && d >= today.date ? (
+                <button
+                  type="button"
+                  className="light addSlot"
+                  aria-label={t("Crear turno") + " · " + dateLabel(d)}
+                  aria-haspopup="dialog"
+                  onClick={() => setNewDate(d)}
+                >
+                  {dateLabel(d)}
+                  <AddRounded fontSize="small" />
+                </button>
+              ) : (
+                dateLabel(d)
+              )}
+            </h3>
             {rows.map((e) => (
               <button
                 key={e.id}
@@ -220,9 +244,10 @@ export default function Planner({
       </div>
       <dialog
         ref={dialog}
-        aria-label={active?.title}
+        aria-label={newDate ? t("Crear turno") : active?.title}
         onClose={() => {
           select("");
+          setNewDate("");
           if (location.hash.startsWith("#turno-"))
             window.history.replaceState(
               window.history.state,
@@ -238,7 +263,20 @@ export default function Planner({
         >
           <Close />
         </button>
-        {active?.detail}
+        {newDate ? (
+          <NewSlot
+            date={newDate}
+            services={services}
+            onPublished={() => {
+              setWeek(newDate);
+              setQuery("");
+              setStatus("");
+              dialog.current?.close();
+            }}
+          />
+        ) : (
+          active?.detail
+        )}
       </dialog>
     </section>
   );
