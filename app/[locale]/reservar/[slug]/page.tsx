@@ -1,4 +1,11 @@
-import BusinessCover from "../../components/BusinessCover";
+import CalendarArt from "../../components/CalendarArt";
+import Workspace from "../../components/Workspace";
+import { BusinessSidebar } from "../../empresa/BusinessNavigation";
+import { manage } from "../../empresa/actions";
+import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
+import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
+import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
+import ContactMailOutlined from "@mui/icons-material/ContactMailOutlined";
 import { customer } from "@/app/lib/customer";
 import { account } from "../../cliente/actions";
 import { allowedBusiness, isRestaurant, nonMedical } from "@/app/lib/sectors";
@@ -255,32 +262,57 @@ export default async function Agenda({ params, searchParams }: Props) {
       </article>
     );
   }
-  return (
-    <Frame>
-      <BusinessCover sector={b.sector}>
-        <div className="bookingIntro">
-          <small>{t(b.sector)}</small>
-          <div className="row">
-            <h1>{businessName}</h1>
-            {me && (
-              <form action={account}>
-                {hidden}
-                <SubmitButton
-                  className="light"
-                  value={favorite ? "unstar" : "star"}
-                >
-                  {favorite
-                    ? "★ " + t("Quitar de favoritos")
-                    : "☆ " + t("Añadir a favoritos")}
-                </SubmitButton>
-              </form>
-            )}
-          </div>
-          <p>
-            {t("Contacto del centro ·")} {b.contact}
-          </p>
+  const booking = (
+    <div className="bookingPage">
+      {isOwner && (
+        <div className="ownerBar">
+          <strong>
+            <VisibilityOutlined fontSize="small" />
+            {managing
+              ? t("Vista de propietario")
+              : t("Vista previa de cliente · Solo lectura")}
+          </strong>
+          <Link href={managing ? "?preview=1" : "?preview=0"}>
+            {managing ? t("Vista previa como cliente") : t("Volver a gestión")}
+          </Link>
+          <Link href={`/${locale}/empresa`}>
+            <ArrowBackRounded fontSize="small" />
+            {t("Panel del negocio")}
+          </Link>
         </div>
-      </BusinessCover>
+      )}
+      <div className="bookingIntro">
+        <div>
+          <small>
+            <StorefrontOutlined fontSize="small" />
+            {t(b.sector)}
+          </small>
+          <h1>{businessName}</h1>
+          <p>
+            <ContactMailOutlined fontSize="small" />
+            <span>
+              <span className="visually-hidden">
+                {t("Contacto del centro ·")}{" "}
+              </span>
+              {b.contact}
+            </span>
+          </p>
+          {me && (
+            <form action={account}>
+              {hidden}
+              <SubmitButton
+                className="light"
+                value={favorite ? "unstar" : "star"}
+              >
+                {favorite
+                  ? "★ " + t("Quitar de favoritos")
+                  : "☆ " + t("Añadir a favoritos")}
+              </SubmitButton>
+            </form>
+          )}
+        </div>
+        <CalendarArt />
+      </div>
       <Notice msg={msg} />
       {!accepting && (
         <p className="notice">
@@ -295,19 +327,6 @@ export default async function Agenda({ params, searchParams }: Props) {
             "Modo local · Los mensajes se guardan en .local/mail.jsonl en el Mac. No se envían correos reales.",
           )}
         </small>
-      )}
-      {isOwner && (
-        <div className="row ownerBar">
-          <strong>
-            {managing
-              ? t("Vista de propietario")
-              : t("Vista previa de cliente · Solo lectura")}
-          </strong>
-          <Link href={managing ? "?preview=1" : "?preview=0"}>
-            {managing ? t("Vista previa como cliente") : t("Volver a gestión")}
-          </Link>
-          <Link href={`/${locale}/empresa`}>{t("Panel del negocio")}</Link>
-        </div>
       )}
       <Calendar
         business={businessName}
@@ -517,6 +536,20 @@ export default async function Agenda({ params, searchParams }: Props) {
           </p>
         </section>
       </Calendar>
-    </Frame>
+    </div>
+  );
+  if (!isOwner) return <Frame>{booking}</Frame>;
+  return (
+    <Workspace
+      name={businessName}
+      subtitle={t(b.sector)}
+      profile={`/${locale}/empresa?tab=perfil`}
+      section={t("Página de reservas")}
+      logout={manage}
+      initialDark={jar.get("panel-theme")?.value === "dark"}
+      navigation={<BusinessSidebar business={b} current="ver" />}
+    >
+      {booking}
+    </Workspace>
   );
 }

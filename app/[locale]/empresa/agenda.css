@@ -467,7 +467,7 @@
   background-color: var(--surface);
   color: var(--turnia-navy);
 }
-.agenda:has(.panelTheme) button:not(.light, .panelTheme, .turniaLocale),
+.agenda:has(.panelTheme) :where(.deskBody) button:not(.light),
 .agenda:has(.panelTheme) .cta {
   background: var(--accent);
   color: white;

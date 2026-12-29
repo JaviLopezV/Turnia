@@ -66,7 +66,7 @@ export function BusinessSidebar({
         {sections.map(({ tabs, title, icon: Icon }) => (
           <Link
             key={tabs[0]}
-            href={`?tab=${tabs[0]}`}
+            href={`/${locale}/empresa?tab=${tabs[0]}`}
             aria-current={tabs.includes(current) ? "location" : undefined}
           >
             <Icon fontSize="small" />
@@ -78,6 +78,7 @@ export function BusinessSidebar({
         <small className="railLabel">{t("Página de reservas")}</small>
         <Link
           href={`/${locale}/reservar/${business.slug}?preview=1`}
+          aria-current={current === "ver" ? "page" : undefined}
           aria-label={t("Ver página de reservas")}
           title={t("Ver página de reservas")}
         >
@@ -85,7 +86,7 @@ export function BusinessSidebar({
           <span>{t("Ver")}</span>
         </Link>
         <Link
-          href="?tab=compartir"
+          href={`/${locale}/empresa?tab=compartir`}
           aria-current={current === "compartir" ? "page" : undefined}
           aria-label={t("Compartir")}
           title={t("Compartir")}

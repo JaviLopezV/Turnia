@@ -1,39 +1,138 @@
-.agenda .bookingIntro h1 {
-  font-size: clamp(30px, 4vw, 48px);
-  margin: 6px 0;
+/* The public agenda and the owner's preview share the same booking surface. */
+.agenda:not(.workspace):has(.bookingPage) {
+  padding-inline: 0;
 }
-.agenda .bookingIntro p {
-  margin: 6px 0 18px;
+.agenda:has(.bookingPage) > header:not(.panelBar) {
+  background: #0c1935;
+  color: white;
+  padding: 18px max(4vw, (100% - 1160px) / 2);
+  margin: 0 0 30px;
+  max-width: none;
+  border: none;
+}
+.agenda:has(.bookingPage) > header:not(.panelBar) a {
+  color: inherit;
+}
+.agenda:has(.bookingPage) .mark i {
+  border-color: #609aff;
+}
+.agenda:not(.workspace) main:has(.bookingPage) {
+  max-width: min(1160px, 92%);
+}
+.agenda .bookingPage {
+  --space: clamp(16px, 1.6vw, 24px);
+  font-size: 15px;
+}
+.agenda .bookingIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(ellipse at 98% 140%, #3eaafa, transparent 62%),
+    linear-gradient(110deg, #123ebe, #2869f9);
+  border-radius: var(--radius);
+  padding: 0 clamp(22px, 2.5vw, 40px);
+  margin-bottom: var(--space);
+}
+.bookingIntro > div {
+  padding-block: 26px;
+  min-width: 0;
+}
+.agenda .bookingIntro h1 {
+  font-size: clamp(30px, 2.9vw, 42px);
+  font-weight: 740;
+  margin: 10px 0;
+}
+.agenda .bookingIntro :is(small, p),
+.ownerBar :is(strong, a) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: inherit;
+}
+.agenda .bookingIntro small {
+  font-weight: 600;
+}
+.agenda .bookingIntro .light {
+  margin-top: 16px;
+  background: white;
+  color: #1642ab;
+}
+.agenda .bookingIntro .light:hover {
+  background: #e9f1ff;
+}
+.bookingIntro .calendarArt {
+  flex: none;
+  width: min(30%, 204px);
+  margin-right: 2%;
+}
+.agenda .ownerBar {
+  display: flex;
+  align-items: center;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+.ownerBar strong {
+  margin-right: auto;
+  color: var(--turnia-muted);
+}
+.ownerBar strong svg {
+  color: var(--turnia-violet);
+}
+.bookingPage .ownerBar a {
+  color: var(--turnia-violet);
+}
+.bookingPage .ownerBar a:last-child {
+  background: var(--surface);
+  color: var(--turnia-navy);
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--turnia-line);
+}
+.bookingPage .ownerBar a:hover {
+  background: var(--turnia-soft);
 }
 .bookingLayout[hidden] {
   display: none;
 }
 .agenda .bookingTabs {
   display: flex;
+  gap: 24px;
   border-bottom: 1px solid var(--turnia-line);
-  margin-bottom: 20px;
+  margin: 0 0 var(--space);
 }
 .agenda .bookingTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: transparent;
   color: var(--turnia-muted);
-  border: 0;
   border-bottom: 3px solid transparent;
   border-radius: 0;
-  padding: 14px clamp(10px, 3vw, 28px);
-  font-size: clamp(14px, 2vw, 17px);
+  padding: 10px 4px 13px;
+  font-size: 15px;
   width: auto;
+}
+.agenda .bookingTabs button:hover {
+  color: var(--turnia-violet);
 }
 .agenda .bookingTabs button[aria-selected="true"] {
   color: var(--turnia-violet);
   border-color: currentColor;
 }
-.agenda .bookingLayout section {
-  padding: clamp(16px, 2.1vw, 28px);
-  box-shadow: 0 12px 38px #211d5708;
+.agenda .bookingPage .bookingLayout section {
+  padding: var(--space);
+  box-shadow: var(--shadow);
 }
 .agenda .bookingLayout h2 {
   margin: 0;
-  font-size: 23px;
+  font-size: 21px;
+  letter-spacing: -0.025em;
 }
 .agenda .bookingLayout p {
   font-size: 14px;
@@ -43,11 +142,102 @@
   margin-top: 0;
 }
 .agenda .bookingLayout #confirmar {
-  border-top: 5px solid var(--turnia-violet);
+  border-top: 4px solid var(--turnia-violet);
   scroll-margin-top: 16px;
 }
 .agenda #confirmar h2 {
   margin: 8px 0;
+}
+.agenda #calendario:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  gap: 0 var(--space);
+  align-items: start;
+  grid-template-rows: auto 1fr;
+}
+.agenda #calendario .picker {
+  grid-column: 2;
+  grid-row: 1/3;
+  margin: 0;
+}
+.agenda #calendario:not(:has(.catalog)) .picker {
+  grid-column: 1/-1;
+}
+.agenda .catalog {
+  margin: 0;
+}
+.agenda .catalog .row {
+  min-height: 40px;
+  gap: 6px;
+}
+.agenda .catalog .light {
+  font-size: 13px;
+  padding: 8px;
+}
+.agenda .catalog input {
+  margin-top: 10px;
+}
+.serviceOptions {
+  display: grid;
+  gap: 10px;
+  margin: 12px -4px -4px;
+  max-height: 520px;
+  overflow: auto;
+  padding: 4px;
+}
+.agenda .serviceOptions button {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--turnia-line);
+  color: var(--turnia-navy);
+  text-align: left;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.agenda .serviceOptions button > svg {
+  position: absolute;
+  right: 13px;
+  top: 16px;
+  color: var(--turnia-border);
+  font-size: 20px;
+}
+.agenda .serviceOptions b {
+  font-size: 16px;
+  padding-right: 23px;
+}
+.agenda .serviceOptions span {
+  color: var(--turnia-muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.agenda .serviceOptions span svg {
+  vertical-align: -2px;
+}
+.agenda .serviceOptions strong {
+  color: var(--turnia-violet);
+}
+.agenda .serviceOptions small {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid var(--turnia-line);
+  font-size: 13px;
+  color: var(--free);
+}
+.agenda .serviceOptions button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--turnia-violet);
+  background: var(--turnia-blue);
+}
+.agenda .serviceOptions button[aria-pressed="true"] > svg {
+  color: var(--turnia-violet);
+}
+.bookingPage {
+  --free: #03735e;
+}
+.agenda:has(.panelTheme[aria-pressed="true"]) .bookingPage {
+  --free: #6de6cf;
 }
 .agenda .picker button {
   padding: 6px;
@@ -58,13 +248,13 @@
   transition: background 0.15s;
 }
 .agenda .picker button:focus-visible {
-  outline: 3px solid var(--turnia-lavender);
+  outline: 2px solid var(--turnia-violet);
   outline-offset: 2px;
 }
 .picker .viewSwitch {
   display: flex;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--turnia-mist);
 }
 .agenda .viewSwitch button,
@@ -73,27 +263,37 @@
   padding: 6px 12px;
 }
 .picker .filters {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 12px;
-  margin: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+.agenda .picker .filters label {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--turnia-muted);
 }
 .agenda .picker select {
-  font-size: 16px;
-  padding: 11px;
-  text-overflow: ellipsis;
+  width: auto;
+  padding: 9px;
+  font-size: 14px;
+  color: var(--turnia-navy);
 }
 .picker .period {
   display: grid;
-  grid-template-columns: 42px 1fr 42px;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
   text-align: center;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .agenda .period button {
-  background: var(--turnia-mist);
-  font-size: 24px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--turnia-line);
 }
 .picker .period strong:first-letter,
 .picker h3:first-letter {
@@ -107,22 +307,33 @@
 }
 .agenda .dateGrid button {
   position: relative;
-  background: var(--turnia-blue);
-  padding: 6px 0 13px;
-  font-size: 19px;
-  min-height: 68px;
+  background: var(--turnia-soft);
+  color: var(--turnia-violet);
+  padding: 8px 0 14px;
+  font-size: 16px;
 }
-.dateGrid i {
+.agenda .dateGrid[data-week="true"] button {
+  font-size: 19px;
+}
+.dateGrid button span {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  text-transform: capitalize;
+}
+.agenda .dateGrid i {
   position: absolute;
-  bottom: 7px;
+  bottom: 6px;
   left: calc(50% - 2.5px);
   height: 5px;
   width: 5px;
   border-radius: 50%;
+  border: 0;
+  transform: none;
   background: currentColor;
 }
 .agenda .picker button:disabled {
-  color: #777e94;
+  color: var(--turnia-muted);
   background: var(--turnia-mist);
   cursor: default;
 }
@@ -141,7 +352,8 @@
 }
 .agenda .picker h3 {
   margin: 0 0 12px;
-  font-size: 20px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
 .agenda .picker .resetFilters {
   width: auto;
@@ -151,81 +363,61 @@
 }
 .picker .timeGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
   gap: 10px;
   margin: 7px 0 18px;
 }
 .agenda .timeGrid button {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 4px 12px;
+  align-items: center;
   border: 1px solid var(--turnia-line);
-  padding: 14px;
+  padding: 12px 16px;
   text-align: left;
   font-size: 13px;
   font-weight: 500;
 }
+.timeGrid button > div {
+  grid-row: 1/3;
+}
 .timeGrid strong {
   font-size: 20px;
-}
-.timeGrid span {
-  display: block;
-  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
 }
 .timeGrid span:first-of-type {
   font-weight: 700;
   font-size: 15px;
+}
+.timeGrid button span:nth-of-type(2) {
+  grid-column: 2;
+}
+.timeGrid button span:last-child {
+  grid-row: 1/3;
+  grid-column: 3;
+  text-align: right;
+  font-weight: 650;
+}
+.timeGrid button:not([aria-pressed="true"]) span:nth-of-type(2) {
+  color: var(--free);
 }
 .agenda .picker button:enabled:hover {
   background: var(--turnia-soft);
   color: var(--turnia-deep);
 }
 .agenda .picker button[aria-pressed="true"]:enabled {
-  background: var(--turnia-violet);
+  background: var(--accent);
   color: white;
 }
-@media (max-width: 940px) {
-  .agenda .picker .row {
-    gap: 10px;
-  }
+.agenda .bookingSide {
+  grid-column: 1;
+  min-width: 0;
 }
-@media (max-width: 550px) {
-  .agenda .picker .filters {
-    grid-template-columns: 1fr;
-    margin: 14px 0;
-  }
-  .picker .dateGrid {
-    gap: 3px;
-  }
-  .agenda .dateGrid small {
-    font-size: 12px;
-  }
-  .agenda .dateGrid button {
-    border-radius: 8px;
-    min-height: 42px;
-    font-size: 14px;
-  }
-  .picker .timeGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .agenda .timeGrid button {
-    padding: 10px;
-  }
-  .agenda .picker .period {
-    font-size: 14px;
-  }
-  .agenda .shortcuts button {
-    font-size: 13px;
-    padding: 5px;
-  }
-}
-.agenda .ownerBar {
-  background: var(--turnia-soft);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+.agenda #confirmar:focus {
+  outline-offset: 3px;
 }
 .agenda a.manageSlot {
   display: block;
-  background: var(--turnia-violet);
+  background: var(--accent);
   color: white;
   padding: 14px;
   text-align: center;
@@ -410,166 +602,6 @@
   }
 }
 
-.agenda .bookingIntro :is(small, p) {
-  color: inherit;
-  margin: 4px 0;
-}
-.agenda .bookingIntro small {
-  font-weight: 650;
-}
-.agenda .bookingIntro .light {
-  background: #ffffffab;
-  color: inherit;
-}
-.agenda .bookingTabs {
-  gap: 26px;
-  margin: 6px 0 24px;
-}
-.agenda .bookingTabs button {
-  padding-inline: 0;
-}
-.agenda #calendario:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.65fr);
-  gap: 0 32px;
-  align-items: start;
-  grid-template-rows: auto 1fr;
-}
-.agenda #calendario .picker {
-  grid-column: 2;
-  grid-row: 1/3;
-  margin: 0;
-}
-.agenda #calendario:not(:has(.catalog)) .picker {
-  grid-column: 1/-1;
-}
-.agenda .catalog {
-  padding-top: 12px;
-}
-.agenda .catalog .row {
-  min-height: 44px;
-}
-.serviceOptions {
-  display: grid;
-  gap: 10px;
-  margin-top: 14px;
-  max-height: 520px;
-  overflow: auto;
-  padding: 5px;
-}
-.agenda .serviceOptions button {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  background: white;
-  border: 1px solid var(--turnia-line);
-  color: inherit;
-  text-align: left;
-  padding: 16px;
-  border-radius: 14px;
-  font-size: 15px;
-}
-.agenda .serviceOptions button::after {
-  content: "";
-  position: absolute;
-  right: 16px;
-  top: 17px;
-  width: 19px;
-  height: 19px;
-  border: 1px solid var(--turnia-border);
-  border-radius: 50%;
-}
-.agenda .serviceOptions b {
-  font-size: 17px;
-  padding-right: 24px;
-}
-.agenda .serviceOptions span {
-  color: var(--turnia-muted);
-  font-weight: 500;
-  font-size: 14px;
-}
-.agenda .serviceOptions strong {
-  margin: 4px 0;
-  color: var(--turnia-violet);
-}
-.agenda .serviceOptions small {
-  font-size: 13px;
-  color: #116249;
-}
-.agenda .serviceOptions button:is(:hover, [aria-pressed="true"]) {
-  border-color: var(--turnia-violet);
-  background: var(--turnia-blue);
-}
-.agenda .serviceOptions button[aria-pressed="true"]::after {
-  background: var(--turnia-violet);
-  box-shadow: inset 0 0 0 4px white;
-  border-color: var(--turnia-violet);
-}
-.agenda .picker .filters {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  gap: 10px;
-}
-.agenda .picker .filters label {
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.agenda .picker select {
-  width: auto;
-  padding: 8px;
-  font-size: 14px;
-}
-.agenda .dateGrid i {
-  border: 0;
-  width: 5px;
-  height: 5px;
-  transform: none;
-}
-.agenda .dateGrid button {
-  min-height: 54px;
-}
-.agenda .picker .timeGrid {
-  grid-template-columns: 1fr;
-}
-.agenda .timeGrid button {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr 1fr;
-  gap: 4px 12px;
-  align-items: center;
-  padding: 12px 16px;
-}
-.agenda .timeGrid button > div {
-  grid-row: 1/3;
-}
-.agenda .timeGrid button span {
-  margin: 0;
-}
-.agenda .timeGrid button span:nth-of-type(2) {
-  grid-column: 2;
-}
-.agenda .timeGrid button span:last-child {
-  grid-row: 1/3;
-  grid-column: 3;
-  text-align: right;
-  font-weight: 650;
-}
-.agenda
-  .timeGrid
-  button:enabled:not([aria-pressed="true"])
-  span:nth-of-type(2) {
-  color: #116249;
-}
-.agenda .bookingSide {
-  grid-column: 1;
-  min-width: 0;
-}
-.agenda #confirmar:focus {
-  outline-offset: 3px;
-}
 .agenda .receiptBanner {
   padding: 20px;
   margin-block: 16px;
@@ -595,13 +627,17 @@
   .agenda #calendario:not([hidden]) {
     display: block;
   }
-  .agenda .catalog {
-    padding: 0 0 12px;
+  .agenda .bookingPage .bookingLayout .catalog {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0 0 18px;
   }
   .serviceOptions {
     display: flex;
     scroll-snap-type: x proximity;
     max-height: none;
+    margin-top: 2px;
   }
   .agenda .serviceOptions button {
     flex: 0 0 min(82%, 280px);
@@ -609,10 +645,53 @@
     padding: 12px;
   }
   .agenda .bookingTabs {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .ownerBar strong {
+    flex-basis: 100%;
   }
 }
 @media (max-width: 600px) {
+  .agenda .bookingIntro {
+    padding-inline: 16px;
+    position: relative;
+  }
+  .bookingIntro > div {
+    width: 100%;
+    padding-block: 20px;
+  }
+  .agenda .bookingIntro h1 {
+    font-size: 25px;
+  }
+  .bookingIntro :is(small, h1) {
+    max-width: 72%;
+  }
+  .bookingIntro .calendarArt {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    width: min(25%, 98px);
+  }
+  .agenda .bookingIntro p {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .agenda .ownerBar {
+    gap: 10px;
+    font-size: 13px;
+    justify-content: space-between;
+  }
+  .bookingPage .ownerBar a:last-child {
+    padding: 8px;
+  }
+  .agenda .bookingTabs {
+    gap: 16px;
+  }
+  .agenda .bookingTabs button {
+    font-size: 14px;
+    gap: 5px;
+    padding-inline: 0;
+  }
   .agenda .picker .filters label {
     display: grid;
     gap: 3px;
@@ -634,16 +713,33 @@
     grid-column: 1/-1;
     text-align: left;
   }
-  .agenda .picker .dateGrid button {
-    min-height: 46px;
-  }
   .agenda .bookingLayout h2 {
-    font-size: 20px;
+    font-size: 19px;
   }
-  .agenda .bookingLayout .picker {
+  .picker .dateGrid {
+    gap: 3px;
+  }
+  .agenda .dateGrid :is(small, span) {
+    font-size: 11px;
+  }
+  .agenda .picker .dateGrid button {
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .agenda .picker .period {
+    font-size: 14px;
+  }
+  .agenda .shortcuts button {
+    font-size: 13px;
+    padding: 5px;
+  }
+  .agenda .picker .viewSwitch {
+    width: 100%;
+  }
+  .agenda .viewSwitch button {
+    flex: 1;
+  }
+  .agenda .bookingPage .bookingLayout .picker {
     padding: 14px;
-  }
-  .agenda .bookingTabs button {
-    min-height: 44px;
   }
 }

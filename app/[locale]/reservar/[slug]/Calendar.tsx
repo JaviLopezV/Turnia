@@ -1,6 +1,13 @@
 "use client";
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import EventAvailableOutlined from "@mui/icons-material/EventAvailableOutlined";
+import AccessTimeRounded from "@mui/icons-material/AccessTimeRounded";
+import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
+import RadioButtonUncheckedRounded from "@mui/icons-material/RadioButtonUncheckedRounded";
+import ChevronLeftRounded from "@mui/icons-material/ChevronLeftRounded";
+import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
 import SubmitButton from "@/app/SubmitButton";
 import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -177,6 +184,11 @@ export default function Calendar({
                     ?.focus();
                 }}
               >
+                {mine ? (
+                  <EventAvailableOutlined fontSize="small" />
+                ) : (
+                  <CalendarMonthOutlined fontSize="small" />
+                )}
                 {label}
               </button>
             );
@@ -191,7 +203,7 @@ export default function Calendar({
         aria-labelledby={managing ? undefined : "tab-calendario"}
       >
         {services.size > 0 && (
-          <div className="catalog">
+          <section className="catalog">
             <div className="row">
               <h2>{t("Servicios")}</h2>
               {service && (
@@ -228,8 +240,14 @@ export default function Calendar({
                       }
                     >
                       <b>{s.title}</b>
+                      {key === service ? (
+                        <CheckCircleRounded />
+                      ) : (
+                        <RadioButtonUncheckedRounded />
+                      )}
                       <span>
-                        {s.minutes} min ·{" "}
+                        <AccessTimeRounded fontSize="inherit" /> {s.minutes} min
+                        ·{" "}
                         {restaurant
                           ? s.capacity +
                             " " +
@@ -257,7 +275,7 @@ export default function Calendar({
                   .toLocaleLowerCase(locale)
                   .includes(search.trim().toLocaleLowerCase(locale)),
               ) && <p role="status">{t("Sin resultados")}</p>}
-          </div>
+          </section>
         )}
         <section className="picker" aria-label={t("Disponibilidad")}>
           <div className="row">
@@ -304,7 +322,7 @@ export default function Calendar({
               disabled={first <= today}
               onClick={() => navigate(previous)}
             >
-              ‹
+              <ChevronLeftRounded />
             </button>
             <strong aria-live="polite">{heading}</strong>
             <button
@@ -312,22 +330,21 @@ export default function Calendar({
               disabled={!slots.length || next > slots[slots.length - 1].date}
               onClick={() => navigate(next)}
             >
-              ›
+              <ChevronRightRounded />
             </button>
           </div>
           {view !== "Día" && (
-            <div className="dateGrid">
-              {[
-                t("Lun"),
-                t("Mar"),
-                t("Mié"),
-                t("Jue"),
-                t("Vie"),
-                t("Sáb"),
-                t("Dom"),
-              ].map((d) => (
-                <small key={d}>{d}</small>
-              ))}
+            <div className="dateGrid" data-week={view === "Semana"}>
+              {view === "Mes" &&
+                [
+                  t("Lun"),
+                  t("Mar"),
+                  t("Mié"),
+                  t("Jue"),
+                  t("Vie"),
+                  t("Sáb"),
+                  t("Dom"),
+                ].map((d) => <small key={d}>{d}</small>)}
               {dates.map((d, i) => {
                 const count = days.get(d)?.length ?? 0;
                 return (
@@ -348,6 +365,11 @@ export default function Calendar({
                     aria-current={d === today ? "date" : undefined}
                     onClick={() => choose(d)}
                   >
+                    {view === "Semana" && (
+                      <span>
+                        {format(d, { weekday: "short" }).replace(/\.$/, "")}
+                      </span>
+                    )}
                     {Number(d.slice(-2))}
                     {count > 0 && <i />}
                   </button>
