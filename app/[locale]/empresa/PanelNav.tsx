@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -25,6 +26,30 @@ export default function PanelNav({
   const id = useId();
   const [expanded, setExpanded] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!expanded) return;
+    function closeOutside(event: Event) {
+      if (event.target instanceof Node && !ref.current?.contains(event.target))
+        setExpanded(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setExpanded(false);
+        ref.current
+          ?.querySelector<HTMLButtonElement>(".accountToggle")
+          ?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [expanded]);
+
   useLayoutEffect(() => {
     const nav = ref.current;
     const active = nav?.querySelector<HTMLElement>("[aria-current]");

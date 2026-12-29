@@ -9,6 +9,7 @@ import "../palette.css";
 import "../site-loader.css";
 import "../globals.css";
 import { Providers } from "../providers";
+import { PanelThemeProvider } from "./components/PanelTheme";
 import SiteLoader from "../site-loader";
 import MuiProviders from "../MuiProviders"; // ajusta ruta
 import IntlProvider from "./IntlProvider";
@@ -56,7 +57,7 @@ export default async function LocaleLayout({
           <MuiProviders>
             <IntlProvider locale={locale} messages={messages}>
               <RegisterSW />
-              {children}
+              <PanelThemeProvider initialDark={dark}>{children}</PanelThemeProvider>
               <LegalFooter />
               <CookieBanner />
             </IntlProvider>

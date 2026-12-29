@@ -1,5 +1,6 @@
 .turnia {
-  --edge: max(5.5vw, (100vw - 1380px)/2);
+  --rail: #0c1935;
+  --edge: max(5vw, (100% - 1240px)/2);
   background: var(--turnia-mist);
   color: var(--turnia-navy);
   font:
@@ -41,6 +42,7 @@
 .turnia .brand,
 .turnia nav,
 .turnia .access,
+.turnia .accessLinks,
 .turnia .heroLinks,
 .turnia footer {
   display: flex;
@@ -48,45 +50,61 @@
 }
 .turnia header {
   justify-content: space-between;
-}
-.turnia .access,
-.turnia header {
   flex-wrap: wrap;
-}
-.turnia header {
-  margin: 0 var(--edge);
-  padding: 21px 0;
-  border-bottom: 1px solid #ffffff42;
-  gap: 14px;
-  font-weight: 600;
-  font-size: 15px;
+  padding: 18px var(--edge);
+  background: var(--rail);
+  border-bottom: 1px solid #ffffff20;
+  gap: 12px;
+  font-weight: 580;
+  font-size: 14px;
 }
 .turnia .brand {
-  gap: 0.3em;
-  letter-spacing: -0.055em;
-  font-size: 32px;
+  gap: 0.34em;
+  letter-spacing: -0.05em;
+  font-size: 26px;
   font-weight: 800;
 }
 .turnia .brand i {
-  width: 0.9em;
-  height: 0.9em;
-  border: 0.25em solid var(--turnia-lavender);
+  width: 1em;
+  height: 1em;
+  border: 0.27em solid #609aff;
   transform: rotate(-20deg);
   border-radius: 50% 50% 50% 14%;
 }
 .turnia nav,
 .turnia .access,
-.turnia .heroLinks {
-  gap: clamp(16px, 2.1vw, 36px);
+.turnia .accessLinks {
+  gap: clamp(14px, 1.45vw, 22px);
+}
+.turnia nav {
+  color: #c8d7f2;
+}
+.turnia .cover header .turniaLocale,
+.turnia .cover header .panelTheme {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff0a;
+  border: 1px solid #ffffff40;
+  color: #e2edff;
+  border-radius: 10px;
+  height: 42px;
+}
+.turnia .cover header .panelTheme {
+  width: 42px;
+  margin-left: -6px;
+}
+.turnia .cover header button:hover {
+  background: #ffffff20;
 }
 .turnia .solid {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  border-radius: 100px;
-  padding: 15px 25px;
-  background: var(--turnia-navy);
+  gap: 10px;
+  border-radius: 11px;
+  padding: 14px 22px;
+  background: var(--accent);
   color: white;
   font-weight: 650;
   transition:
@@ -94,18 +112,20 @@
     transform 0.2s;
 }
 .turnia .solid:hover {
-  background: var(--turnia-violet);
+  background: #194dc8;
   transform: translateY(-2px);
   text-decoration: none;
+}
+.turnia header .solid {
+  padding: 11px 18px;
 }
 .turnia .cover {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
   color: white;
-  background: var(--turnia-navy);
+  background: var(--rail);
 }
 .turnia .heroImage {
   object-fit: cover;
@@ -117,102 +137,81 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(90deg, #0c1038ef, #2818506e 49%, transparent 84%),
-    linear-gradient(
-      180deg,
-      #0a0c30b8,
-      transparent 24%,
-      transparent 65%,
-      #12143c80
-    );
-}
-.turnia header .solid {
-  padding: 11px 20px;
-  background: #10163670;
-  border: 1px solid #ffffff99;
-  backdrop-filter: blur(12px);
-}
-.turnia header .solid:hover {
-  background: white;
-  color: var(--turnia-navy);
+  background: linear-gradient(
+    90deg,
+    #071631fa,
+    #0b1c3de6 27%,
+    #10234885 54%,
+    #10234808 85%
+  );
 }
 .turnia .hero {
-  flex: 1;
   display: flex;
   align-items: center;
-  padding: 56px var(--edge) 10svh;
-}
-.turnia .pitch .kicker,
-.turnia .pitch p {
-  color: white;
-}
-.turnia .pitch .kicker i {
-  background: var(--turnia-lavender);
+  padding: clamp(68px, 7vw, 108px) var(--edge);
 }
 .turnia .kicker {
   font-size: 12px;
-  line-height: 1.35;
-  letter-spacing: 0.13em;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 700;
   color: var(--turnia-violet);
 }
+.turnia .pitch .kicker {
+  color: #c8ddff;
+}
 .turnia .kicker i {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   margin-right: 8px;
   border-radius: 50%;
-  background: #805be5;
+  background: #5af5d5;
 }
 .turnia h1,
 .turnia h2,
 .turnia h3 {
-  letter-spacing: -0.055em;
-  line-height: 1.03;
-  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  font-weight: 740;
+}
+.turnia h2 {
+  font-size: clamp(30px, 3.6vw, 48px);
 }
 .turnia h1 {
-  font-size: clamp(52px, 7.3vw, 116px);
-  margin: 24px 0;
-  letter-spacing: -0.06em;
-  word-spacing: 0.055em;
-  line-height: 0.98;
+  font-size: clamp(48px, 5.55vw, 80px);
+  margin: 20px 0;
+  letter-spacing: -0.055em;
+  line-height: 1;
 }
 .turnia em {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  color: var(--turnia-lavender);
-  letter-spacing: -0.06em;
-  word-spacing: 0.055em;
+  color: #83b9ff;
+  font-style: normal;
 }
 .turnia .pitch p {
+  color: #e6efff;
   line-height: 1.55;
   text-wrap: pretty;
-}
-.turnia .pitch p {
-  font-size: clamp(18px, 1.53vw, 23px);
-  max-width: 39ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  max-width: 45ch;
 }
 .turnia .heroLinks {
-  margin-top: 32px;
+  margin-top: 30px;
   font-weight: 650;
+  gap: 22px;
 }
-.turnia .heroLinks .solid {
-  background: var(--turnia-lavender);
-  color: var(--turnia-navy);
-  padding: 17px 26px;
-}
-.turnia .heroLinks .solid:hover {
-  background: #e0d7ff;
+.turnia .heroLinks a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
 }
 .turnia .demo {
-  background: linear-gradient(120deg, #f3f1ff, #e6f4f6);
-  padding: clamp(28px, 4vw, 56px) var(--edge);
+  padding: clamp(36px, 4vw, 64px) var(--edge);
 }
 .turnia .simulator {
-  background: white;
+  background: var(--surface);
   border-radius: 18px;
   box-shadow: 0 18px 48px -28px #191c4650;
   overflow: hidden;
@@ -220,7 +219,7 @@
 .turnia .tourSteps {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  background: var(--turnia-navy);
+  background: var(--rail);
   padding: 6px;
   gap: 4px;
 }
@@ -246,11 +245,11 @@
   line-height: 22px;
 }
 .turnia .tourSteps [aria-current] {
-  background: #84e4cf;
-  color: var(--turnia-navy);
+  background: var(--accent);
+  color: white;
 }
 .turnia .tourSteps [aria-current] b {
-  background: var(--turnia-navy);
+  background: var(--rail);
   color: white;
 }
 .turnia .tourBody {
@@ -304,7 +303,7 @@
   padding: 9px;
   color: var(--turnia-navy);
   font: inherit;
-  background: white;
+  background: var(--surface);
   cursor: pointer;
 }
 .turnia .tourFields input[type="text"],
@@ -316,7 +315,7 @@
 .turnia .tourFields button {
   font-size: 14px;
   font-weight: 600;
-  background: #f0f2ff;
+  background: var(--turnia-soft);
 }
 .turnia .tourFields p,
 .turnia .tourFields strong {
@@ -330,7 +329,7 @@
 .turnia .tourSummary {
   min-width: 0;
   overflow-wrap: anywhere;
-  background: #f0f2ff;
+  background: var(--turnia-soft);
   border-radius: 20px;
   padding: 16px 20px;
   align-self: start;
@@ -383,6 +382,7 @@
   display: block;
   margin-top: 10px;
   max-width: 90ch;
+  font-size: 14px;
   color: var(--turnia-muted);
 }
 @keyframes arrive {
@@ -401,13 +401,13 @@
 }
 .turnia #funcionalidades,
 .turnia footer {
-  background: var(--turnia-navy);
+  background: var(--rail);
   color: white;
 }
 .turnia #funcionalidades .kicker,
 .turnia .help,
 .turnia .features svg {
-  color: var(--turnia-lavender);
+  color: #86baff;
 }
 .turnia #funcionalidades h2 {
   margin: 24px 0 55px;
@@ -424,7 +424,10 @@
   padding-top: 22px;
 }
 .turnia .features svg {
-  font-size: 32px;
+  font-size: 46px;
+  padding: 10px;
+  background: #1d3764;
+  border-radius: 14px;
 }
 .turnia article h3 {
   font-size: 25px;
@@ -432,7 +435,7 @@
   margin: 12px 0;
 }
 .turnia article p {
-  color: #d0d4ed;
+  color: #c2d1e8;
   max-width: 38ch;
 }
 .turnia main > #preguntas {
@@ -486,36 +489,64 @@
   font-size: 26px;
   letter-spacing: -1px;
 }
-@media (max-width: 1050px) {
-  .turnia {
-    --edge: 4vw;
-  }
-  .turnia header {
-    font-size: 14px;
-  }
-}
-@media (max-width: 900px) {
-  .turnia header {
-    flex-wrap: wrap;
-  }
+@media (max-width: 1320px) {
   .turnia nav {
     width: 100%;
     order: 3;
     justify-content: center;
+    gap: 24px;
   }
-  .turnia .heroLinks {
-    font-size: 14px;
+}
+@media (max-width: 960px) {
+  .turnia {
+    --edge: 4vw;
   }
-  .turnia .heroLinks .solid {
-    padding: 14px 18px;
+  .turnia header {
+    font-size: 13px;
+  }
+  .turnia .brand {
+    font-size: 23px;
   }
   .turnia .features {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (max-width: 760px) {
-  .turnia {
-    --edge: 5vw;
+@media (max-width: 840px) {
+  .turnia header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px 14px;
+    padding-block: 14px;
+  }
+  .turnia .access {
+    display: contents;
+  }
+  .turnia .accessLinks {
+    grid-column: 1/-1;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .turnia .access a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 42px;
+    padding: 6px;
+    line-height: 1.25;
+  }
+  .turnia .access a:first-of-type {
+    padding-left: 0;
+  }
+  .turnia nav {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    font-size: clamp(11px, 3vw, 14px);
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .turnia nav a {
+    padding-block: 6px;
   }
   .turnia main > #preguntas {
     grid-template-columns: 100%;
@@ -527,68 +558,68 @@
   .turnia .cover:after {
     background: linear-gradient(
       180deg,
-      #0c1035d9,
-      transparent 27%,
-      #11164480 44%,
-      #0e1137f5 86%
+      #0c1935 15%,
+      #0c193521 34%,
+      #091631c9 54%,
+      #091631 96%
     );
   }
   .turnia .hero {
     align-items: flex-end;
-    padding-block: clamp(32px, 12svh, 96px) max(6svh, 36px);
+    padding-block: clamp(130px, 24vh, 220px) 42px;
   }
   .turnia .pitch p {
-    font-size: 17px;
+    font-size: 16px;
+  }
+  .turnia .pitch .kicker {
+    display: block;
+    font-size: clamp(9px, 2.55vw, 11px);
+    letter-spacing: 0.09em;
   }
   .turnia h1 {
-    font-size: min(11.5vw, 76px);
-    margin: 16px 0 19px;
+    font-size: min(11.5vw, 64px);
+    margin: 14px 0 16px;
   }
   .turnia .heroLinks {
     flex-wrap: wrap;
-    margin-top: 23px;
-  }
-  .turnia header {
-    font-size: 13px;
-    gap: 14px;
-    padding: 16px 0;
-  }
-  .turnia .brand {
-    font-size: 25px;
-  }
-  .turnia header .solid {
-    padding: 8px 13px;
-  }
-  .turnia .access {
+    margin-top: 22px;
     gap: 12px;
+    font-size: 14px;
   }
-  .turnia nav {
-    justify-content: space-between;
-    gap: 4px;
-    font-size: clamp(11px, 3vw, 14px);
-  }
-  .turnia .features {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  .turnia .heroLinks .solid {
+    padding: 14px 16px;
   }
   .turnia footer strong {
     width: 100%;
   }
-  .turnia h2 {
-    font-size: clamp(34px, 9vw, 50px);
-  }
 }
-@media (max-width: 400px) {
-  .turnia .brand {
-    font-size: 22px;
+@media (max-width: 600px) {
+  .turnia .features {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
   .turnia .heroLinks {
-    gap: 12px;
-    font-size: 13px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
   }
-  .turnia .heroLinks .solid {
-    padding: 13px;
-    gap: 5px;
+  .turnia .heroLinks a {
+    justify-content: center;
+  }
+}
+@media (max-width: 410px) {
+  .turnia .brand {
+    font-size: clamp(19px, 5.6vw, 23px);
+  }
+  .turnia header {
+    column-gap: 10px;
+    font-size: 12px;
+  }
+  .turnia .access a {
+    padding-inline: 5px;
+  }
+  .turnia .cover header .turniaLocale {
+    padding-inline: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -610,20 +641,20 @@
   border-radius: 10px;
 }
 .turnia .tourActions .solid {
-  background: #4836a6;
+  background: var(--accent);
   color: white;
   padding: 11px 18px;
   font-size: 15px;
   border-radius: 12px;
 }
 .turnia .tourActions .solid:hover {
-  background: #34257e;
+  background: #194dc8;
 }
 .turnia .tourSteps button:not([aria-current]):hover {
   background: #333957;
 }
 .turnia .tourFields button:hover {
-  background: #dde4ff;
+  background: var(--turnia-lavender);
 }
 .turnia .tourSummary h3 {
   font-size: 20px;
@@ -631,69 +662,13 @@
 @media (max-width: 850px) {
   .turnia .summaryToggle {
     display: flex;
-    background: #eff2ff;
-    color: #392b89;
+    background: var(--turnia-soft);
+    color: var(--turnia-violet);
   }
   .turnia .summaryToggle[aria-expanded="false"] + aside {
     display: none;
   }
   .turnia .tourActions {
     gap: 10px;
-  }
-}
-@media (max-width: 540px) {
-  .turnia header {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .turnia header .access {
-    display: contents;
-  }
-  .turnia header .brand {
-    grid-column: span 2;
-    justify-self: start;
-  }
-  .turnia header .turniaLocale {
-    justify-self: end;
-  }
-  .turnia header .access a {
-    order: 1;
-    justify-content: center;
-    text-align: center;
-  }
-  .turnia header nav {
-    order: 2;
-    grid-column: 1 / -1;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 2px 8px;
-  }
-  .turnia header nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-  }
-  .turnia header .access a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-  }
-}
-.turnia .tourSummary {
-  overflow-wrap: anywhere;
-}
-@media (min-width: 901px) and (max-width: 1230px) {
-  .turnia header nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-  }
-}
-@media (max-width: 540px) {
-  .turnia header .access a {
-    font-size: 12px;
-  }
-  .turnia header {
-    column-gap: 8px;
   }
 }

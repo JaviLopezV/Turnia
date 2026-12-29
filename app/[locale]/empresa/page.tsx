@@ -6,7 +6,6 @@ import Overview from "./Overview";
 import Directory from "./Directory";
 import { localSlot } from "@/app/lib/booking-calendar";
 import { BusinessSidebar, SectionNav, businessTab, sectionTitle } from "./BusinessNavigation";
-import { cookies } from "next/headers";
 import AccessTimeOutlined from "@mui/icons-material/AccessTimeOutlined";
 import PeopleOutline from "@mui/icons-material/PeopleOutline";
 import Report from "./Report";
@@ -110,7 +109,7 @@ export default async function Panel({
       profile="?tab=perfil"
       section={t(sectionTitle(current))}
       logout={manage}
-      initialDark={(await cookies()).get("panel-theme")?.value === "dark"}
+      business
       navigation={<BusinessSidebar business={b} current={current} />}
     >
         <div className="deskBody">

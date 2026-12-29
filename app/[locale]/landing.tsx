@@ -1,9 +1,12 @@
+import PanelTheme from "./components/PanelTheme";
 import LocaleSwitcher from "./components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
 import Link from "next/link";
 import { platform } from "@/app/lib/platform";
 import { owner } from "@/app/lib/owner";
 import Image from "next/image";
+import Arrow from "@mui/icons-material/ArrowForwardRounded";
+import Play from "@mui/icons-material/PlayCircleOutlineRounded";
 import Calendar from "@mui/icons-material/CalendarMonthOutlined";
 import Shield from "@mui/icons-material/VerifiedUserOutlined";
 import LinkIcon from "@mui/icons-material/LinkRounded";
@@ -44,18 +47,27 @@ export async function Landing({ locale }: { locale: string }) {
           </nav>
           <div className="access">
             <LocaleSwitcher />
-            <Link href={root + "/cliente"}>{t("Área de clientes")}</Link>
-            {!logged && (
-              <Link href={root + "/empresa/acceso"}>
-                {t("Acceso negocios")}
+            <PanelTheme locale={locale} />
+            <div className="accessLinks">
+              <Link href={root + "/cliente"}>{t("Área de clientes")}</Link>
+              {!logged && (
+                <Link href={root + "/empresa/acceso"}>
+                  {t("Acceso negocios")}
+                </Link>
+              )}
+              <Link className="solid" href={target}>
+                {logged ? t("Mi agenda") : t("Registrarse")}
               </Link>
-            )}
-            <Link className="solid" href={target}>
-              {logged ? t("Mi agenda") : t("Registrarse")}
-            </Link>
+            </div>
           </div>
         </header>
-        <div className="hero" role="region" aria-labelledby="landing-title" id="main-content" tabIndex={-1}>
+        <div
+          className="hero"
+          role="region"
+          aria-labelledby="landing-title"
+          id="main-content"
+          tabIndex={-1}
+        >
           <div className="pitch">
             <span className="kicker">
               <i /> {t("Citas y clases para negocios no sanitarios")}
@@ -72,9 +84,13 @@ export async function Landing({ locale }: { locale: string }) {
             </p>
             <div className="heroLinks">
               <Link className="solid" href={target}>
-                {logged ? t("Ir a mi agenda") : t("Crear mi agenda")} ↗
+                {logged ? t("Ir a mi agenda") : t("Crear mi agenda")}{" "}
+                <Arrow fontSize="small" />
               </Link>
-              <a href="#como-funciona">{t("Probar la demo sin registro ↓")}</a>
+              <a href="#como-funciona">
+                <Play />
+                {t("Probar la demo sin registro")}
+              </a>
             </div>
           </div>
         </div>

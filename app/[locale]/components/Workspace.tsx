@@ -7,9 +7,10 @@ import { useLocale } from "next-intl";
 import { platform } from "@/app/lib/platform";
 import { agendaText } from "@/app/lib/agenda-language";
 import SubmitButton from "@/app/SubmitButton";
-import PanelTheme from "../empresa/PanelTheme";
+import PanelTheme from "./PanelTheme";
 import LocaleSwitcher from "./LocaleSwitcher";
 import "../empresa/agenda.css";
+import "./dashboard-stats.css";
 import "./workspace.css";
 
 export function initials(name: string) {
@@ -29,7 +30,7 @@ export default function Workspace({
   section,
   navigation,
   logout,
-  initialDark,
+  business = false,
   children,
 }: {
   name: string;
@@ -38,12 +39,11 @@ export default function Workspace({
   section: string;
   navigation: ReactNode;
   logout: (data: FormData) => Promise<void>;
-  initialDark?: boolean;
+  business?: boolean;
   children: ReactNode;
 }) {
   const locale = useLocale();
   const t = agendaText(locale);
-  const business = initialDark !== undefined;
   const area = t(business ? "Panel del negocio" : "Área de clientes");
   return (
     <div className="agenda workspace">
@@ -76,7 +76,7 @@ export default function Workspace({
           <strong>{section}</strong>
         </div>
         <LocaleSwitcher />
-        {business && <PanelTheme initialDark={initialDark} locale={locale} />}
+        <PanelTheme locale={locale} />
         <Link className="panelProfile" href={profile} title={t("Mi perfil")}>
           <span className="monogram" aria-hidden="true">
             {initials(name)}

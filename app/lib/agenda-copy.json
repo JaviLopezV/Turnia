@@ -1073,6 +1073,7 @@
   "Sin validar": ["Unverified", "Sense validar"],
   "Reiniciar demo": ["Restart demo", "Reinicia la demo"],
   "y las": ["and", "i les"],
+  "Plazas libres": ["Places left", "Places lliures"],
   "plazas libres": ["places left", "places lliures"],
   "horarios": ["slots", "horaris"],
   "Estudio de pilates": ["Pilates studio", "Estudi de pilates"],
@@ -1192,6 +1193,7 @@
   "Área de clientes": ["Client area", "Àrea de clients"],
   "Acceso negocios": ["Business login", "Accés negocis"],
   "Crear cuenta": ["Create account", "Crea un compte"],
+  "Cuenta": ["Account", "Compte"],
   "Mi cuenta": ["My account", "El meu compte"],
   "Favoritos": ["Favorites", "Favorits"],
   "Quitar de favoritos": ["Remove from favorites", "Treu dels favorits"],
@@ -1430,9 +1432,9 @@
     "Publish up to 12 weeks of appointments and classes. Customers can filter by service, date and time of day.",
     "Publica fins a 12 setmanes de cites i classes. Els clients poden cercar per servei, dia i franja horària."
   ],
-  "Probar la demo sin registro ↓": [
-    "Try the demo without signing up ↓",
-    "Prova la demo sense registre ↓"
+  "Probar la demo sin registro": [
+    "Try the demo without signing up",
+    "Prova la demo sense registre"
   ],
   "Volver a la demo ↑": [
     "Back to the demo ↑",

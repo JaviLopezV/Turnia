@@ -361,7 +361,14 @@ export default async function CustomerPage({
       href={link(id)}
     >
       <Icon fontSize="small" />
-      {label}
+      {id === "bookings" ? (
+        <>
+          <span className="fullLabel">{label}</span>
+          <span className="mobileLabel">{t("Reservas")}</span>
+        </>
+      ) : (
+        label
+      )}
     </Link>
   );
   const history = current === "history",
@@ -538,7 +545,7 @@ export default async function CustomerPage({
             current={current}
             label={t("Área de clientes")}
             account={{
-              label: t("Mi cuenta"),
+              label: t("Cuenta"),
               active: accountTabs.some(({ id }) => id === current),
               links: accountTabs.map(tabLink),
             }}

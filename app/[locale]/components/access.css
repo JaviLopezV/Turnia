@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
   grid-template-rows: auto 1fr;
   padding: 0;
-  background: white;
+  background: var(--surface);
   min-height: 100dvh;
 }
 .accessVisual {
@@ -115,7 +115,7 @@
 @media (max-width: 800px) {
   .agenda.accessPage {
     display: block;
-    background: linear-gradient(#0c1935 66px, white 66px);
+    background: linear-gradient(#0c1935 66px, var(--surface) 66px);
   }
   .accessVisual > div {
     display: none;
@@ -137,6 +137,10 @@
     position: absolute;
     top: 13px;
     right: 5vw;
+  }
+  .agenda.accessPage header button.panelTheme {
+    margin-left: auto;
+    order: 1;
   }
   .agenda.accessPage main {
     width: min(90%, 445px);

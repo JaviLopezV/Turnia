@@ -1,5 +1,6 @@
 import AgendaPasswordField from "../components/AgendaPasswordField";
 import Agreement from "./Agreement";
+import PanelTheme from "../components/PanelTheme";
 import LocaleSwitcher from "../components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
 import { useLocale } from "next-intl";
@@ -28,6 +29,7 @@ export function Frame({
           {platform.name}
         </Link>
         <LocaleSwitcher />
+        <PanelTheme locale={locale} />
         <div className="agendaLinks">
           <Link
             className="helpLink"

@@ -98,7 +98,7 @@
 }
 .agenda section,
 .agenda .notice {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--turnia-line);
   border-radius: 22px;
   margin: 16px 0;
@@ -146,7 +146,7 @@
   border: 1px solid var(--turnia-border);
   border-radius: 12px;
   padding: 13px;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   width: 100%;
   min-width: 0;
@@ -182,7 +182,7 @@
 .agenda button,
 .agenda .cta {
   display: inline-block;
-  background: var(--turnia-violet);
+  background: var(--accent);
   color: white;
   font-weight: 650;
   cursor: pointer;
@@ -202,7 +202,7 @@
 }
 .agenda button:hover,
 .agenda .cta:hover {
-  background: var(--turnia-deep);
+  background: #194dc8;
   color: white;
 }
 .agenda details {
@@ -324,7 +324,11 @@
 .agenda .welcome h2 {
   margin: 0;
 }
-.agenda header .turniaLocale {
+.agenda header button.turniaLocale {
+  color: var(--turnia-muted);
+  background: var(--surface);
+  border-color: var(--turnia-line);
+  border-radius: 10px;
   margin-left: auto;
 }
 .agenda .agendaLinks {
@@ -483,7 +487,7 @@
   width: 42px;
   height: 42px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 10px;
   background: var(--surface);
   border: 1px solid var(--turnia-line);
   color: var(--turnia-violet);
@@ -609,7 +613,7 @@
   gap: 8px;
   width: min(100%, 245px);
   padding: 16px;
-  background: white;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: 0 5px 15px #10142b14;
 }
@@ -670,19 +674,7 @@
 /* Shared product surfaces */
 .agenda {
   --radius: 16px;
-  --surface: #fff;
   --shadow: 0 2px 6px #15133306;
-  --accent: #235ced;
-  --turnia-mist: #f4f7fc;
-  --turnia-line: #e0e7f1;
-  --turnia-soft: #e9f1ff;
-  --turnia-blue: #f0f5ff;
-  --turnia-violet: #2159da;
-  --turnia-muted: #596a84;
-  --turnia-navy: #10203e;
-  --turnia-deep: #173c9c;
-  --turnia-border: #cbd6e6;
-  --turnia-lavender: #cadaff;
 }
 
 .agenda header a {
@@ -733,6 +725,9 @@
   }
   .agenda .mark {
     font-size: 19px;
+  }
+  .agenda header:has(.agendaLinks) .turniaLocale {
+    padding-inline: 8px;
   }
   .agenda header .agendaLinks {
     font-size: 13px;

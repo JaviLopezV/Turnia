@@ -5,6 +5,7 @@ import PersonOutlineRounded from "@mui/icons-material/PersonOutlineRounded";
 import { platform } from "@/app/lib/platform";
 import { agendaText } from "@/app/lib/agenda-language";
 import CalendarArt from "./CalendarArt";
+import PanelTheme from "./PanelTheme";
 import LocaleSwitcher from "./LocaleSwitcher";
 import "../empresa/agenda.css";
 import "./access.css";
@@ -39,6 +40,7 @@ export default function AccessLayout({
       </aside>
       <header>
         <LocaleSwitcher />
+        <PanelTheme locale={locale} />
         <Link href={`/${locale}/ayuda#${business ? "negocios" : "clientes"}`}>
           {t("Ayuda")}
         </Link>

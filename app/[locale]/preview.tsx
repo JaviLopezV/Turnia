@@ -4,6 +4,12 @@ import { useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import Link from "next/link";
 import Book from "@mui/icons-material/EventAvailableOutlined";
+import Calendar from "@mui/icons-material/CalendarMonthOutlined";
+import Guide from "@mui/icons-material/HelpOutlineRounded";
+import Restart from "@mui/icons-material/RestartAltRounded";
+import People from "@mui/icons-material/PeopleOutlineRounded";
+import Clock from "@mui/icons-material/AccessTimeRounded";
+import "./components/dashboard-stats.css";
 import BusinessCover from "./components/BusinessCover";
 import Store from "@mui/icons-material/StorefrontOutlined";
 import Person from "@mui/icons-material/PhoneIphoneOutlined";
@@ -113,7 +119,9 @@ function Experience({
   const slots = demoSchedule.map((slot, index) => ({
     ...slot,
     time: business.times[index],
+    free: demoAvailability(business.capacity, slot, booking),
   }));
+  const available = slots.reduce((sum, slot) => sum + slot.free, 0);
   const selectedSlot = slots.find(({ id }) => id === selection);
   const bookedSlot = slots.find(({ id }) => id === booking?.slotId);
   const [customName, setCustomName] = useState("");
@@ -191,10 +199,10 @@ function Experience({
               aria-pressed={guided}
               onClick={() => setGuided(!guided)}
             >
-              {t("Visita guiada")}
+              <Guide aria-hidden="true" /> {t("Visita guiada")}
             </button>
             <button type="button" onClick={reset}>
-              {t("Reiniciar demo")}
+              <Restart aria-hidden="true" /> {t("Reiniciar demo")}
             </button>
           </div>
         </div>
@@ -214,30 +222,53 @@ function Experience({
         )}
 
         <div className={styles.panel}>
-          <BusinessCover sector={business.sector}>
-            <div>
+          {mode === "customer" ? (
+            <BusinessCover>
               <h3>{name}</h3>
               <p>
-                {t(
-                  mode === "business"
-                    ? "Agenda del negocio"
-                    : "Página de reservas",
-                )}{" "}
-                · {t("Datos ficticios")}
+                {t("Página de reservas")} · {t("Datos ficticios")}
               </p>
-            </div>
-          </BusinessCover>
+            </BusinessCover>
+          ) : (
+            <>
+              <div className={styles.businessHeading}>
+                <h3>{name}</h3>
+                <p>
+                  {t("Agenda del negocio")} · {t("Datos ficticios")}
+                </p>
+              </div>
+              <dl className="dashboardStats">
+                <div>
+                  <dt>
+                    <Calendar />
+                    {t("Próximos turnos")}
+                  </dt>
+                  <dd>{slots.length}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <Book />
+                    {t("Reservas confirmadas")}
+                  </dt>
+                  <dd>{slots.length * business.capacity - available}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <People />
+                    {t("Plazas libres")}
+                  </dt>
+                  <dd>{available}</dd>
+                </div>
+              </dl>
+            </>
+          )}
 
-          <div className={styles.agenda} data-owner={mode==="business"}>
+          <div className={styles.agenda}>
             <div>
               <ul className={styles.slots}>
                 {slots.map((slot) => {
                   const clients = demoClients(business.capacity, slot);
-                  const free = demoAvailability(
-                    business.capacity,
-                    slot,
-                    booking,
-                  );
+                  const { free } = slot;
                   const added = booking?.slotId === slot.id;
                   return (
                     <li
@@ -277,8 +308,7 @@ function Experience({
                       {mode === "business" && (
                         <span className={styles.capacity}>
                           {business.capacity - free} / {business.capacity}
-                          <meter
-                            min={0}
+                          <progress
                             max={business.capacity}
                             value={business.capacity - free}
                             aria-label={t("Plazas ocupadas")}
@@ -309,16 +339,22 @@ function Experience({
             <div className={styles.story}>
               {mode === "business" && (
                 <>
-                  <h4>{t("Actividad reciente")}</h4>
+                  <h4>
+                    <Book />
+                    {t("Actividad reciente")}
+                  </h4>
                   <p>
                     Alex R. · {serviceName(0)} · {business.times[0]} ·{" "}
                     {t("Confirmada")}
                   </p>
                 </>
               )}
-              {!confirmed && !selectedSlot && mode === "customer" && (
+              {!booking && !selectedSlot && mode === "customer" && (
                 <>
-                  <h4>{t("Elige una hora")}</h4>
+                  <h4>
+                    <Clock />
+                    {t("Elige una hora")}
+                  </h4>
                   <p>
                     {t(
                       "En la demo, Dani ya ha verificado su correo. Elige un turno para reservar en su nombre.",

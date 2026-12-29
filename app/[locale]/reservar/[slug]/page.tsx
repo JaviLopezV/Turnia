@@ -546,7 +546,7 @@ export default async function Agenda({ params, searchParams }: Props) {
       profile={`/${locale}/empresa?tab=perfil`}
       section={t("Página de reservas")}
       logout={manage}
-      initialDark={jar.get("panel-theme")?.value === "dark"}
+      business
       navigation={<BusinessSidebar business={b} current="ver" />}
     >
       {booking}
