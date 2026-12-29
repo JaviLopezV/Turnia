@@ -1,6 +1,8 @@
 "use client";
 import { useActionState } from "react";
 import Link from "next/link";
+import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
+import PersonOutlineRounded from "@mui/icons-material/PersonOutlineRounded";
 import { useLocale } from "next-intl";
 import { agendaText } from "@/app/lib/agenda-language";
 import { searchDirectory } from "./directory-actions";
@@ -15,7 +17,6 @@ export default function Directory({ initial }: { initial: Results }) {
   );
   return (
     <section className="directory" aria-busy={pending}>
-      <h2>{t("Clientes")}</h2>
       <form
         id="directorySearch"
         action={submit}
@@ -39,8 +40,17 @@ export default function Directory({ initial }: { initial: Results }) {
       {customers.map(({ name, email, visits }) => (
         <details key={email}>
           <summary>
-            {name} · {visits.length}
-            <small>{email}</small>
+            <span className="monogram">
+              <PersonOutlineRounded />
+            </span>
+            <span>
+              {name}
+              <small>{email}</small>
+            </span>
+            <small>
+              {visits.length} {t(visits.length === 1 ? "cita" : "citas")}
+            </small>
+            <ExpandMoreRounded />
           </summary>
           {visits.map((visit) => (
             <Link className="summaryLine" key={visit.id} href={visit.href}>

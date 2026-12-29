@@ -1,5 +1,4 @@
 import AgendaPasswordField from "../components/AgendaPasswordField";
-import PanelTheme from "./PanelTheme";
 import Agreement from "./Agreement";
 import LocaleSwitcher from "../components/LocaleSwitcher";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -13,13 +12,9 @@ import { access, manage } from "./actions";
 import "./agenda.css";
 export function Frame({
   children,
-  logged = false,
-  initialDark = false,
   back = false,
 }: {
   children: React.ReactNode;
-  logged?: boolean;
-  initialDark?: boolean;
   back?: boolean;
 }) {
   const locale = useLocale();
@@ -33,24 +28,21 @@ export function Frame({
           {platform.name}
         </Link>
         <LocaleSwitcher />
-        {logged && <PanelTheme initialDark={initialDark} locale={locale} />}
         <div className="agendaLinks">
           <Link
             className="helpLink"
             href={
-              logged || back
+              back
                 ? `/${locale}/ayuda#negocios`
                 : `/${locale}/ayuda#clientes`
             }
           >
             {t("Ayuda")}
           </Link>
-          {!logged && !back && (
+          {!back && (
             <Link href={`/${locale}/cliente`}>{t("Área de clientes")}</Link>
           )}
-          {logged ? (
-            <Action intent="logout">{t("Cerrar sesión")}</Action>
-          ) : back ? (
+          {back ? (
             <Link href={`/${locale}`}>{t("Volver al inicio")}</Link>
           ) : (
             <Link href={`/${locale}/empresa`}>{t("Área de empresas ↗")}</Link>

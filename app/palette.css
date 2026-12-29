@@ -14,16 +14,16 @@
 html[data-panel-theme="dark"] .site-loader[data-panel="true"],
 .agenda:has(.panelTheme[aria-pressed="true"]) {
   color-scheme: dark;
-  --surface: #1b2036;
-  --turnia-lavender: #514692;
-  --accent: #6350cd;
-  --turnia-mist: #101426;
-  --turnia-navy: #f3f4ff;
-  --turnia-muted: #bbc2dc;
-  --turnia-line: #343b57;
-  --turnia-border: #586181;
-  --turnia-soft: #31385c;
-  --turnia-blue: #282d49;
-  --turnia-deep: #ebe8ff;
-  --turnia-violet: #baafff;
+  --surface: #14213a;
+  --turnia-lavender: #264580;
+  --accent: #2b64ea;
+  --turnia-mist: #0c162a;
+  --turnia-navy: #f1f6ff;
+  --turnia-muted: #b1c2da;
+  --turnia-line: #283a57;
+  --turnia-border: #415674;
+  --turnia-soft: #1d3764;
+  --turnia-blue: #1a2e52;
+  --turnia-deep: #dceaff;
+  --turnia-violet: #97bcff;
 }

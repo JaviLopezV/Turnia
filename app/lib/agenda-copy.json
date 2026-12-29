@@ -1,4 +1,11 @@
 {
+  "Resumen": ["Overview", "Resum"],
+  "Reservas confirmadas": ["Confirmed bookings", "Reserves confirmades"],
+  "Solicitudes pendientes": ["Pending requests", "Sol·licituds pendents"],
+  "Hola": ["Hello", "Hola"],
+  "Ver todos": ["View all", "Veure tots"],
+  "Tus citas, en un solo lugar.": ["All your bookings in one place.", "Totes les teves cites en un sol lloc."],
+  "Tu negocio, a tu ritmo.": ["Your business, at your pace.", "El teu negoci, al teu ritme."],
   "Ver solicitudes": ["View requests", "Veure sol·licituds"],
   "plaza": ["spot", "plaça"],
   "En curso": ["In progress", "En curs"],

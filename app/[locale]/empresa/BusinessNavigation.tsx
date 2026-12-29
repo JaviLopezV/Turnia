@@ -7,7 +7,7 @@ import PeopleOutline from "@mui/icons-material/PeopleOutline";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import ShareOutlined from "@mui/icons-material/ShareOutlined";
 import SpaceDashboardOutlined from "@mui/icons-material/SpaceDashboardOutlined";
-import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
+import PanelNav from "./PanelNav";
 import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import { agendaText } from "@/app/lib/agenda-language";
 
@@ -45,6 +45,10 @@ export function businessTab(tab?: string) {
   return tab && (tab === "compartir" || sectionFor(tab)) ? tab : "inicio";
 }
 
+export function sectionTitle(tab: string) {
+  return sectionFor(tab)?.title ?? "Compartir";
+}
+
 export function BusinessSidebar({
   business,
   current,
@@ -56,15 +60,9 @@ export function BusinessSidebar({
   const t = agendaText(locale);
 
   return (
-    <aside className="businessSidebar" aria-label={business.name}>
-      <div className="businessHeading">
-        <StorefrontOutlined />
-        <div>
-          <h1>{business.name}</h1>
-          <small>{t(business.sector)}</small>
-        </div>
-      </div>
-      <nav className="businessTabs" aria-label={t("Panel del negocio")}>
+    <>
+      <small className="railLabel">{t("Panel del negocio")}</small>
+      <PanelNav current={current} label={t("Panel del negocio")}>
         {sections.map(({ tabs, title, icon: Icon }) => (
           <Link
             key={tabs[0]}
@@ -75,9 +73,9 @@ export function BusinessSidebar({
             {t(title)}
           </Link>
         ))}
-      </nav>
+      </PanelNav>
       <nav className="bookingActions" aria-label={t("Página de reservas")}>
-        <small>{t("Página de reservas")}</small>
+        <small className="railLabel">{t("Página de reservas")}</small>
         <Link
           href={`/${locale}/reservar/${business.slug}?preview=1`}
           aria-label={t("Ver página de reservas")}
@@ -96,7 +94,7 @@ export function BusinessSidebar({
           <span>{t("Compartir")}</span>
         </Link>
       </nav>
-    </aside>
+    </>
   );
 }
 

@@ -3,7 +3,12 @@ import { prisma } from "@/app/lib/prisma";
 import { agendaText } from "@/app/lib/agenda-language";
 import { localSlot } from "@/app/lib/booking-calendar";
 import { when } from "@/app/lib/agenda";
-import AddRounded from "@mui/icons-material/AddRounded";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import EventAvailableOutlined from "@mui/icons-material/EventAvailableOutlined";
+import ScheduleRounded from "@mui/icons-material/ScheduleRounded";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
+import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
+import { initials } from "../components/Workspace";
 
 export default async function Overview({
   businessId,
@@ -13,11 +18,11 @@ export default async function Overview({
   locale: string;
 }) {
   const t = agendaText(locale),
-    now = new Date(),
-    today = localSlot(now).date;
-  const [near, requests, total] = await Promise.all([
+    now = new Date();
+  const upcoming = { businessId, end: { gte: now } };
+  const [near, requests, total, slotCount, confirmed] = await Promise.all([
     prisma.slot.findMany({
-      where: { businessId, end: { gte: now } },
+      where: upcoming,
       orderBy: { start: "asc" },
       take: 6,
       select: {
@@ -45,28 +50,42 @@ export default async function Overview({
     prisma.reservation.count({
       where: { slot: { businessId, start: { gt: now } }, state: "REQUESTED" },
     }),
+    prisma.slot.count({ where: upcoming }),
+    prisma.reservation.count({ where: { slot: upcoming, state: "CONFIRMED" } }),
   ]);
+  const stats = [
+    {
+      icon: CalendarMonthOutlined,
+      label: t("Próximos turnos"),
+      count: slotCount,
+    },
+    {
+      icon: EventAvailableOutlined,
+      label: t("Reservas confirmadas"),
+      count: confirmed,
+    },
+    { icon: ScheduleRounded, label: t("Solicitudes pendientes"), count: total },
+  ];
   return (
     <>
-      <div className="row">
-        <h2>
-          {new Date(today).toLocaleDateString(locale, {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            timeZone: "UTC",
-          })}
-        </h2>
-        <Link className="publishSlots" href="?tab=horarios">
-          <AddRounded />
-          {t("Publicar horarios")}
-        </Link>
-      </div>
+      <dl className="dashboardStats">
+        {stats.map(({ icon: Icon, label, count }) => (
+          <div key={label}>
+            <dt>
+              <Icon />
+              {label}
+            </dt>
+            <dd>{count}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="overview">
         <section>
           <div className="row">
             <h2>{t("Próximos turnos")}</h2>
-            <Link href="?tab=turnos">{t("Agenda")} →</Link>
+            <Link href="?tab=turnos">
+              {t("Agenda")} <ArrowForwardRounded fontSize="small" />
+            </Link>
           </div>
           {!near.length && <p>{t("No hay turnos en esta vista.")}</p>}
           {near.map((s) => {
@@ -77,15 +96,22 @@ export default async function Overview({
                 key={s.id}
                 href={"?tab=turnos#turno-" + s.id}
               >
-                <time>{localSlot(s.start).time}</time>
+                <time dateTime={s.start.toISOString()}>
+                  {localSlot(s.start).time}
+                </time>
                 <span>
                   {s.service.title}
                   <small>
-                    {when(s.start, locale)}
+                    {s.start.toLocaleDateString(locale, {
+                      weekday: "long",
+                      day: "numeric",
+                      month: "long",
+                      timeZone: "Europe/Madrid",
+                    })}
                     {!s.open && " · " + t("Reservas cerradas")}
                   </small>
                 </span>
-                <span>
+                <span className="occupancy">
                   {used}/{s.service.capacity}
                   <progress
                     aria-label={t("Plazas")}
@@ -93,14 +119,16 @@ export default async function Overview({
                     max={s.service.capacity}
                   />
                 </span>
+                <ChevronRightRounded fontSize="small" />
               </Link>
             );
           })}
         </section>
         <section>
-          <h2>
-            {t("Pendiente de aprobación")} · {total}
-          </h2>
+          <div className="row">
+            <h2>{t("Pendiente de aprobación")}</h2>
+            <span className="pendingCount">{total}</span>
+          </div>
           {!total && <p>{t("No hay solicitudes pendientes.")}</p>}
           {requests.map((r) => (
             <Link
@@ -108,18 +136,21 @@ export default async function Overview({
               key={r.id}
               href={"?tab=turnos#turno-" + r.slotId}
             >
+              <b className="monogram" aria-hidden="true">
+                {initials(r.name)}
+              </b>
               <span>
                 {r.name}
                 <small>
                   {r.slot.service.title} · {when(r.slot.start, locale)}
                 </small>
               </span>
-              →
+              <ChevronRightRounded fontSize="small" />
             </Link>
           ))}
           {total > 0 && (
             <Link href="?tab=turnos&filter=pending">
-              {t("Ver solicitudes")} →
+              {t("Ver solicitudes")} <ArrowForwardRounded fontSize="small" />
             </Link>
           )}
         </section>

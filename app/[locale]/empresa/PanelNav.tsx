@@ -1,22 +1,33 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import PersonOutlineRounded from "@mui/icons-material/PersonOutlineRounded";
 
 export default function PanelNav({
   className = "businessTabs",
   label,
   current,
+  account,
   children,
 }: {
   className?: string;
   label: string;
   current: string;
+  account?: { label: string; active: boolean; links: ReactNode };
   children: ReactNode;
 }) {
+  const id = useId();
+  const [expanded, setExpanded] = useState(false);
   const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const nav = ref.current;
-    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    const active = nav?.querySelector<HTMLElement>("[aria-current]");
     if (!nav || !active) return;
     function center() {
       if (nav && active && nav.scrollWidth > nav.clientWidth) {
@@ -33,6 +44,24 @@ export default function PanelNav({
   return (
     <nav ref={ref} className={className} aria-label={label}>
       {children}
+      {account && (
+        <>
+          <button
+            type="button"
+            className="accountToggle"
+            aria-expanded={expanded}
+            aria-controls={id}
+            data-active={account.active}
+            onClick={() => setExpanded(!expanded)}
+          >
+            <PersonOutlineRounded fontSize="small" />
+            {account.label}
+          </button>
+          <div className="accountLinks" id={id}>
+            {account.links}
+          </div>
+        </>
+      )}
     </nav>
   );
 }

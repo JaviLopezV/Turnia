@@ -1,3 +1,16 @@
+import Workspace, { DashboardHeading } from "../components/Workspace";
+import SpaceDashboardOutlined from "@mui/icons-material/SpaceDashboardOutlined";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import HistoryRounded from "@mui/icons-material/HistoryRounded";
+import FavoriteBorderRounded from "@mui/icons-material/FavoriteBorderRounded";
+import PersonOutlineRounded from "@mui/icons-material/PersonOutlineRounded";
+import LockOutlined from "@mui/icons-material/LockOutlined";
+import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
+import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
+import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
+import AccessTimeRounded from "@mui/icons-material/AccessTimeRounded";
+import CalendarArt from "../components/CalendarArt";
 import PanelNav from "../empresa/PanelNav";
 import { platform } from "@/app/lib/platform";
 import AgendaPasswordField from "../components/AgendaPasswordField";
@@ -6,10 +19,14 @@ import { views, localSlot, period } from "@/app/lib/booking-calendar";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { getLocale } from "next-intl/server";
-import { Frame } from "../empresa/ui";
+import AccessLayout from "../components/AccessLayout";
 import SubmitButton from "@/app/SubmitButton";
 import { prisma } from "@/app/lib/prisma";
-import { hash, currentReservations, reservationLabel } from "@/app/lib/protection";
+import {
+  hash,
+  currentReservations,
+  reservationLabel,
+} from "@/app/lib/protection";
 import { agendaText, partyLabel } from "@/app/lib/agenda-language";
 import { isRestaurant } from "@/app/lib/sectors";
 import { when } from "@/app/lib/agenda";
@@ -158,10 +175,9 @@ export default async function CustomerPage({
   );
   if (!me || verify)
     return (
-      <Frame>
+      <AccessLayout>
         <div className="customer authCard">
           <section className="stack">
-            <small>{t("Área de clientes")}</small>
             <h1>
               {verify
                 ? me
@@ -323,18 +339,31 @@ export default async function CustomerPage({
             </small>
           </section>
         </div>
-      </Frame>
+      </AccessLayout>
     );
   const tabs = [
-    ["", t("Inicio")],
-    ["bookings", t("Mis reservas")],
-    ["history", t("Historial")],
-    ["favorites", t("Favoritos")],
-    ["profile", t("Mi perfil")],
-    ["security", t("Seguridad")],
-    ["privacy", t("Privacidad")],
+    { id: "", label: t("Inicio"), icon: SpaceDashboardOutlined },
+    { id: "bookings", label: t("Mis reservas"), icon: CalendarMonthOutlined },
+    { id: "history", label: t("Historial"), icon: HistoryRounded },
+    { id: "favorites", label: t("Favoritos"), icon: FavoriteBorderRounded },
   ];
-  const current = tabs.find(([id]) => id === tab)?.[0] ?? "";
+  const accountTabs = [
+    { id: "profile", label: t("Mi perfil"), icon: PersonOutlineRounded },
+    { id: "security", label: t("Seguridad"), icon: LockOutlined },
+    { id: "privacy", label: t("Privacidad"), icon: ShieldOutlined },
+  ];
+  const { id: current, label: section } =
+    [...tabs, ...accountTabs].find(({ id }) => id === tab) ?? tabs[0];
+  const tabLink = ({ id, label, icon: Icon }: (typeof tabs)[number]) => (
+    <Link
+      aria-current={current === id ? "page" : undefined}
+      key={id}
+      href={link(id)}
+    >
+      <Icon fontSize="small" />
+      {label}
+    </Link>
+  );
   const history = current === "history",
     start = current === "";
   const index = Math.max(
@@ -349,17 +378,15 @@ export default async function CustomerPage({
     Number.isFinite(Date.parse(date))
       ? date
       : today;
-  const month = period(dateKey, "Mes");
+  const month = period(start ? today : dateKey, "Mes");
   const calendar = current === "bookings" && !!date;
   const showMonth = (key: string) => link("bookings") + "&date=" + key;
-  const range = calendar
-    ? {
-        start: {
-          gte: new Date(Date.parse(month.first) - 86400000),
-          lt: new Date(month.next),
-        },
-      }
-    : {};
+  const monthRange = {
+    start: {
+      gte: new Date(Date.parse(month.first) - 86400000),
+      lt: new Date(month.next),
+    },
+  };
   const rows =
     start || history || current === "bookings"
       ? await prisma.reservation.findMany({
@@ -367,7 +394,10 @@ export default async function CustomerPage({
             email: me.email,
             ...(history
               ? { NOT: currentReservations(now) }
-              : { ...currentReservations(now), slot: range }),
+              : {
+                  ...currentReservations(now),
+                  slot: calendar ? monthRange : {},
+                }),
           },
           orderBy: [
             { slot: { start: history ? "desc" : "asc" } },
@@ -392,11 +422,22 @@ export default async function CustomerPage({
         })
       : [];
   const counts = new Map<string, number>();
-  if (calendar)
-    for (const r of rows) {
-      const key = localSlot(r.slot.start).date;
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
+  const monthBookings = start
+    ? await prisma.reservation.findMany({
+        where: {
+          email: me.email,
+          ...currentReservations(now),
+          slot: monthRange,
+        },
+        select: { slot: { select: { start: true } } },
+      })
+    : calendar
+      ? rows
+      : [];
+  for (const r of monthBookings) {
+    const key = localSlot(r.slot.start).date;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
   const calendarDate = new Intl.DateTimeFormat(locale, {
     dateStyle: "full",
     timeZone: "UTC",
@@ -422,52 +463,120 @@ export default async function CustomerPage({
           orderBy: { createdAt: "desc" },
         })
       : [];
-  return (
-    <Frame>
-      <div className="customer" data-home={start}>
-        <div className="row">
-          <div>
-            <small>{t("Área de clientes")}</small>
-            <h1>{me.name}</h1>
-          </div>
-          <form action={account}>
-            <SubmitButton className="light" value="logout">
-              {t("Cerrar sesión")}
-            </SubmitButton>
-          </form>
-        </div>
-        <PanelNav className="accountTabs" current={current} label={t("Área de clientes")}>
-          {tabs.map(([id, label]) => (
+  const monthGrid = (start || calendar) && (
+    <div className="customerMonth">
+      <div className="row">
+        <Link
+          aria-label={t("Periodo anterior")}
+          href={showMonth(month.previous)}
+        >
+          ‹
+        </Link>
+        <strong>
+          {new Date(month.first).toLocaleDateString(locale, {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          })}
+        </strong>
+        <Link aria-label={t("Periodo siguiente")} href={showMonth(month.next)}>
+          ›
+        </Link>
+      </div>
+      <div className="customerDays">
+        {[
+          "Lunes",
+          "Martes",
+          "Miércoles",
+          "Jueves",
+          "Viernes",
+          "Sábado",
+          "Domingo",
+        ].map((d, index) => (
+          <small key={d} title={t(d)}>
+            {locale === "ca"
+              ? ["Dl", "Dt", "Dc", "Dj", "Dv", "Ds", "Dg"][index]
+              : t(d).slice(0, 2)}
+          </small>
+        ))}
+        {month.days.map((day, i) => {
+          const count = counts.get(day) ?? 0;
+          const label = calendarDate.format(new Date(day));
+          return (
             <Link
-              aria-current={current === id ? "page" : undefined}
-              key={id}
-              href={link(id)}
+              key={day}
+              href={showMonth(day)}
+              aria-current={
+                day === (start ? today : dateKey) ? "date" : undefined
+              }
+              style={
+                i === 0 ? { gridColumnStart: month.offset + 1 } : undefined
+              }
+              className={count ? "hasBookings" : undefined}
+              aria-label={`${label} · ${count} ${t(count === 1 ? "cita" : "citas")}`}
             >
-              {label}
+              {Number(day.slice(-2))}
             </Link>
-          ))}
-        </PanelNav>
+          );
+        })}
+      </div>
+    </div>
+  );
+  return (
+    <Workspace
+      name={me.name}
+      subtitle={t("Mi cuenta")}
+      profile={link("profile")}
+      section={section}
+      logout={account}
+      navigation={
+        <>
+          <small className="railLabel">{t("Área de clientes")}</small>
+          <PanelNav
+            key={current}
+            className="accountTabs"
+            current={current}
+            label={t("Área de clientes")}
+            account={{
+              label: t("Mi cuenta"),
+              active: accountTabs.some(({ id }) => id === current),
+              links: accountTabs.map(tabLink),
+            }}
+          >
+            {tabs.map(tabLink)}
+          </PanelNav>
+        </>
+      }
+    >
+      <div className="deskBody customer" data-home={start}>
+        {start ? (
+          <DashboardHeading
+            title={t("Hola") + ", " + me.name.trim().split(/\s+/)[0]}
+          >
+            <Link className="publishSlots" href={link("bookings")}>
+              <CalendarMonthOutlined fontSize="small" />
+              {t("Mis reservas")}
+            </Link>
+          </DashboardHeading>
+        ) : (
+          <h1 className="sectionTitle">{section}</h1>
+        )}
         {notice && (
           <p role="status" className="notice">
             {notice}
           </p>
         )}
         {(start || history || current === "bookings") && (
-          <section>
-            <div className="row">
-              <h2>
-                {start
-                  ? L("Próxima cita", "Next booking", "Propera cita")
-                  : history
-                    ? t("Historial")
-                    : t("Mis reservas")}
-              </h2>
-              {start && (
-                <Link href={link("bookings")}>{t("Mis reservas")} →</Link>
-              )}
-            </div>
+          <section className="visits">
+            {start && (
+              <>
+                <CalendarArt />
+                <h2>{L("Próxima cita", "Next booking", "Propera cita")}</h2>
+              </>
+            )}
             {current === "bookings" && (
               <Link
+                className="switchCalendar"
                 href={
                   calendar
                     ? link("bookings")
@@ -479,60 +588,7 @@ export default async function CustomerPage({
                 {calendar ? L("Lista", "List", "Llista") : t("Calendario")}
               </Link>
             )}
-            {calendar && (
-              <div className="customerMonth">
-                <div className="row">
-                  <Link
-                    aria-label={t("Periodo anterior")}
-                    href={showMonth(month.previous)}
-                  >
-                    ‹
-                  </Link>
-                  <strong>
-                    {new Date(dateKey).toLocaleDateString(locale, {
-                      month: "long",
-                      year: "numeric",
-                      timeZone: "UTC",
-                    })}
-                  </strong>
-                  <Link
-                    aria-label={t("Periodo siguiente")}
-                    href={showMonth(month.next)}
-                  >
-                    ›
-                  </Link>
-                </div>
-                <div className="customerDays">
-                  {[
-                    "Lunes",
-                    "Martes",
-                    "Miércoles",
-                    "Jueves",
-                    "Viernes",
-                    "Sábado",
-                    "Domingo",
-                  ].map((d) => (
-                    <small key={d}>{t(d).slice(0, 2)}</small>
-                  ))}
-                  {month.days.map((day, i) => {
-                    const count = counts.get(day) ?? 0;
-                    const label = calendarDate.format(new Date(day));
-                    return (
-                      <Link
-                        key={day}
-                        href={showMonth(day)}
-                        aria-current={day === dateKey ? "date" : undefined}
-                        style={i === 0 ? { gridColumnStart: month.offset + 1 } : undefined}
-                        className={count ? "hasBookings" : undefined}
-                        aria-label={`${label} · ${count} ${t(count === 1 ? "cita" : "citas")}`}
-                      >
-                        {Number(day.slice(-2))}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+            {calendar && monthGrid}
             {!displayed.length && (
               <p>
                 {L(
@@ -544,11 +600,21 @@ export default async function CustomerPage({
             )}
             {displayed.map(({ id, slot, state, partySize, createdAt }) => (
               <div className="row customerRow" key={id}>
-                <span className="dateTile" aria-hidden="true">{slot.start.toLocaleDateString(locale,{month:"short", timeZone:"Europe/Madrid"})}<b>{localSlot(slot.start).date.slice(-2)}</b></span>
+                <span className="dateTile" aria-hidden="true">
+                  {slot.start.toLocaleDateString(locale, {
+                    month: "short",
+                    timeZone: "Europe/Madrid",
+                  })}
+                  <b>{localSlot(slot.start).date.slice(-2)}</b>
+                </span>
                 <div>
-                  <small>{slot.business.name}</small>
                   <h3>{slot.service.title}</h3>
+                  <small>
+                    <StorefrontOutlined fontSize="small" />
+                    {slot.business.name}
+                  </small>
                   <time dateTime={slot.start.toISOString()}>
+                    <AccessTimeRounded fontSize="small" />
                     {when(slot.start, locale)}
                   </time>
                   {(isRestaurant(slot.business.sector) || partySize > 1) && (
@@ -572,6 +638,7 @@ export default async function CustomerPage({
                   />
                 )}
                 <Link
+                  className="manageBooking"
                   href={
                     root +
                     "/reservar/" +
@@ -582,7 +649,7 @@ export default async function CustomerPage({
                   {history
                     ? t("Calendario")
                     : L("Gestionar", "Manage", "Gestiona")}{" "}
-                  →
+                  <ArrowForwardRounded fontSize="small" />
                 </Link>
               </div>
             ))}
@@ -602,9 +669,17 @@ export default async function CustomerPage({
             )}
           </section>
         )}
+        {start && <section className="monthPreview">{monthGrid}</section>}
         {(start || current === "favorites") && (
-          <section>
-            <h2>{t("Favoritos")}</h2>
+          <section className="favorites">
+            {start && (
+              <div className="row">
+                <h2>{t("Favoritos")}</h2>
+                <Link href={link("favorites")}>
+                  {t("Ver todos")} <ArrowForwardRounded fontSize="small" />
+                </Link>
+              </div>
+            )}
             {!favorites.length && (
               <p>
                 {L(
@@ -615,9 +690,17 @@ export default async function CustomerPage({
               </p>
             )}
             {favorites.map(({ business: b }) => (
-              <div key={b.slug} className="row customerRow">
-                <Link href={root + "/reservar/" + b.slug}>{b.name} ↗</Link>
-                <small>{t(b.sector)}</small>
+              <div key={b.slug} className="favoriteBusiness">
+                <Link href={root + "/reservar/" + b.slug}>
+                  <span className="monogram">
+                    <StorefrontOutlined />
+                  </span>
+                  <span>
+                    {b.name}
+                    <small>{t(b.sector)}</small>
+                  </span>
+                  <ArrowOutwardRounded fontSize="small" />
+                </Link>
                 {!start && (
                   <form action={account}>
                     <input type="hidden" name="from" value="favorites" />
@@ -648,7 +731,7 @@ export default async function CustomerPage({
         )}
         {current === "profile" && (
           <section className="stack">
-            <h2>{t("Mi perfil")}</h2>
+            <h2>{me.name}</h2>
             <p>{me.email}</p>
             <form className="stack" action={account}>
               {name}
@@ -700,7 +783,11 @@ export default async function CustomerPage({
             <section>
               <form className="stack" action={account}>
                 <AgendaPasswordField
-                  label={L("Contraseña actual", "Current password", "Contrasenya actual")}
+                  label={L(
+                    "Contraseña actual",
+                    "Current password",
+                    "Contrasenya actual",
+                  )}
                   required
                   name="current"
                   autoComplete="current-password"
@@ -718,6 +805,6 @@ export default async function CustomerPage({
           </>
         )}
       </div>
-    </Frame>
+    </Workspace>
   );
 }

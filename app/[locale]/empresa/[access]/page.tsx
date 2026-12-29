@@ -7,7 +7,8 @@ import { access as requestAccess, confirmAccount } from "../actions";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { owner } from "@/app/lib/owner";
-import { Credentials, Frame, Notice } from "../ui";
+import AccessLayout from "../../components/AccessLayout";
+import { Credentials, Notice } from "../ui";
 export default async function Account({
   params,
   searchParams,
@@ -28,7 +29,7 @@ export default async function Account({
   const { msg, slug } = await searchParams;
   if (access === "recuperar")
     return (
-      <Frame back>
+      <AccessLayout business>
         <section className="accountBox">
           <h1>{t("Recupera tu contraseña")}</h1>
           <p>
@@ -54,7 +55,7 @@ export default async function Account({
             <Link href={root + "/acceso"}>{t("Volver a iniciar sesión")}</Link>
           </p>
         </section>
-      </Frame>
+      </AccessLayout>
     );
   if (access === "verificar" || access === "restablecer") {
     const signup = access === "verificar";
@@ -64,7 +65,7 @@ export default async function Account({
     const current = await pendingCode(nonce || "", purpose);
     if (!current) redirect(restart + "?msg=expired");
     return (
-      <Frame back>
+      <AccessLayout business>
         <section className="accountBox">
           <h1>
             {signup ? t("Verifica tu correo") : t("Elige una nueva contraseña")}
@@ -133,12 +134,12 @@ export default async function Account({
             <Link href={restart}>{t("Cambiar correo")}</Link>
           </p>
         </section>
-      </Frame>
+      </AccessLayout>
     );
   }
   const signup = access === "registro";
   return (
-    <Frame back>
+    <AccessLayout business>
       <section className="accountBox">
         <h1>{signup ? t("Registra tu negocio") : t("Iniciar sesión")}</h1>
         <p>
@@ -172,6 +173,6 @@ export default async function Account({
           </Link>
         </p>
       </section>
-    </Frame>
+    </AccessLayout>
   );
 }

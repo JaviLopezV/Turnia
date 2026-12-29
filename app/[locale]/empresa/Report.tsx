@@ -98,9 +98,7 @@ export default async function Report(props: {
     <>
       <section>
         <div className="row">
-          <h2>
-            {t("Informes")} · {title}
-          </h2>
+          <h2>{title}</h2>
           <a
             className="cta light"
             download={`bookmyhour-${year}${month ? "-" + month : ""}.csv`}

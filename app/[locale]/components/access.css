@@ -1,0 +1,144 @@
+.agenda.accessPage {
+  display: grid;
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  background: white;
+  min-height: 100dvh;
+}
+.accessVisual {
+  grid-row: 1 / 3;
+  background:
+    radial-gradient(ellipse at 70% 105%, #235ced, transparent 66%), #0c1935;
+  color: white;
+}
+.accessVisual .mark {
+  position: absolute;
+  color: white;
+  padding: 30px 4vw;
+  font-weight: 800;
+  font-size: 26px;
+}
+.accessVisual .mark i {
+  border-color: #609aff;
+}
+.accessVisual > div {
+  padding: 100px 4vw 60px;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: sticky;
+  top: 0;
+  pointer-events: none;
+}
+.accessVisual .calendarArt {
+  width: min(94%, 440px);
+}
+.agenda .accessVisual p {
+  color: white;
+  font-size: clamp(36px, 3.8vw, 64px);
+  letter-spacing: -0.05em;
+  font-weight: 720;
+  line-height: 1.06;
+  max-width: 12ch;
+  text-align: center;
+  text-wrap: balance;
+  margin: 24px auto 0;
+}
+.agenda.accessPage header {
+  margin: 0;
+  max-width: none;
+  padding: 26px 4vw;
+  border: 0;
+  gap: 20px;
+}
+.agenda.accessPage header a {
+  color: var(--turnia-muted);
+}
+.agenda.accessPage header .turniaLocale {
+  color: var(--turnia-muted);
+  border-color: var(--turnia-line);
+  border-radius: 10px;
+}
+.agenda.accessPage main {
+  width: min(85%, 445px);
+  padding: 36px 0 96px;
+}
+.agenda.accessPage section {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.agenda .accessArea {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--turnia-violet);
+  font-weight: 650;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.agenda.accessPage h1 {
+  font-size: clamp(32px, 3vw, 42px);
+  margin: 0;
+}
+.agenda.accessPage .stack {
+  gap: 20px;
+}
+.agenda.accessPage .stack .stack {
+  gap: 16px;
+}
+.agenda.accessPage label {
+  font-size: 14px;
+}
+.agenda.accessPage input {
+  font-size: 16px;
+  font-weight: 450;
+}
+.agenda.accessPage .agendaPasswordControl button {
+  background: transparent;
+  color: var(--turnia-muted);
+}
+.agenda.accessPage button[type="submit"] {
+  border-radius: 10px;
+}
+.agenda.accessPage a:not(:hover) {
+  text-decoration: none;
+}
+.agenda.accessPage .row,
+.agenda.accessPage .accountBox p:last-child {
+  font-size: 14px;
+  line-height: 1.9;
+}
+@media (max-width: 800px) {
+  .agenda.accessPage {
+    display: block;
+    background: linear-gradient(#0c1935 66px, white 66px);
+  }
+  .accessVisual > div {
+    display: none;
+  }
+  .accessVisual .mark {
+    position: static;
+    min-height: 66px;
+    padding: 0 5vw;
+    font-size: 22px;
+    justify-content: flex-start;
+  }
+  .agenda.accessPage header {
+    justify-content: flex-start;
+    padding: 12px 5vw;
+    gap: 16px;
+    border-bottom: 1px solid var(--turnia-line);
+  }
+  .agenda.accessPage header .turniaLocale {
+    position: absolute;
+    top: 13px;
+    right: 5vw;
+  }
+  .agenda.accessPage main {
+    width: min(90%, 445px);
+  }
+}

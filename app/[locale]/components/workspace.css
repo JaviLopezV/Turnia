@@ -1,0 +1,648 @@
+.agenda.workspace {
+  --gutter: clamp(22px, 3.2vw, 64px);
+  --rail: #0c1935;
+  --gap: clamp(16px, 1.65vw, 28px);
+  --shadow: 0 4px 14px #14336c06, 0 1px 3px #142c5506;
+  display: grid;
+  grid-template-columns: clamp(218px, 18vw, 268px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  font-size: 15px;
+  padding: 0;
+}
+.workspace .panelRail {
+  position: sticky;
+  top: 0;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: auto;
+  background: var(--rail);
+  padding: 0 16px 22px;
+  color: #becee6;
+}
+.workspace .panelRail .mark {
+  min-height: 84px;
+  justify-content: flex-start;
+  color: white;
+  font-weight: 800;
+  font-size: clamp(22px, 1.8vw, 26px);
+  padding: 0 12px;
+}
+.workspace .mark i {
+  border-color: #609aff;
+  height: 1em;
+  width: 1em;
+  border-width: 0.27em;
+}
+.workspace .railLabel {
+  display: block;
+  padding: 28px 14px 12px;
+  color: #94a8cb;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.railMenu nav {
+  display: grid;
+  gap: 5px;
+  position: relative;
+}
+.workspace .railMenu a,
+.workspace .railEnd a,
+.agenda.workspace .railEnd button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 15px;
+  min-height: 46px;
+  background: transparent;
+  color: inherit;
+  font-weight: 550;
+  padding: 10px 14px;
+  text-decoration: none;
+  border-radius: 10px;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.workspace .railMenu a:hover,
+.workspace .railEnd a:hover,
+.agenda.workspace .railEnd button:hover {
+  background: #192d50;
+  color: white;
+}
+.workspace .railMenu a[aria-current] {
+  background: #235ced;
+  color: white;
+  box-shadow: 0 5px 16px #05102d29;
+}
+.workspace .panelRail :focus-visible {
+  outline: 2px solid #9edfff;
+  outline-offset: -2px;
+}
+.workspace .accountToggle {
+  display: none;
+}
+.workspace .accountLinks {
+  display: contents;
+}
+.workspace .bookingActions,
+.workspace .accountLinks a:first-child {
+  margin-top: 20px;
+}
+.workspace .bookingActions {
+  border-top: 1px solid #ffffff20;
+}
+.workspace .railEnd {
+  margin-top: auto;
+  border-top: 1px solid #ffffff20;
+  padding-top: 14px;
+}
+.agenda .panelBar {
+  background: var(--surface);
+  max-width: none;
+  margin: 0;
+  min-height: 80px;
+  padding: 12px var(--gutter);
+  gap: 12px;
+}
+.panelPath,
+.workspace .panelProfile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--turnia-muted);
+}
+.panelPath strong,
+.workspace .panelProfile {
+  color: var(--turnia-navy);
+  font-weight: 650;
+}
+.workspace .panelProfile {
+  padding-left: 22px;
+  margin-left: 10px;
+  border-left: 1px solid var(--turnia-line);
+  max-width: 38%;
+}
+.workspace .panelProfile small {
+  display: block;
+  font-size: 13px;
+}
+.workspace .monogram {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #e2edff;
+  color: #164eb8;
+  font-size: 14px;
+  font-weight: 700;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.agenda.workspace .panelBar .turniaLocale,
+.agenda.workspace .panelBar .panelTheme {
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--turnia-muted);
+  border: 1px solid var(--turnia-line);
+  min-height: 42px;
+}
+.agenda.workspace .panelBar button:hover {
+  background: var(--turnia-soft);
+  color: var(--turnia-deep);
+}
+.agenda.workspace .desk {
+  width: 100%;
+  max-width: 1500px;
+  padding: clamp(24px, 2.6vw, 42px) var(--gutter) 64px;
+  margin: 0 auto;
+}
+.workspace .dashboardHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: var(--gap);
+}
+.workspace .dashboardHeading h1,
+.workspace .sectionTitle {
+  font-size: clamp(29px, 2.5vw, 38px);
+  font-weight: 740;
+  margin: 0;
+}
+.workspace .sectionTitle {
+  margin-bottom: 20px;
+}
+.dashboardHeading p {
+  margin: 6px 0 0;
+}
+.dashboardHeading p::first-letter,
+.overview small::first-letter {
+  text-transform: uppercase;
+}
+.workspace .publishSlots {
+  border-radius: 10px;
+  box-shadow: 0 3px 6px #124cdf1c;
+  min-height: 44px;
+}
+.agenda.workspace .deskBody h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+.workspace .deskBody > section {
+  margin-block: var(--gap);
+}
+.workspace .deskBody > section:last-child {
+  margin-bottom: 0;
+}
+.workspace .deskBody > section > h2:first-child {
+  margin-top: 0;
+}
+.workspace .desk .stack > button:not(.light):hover {
+  background: #194dc8;
+}
+.workspace .desk a:not(:hover) {
+  text-decoration: none;
+}
+.workspace :is(.overview, .favorites) .row > a,
+.workspace .overview section > a:last-child:not(.summaryLine) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.dashboardStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0 0 var(--gap);
+  font-variant-numeric: tabular-nums;
+}
+.dashboardStats > div {
+  padding: 22px 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--turnia-line);
+  position: relative;
+}
+.dashboardStats dt {
+  color: var(--turnia-muted);
+  font-size: 15px;
+  font-weight: 550;
+  padding-right: 52px;
+}
+.dashboardStats dd {
+  margin: 8px 0 0;
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+.dashboardStats dt svg {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  background: #d7f8f0;
+  color: #027865;
+  border-radius: 14px;
+  padding: 10px;
+  width: 46px;
+  height: 46px;
+}
+.dashboardStats > div:first-child {
+  background:
+    radial-gradient(ellipse at 115% 150%, #46a2ff, transparent 65%), #235ced;
+  border-color: transparent;
+  color: white;
+}
+.dashboardStats > div:first-child dt {
+  color: white;
+}
+.dashboardStats div:first-child svg {
+  background: #ffffff29;
+  color: white;
+}
+.dashboardStats div:last-child svg,
+.pendingCount {
+  background: #fff1da;
+  color: #ac5904;
+}
+.workspace .row .pendingCount {
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.workspace .overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.workspace .overview section {
+  margin: 0;
+}
+.workspace .overview .row {
+  min-height: 28px;
+  margin-bottom: 18px;
+}
+.agenda.workspace .overview h2,
+.agenda.workspace .favorites h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.workspace .overview .summaryLine:last-child {
+  padding-bottom: 0;
+}
+.workspace .overview :is(.summaryLine, .row) {
+  gap: 10px;
+}
+.workspace .overview .summaryLine > svg,
+.workspace .favoriteBusiness a > svg {
+  color: var(--turnia-muted);
+}
+.workspace .overview .summaryLine:hover > svg {
+  color: currentColor;
+}
+.overview .summaryLine time {
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 15px;
+  background: var(--turnia-soft);
+  margin-right: 5px;
+}
+.workspace .overview .summaryLine small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.overview .occupancy {
+  font-size: 13px;
+  text-align: right;
+}
+.overview .summaryLine progress,
+.workspace .welcome progress {
+  appearance: none;
+  height: 6px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--turnia-line);
+  margin-top: 5px;
+}
+.workspace progress::-webkit-progress-bar {
+  background: var(--turnia-line);
+}
+.workspace progress::-webkit-progress-value {
+  background: #3775f9;
+  border-radius: 10px;
+}
+.workspace progress::-moz-progress-bar {
+  background: #3775f9;
+}
+.workspace .summaryLine:nth-of-type(3n + 2) .monogram,
+.workspace .favoriteBusiness:nth-of-type(3n + 2) .monogram {
+  background: #def6ef;
+  color: #09796b;
+}
+.workspace .summaryLine:nth-of-type(3n) .monogram,
+.workspace .favoriteBusiness:nth-of-type(3n) .monogram {
+  background: #ffebde;
+  color: #a64a1f;
+}
+@media (max-width: 1150px) {
+  .agenda.workspace {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr;
+    background: linear-gradient(var(--rail) 126px, var(--turnia-mist) 126px);
+  }
+  .workspace .panelRail {
+    display: contents;
+  }
+  .workspace .panelRail .mark {
+    min-height: 65px;
+    font-size: 22px;
+    padding-left: var(--gutter);
+  }
+  .workspace .railEnd {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    border: 0;
+    margin: auto;
+    padding: 0 var(--gutter) 0 0;
+    color: #dfebff;
+  }
+  .workspace .railMenu {
+    grid-row: 2;
+    grid-column: 1/-1;
+    padding: 0 var(--gutter) 12px;
+    display: flex;
+    gap: 10px;
+    background: var(--rail);
+    color: #c8d7f2;
+  }
+  .workspace .railMenu nav {
+    display: flex;
+    align-items: center;
+    overflow: auto;
+    scrollbar-width: thin;
+    flex: 1;
+  }
+  .workspace .railMenu a {
+    flex: none;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .workspace .railLabel,
+  .workspace .panelPath {
+    display: none;
+  }
+  .workspace .railMenu .bookingActions {
+    flex: none;
+    border: 0;
+    margin: 0;
+  }
+  .workspace .accountLinks a:first-child {
+    margin-top: 0;
+  }
+  .agenda.workspace .panelBar {
+    grid-column: 1/-1;
+    min-height: 62px;
+    padding-block: 9px;
+  }
+  .workspace .panelProfile {
+    order: -1;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    max-width: 52%;
+  }
+  .agenda.workspace .desk {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 890px) {
+  .workspace .railMenu a {
+    padding-inline: 10px;
+  }
+  .workspace .bookingActions span {
+    display: none;
+  }
+  .workspace .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboardStats > div {
+    padding: 16px;
+  }
+  .dashboardStats dt {
+    padding: 0;
+    font-size: 14px;
+  }
+  .dashboardStats dt svg {
+    height: 34px;
+    width: 34px;
+    padding: 7px;
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    border-radius: 10px;
+  }
+  .dashboardStats dd {
+    font-size: 30px;
+  }
+}
+@media (max-width: 660px) {
+  .agenda.workspace {
+    --gutter: 14px;
+    --gap: 14px;
+  }
+  .workspace .railMenu {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .workspace .railMenu nav {
+    gap: 2px;
+  }
+  .workspace .railMenu a {
+    flex-direction: column;
+    padding: 6px 9px;
+    gap: 3px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .workspace .bookingActions a {
+    justify-content: center;
+    padding-inline: 6px;
+  }
+  .workspace .railEnd a,
+  .agenda.workspace .railEnd button {
+    padding: 10px;
+    min-width: 44px;
+  }
+  .workspace .railEnd span:not(.visually-hidden) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .workspace .panelProfile {
+    font-size: 13px;
+    gap: 8px;
+    max-width: 48%;
+  }
+  .workspace .monogram {
+    width: 35px;
+    height: 35px;
+    font-size: 12px;
+  }
+  .workspace .panelProfile small {
+    font-size: 12px;
+  }
+  .agenda.workspace .panelBar {
+    gap: 6px;
+  }
+  .workspace .dashboardHeading {
+    gap: 10px;
+  }
+  .workspace .dashboardHeading h1,
+  .workspace .sectionTitle {
+    font-size: 26px;
+  }
+  .dashboardHeading p {
+    font-size: 13px;
+    margin: 2px 0 0;
+  }
+  .workspace .dashboardHeading .publishSlots {
+    font-size: 13px;
+    padding: 9px;
+    gap: 4px;
+  }
+  .dashboardStats {
+    gap: 7px;
+  }
+  .dashboardStats > div {
+    padding: 12px 9px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dashboardStats dt {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-bottom: auto;
+  }
+  .dashboardStats dt svg {
+    display: block;
+    position: static;
+    margin-bottom: 8px;
+  }
+  .dashboardStats dd {
+    font-size: 25px;
+  }
+  .overview .summaryLine time {
+    margin: 0;
+    padding: 7px;
+    font-size: 14px;
+  }
+  .overview .summaryLine progress {
+    width: 42px;
+  }
+  .workspace .overview .summaryLine {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .workspace .overview .summaryLine > svg {
+    display: none;
+  }
+  .workspace .overview .row {
+    margin-bottom: 12px;
+  }
+  .agenda.workspace .overview h2 {
+    font-size: 17px;
+  }
+  .workspace .railMenu .accountTabs {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    align-items: stretch;
+  }
+  .workspace .accountTabs a,
+  .workspace .accountTabs .accountToggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 3px;
+    gap: 3px;
+    font-size: clamp(11px, 3.1vw, 12px);
+    line-height: 1.25;
+    text-align: center;
+    font-weight: 550;
+  }
+  .workspace .accountToggle {
+    background: transparent;
+    color: inherit;
+  }
+  .workspace .accountToggle:is([aria-expanded="true"], [data-active="true"]) {
+    background: #235ced;
+    color: white;
+  }
+  .workspace .accountLinks {
+    display: none;
+  }
+  .workspace .accountToggle[aria-expanded="true"] + .accountLinks {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: 8px;
+  }
+  .workspace:has(.businessTabs) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .workspace .railMenu:has(.businessTabs) {
+    display: contents;
+  }
+  .workspace:has(.businessTabs) .railEnd {
+    grid-column: 3;
+  }
+  .workspace .railMenu .bookingActions {
+    grid-row: 1;
+    grid-column: 2;
+    gap: 0;
+  }
+  .workspace .railMenu .bookingActions a {
+    min-width: 40px;
+  }
+  .workspace .railMenu .businessTabs {
+    grid-column: 1/-1;
+    grid-row: 2;
+    padding: 0 8px 12px;
+    background: var(--rail);
+    color: #c8d7f2;
+  }
+  .workspace .businessTabs a {
+    flex: 1 0 auto;
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 390px) {
+  .workspace:has(.businessTabs) .panelRail .mark {
+    font-size: clamp(16px, 5vw, 19px);
+    gap: 5px;
+  }
+  .workspace .railMenu .bookingActions a,
+  .workspace .railEnd a,
+  .agenda.workspace .railEnd button {
+    min-width: 36px;
+    padding-inline: 8px;
+  }
+}

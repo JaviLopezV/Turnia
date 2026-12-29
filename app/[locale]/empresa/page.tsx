@@ -5,7 +5,7 @@ import SlotFields from "./SlotFields";
 import Overview from "./Overview";
 import Directory from "./Directory";
 import { localSlot } from "@/app/lib/booking-calendar";
-import { BusinessSidebar, SectionNav, businessTab } from "./BusinessNavigation";
+import { BusinessSidebar, SectionNav, businessTab, sectionTitle } from "./BusinessNavigation";
 import { cookies } from "next/headers";
 import AccessTimeOutlined from "@mui/icons-material/AccessTimeOutlined";
 import PeopleOutline from "@mui/icons-material/PeopleOutline";
@@ -27,7 +27,9 @@ import { prisma } from "@/app/lib/prisma";
 import { platform } from "@/app/lib/platform";
 import { owner } from "@/app/lib/owner";
 import { methods, price, when } from "@/app/lib/agenda";
-import { Action, Frame, Profile, Notice } from "./ui";
+import { Action, Profile, Notice } from "./ui";
+import Workspace, { DashboardHeading } from "../components/Workspace";
+import AddRounded from "@mui/icons-material/AddRounded";
 import { manage } from "./actions";
 
 export default async function Panel({
@@ -102,13 +104,25 @@ export default async function Panel({
   const accepted = policy.acceptances[0];
   const eligible = allowedBusiness(b);
   return (
-    <Frame
-      logged
+    <Workspace
+      name={b.name}
+      subtitle={t(b.sector)}
+      profile="?tab=perfil"
+      section={t(sectionTitle(current))}
+      logout={manage}
       initialDark={(await cookies()).get("panel-theme")?.value === "dark"}
+      navigation={<BusinessSidebar business={b} current={current} />}
     >
-      <div className="desk">
-        <BusinessSidebar business={b} current={current} />
         <div className="deskBody">
+          {current === "inicio" && (
+            <DashboardHeading title={t("Resumen")}>
+              <Link className="publishSlots" href="?tab=horarios">
+                <AddRounded fontSize="small" />
+                {t("Publicar horarios")}
+              </Link>
+            </DashboardHeading>
+          )}
+          {current !== "inicio" && <h1 className="sectionTitle">{t(sectionTitle(current))}</h1>}
           <SectionNav current={current} />
           <Notice msg={msg} />
           {policy.suspendedAt && (
@@ -203,7 +217,8 @@ export default async function Panel({
               {services.map((s) => (
                 <div className="summaryLine" key={s.id}>
                   <span>
-                    <strong>{s.title}</strong> · {s.minutes} min · {s.capacity}{" "}
+                    <strong>{s.title}</strong>
+                    <small>{s.minutes} min · {s.capacity}{" "}
                     {t(
                       restaurant
                         ? s.capacity === 1
@@ -213,7 +228,7 @@ export default async function Panel({
                           ? "plaza"
                           : "plazas",
                     )}
-                    <small>
+                    {" · "}
                       {restaurant
                         ? t("Restaurante")
                         : s.capacity === 1
@@ -496,7 +511,6 @@ export default async function Panel({
             </>
           )}
         </div>
-      </div>
-    </Frame>
+    </Workspace>
   );
 }
