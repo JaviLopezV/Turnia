@@ -1,3 +1,4 @@
+import TeamForm, { TeamButton } from "../equipo/TeamForm";
 import Pricing from "./Pricing";
 import { methods } from "@/app/lib/agenda";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -13,16 +14,18 @@ export default function ServiceForm({
 }: {
   locale: string;
   sector: string;
-  action: (form: FormData) => Promise<void>;
+  action?: (form: FormData) => Promise<void>;
   businessId: string;
   open?: boolean;
 }) {
   const t = agendaText(locale),
     restaurant = isRestaurant(sector);
+  const Form = action ? "form" : TeamForm,
+    Button = action ? SubmitButton : TeamButton;
   return (
     <details open={open}>
       <summary>{t("+ Nuevo servicio")}</summary>
-      <form action={action} className="stack">
+      <Form action={action} className="stack">
         <input type="hidden" name="businessId" value={businessId} />
         <label>
           {t("Nombre público")}
@@ -64,8 +67,8 @@ export default function ServiceForm({
             "Para bono, cuota o gratis se ignora el precio. Los pagos y saldos se gestionan fuera de la plataforma. Para cambiar el precio, crea otro servicio. Los turnos anteriores mantienen su tarifa.",
           )}
         </small>
-        <SubmitButton value="service">{t("Añadir servicio")}</SubmitButton>
-      </form>
+        <Button value="service">{t("Añadir servicio")}</Button>
+      </Form>
     </details>
   );
 }

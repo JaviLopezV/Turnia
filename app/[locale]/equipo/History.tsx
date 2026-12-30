@@ -1,3 +1,4 @@
+import styles from "./team.module.css";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
 import { agendaText } from "@/app/lib/agenda-language";
@@ -81,10 +82,61 @@ export default async function History({
       detail: true,
     },
   });
+  const reservationIds = events.flatMap((e) =>
+    e.reservationId ? [e.reservationId] : [],
+  );
+  const slotIds = events.flatMap((e) => {
+    if (e.action === "TEAM_OPEN" || e.action === "TEAM_CLOSE")
+      return [e.detail];
+    if (e.action === "TEAM_ASSIGN") return [e.detail.split('"')[1] ?? ""];
+    return [];
+  });
+  const slots = await prisma.slot.findMany({
+    where: {
+      businessId,
+      OR: [
+        { id: { in: slotIds } },
+        { reservations: { some: { id: { in: reservationIds } } } },
+      ],
+    },
+    select: {
+      id: true,
+      start: true,
+      service: { select: { title: true } },
+      reservations: {
+        where: { id: { in: reservationIds } },
+        select: { id: true },
+      },
+    },
+  });
+  function describe(e: (typeof events)[number]) {
+    const slot = slots.find((s) =>
+      e.reservationId
+        ? s.reservations.some((r) => r.id === e.reservationId)
+        : e.detail === s.id || e.detail.includes('"' + s.id + '"'),
+    );
+    const person =
+      names.get(e.detail) ??
+      members.find((m) => e.detail.includes('"' + m.id + '"'))?.name;
+    const context = slot
+      ? slot.service.title + " · " + when(slot.start, locale)
+      : e.reservationId
+        ? t("Reserva")
+        : undefined;
+    return (
+      [
+        context,
+        person ?? (e.action === "TEAM_ASSIGN" ? t("Sin asignar") : undefined),
+      ]
+        .filter(Boolean)
+        .join(" · ") || "—"
+    );
+  }
   return (
-    <details open={Boolean(actor || day || event)}>
-      <summary>{t("Actividad del equipo")}</summary>
-      <form>
+    <section>
+      <p>{t("Últimas 100 acciones del equipo y cambios de acceso.")}</p>
+      <form className="tools">
+        <input type="hidden" name="view" value="activity" />
         <input type="hidden" name="admin" value="1" />
         <select name="actor" aria-label={t("Empleado")} defaultValue={actor}>
           <option value="">{t("Equipo")}</option>
@@ -108,19 +160,33 @@ export default async function History({
           aria-label={t("Fecha")}
           defaultValue={valid.data}
         />
-        <button>{t("Filtrar")}</button>
+        <button className="light">{t("Filtrar")}</button>
       </form>
       {!events.length && <p>{t("Sin actividad")}</p>}
-      {events.map((e) => (
-        <p key={e.id}>
-          {when(e.createdAt, locale)} · {names.get(e.actor) ?? t("Propietario")}{" "}
-          · {t(actions[e.action])} ·{" "}
-          {e.reservationId ??
-            names.get(e.detail) ??
-            members.find((m) => e.detail.includes('"' + m.id + '"'))?.name ??
-            "—"}
-        </p>
-      ))}
-    </details>
+      {events.length > 0 && (
+        <div className={styles.log}>
+          <table>
+            <thead>
+              <tr>
+                <th>{t("Fecha")}</th>
+                <th>{t("Quién")}</th>
+                <th>{t("Acción")}</th>
+                <th>{t("Detalle")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {events.map((e) => (
+                <tr key={e.id}>
+                  <td>{when(e.createdAt, locale)}</td>
+                  <td>{names.get(e.actor) ?? t("Propietario")}</td>
+                  <td>{t(actions[e.action])}</td>
+                  <td>{describe(e)} </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }

@@ -23,6 +23,24 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const httpPort = await freePort();
   const url = "http://127.0.0.1:" + httpPort;
   const port = await freePort();
+  // Isolated Upstash REST stub for the limiter. No credentials or external requests.
+  const limiter = load("node:http").createServer((req, res) => {
+    req.resume();
+    res.setHeader("Content-Type", "application/json");
+    const result = { result: 1 };
+    setTimeout(
+      () =>
+        res.end(
+          JSON.stringify(req.url.includes("pipeline") ? [result] : result),
+        ),
+      80,
+    );
+  });
+  const redisPort = await freePort();
+  await new Promise((resolve) =>
+    limiter.listen(redisPort, "127.0.0.1", resolve),
+  );
+  limiter.unref();
   Object.assign(process.env, {
     NODE_ENV: "production",
     BOOKMYHOUR_OWNERSHIP_TRANSFER: "disabled",
@@ -30,8 +48,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     SMTP_HOST: "",
     SMTP_USER: "",
     SMTP_PASS: "",
-    UPSTASH_REDIS_REST_URL: "",
-    UPSTASH_REDIS_REST_TOKEN: "",
+    UPSTASH_REDIS_REST_URL: "http://127.0.0.1:" + redisPort,
+    UPSTASH_REDIS_REST_TOKEN: "local",
     NEXT_PUBLIC_SITE_URL: url,
     NEXT_TELEMETRY_DISABLED: "1",
   });
@@ -142,6 +160,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         },
       });
     }
+    const visitor = await prisma.customer.create({
+      data: {
+        name: "Visitor",
+        email: "visitor@example.invalid",
+        password: "test",
+        sessions: { create: { id: hash("Visitor"), expires } },
+      },
+    });
+    await prisma.customerFavorite.create({
+      data: { customerId: visitor.id, businessId },
+    });
     const { startTransfer, authorizeTransfer } = load("./app/lib/ownership.ts");
     const ana = await prisma.teamMember.findFirstOrThrow({
       where: { name: "Ana" },
@@ -232,27 +261,49 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       page.on("pageerror", (e) => errors.push(e.message));
       for (const locale of ["es", "ca", "en"]) {
         for (const [path, key, value, selector] of [
-          ["equipo?admin=1", "agenda-owner", "demo-owner", "input[name=show]"],
+          [
+            "equipo?admin=1",
+            "agenda-owner",
+            "demo-owner",
+            ".businessTabs a[aria-current]",
+          ],
+          [
+            "empresa?tab=politicas",
+            "agenda-owner",
+            "demo-owner",
+            "input[name=show]",
+          ],
+          [
+            "empresa?tab=turnos",
+            "agenda-owner",
+            "demo-owner",
+            ".planner .event",
+          ],
+          [
+            "cliente?tab=favorites",
+            "turnia-customer",
+            "Visitor",
+            ".favoriteBusiness a",
+          ],
+          [
+            "cliente",
+            "turnia-customer",
+            "Ana",
+            ".accountTabs a[href$='/equipo']",
+          ],
           [
             "empresa?tab=horarios",
             "agenda-owner",
             "demo-owner",
             "select[name=professional]",
           ],
-          ["equipo", "turnia-customer", "Ana", "article"],
-          ["equipo", "turnia-customer", "Bea", "article"],
+          ["equipo", "turnia-customer", "Ana", ".planner .event"],
+          ["equipo", "turnia-customer", "Bea", ".planner .event"],
           ["reservar/studio-demo", "", "", 'select:has(option:text-is("Ana"))'],
         ]) {
           await context.clearCookies();
           if (key) await context.addCookies([{ name: key, value, url }]);
-          const response = await page.goto(
-            url +
-              "/" +
-              locale +
-              "/" +
-              path +
-              (path === "equipo" ? "?report=" + bea.id : ""),
-          );
+          const response = await page.goto(url + "/" + locale + "/" + path);
           assert.equal(response.status(), 200);
           await page.locator(selector).first().waitFor({ state: "attached" });
           if (!key) {
@@ -280,70 +331,101 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
               "Ana",
             );
           }
+          if (path === "cliente?tab=favorites") {
+            assert.equal(await page.locator("a[href$='/equipo']").count(), 0);
+            await page.locator(selector).first().click();
+            await page.locator(".customerBooking .bookingIntro").waitFor();
+            assert.equal(await page.locator(".accountTabs").count(), 1);
+            await page
+              .locator('select:has(option:text-is("Ana"))')
+              .selectOption({ label: "Ana" });
+            await page
+              .locator(".timeGrid button")
+              .filter({ hasText: "Ana" })
+              .click();
+            await page.locator("#confirmar").waitFor();
+            assert.equal(
+              await page.locator("#confirmar input[name=name]").inputValue(),
+              "Visitor",
+            );
+          }
+          if (path === "empresa?tab=turnos") {
+            await page
+              .locator(".planner .tools select")
+              .first()
+              .selectOption({ label: "Ana" });
+            assert.equal(await page.locator(".event").count(), 1);
+            await page.locator(".event").click();
+            const assign = page.locator('button[value="assign"]');
+            await assign.waitFor();
+            await page
+              .locator("dialog select[name=id]")
+              .selectOption({ label: "Bea" });
+            page.once("dialog", (d) => d.accept());
+            await assign.click();
+            await page.locator("dialog [role=alert]").waitFor();
+            assert.equal(
+              await page.locator("dialog select[name=id]").inputValue(),
+              bea.id,
+            );
+          }
           if (path === "equipo") {
-            const isManager = value === "Bea";
+            const manager = value === "Bea";
+            assert.equal(await page.locator(".event").count(), manager ? 2 : 1);
             assert.equal(await page.locator("button[value=take]").count(), 0);
             assert.equal(
-              await page.locator("article").count(),
-              isManager ? 2 : 1,
+              await page.locator('a[href*="view=reports"]').count(),
+              manager ? 1 : 0,
             );
+            assert.equal(
+              await page.locator('a[href*="view=publish"]').count(),
+              manager ? 1 : 0,
+            );
+            await page.locator(".event").first().click();
+            await page.locator("dialog[open]").waitFor();
             assert.equal(
               await page.locator("button[value=close]").count(),
-              isManager ? 2 : 0,
-            );
-            assert.equal(
-              await page.locator(".reportStats").count(),
-              isManager ? 1 : 0,
-            );
-            assert.equal(await page.locator("a[download]").count(), 0);
-            assert.equal(
-              await page.locator("input[name=title]").count(),
-              isManager ? 1 : 0,
-            );
-            assert.equal(
-              await page.locator("button[value=publish]").count(),
-              isManager ? 1 : 0,
+              manager ? 1 : 0,
             );
             const html = await page.content();
-            assert.equal(html.includes("Hidden Guest"), isManager);
-            assert.equal(html.includes("hidden@example.invalid"), false);
-            assert.ok(!html.includes("Second studio class"));
-            if (!isManager) {
+            assert.equal(html.includes("Hidden Guest"), manager);
+            assert.ok(
+              !html.includes("hidden@example.invalid") &&
+                !html.includes("Second studio class"),
+            );
+            await page.keyboard.press("Escape");
+            if (!manager) {
               await page
                 .getByRole("link", { name: "Studio Two", exact: true })
                 .click();
               await page
-                .locator("article")
+                .locator(".event")
                 .filter({ hasText: "Second studio class" })
                 .waitFor();
-              assert.equal(await page.locator("article").count(), 1);
-              assert.equal(
-                await page.locator("button[value=close]").count(),
-                1,
-              );
-              assert.equal(await page.locator("button[value=take]").count(), 0);
               await page.reload();
-              await page
-                .locator("article")
-                .filter({ hasText: "Second studio class" })
-                .waitFor();
+              await page.locator(".event").click();
+              await page.locator("button[value=close]").waitFor();
+              await page.keyboard.press("Escape");
               await page
                 .getByRole("link", { name: "Studio Demo", exact: true })
                 .click();
               await page
-                .locator("article")
+                .locator(".event")
                 .filter({ hasText: service.title })
-                .waitFor({ state: "attached" });
-              assert.equal(
-                await page.locator("button[value=close]").count(),
-                0,
-              );
+                .waitFor();
+              await page.goto(url + "/" + locale + "/equipo?report=" + bea.id);
+              assert.equal(await page.locator(".reportStats").count(), 0);
             } else {
-              assert.ok(!html.includes("Studio Two"));
+              await page.locator('a[href*="view=publish"]').click();
+              await page.locator("button[value=publish]").waitFor();
+              await page.locator('a[href*="view=services"]').click();
+              await page.locator("input[name=title]").waitFor();
+              await page.locator('a[href*="view=reports"]').click();
+              await page.locator(".reportStats").waitFor();
+              assert.equal(await page.locator("a[download]").count(), 0);
               await page.goto(
                 url + "/" + locale + "/equipo?business=" + second.id,
               );
-              await page.locator("article").first().waitFor();
               assert.ok(
                 !(await page.content()).includes("Second studio class"),
               );
@@ -358,8 +440,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
                 .count(),
               0,
             );
-            const invite = page.locator("details").first();
-            await invite.locator("summary").first().click();
+            await page.locator("button.publishSlots").click();
+            const invite = page.locator("dialog[open]");
             await invite.locator('select[name="role"]').selectOption("MANAGER");
             const custom = invite.locator("fieldset details");
             assert.equal(await custom.getAttribute("open"), null);
@@ -369,7 +451,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
               !(await custom.locator('input[value="payments"]').isChecked()),
             );
             await custom.locator("summary").click();
-            await invite.locator("summary").first().click();
+            await page.keyboard.press("Escape");
             assert.equal(
               await page
                 .locator(
@@ -378,13 +460,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
                 .count(),
               0,
             );
-            assert.ok(
-              (await page.locator('button[value="assign"]').count()) > 0,
-            );
-            await page
-              .locator("details")
-              .last()
-              .evaluate((d) => (d.open = true));
+            assert.equal(await page.locator("button[value=assign]").count(), 0);
+            await page.locator('a[href*="view=activity"]').click();
+            await page.locator("select[name=actor]").waitFor();
           }
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - innerWidth,
@@ -407,6 +485,100 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         where: { id: bea.id },
         data: { permissions: bea.permissions },
       });
+      if (width === 1280) {
+        await context.clearCookies();
+        await context.addCookies([
+          { name: "agenda-owner", value: "demo-owner", url },
+        ]);
+        await page.goto(url + "/es/equipo?admin=1");
+        await page.locator("button.publishSlots").click();
+        await page.locator("dialog[open] input[name=name]").fill("Visitor");
+        await page
+          .locator("dialog[open] input[name=email]")
+          .fill(visitor.email);
+        await page.locator("button[value=invite]").click();
+        await page.locator("button[value=invite][aria-busy=true]").waitFor();
+        await page.waitForURL(/view=invitations/);
+        await page.getByText("Guardado, pero falló el correo").waitFor();
+        const invitation = await prisma.teamMember.findFirstOrThrow({
+          where: { email: visitor.email },
+        });
+        await context.clearCookies();
+        await context.addCookies([
+          { name: "turnia-customer", value: "Visitor", url },
+        ]);
+        await page.goto(url + "/es/cliente");
+        await page.locator("a[href$='/equipo']").click();
+        await page.locator("button[value=accept]").click();
+        await page.locator(".planner").waitFor();
+        assert.equal(await page.locator(".event").count(), 0);
+        await prisma.teamMember.update({
+          where: { id: invitation.id },
+          data: { enabled: false },
+        });
+        await page.goto(url + "/es/equipo");
+        await page.waitForURL("**/es/cliente");
+        assert.equal(await page.locator("a[href$='/equipo']").count(), 0);
+        await page.goto(url + "/es/cliente?tab=favorites");
+        await page.locator(".favoriteBusiness a").first().click();
+        await page
+          .locator('select:has(option:text-is("Ana"))')
+          .selectOption({ label: "Ana" });
+        await page
+          .locator(".timeGrid button")
+          .filter({ hasText: "Ana" })
+          .click();
+        await page.locator("#confirmar input[name=accept]").check();
+        await page.locator("button[value=reserve]").click();
+        await page.waitForURL(/tab=reservas/);
+        await page.locator(".customerBooking .visitCancel").first().waitFor();
+        const reservation = await prisma.reservation.findFirstOrThrow({
+          where: { email: visitor.email },
+          include: { slot: true },
+        });
+        assert.equal(reservation.slot.memberId, ana.id);
+      }
+      if (width === 1280) {
+        await context.clearCookies();
+        await context.addCookies([
+          { name: "turnia-customer", value: "Bea", url },
+        ]);
+        await page.goto(url + "/es/equipo");
+        await page.locator("button.addSlot").last().click();
+        await page.locator("dialog input[name=time]").fill("09:00");
+        await page
+          .locator("dialog select[name=professional]")
+          .selectOption({ label: "Bea" });
+        await page.locator("dialog button[type=submit]").click();
+        await page.locator("dialog[open]").waitFor({ state: "detached" });
+        const added = await prisma.slot.findFirstOrThrow({
+          where: { businessId, memberId: bea.id, start: { not: start } },
+        });
+        await context.clearCookies();
+        await context.addCookies([
+          { name: "agenda-owner", value: "demo-owner", url },
+        ]);
+        await page.goto(url + "/es/empresa?tab=turnos#turno-" + added.id);
+        await page
+          .locator("dialog select[name=id]")
+          .selectOption({ label: "Ana" });
+        page.once("dialog", (d) => d.accept());
+        await page.locator("button[value=assign]").click();
+        await page.getByText("Turno actualizado").waitFor();
+        assert.equal(
+          (await prisma.slot.findUniqueOrThrow({ where: { id: added.id } }))
+            .memberId,
+          ana.id,
+        );
+        await page.goto(url + "/es/equipo?admin=1&view=activity");
+        await page
+          .locator("tbody")
+          .filter({ hasText: service.title })
+          .waitFor();
+        console.log(
+          "Verified invitation, revocation, booking, publishing, assignment and history",
+        );
+      }
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -419,6 +591,6 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await pg.stop();
   }
 })().catch((e) => {
-  console.error(e.message.slice(0, 650));
+  console.error(e.stack.slice(0, 1100));
   process.exitCode = 1;
 });

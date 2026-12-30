@@ -1,3 +1,4 @@
+import TeamForm,{TeamButton,TeamFeedback} from "../equipo/TeamForm";
 import { searchDirectory } from "./directory-actions";
 import ServiceForm from "./ServiceForm";
 import Planner from "./Planner";
@@ -124,7 +125,7 @@ export default async function Panel({
           )}
           {current !== "inicio" && <h1 className="sectionTitle">{t(sectionTitle(current))}</h1>}
           <SectionNav current={current} />
-          <Notice msg={msg} />
+          <TeamFeedback/><Notice msg={msg} />
           {policy.suspendedAt && (
             <p className="notice" role="status">
               {t(
@@ -283,6 +284,7 @@ export default async function Panel({
                   history={history}
                   events={slots.map((s) => ({
                     id: s.id,
+                    memberId:s.memberId, professional:s.member?.name,
                     title: [s.service.title,s.member?.name].filter(Boolean).join(" · "),
                     startsAt: s.start.toISOString(),
                     ...localSlot(s.start),
@@ -352,6 +354,15 @@ export default async function Panel({
                             </>
                           )}
                         </div>
+{!history&&s.start>now&&(professionals.length>0||s.memberId)&&<TeamForm className="row">
+<input type="hidden" name="businessId" value={businessId}/><input type="hidden" name="admin" value="1"/><input type="hidden" name="slot" value={s.id}/>
+<label>{t("Profesional")}<select name="id" defaultValue={s.memberId??""}>
+<option value="">{t("Sin asignar")}</option>
+{s.memberId&&!professionals.some(m=>m.id===s.memberId)&&<option disabled value={s.memberId}>{s.member?.name} · {t("Inactivo")}</option>}
+{professionals.filter(m=>m.id===s.memberId||!m.serviceIds.length||m.serviceIds.includes(s.serviceId)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}
+</select></label>
+<TeamButton value="assign">{t("Asignar turno")}</TeamButton>
+</TeamForm>}
                         {s.reservations.map((r) => {
                           const blocked = blocks.some(
                             (x) => x.email === r.email,

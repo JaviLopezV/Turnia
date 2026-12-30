@@ -1,17 +1,11 @@
 import Workspace, { DashboardHeading } from "../components/Workspace";
-import SpaceDashboardOutlined from "@mui/icons-material/SpaceDashboardOutlined";
 import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
-import HistoryRounded from "@mui/icons-material/HistoryRounded";
-import FavoriteBorderRounded from "@mui/icons-material/FavoriteBorderRounded";
-import PersonOutlineRounded from "@mui/icons-material/PersonOutlineRounded";
-import LockOutlined from "@mui/icons-material/LockOutlined";
-import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
 import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import StorefrontOutlined from "@mui/icons-material/StorefrontOutlined";
 import AccessTimeRounded from "@mui/icons-material/AccessTimeRounded";
 import CalendarArt from "../components/CalendarArt";
-import PanelNav from "../empresa/PanelNav";
+import CustomerSidebar,{customerTabs} from "./CustomerSidebar";
 import { platform } from "@/app/lib/platform";
 import AgendaPasswordField from "../components/AgendaPasswordField";
 import PrivacyPanel from "../PrivacyPanel";
@@ -341,36 +335,9 @@ export default async function CustomerPage({
         </div>
       </AccessLayout>
     );
-  const tabs = [
-    { id: "", label: t("Inicio"), icon: SpaceDashboardOutlined },
-    { id: "bookings", label: t("Mis reservas"), icon: CalendarMonthOutlined },
-    { id: "history", label: t("Historial"), icon: HistoryRounded },
-    { id: "favorites", label: t("Favoritos"), icon: FavoriteBorderRounded },
-  ];
-  const accountTabs = [
-    { id: "profile", label: t("Mi perfil"), icon: PersonOutlineRounded },
-    { id: "security", label: t("Seguridad"), icon: LockOutlined },
-    { id: "privacy", label: t("Privacidad"), icon: ShieldOutlined },
-  ];
+ const {tabs,accountTabs}=customerTabs(locale);
   const { id: current, label: section } =
     [...tabs, ...accountTabs].find(({ id }) => id === tab) ?? tabs[0];
-  const tabLink = ({ id, label, icon: Icon }: (typeof tabs)[number]) => (
-    <Link
-      aria-current={current === id ? "page" : undefined}
-      key={id}
-      href={link(id)}
-    >
-      <Icon fontSize="small" />
-      {id === "bookings" ? (
-        <>
-          <span className="fullLabel">{label}</span>
-          <span className="mobileLabel">{t("Reservas")}</span>
-        </>
-      ) : (
-        label
-      )}
-    </Link>
-  );
   const history = current === "history",
     start = current === "";
   const index = Math.max(
@@ -536,24 +503,7 @@ export default async function CustomerPage({
       profile={link("profile")}
       section={section}
       logout={account}
-      navigation={
-        <>
-          <small className="railLabel">{t("Área de clientes")}</small>
-          <PanelNav
-            key={current}
-            className="accountTabs"
-            current={current}
-            label={t("Área de clientes")}
-            account={{
-              label: t("Cuenta"),
-              active: accountTabs.some(({ id }) => id === current),
-              links: accountTabs.map(tabLink),
-            }}
-          >
-            {tabs.map(tabLink)}
-          </PanelNav>
-        </>
-      }
+ navigation={<CustomerSidebar me={me} locale={locale} current={current} back={back}/>}
     >
       <div className="deskBody customer" data-home={start}>
         {start ? (
@@ -568,7 +518,7 @@ export default async function CustomerPage({
         ) : (
           <h1 className="sectionTitle">{section}</h1>
         )}
-        {start && <Link href={root + "/equipo"}>{t("Mi equipo")}</Link>}
+
         {notice && (
           <p role="status" className="notice">
             {notice}

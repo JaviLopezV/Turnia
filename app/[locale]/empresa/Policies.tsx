@@ -1,3 +1,4 @@
+import TeamForm, { TeamButton } from "../equipo/TeamForm";
 import { agendaText } from "@/app/lib/agenda-language";
 import { getLocale } from "next-intl/server";
 import SubmitButton from "@/app/SubmitButton";
@@ -27,6 +28,22 @@ export default async function Policies({ businessId }: { businessId: string }) {
   });
   return (
     <section id="politicas">
+      {(await prisma.teamMember.count({ where: { businessId } })) > 0 && (
+        <TeamForm>
+          <input type="hidden" name="businessId" value={businessId} />
+          <input type="hidden" name="admin" value="1" />
+          <label className="check">
+            <input
+              type="checkbox"
+              name="show"
+              value="yes"
+              defaultChecked={b.showProfessionals}
+            />
+            {t("Mostrar nombres y permitir elegir profesional al reservar")}
+          </label>
+          <TeamButton value="visibility">{t("Guardar cambios")}</TeamButton>
+        </TeamForm>
+      )}
       <h2>{t("Protección de reservas")}</h2>
       <p>
         {t("Los clientes deben verificar su correo ·")}{" "}

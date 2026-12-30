@@ -26,21 +26,12 @@ export async function teamAction(form: FormData) {
     id = field("id"),
     businessId = field("businessId"),
     admin = field("admin") === "1";
-  const path =
-    "/" +
-    locale +
-    "/equipo?" +
-    (admin ? "admin=1&" : "business=" + encodeURIComponent(businessId) + "&");
   let status = "error";
   if (admin) {
     const b = await owner();
     const token = (await cookies()).get("agenda-owner")?.value;
-    if (
-      b &&
-      b.id === businessId &&
-      token &&
-      !(await limited("team-" + b.id, 50))
-    ) {
+    if (b && b.id === businessId && token) {
+      if (await limited("team-" + b.id, 50)) return "limited";
       const result = await administer(
         digest(token),
         b.id,
@@ -115,7 +106,7 @@ export async function teamAction(form: FormData) {
       }
     }
   }
-  redirect(path + "status=" + status);
+  return status;
 }
 
 export async function ownershipAction(form: FormData) {

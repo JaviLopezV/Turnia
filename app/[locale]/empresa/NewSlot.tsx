@@ -1,5 +1,7 @@
 "use client";
 
+import { teamAction } from "../equipo/actions";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useLocale } from "next-intl";
@@ -18,11 +20,14 @@ export default function NewSlot({
   date,
   services,
   onPublished,
+  staff,
 }: {
   date: string;
+  staff?: { businessId: string; professional?: string };
   services: ServiceOption[];
   onPublished: () => void;
 }) {
+  const router = useRouter();
   const locale = useLocale();
   const t = agendaText(locale);
   const [pending, startTransition] = useTransition();
@@ -46,9 +51,30 @@ export default function NewSlot({
             data.set("local", date + "T" + data.get("time"));
             setError("");
             startTransition(async () => {
-              const result = await publishFromCalendar(data);
-              if (result === "ok") onPublished();
-              else setError(errors[result]);
+              try {
+                if (staff) {
+                  data.set("businessId", staff.businessId);
+                  if (staff.professional)
+                    data.set("professional", staff.professional);
+                  data.set("intent", "publish");
+                  const status = await teamAction(data);
+                  if (status === "ok") {
+                    router.refresh();
+                    onPublished();
+                  } else
+                    setError(
+                      status === "overlap" || status === "clockChange"
+                        ? errors[status]
+                        : errors.invalid,
+                    );
+                  return;
+                }
+                const result = await publishFromCalendar(data);
+                if (result === "ok") onPublished();
+                else setError(errors[result]);
+              } catch {
+                setError("No se pudo guardar");
+              }
             });
           }}
         >

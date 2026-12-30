@@ -1,48 +1,93 @@
-.team {
-  max-width: 62rem;
-  margin: auto;
+.heading.heading > button {
+  width: auto;
+}
+.log {
+  margin-top: 1rem;
+}
+.member {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 1fr 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--turnia-line);
+  border-radius: 1rem;
+  margin-block: 0.6rem;
   overflow-wrap: anywhere;
 }
-.team :is(details, section, article) {
-  padding: 1rem;
-  margin-block: 1rem;
-  border: 1px solid currentColor;
-  border-radius: 1rem;
+.member small {
+  display: block;
 }
-.team summary {
-  cursor: pointer;
-  font-weight: 650;
+.member > button,
+.editor button {
+  width: auto;
 }
-.team form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.8rem;
-  margin-block: 1rem;
+.context {
+  font-weight: 600;
 }
-.team :is(label, fieldset) {
-  display: grid;
-  gap: 0.45rem;
-  min-width: 0;
-  max-width: 100%;
+.editor {
+  padding: 0 1.4rem 2rem;
 }
-.team fieldset {
-  width: 100%;
-  border: 0;
+.editor form {
+  margin-top: 1rem;
+}
+.editor fieldset {
+  margin: 0;
   padding: 0;
+  border: 0;
+  min-width: 0;
 }
-.team fieldset label {
+.editor fieldset label {
   display: flex;
   align-items: center;
+  gap: 0.65rem;
+  margin-block: 0.6rem;
 }
-.team input[type="checkbox"] {
-  width: 1.2rem;
-  height: 1.2rem;
+.editor input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
 }
-.team :is(input, select, button) {
-  max-width: 100%;
+.editor details {
+  margin: 1rem 0;
 }
-
+.toast {
+  position: fixed;
+  inset: auto 1rem 2rem auto;
+  max-width: calc(100vw - 2rem);
+  background: #10244a;
+  color: white;
+  box-shadow: 0 4px 20px #0003;
+  border-radius: 0.85rem;
+  padding: 1rem 1.4rem;
+  z-index: 1100;
+}
+.log {
+  overflow: auto;
+}
+.log table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.log :is(td, th) {
+  border-bottom: 1px solid var(--turnia-line);
+  padding: 0.8rem 0.5rem;
+  min-width: 7rem;
+}
+@media (max-width: 680px) {
+  .member {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+  }
+  .member > div {
+    grid-column: 1/-1;
+  }
+  .member > button {
+    grid-column: 1/-1;
+  }
+}
 .agendas {
   display: flex;
   flex-wrap: wrap;
@@ -60,4 +105,26 @@
 .agendas a[aria-current="page"] {
   font-weight: 700;
   box-shadow: inset 0 -3px currentColor;
+}
+
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.5rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: rotate 0.8s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
 }

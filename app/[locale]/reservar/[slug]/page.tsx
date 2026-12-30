@@ -1,3 +1,4 @@
+import CustomerSidebar from "../../cliente/CustomerSidebar";
 import CalendarArt from "../../components/CalendarArt";
 import Workspace from "../../components/Workspace";
 import { BusinessSidebar } from "../../empresa/BusinessNavigation";
@@ -281,7 +282,8 @@ export default async function Agenda({ params, searchParams }: Props) {
           </Link>
         </div>
       )}
-      <div className="bookingIntro">
+      {me && favorite && <Link href={`/${locale}/cliente?tab=favorites`}>← {t("Favoritos")}</Link>}
+<div className="bookingIntro">
         <div>
           <small>
             <StorefrontOutlined fontSize="small" />
@@ -311,7 +313,7 @@ export default async function Agenda({ params, searchParams }: Props) {
             </form>
           )}
         </div>
-        <CalendarArt />
+        {!me && <CalendarArt />}
       </div>
       <Notice msg={msg} />
       {!accepting && (
@@ -378,12 +380,12 @@ export default async function Agenda({ params, searchParams }: Props) {
                   {t("Citas activas")}{" "}
                   <span className="visitCount">{mine.length}</span>
                 </h2>
-                <form action={guestAction}>
+                {!me&&<form action={guestAction}>
                   {hidden}
                   <SubmitButton className="light" value="logout">
                     {t("Cerrar sesión")}
                   </SubmitButton>
-                </form>
+                </form>}
               </div>
               <p>
                 {user.email}{" "}
@@ -541,6 +543,8 @@ export default async function Agenda({ params, searchParams }: Props) {
       </Calendar>
     </div>
   );
+  if(me) return <Workspace name={me.name} subtitle={t("Mi cuenta")} profile={`/${locale}/cliente?tab=profile`} section={businessName} logout={account} navigation={<CustomerSidebar me={me} locale={locale} current={favorite?"favorites":"reserve"}/>}>
+<div className="deskBody customerBooking">{booking}</div></Workspace>
   if (!isOwner) return <Frame>{booking}</Frame>;
   return (
     <Workspace

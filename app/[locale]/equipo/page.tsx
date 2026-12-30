@@ -1,3 +1,14 @@
+import { BusinessSidebar } from "../empresa/BusinessNavigation";
+import PanelNav from "../empresa/PanelNav";
+import Planner from "../empresa/Planner";
+import { localSlot } from "@/app/lib/booking-calendar";
+import TeamForm, { TeamButton, TeamFeedback, Editor } from "./TeamForm";
+import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import PeopleOutline from "@mui/icons-material/PeopleOutline";
+import BarChartOutlined from "@mui/icons-material/BarChartOutlined";
+import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+import PersonOutline from "@mui/icons-material/PersonOutline";
+import ArrowBack from "@mui/icons-material/ArrowBack";
 import SlotFields from "../empresa/SlotFields";
 import Report from "../empresa/Report";
 import ServiceForm from "../empresa/ServiceForm";
@@ -17,7 +28,7 @@ import { manage } from "../empresa/actions";
 import { account } from "../cliente/actions";
 import Permissions from "./Permissions";
 import { pendingTransfers } from "@/app/lib/ownership";
-import { ownershipAction, teamAction } from "./actions";
+import { ownershipAction } from "./actions";
 import styles from "./team.module.css";
 
 export default async function Team({
@@ -26,7 +37,7 @@ export default async function Team({
   searchParams: Promise<{
     admin?: string;
     status?: string;
-    member?: string;
+    view?: string;
     business?: string;
     report?: string;
     year?: string;
@@ -36,7 +47,7 @@ export default async function Team({
     event?: string;
   }>;
 }) {
-  const { admin, status, member, report, year, month, business } =
+  const { admin, status, view, report, year, month, business } =
     await searchParams;
   const locale = await getLocale(),
     t = agendaText(locale),
@@ -53,9 +64,7 @@ export default async function Team({
     </>
   );
   const button = (intent: string, label: string) => (
-    <button name="intent" value={intent}>
-      {t(label)}
-    </button>
+    <TeamButton value={intent}>{t(label)}</TeamButton>
   );
   const transfersEnabled =
     process.env.BOOKMYHOUR_OWNERSHIP_TRANSFER === "enabled";
@@ -90,26 +99,44 @@ export default async function Team({
     agendas.find((m) =>
       business ? m.businessId === business : m.id === report,
     ) ?? agendas[0];
+  if (me && !members.length) redirect(home);
+  const pending = members.filter((m) => !m.customerId);
+  const can = (permission: string) =>
+    selected?.permissions.includes(permission);
+  const base = "?business=" + encodeURIComponent(selected?.businessId ?? "");
+  const menus = [
+    { id: "turnos", label: "Turnos", icon: CalendarMonthOutlined },
+    ...(can("names") || can("contact")
+      ? [{ id: "clients", label: "Clientes", icon: PeopleOutline }]
+      : []),
+    ...(can("services")
+      ? [{ id: "services", label: "Servicios", icon: SettingsOutlined }]
+      : []),
+    ...(can("reports")
+      ? [{ id: "reports", label: "Informes", icon: BarChartOutlined }]
+      : []),
+  ];
+  const current =
+    menus.find(
+      (x) =>
+        x.id ===
+        (report && report === selected?.id
+          ? "reports"
+          : view === "history" || view === "publish"
+            ? "turnos"
+            : view),
+    ) ?? menus[0];
+  const role = (r: string) => t(r === "MANAGER" ? "Encargado" : "Empleado");
+  const title = t(b ? "Equipo" : selected ? current.label : "Invitaciones");
+  const adminTab =
+    view === "activity" || view === "invitations" ? view : "members";
   const visibleMembers = b
-    ? members
+    ? members.filter((m) =>
+        adminTab === "invitations"
+          ? !m.customerId
+          : adminTab === "members" && !!m.customerId,
+      )
     : members.filter((m) => !m.customerId || m.id === selected?.id);
-  const slots = b
-    ? await prisma.slot.findMany({
-        where: {
-          businessId: b.id,
-          start: { gt: now },
-          ...(member ? { memberId: member } : {}),
-        },
-        select: {
-          id: true,
-          start: true,
-          memberId: true,
-          service: { select: { title: true } },
-        },
-        orderBy: { start: "asc" },
-        take: 100,
-      })
-    : [];
   const services = b
     ? await prisma.service.findMany({
         where: { businessId: b.id },
@@ -117,11 +144,17 @@ export default async function Team({
       })
     : [];
   const editor = (m?: (typeof members)[number]) => (
-    <form action={teamAction}>
+    <TeamForm>
       {fields(b!.id, m?.id)}
       <label>
         {t("Nombre")}
-        <input name="name" required maxLength={80} defaultValue={m?.name} />
+        <input
+          name="name"
+          minLength={1}
+          required
+          maxLength={80}
+          defaultValue={m?.name}
+        />
       </label>
       <label>
         {t("Correo electrónico")}
@@ -156,7 +189,7 @@ export default async function Team({
         permissions={m?.permissions}
       />
       {m ? button("edit", "Guardar cambios") : button("invite", "Invitar")}
-    </form>
+    </TeamForm>
   );
   const labels = {
     PAID: "Marcar como pagado",
@@ -172,16 +205,81 @@ export default async function Team({
   };
   return (
     <Workspace
-      name={b?.name ?? me!.name}
-      subtitle={t("Equipo")}
-      profile={home}
-      section={t("Equipo")}
+      name={b?.name ?? selected?.business.name ?? me!.name}
+      subtitle={selected ? role(selected.role) : t("Equipo")}
+      profile={home + "?tab=" + (b ? "perfil" : "profile")}
+      section={title}
       logout={b ? manage : account}
-      business={!!b}
-      navigation={<Link href={home}>{t("Volver")}</Link>}
+      business={!!(b || selected)}
+      navigation={
+        b ? (
+          <BusinessSidebar business={b} current="equipo" />
+        ) : (
+          <>
+            <small className="railLabel">
+              {selected
+                ? selected.business.name + " · " + role(selected.role)
+                : t("Área profesional")}
+            </small>
+            <PanelNav current={current.id} label={t("Área profesional")}>
+              {selected &&
+                menus.map(({ id, label, icon: Icon }) => (
+                  <Link
+                    key={id}
+                    href={base + "&view=" + id}
+                    aria-current={current.id === id ? "page" : undefined}
+                  >
+                    <Icon fontSize="small" />
+                    {t(label)}
+                  </Link>
+                ))}
+              <Link href={home + "?tab=profile"}>
+                <PersonOutline fontSize="small" />
+                {t("Mi perfil")}
+              </Link>
+              <Link href={home}>
+                <ArrowBack fontSize="small" />
+                {t("Área de clientes")}
+              </Link>
+            </PanelNav>
+          </>
+        )
+      }
     >
-      <div className={"deskBody " + styles.team}>
-        <h1>{t(b ? "Equipo" : "Mi equipo")}</h1>
+      <div className="deskBody">
+        <TeamFeedback />
+        <div className={"row " + styles.heading}>
+          <h1 className="sectionTitle">{title}</h1>
+          {b && (
+            <Editor
+              primary
+              title={t("Invitar empleado")}
+              label={"+ " + t("Invitar empleado")}
+            >
+              {editor()}
+            </Editor>
+          )}
+        </div>
+        {b && (
+          <nav className="sectionNav" aria-label={title}>
+            {Object.entries({
+              members: "Miembros",
+              invitations: "Invitaciones",
+              activity: "Historial de actividad",
+            }).map(([id, label]) => (
+              <Link
+                key={id}
+                href={"?admin=1&view=" + id}
+                aria-current={id === adminTab ? "page" : undefined}
+              >
+                {t(label)}
+                {id === "invitations" && pending.length > 0
+                  ? " (" + pending.length + ")"
+                  : ""}
+              </Link>
+            ))}
+          </nav>
+        )}
         {status && (
           <p role="status">
             {t(
@@ -201,34 +299,17 @@ export default async function Team({
             )}
           </p>
         )}
-        {b && (
-          <details>
-            <summary>{t("Invitar")}</summary>
-            {editor()}
-          </details>
-        )}
-        {b && members.length > 0 && (
-          <form action={teamAction}>
-            {fields(b.id)}
-            <label>
-              <input
-                name="show"
-                type="checkbox"
-                value="yes"
-                defaultChecked={b.showProfessionals}
-              />
-              {t("Mostrar nombres y permitir elegir profesional al reservar")}
-            </label>
-            {button("visibility", "Guardar cambios")}
-          </form>
-        )}
         {transfersEnabled && b && members.length > 0 && (
           <form action={ownershipAction}>
             {fields(b.id)}
             {button("revoke", "Anular transferencias pendientes")}
           </form>
         )}
-        {!members.length && <p>{t("Sin miembros ni invitaciones")}</p>}
+        {b && adminTab !== "activity" && !visibleMembers.length && (
+          <p className="notice">
+            {t(adminTab === "members" ? "Sin miembros" : "Sin invitaciones")}
+          </p>
+        )}
         {agendas.length > 1 && (
           <nav className={styles.agendas} aria-label={t("Agenda del negocio")}>
             {agendas.map((m) => (
@@ -243,12 +324,20 @@ export default async function Team({
             ))}
           </nav>
         )}
+        {selected && (
+          <p className={styles.context}>
+            {selected.business.name} · {role(selected.role)}
+          </p>
+        )}
         {visibleMembers.map((m) =>
           b ? (
-            <details key={m.id}>
-              <summary>
-                {m.name} · {t(m.role === "MANAGER" ? "Encargado" : "Empleado")}{" "}
-                ·{" "}
+            <div key={m.id} className={styles.member}>
+              <div>
+                <strong>{m.name}</strong>
+                <small>{m.email}</small>
+              </div>
+              <span>{role(m.role)}</span>
+              <span>
                 {t(
                   !m.enabled
                     ? "Inactivo"
@@ -258,52 +347,66 @@ export default async function Team({
                         ? "Caducada"
                         : "Pendiente",
                 )}
-              </summary>
-              {editor(m)}
-              {transfersEnabled && m.enabled && m.customerId && (
-                <details>
-                  <summary>{t("Transferir propiedad")}</summary>
-                  <p>
-                    {t(
-                      "Al aceptar, esta persona tendrá acceso total y perderás tu acceso al negocio.",
-                    )}{" "}
-                    {m.email}
-                  </p>
-                  <form action={ownershipAction}>
-                    {fields(b.id, m.id)}
-                    {button("request", "Solicitar código")}
-                  </form>
-                  <form action={ownershipAction}>
-                    {fields(b.id, m.id)}
-                    <label>
-                      {t("Código")}
-                      <input
-                        name="code"
-                        autoComplete="one-time-code"
-                        inputMode="numeric"
-                        pattern="[0-9]{6}"
-                        required
-                      />
-                    </label>
-                    <label>
-                      <input type="checkbox" required name="ack" value="yes" />
-                      {t("Confirmo la transferencia a esta persona")}
-                    </label>
-                    {button("approve", "Transferir propiedad")}
-                  </form>
-                </details>
-              )}
-              <form action={teamAction}>
-                {fields(b.id, m.id)}
-                {!m.customerId && button("resend", "Reenviar invitación")}
-                {m.enabled
-                  ? button("disable", m.customerId ? "Desactivar" : "Cancelar")
-                  : m.customerId && button("enable", "Activar")}
-              </form>
-            </details>
+              </span>
+              <Editor title={m.name} label={t("Editar")}>
+                {editor(m)}
+                {transfersEnabled && m.enabled && m.customerId && (
+                  <details>
+                    <summary>{t("Transferir propiedad")}</summary>
+                    <p>
+                      {t(
+                        "Al aceptar, esta persona tendrá acceso total y perderás tu acceso al negocio.",
+                      )}{" "}
+                      {m.email}
+                    </p>
+                    <form action={ownershipAction}>
+                      {fields(b.id, m.id)}
+                      {button("request", "Solicitar código")}
+                    </form>
+                    <form action={ownershipAction}>
+                      {fields(b.id, m.id)}
+                      <label>
+                        {t("Código")}
+                        <input
+                          name="code"
+                          autoComplete="one-time-code"
+                          inputMode="numeric"
+                          pattern="[0-9]{6}"
+                          required
+                        />
+                      </label>
+                      <label>
+                        <input
+                          type="checkbox"
+                          required
+                          name="ack"
+                          value="yes"
+                        />
+                        {t("Confirmo la transferencia a esta persona")}
+                      </label>
+                      {button("approve", "Transferir propiedad")}
+                    </form>
+                  </details>
+                )}
+                <TeamForm>
+                  {fields(b.id, m.id)}
+                  {!m.customerId && button("resend", "Reenviar invitación")}
+                  {m.enabled
+                    ? button(
+                        "disable",
+                        m.customerId ? "Desactivar" : "Cancelar",
+                      )
+                    : m.customerId && button("enable", "Activar")}
+                </TeamForm>
+              </Editor>
+            </div>
           ) : (
-            <section key={m.id}>
-              <h2>{m.business.name}</h2>
+            <div key={m.id}>
+              {!m.customerId && (
+                <h2>
+                  {t("Invitación al equipo")} · {m.business.name}
+                </h2>
+              )}
               {offers
                 .filter((o) => o.memberId === m.id)
                 .map((o) => (
@@ -345,97 +448,82 @@ export default async function Team({
                   </form>
                 ))}
               {!m.customerId ? (
-                <form action={teamAction}>
+                <TeamForm>
                   {fields(m.businessId, m.id)}
                   {button("accept", "Aceptar invitación")}
-                </form>
+                </TeamForm>
               ) : (
                 <>
-                  {m.permissions.includes("publish") && (
-                    <Publish member={m} locale={locale} />
+                  {current.id === "turnos" && (
+                    <nav className="sectionNav" aria-label={t("Turnos")}>
+                      <Link
+                        href={base}
+                        aria-current={
+                          view !== "history" &&
+                          !(view === "publish" && can("publish"))
+                            ? "page"
+                            : undefined
+                        }
+                      >
+                        {t("Próximos")}
+                      </Link>
+                      <Link
+                        href={base + "&view=history"}
+                        aria-current={view === "history" ? "page" : undefined}
+                      >
+                        {t("Historial")}
+                      </Link>
+                      {can("publish") && (
+                        <Link
+                          className="publishSlots"
+                          href={base + "&view=publish"}
+                          aria-current={view === "publish" ? "page" : undefined}
+                        >
+                          + {t("Publicar horarios")}
+                        </Link>
+                      )}
+                    </nav>
                   )}
-                  {m.permissions.includes("services") && (
+                  {current.id === "services" && can("services") && (
                     <ServiceForm
+                      open
                       locale={locale}
                       sector={m.business.sector}
                       businessId={m.businessId}
-                      action={teamAction}
                     />
                   )}
-                  {m.permissions.includes("reports") &&
-                    (report === m.id ? (
-                      <>
-                        <Link
-                          href={"?business=" + encodeURIComponent(m.businessId)}
-                        >
-                          {t("Volver")}
-                        </Link>
-                        <Report
-                          businessId={m.businessId}
-                          locale={locale}
-                          restaurant={isRestaurant(m.business.sector)}
-                          year={year}
-                          month={month}
-                          staff={{
-                            id: m.id,
-                            exportCsv: m.permissions.includes("exportCsv"),
-                          }}
-                        />
-                      </>
-                    ) : (
-                      <Link href={"?report=" + m.id}>{t("Informes")}</Link>
-                    ))}
-                  <Schedule id={m.id} session={me!.sessionId} locale={locale} />
+                  {current.id === "reports" && can("reports") && (
+                    <Report
+                      businessId={m.businessId}
+                      locale={locale}
+                      restaurant={isRestaurant(m.business.sector)}
+                      year={year}
+                      month={month}
+                      staff={{
+                        id: m.id,
+                        exportCsv: m.permissions.includes("exportCsv"),
+                      }}
+                    />
+                  )}
+                  {current.id === "turnos" &&
+                  view === "publish" &&
+                  can("publish") ? (
+                    <Publish member={m} locale={locale} />
+                  ) : (
+                    (current.id === "turnos" || current.id === "clients") && (
+                      <Schedule
+                        id={m.id}
+                        session={me!.sessionId}
+                        locale={locale}
+                      />
+                    )
+                  )}
                 </>
               )}
-            </section>
+            </div>
           ),
         )}
-        {b && members.length > 0 && (
-          <section>
-            <h2>{t("Turnos")}</h2>
-            <form>
-              <input type="hidden" name="admin" value="1" />
-              <select
-                name="member"
-                aria-label={t("Equipo")}
-                defaultValue={member}
-              >
-                <option value="">{t("Equipo")}</option>
-                {members.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-              <button>{t("Filtrar")}</button>
-            </form>
-            {slots.map((s) => (
-              <form key={s.id} action={teamAction}>
-                {fields(b.id)}
-                <input type="hidden" name="slot" value={s.id} />
-                <label>
-                  {when(s.start, locale)} · {s.service.title}{" "}
-                  <select name="id" defaultValue={s.memberId ?? ""}>
-                    <option value="">{t("Sin asignar")}</option>
-                    {members
-                      .filter(
-                        (m) =>
-                          m.id === s.memberId || (m.enabled && m.customerId),
-                      )
-                      .map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.name}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-                {button("assign", "Guardar cambios")}
-              </form>
-            ))}
-          </section>
-        )}
-        {b && (
+        {b && adminTab === "activity" && (
           <History
             businessId={b.id}
             locale={locale}
@@ -472,10 +560,9 @@ export default async function Team({
       where: {
         businessId: m.businessId,
         ...(can("all") ? {} : { memberId: id }),
-        end: { gt: new Date(+now - 86400000) },
+        end: view === "history" ? { lt: now } : { gte: now },
       },
-      orderBy: { start: "asc" },
-      take: 100,
+      orderBy: { start: view === "history" ? "desc" : "asc" },
       select: {
         id: true,
         start: true,
@@ -486,6 +573,7 @@ export default async function Team({
         service: {
           select: {
             title: true,
+            capacity: true,
             cents: can("payments"),
             payment: can("payments"),
           },
@@ -522,91 +610,148 @@ export default async function Team({
           ).map((b) => b.email)
         : [],
     );
-    return schedule.length ? (
-      schedule.map((s) => (
-        <article key={s.id}>
-          <strong>
-            {when(s.start, locale)} · {s.service.title}{" "}
-            {can("all") && " · " + (s.member?.name ?? t("Sin asignar"))}
-            {can("payments") && " · " + price(s.service, locale)}
-            {!s.open && " · " + t("Reservas cerradas")}
-          </strong>
-          {s.start > now &&
-            can("availability") &&
-            canManageSlot(m, s.memberId) && (
-              <form action={teamAction}>
-                {fields(m.businessId, s.id)}
-                {s.open
-                  ? button("close", "Cerrar turno")
-                  : button("open", "Abrir turno")}
-              </form>
-            )}
-          {s.reservations.map((r) => (
-            <form key={r.id} action={teamAction}>
-              {fields(m.businessId, r.id)}
-              <span>
-                {can("names") && r.name} {can("contact") && r.email} ×{" "}
-                {r.partySize} ·{" "}
-                {t(
-                  (
-                    {
-                      REQUESTED: "Pendiente",
-                      CONFIRMED: "Confirmada",
-                      ATTENDED: "Asistió",
-                      ABSENT: "No asistió",
-                    } as Record<string, string>
-                  )[r.state],
+    if (current.id === "clients") {
+      const clients = schedule.flatMap((s) =>
+        s.reservations.map((r) => (
+          <div key={r.id} className={styles.member}>
+            <strong>{can("names") && r.name}</strong>
+            <span>{can("contact") && r.email}</span>
+            <span>{s.service.title}</span>
+            <time>{when(s.start, locale)}</time>
+          </div>
+        )),
+      );
+      return clients.length ? (
+        <>
+          <h2>{t("Próximos turnos")}</h2>
+          {clients}
+        </>
+      ) : (
+        <p>{t("Sin turnos")}</p>
+      );
+    }
+    const options =
+      can("publish") && view !== "history" ? await staffServices(m) : [];
+    return (
+      <Planner
+        key={id + view}
+        allowCreate={options.length > 0}
+        staff={{
+          businessId: m.businessId,
+          professional: canManageSlot(m, null) ? undefined : m.id,
+        }}
+        services={options}
+        history={view === "history"}
+        now={now.toISOString()}
+        pendingOnly={false}
+        events={schedule.map((s) => ({
+          id: s.id,
+          title: [
+            s.service.title,
+            can("all") && (s.member?.name ?? t("Sin asignar")),
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          memberId: s.memberId,
+          professional: can("all") ? s.member?.name : undefined,
+          ...localSlot(s.start),
+          startsAt: s.start.toISOString(),
+          endsAt: s.end.toISOString(),
+          end: localSlot(s.end).time,
+          capacity: s.service.capacity,
+          open: s.open,
+          used: s.reservations.reduce(
+            (n, r) => n + (r.state === "REQUESTED" ? 0 : r.partySize),
+            0,
+          ),
+          pending: s.reservations.filter(
+            (r) => r.state === "REQUESTED" && s.start > now,
+          ).length,
+          search: s.reservations
+            .map((r) =>
+              [can("names") && r.name, can("contact") && r.email]
+                .filter(Boolean)
+                .join(" "),
+            )
+            .join(" "),
+          detail: (
+            <article className="slotCard" key={s.id}>
+              <strong>
+                {when(s.start, locale)} · {s.service.title}{" "}
+                {can("all") && " · " + (s.member?.name ?? t("Sin asignar"))}
+                {can("payments") && " · " + price(s.service, locale)}
+                {!s.open && " · " + t("Reservas cerradas")}
+              </strong>
+              {s.start > now &&
+                can("availability") &&
+                canManageSlot(m, s.memberId) && (
+                  <TeamForm>
+                    {fields(m.businessId, s.id)}
+                    {s.open
+                      ? button("close", "Cerrar turno")
+                      : button("open", "Abrir turno")}
+                  </TeamForm>
                 )}
-              </span>
-              {(Object.keys(operations) as (keyof typeof operations)[])
-                .filter(
-                  (k) =>
-                    canManageSlot(m, s.memberId) &&
-                    can(operations[k]) &&
-                    (operations[k] === "blocks"
-                      ? blocked.has(r.email)
-                        ? k === "UNBLOCK"
-                        : k === "BLOCK"
-                      : operations[k] === "payments"
-                        ? r.state !== "REQUESTED" &&
-                          (r.paid ? k === "UNPAID" : k === "PAID")
-                        : s.start > now
-                          ? r.state === "REQUESTED"
-                            ? operations[k] === "review"
-                            : r.state === "CONFIRMED" && k === "CANCELED"
-                          : s.end <= now &&
-                            r.state !== "REQUESTED" &&
-                            operations[k] === "attendance" &&
-                            k !== r.state),
-                )
-                .map((k) => (
-                  <button name="intent" value={k} key={k}>
-                    {t(labels[k])}
-                  </button>
-                ))}
-            </form>
-          ))}
-        </article>
-      ))
-    ) : (
-      <p>{t("Sin turnos")}</p>
+              {s.reservations.map((r) => (
+                <TeamForm key={r.id}>
+                  {fields(m.businessId, r.id)}
+                  <span>
+                    {can("names") && r.name} {can("contact") && r.email} ×{" "}
+                    {r.partySize} ·{" "}
+                    {t(
+                      (
+                        {
+                          REQUESTED: "Pendiente",
+                          CONFIRMED: "Confirmada",
+                          ATTENDED: "Asistió",
+                          ABSENT: "No asistió",
+                        } as Record<string, string>
+                      )[r.state],
+                    )}
+                  </span>
+                  {(Object.keys(operations) as (keyof typeof operations)[])
+                    .filter(
+                      (k) =>
+                        canManageSlot(m, s.memberId) &&
+                        can(operations[k]) &&
+                        (operations[k] === "blocks"
+                          ? blocked.has(r.email)
+                            ? k === "UNBLOCK"
+                            : k === "BLOCK"
+                          : operations[k] === "payments"
+                            ? r.state !== "REQUESTED" &&
+                              (r.paid ? k === "UNPAID" : k === "PAID")
+                            : s.start > now
+                              ? r.state === "REQUESTED"
+                                ? operations[k] === "review"
+                                : r.state === "CONFIRMED" && k === "CANCELED"
+                              : s.end <= now &&
+                                r.state !== "REQUESTED" &&
+                                operations[k] === "attendance" &&
+                                k !== r.state),
+                    )
+                    .map((k) => (
+                      <TeamButton value={k} key={k}>
+                        {t(labels[k])}
+                      </TeamButton>
+                    ))}
+                </TeamForm>
+              ))}
+            </article>
+          ),
+        }))}
+      />
     );
   }
 }
 
-async function Publish({
-  member,
-  locale,
-}: {
-  member: {
-    businessId: string;
-    id: string;
-    permissions: string[];
-    serviceIds: string[];
-  };
-  locale: string;
-}) {
-  const t = agendaText(locale);
+type StaffMember = {
+  businessId: string;
+  id: string;
+  permissions: string[];
+  serviceIds: string[];
+};
+async function staffServices(member: StaffMember) {
   const team = canManageSlot(member, null);
   const businessId = member.businessId;
   const services = await prisma.service.findMany({
@@ -619,7 +764,6 @@ async function Publish({
     select: { id: true, title: true, minutes: true },
     orderBy: { title: "asc" },
   });
-  if (!services.length) return null;
   const people = team
     ? await prisma.teamMember.findMany({
         where: { businessId, enabled: true, customerId: { not: null } },
@@ -627,32 +771,44 @@ async function Publish({
         orderBy: { name: "asc" },
       })
     : [];
+  return services.map((s) => ({
+    id: s.id,
+    label: s.title + " · " + s.minutes + " min",
+    professionals: people
+      .filter((m) => !m.serviceIds.length || m.serviceIds.includes(s.id))
+      .map(({ id, name }) => ({ id, name })),
+  }));
+}
+async function Publish({
+  member,
+  locale,
+}: {
+  member: StaffMember;
+  locale: string;
+}) {
+  const t = agendaText(locale),
+    services = await staffServices(member),
+    businessId = member.businessId,
+    team = canManageSlot(member, null);
+  if (!services.length)
+    return (
+      <p>
+        {t("Revisa el servicio y los acuerdos del negocio antes de publicar.")}
+      </p>
+    );
   return (
-    <details>
-      <summary>{t("Publicar horarios")}</summary>
-      <form action={teamAction}>
+    <section>
+      <TeamForm>
         <input type="hidden" name="businessId" value={businessId} />
         {!team && <input type="hidden" name="professional" value={member.id} />}
-        <SlotFields
-          services={services.map((s) => ({
-            id: s.id,
-            label: s.title + " · " + s.minutes + " min",
-            professionals: people
-              .filter(
-                (m) => !m.serviceIds.length || m.serviceIds.includes(s.id),
-              )
-              .map(({ id, name }) => ({ id, name })),
-          }))}
-        >
+        <SlotFields services={services}>
           <label>
             {t("Primer turno · hora peninsular española")}
             <input required name="local" type="datetime-local" />
           </label>
         </SlotFields>
-        <button name="intent" value="publish">
-          {t("Publicar horarios")}
-        </button>
-      </form>
-    </details>
+        <TeamButton value="publish">{t("Publicar horarios")}</TeamButton>
+      </TeamForm>
+    </section>
   );
 }

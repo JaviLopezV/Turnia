@@ -743,3 +743,8 @@
     padding: 14px;
   }
 }
+
+.workspace .customerBooking .bookingIntro { padding: 1.25rem; margin-block: 1rem; }
+.workspace .customerBooking .bookingIntro > div {width:100%;max-width:100%}
+.workspace .customerBooking .bookingIntro h1 {font-size:clamp(1.45rem,3vw,2rem);margin-block:.35rem}
+.workspace .customerBooking .bookingIntro p {margin:0 0 .65rem}

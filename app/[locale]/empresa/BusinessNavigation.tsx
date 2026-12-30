@@ -33,7 +33,7 @@ const labels: Record<string, string> = {
   horarios: "Publicar horarios",
   perfil: "Perfil",
   servicios: "Servicios",
-  politicas: "Políticas",
+  politicas: "Reservas",
   privacy: "Privacidad",
 };
 
@@ -73,7 +73,13 @@ export function BusinessSidebar({
             {t(title)}
           </Link>
         ))}
-        <Link href={`/${locale}/equipo?admin=1`}><PeopleOutline fontSize="small" />{t("Equipo")}</Link>
+        <Link
+          href={`/${locale}/equipo?admin=1`}
+          aria-current={current === "equipo" ? "page" : undefined}
+        >
+          <PeopleOutline fontSize="small" />
+          {t("Equipo")}
+        </Link>
       </PanelNav>
       <nav className="bookingActions" aria-label={t("Página de reservas")}>
         <small className="railLabel">{t("Página de reservas")}</small>

@@ -12,6 +12,8 @@ import type { ServiceOption } from "./SlotFields";
 
 type EventRow = {
   id: string;
+  memberId: string | null;
+  professional?: string;
   title: string;
   date: string;
   time: string;
@@ -32,8 +34,12 @@ export default function Planner({
   history,
   now,
   pendingOnly,
+  allowCreate = true,
+  staff,
 }: {
   pendingOnly: boolean;
+  allowCreate?: boolean;
+  staff?: { businessId: string; professional?: string };
   events: EventRow[];
   services: ServiceOption[];
   history: boolean;
@@ -48,6 +54,14 @@ export default function Planner({
   );
   const [query, setQuery] = useState(""),
     [status, setStatus] = useState(pendingOnly ? "pending" : "");
+  const [person, setPerson] = useState("");
+  const people = new Map(
+    events.flatMap((e) =>
+      e.memberId && e.professional
+        ? [[e.memberId, e.professional] as const]
+        : [],
+    ),
+  );
   const [selected, select] = useState("");
   const [newDate, setNewDate] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -94,6 +108,13 @@ export default function Planner({
   const needle = query.trim().toLocaleLowerCase(locale);
   let count = 0;
   for (const e of events) {
+    if (
+      person &&
+      people.size &&
+      (e.memberId ?? "none") !== person &&
+      (person === "none" || people.has(person))
+    )
+      continue;
     if (week && !groups.has(e.date)) continue;
     if (
       needle &&
@@ -152,6 +173,23 @@ export default function Planner({
             if (e.target.value) setWeek(null);
           }}
         />
+        {people.size > 0 && (
+          <select
+            aria-label={t("Profesional")}
+            value={person}
+            onChange={(e) => setPerson(e.target.value)}
+          >
+            <option value="">{t("Todos los profesionales")}</option>
+            {events.some((e) => !e.memberId) && (
+              <option value="none">{t("Sin asignar")}</option>
+            )}
+            {Array.from(people, ([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        )}
         <select
           value={status}
           aria-label={t("Estado")}
@@ -173,21 +211,26 @@ export default function Planner({
             : t("Todos los turnos")}
         </strong>
         <small aria-live="polite">
-          {!count && week && !history && range.next > today.date
+          {!count && week && allowCreate && !history && range.next > today.date
             ? t("Pulsa un día para crear un turno.")
             : count + " · " + t("Turnos")}
           {!history && " · " + t("Ahora") + " " + today.time}
         </small>
       </div>
       {!count &&
-        (!week || history || range.next <= today.date || query || status) && (
+        (!allowCreate ||
+          !week ||
+          history ||
+          range.next <= today.date ||
+          query ||
+          status) && (
           <p className="emptyPlan">{t("No hay turnos en esta vista.")}</p>
         )}
       <div className={week ? "weekBoard" : "planList"}>
         {Array.from(groups, ([d, rows]) => (
           <div key={d} data-empty={!rows.length} data-today={d === today.date}>
             <h3>
-              {!history && d >= today.date ? (
+              {allowCreate && !history && d >= today.date ? (
                 <button
                   type="button"
                   className="light addSlot"
@@ -265,11 +308,13 @@ export default function Planner({
         </button>
         {newDate ? (
           <NewSlot
+            staff={staff}
             date={newDate}
             services={services}
             onPublished={() => {
               setWeek(newDate);
               setQuery("");
+              setPerson("");
               setStatus("");
               dialog.current?.close();
             }}
