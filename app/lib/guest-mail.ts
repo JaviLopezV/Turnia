@@ -76,11 +76,13 @@ export async function notifyReservation(id: string, reminder = false) {
     "/" + locale + "/reservar/" + b.slug,
     process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL,
   );
+  url.searchParams.set("tab", "reservas");
   await mail(
     r.email,
     reminder ? subject : t(labels[r.state]),
     [
       b.name,
+      service.title,
       t(labels[r.state]),
       when(start, locale) + " (" + zone + ")",
       ...(isRestaurant(b.sector) || r.partySize > 1

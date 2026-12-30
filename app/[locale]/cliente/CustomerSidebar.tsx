@@ -89,7 +89,8 @@ export default async function CustomerSidebar({
         {teams.length > 0 && (
           <Link href={"/" + locale + "/equipo"}>
             <WorkOutline fontSize="small" />
-            {t("Área profesional")}
+            <span className="fullLabel">{t("Área profesional")}</span>
+            <span className="mobileLabel">{t("Equipo")}</span>
             {pending > 0 && (
               <strong aria-label={t("Invitaciones") + " " + pending}>
                 ({pending})

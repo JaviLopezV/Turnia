@@ -308,3 +308,25 @@
     font-size: 14px;
   }
 }
+
+.publish {
+  padding-top: 14px;
+  border-top: 1px solid var(--turnia-line);
+}
+.publish,
+.publish label {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+.demo .publish input {
+  background: var(--surface);
+  color: var(--turnia-navy);
+  border: 1px solid var(--turnia-border);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 44px;
+  min-width: 0;
+  font: inherit;
+}

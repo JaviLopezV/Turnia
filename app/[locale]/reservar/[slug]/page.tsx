@@ -333,6 +333,7 @@ export default async function Agenda({ params, searchParams }: Props) {
       <Calendar
         business={businessName}
         managing={managing}
+        preview={isOwner && !managing}
         restaurant={restaurant}
         startOnBookings={tab === "reservas"}
         key={
@@ -372,8 +373,10 @@ export default async function Agenda({ params, searchParams }: Props) {
           ...localSlot(s.start),
         }))}
       >
-        <section id="acceso" inert={isOwner}>
-          {user ? (
+        <section id="acceso">
+          {isOwner ? (
+            <p className="notice">{t("Vista previa de cliente · Solo lectura")}</p>
+          ) : user ? (
             <>
               <div className="row">
                 <h2>
@@ -427,6 +430,7 @@ export default async function Agenda({ params, searchParams }: Props) {
                         year: "numeric",
                       })}{" "}
                       · {localSlot(r.slot.start).time} ·{" "}
+                      {(restaurant || r.partySize > 1) && partyLabel(r.partySize, locale) + " · "}
                       {price(r.slot.service, locale, restaurant)}
                     </p>
                     {r.state === "REQUESTED" && (
@@ -530,7 +534,7 @@ export default async function Agenda({ params, searchParams }: Props) {
               )}
             </>
           )}
-          <p className="accessNote">
+          {!isOwner && <p className="accessNote">
             {t(
               "Usamos tu correo para verificar el acceso y gestionar tus reservas.",
             )}{" "}
@@ -538,7 +542,7 @@ export default async function Agenda({ params, searchParams }: Props) {
             <Link href={`/${locale}/ayuda#clientes`}>
               {t("Ayuda para reservar")}
             </Link>
-          </p>
+          </p>}
         </section>
       </Calendar>
     </div>

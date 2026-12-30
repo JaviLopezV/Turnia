@@ -385,6 +385,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media (min-width: 761px) and (max-width: 1150px) {
+  .workspace .railMenu .accountTabs {
+    flex-wrap: wrap;
+  }
+}
 @media (max-width: 760px) {
   html:has(.agenda.workspace) {
     --dock-space: calc(96px + env(safe-area-inset-bottom));
@@ -504,7 +509,9 @@
     max-width: 540px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
     align-items: stretch;
     overflow: visible;
   }
@@ -518,7 +525,9 @@
     padding: 5px 0;
     border-radius: 16px;
     gap: 4px;
-    font-size: clamp(10px, 2.95vw, 12px);
+    font-size: clamp(10px, 2.8vw, 12px);
+    min-width: 0;
+    overflow-wrap: anywhere;
     line-height: 1.15;
     text-align: center;
     font-weight: 550;

@@ -148,11 +148,17 @@ export default async function History({
         </select>
         <select name="event" aria-label={t("Acción")} defaultValue={event}>
           <option value="">{t("Acción")}</option>
-          {Object.entries(actions).map(([k, v]) => (
-            <option key={k} value={k}>
-              {t(v)}
-            </option>
-          ))}
+          {Object.entries(actions)
+            .filter(
+              ([key]) =>
+                process.env.BOOKMYHOUR_OWNERSHIP_TRANSFER === "enabled" ||
+                !["TEAM_OFFER", "TEAM_TRANSFER", "TEAM_REVOKE"].includes(key),
+            )
+            .map(([k, v]) => (
+              <option key={k} value={k}>
+                {t(v)}
+              </option>
+            ))}
         </select>
         <input
           type="date"

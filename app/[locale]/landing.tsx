@@ -187,7 +187,7 @@ export async function Landing({ locale }: { locale: string }) {
               [
                 t("¿Puedo ofrecer citas individuales y clases en grupo?"),
                 t(
-                  "Sí. Elige una plaza para las citas individuales o indica el aforo de cada clase. Cada negocio tiene una agenda y los turnos no pueden solaparse.",
+                  "Sí. Usa una plaza para una cita individual o indica el aforo de la clase. Dos profesionales distintos pueden atender turnos a la misma hora. Un turno sin asignar ocupa esa franja para todo el negocio.",
                 ),
               ],
               [

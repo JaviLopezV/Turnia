@@ -77,6 +77,19 @@ export async function logoutCustomer() {
 export function digestCode(nonce: string, code: string) {
   return createHmac("sha256", nonce).update(code).digest("hex");
 }
+export async function storeCustomerCode(data: Prisma.CustomerCodeCreateInput) {
+  return prisma.$transaction(async (tx) => {
+    // Serialize the limit check and insert, including requests from other instances.
+    await tx.$queryRaw`SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtext(${data.email}))) AS locked`;
+    const count = await tx.customerCode.count({
+      where: { email: data.email, expires: { gt: new Date() } },
+    });
+    if (count >= 4) return false;
+    await tx.customerCode.create({ data });
+    return true;
+  });
+}
+
 export async function sendCustomerCode(
   email: string,
   purpose: "signup" | "reset" | "delete" | "google" | "link",
@@ -93,18 +106,15 @@ export async function sendCustomerCode(
   await prisma.customerSession.deleteMany({
     where: { expires: { lte: new Date() } },
   });
-  const count = await prisma.customerCode.count({ where: { email } });
-  if (count >= 4) return false;
-  await prisma.customerCode.create({
-    data: {
-      id,
-      email,
-      purpose,
-      googleId,
-      digest: digestCode(nonce, code),
-      expires: new Date(Date.now() + 600000),
-    },
+  const stored = await storeCustomerCode({
+    id,
+    email,
+    purpose,
+    googleId,
+    digest: digestCode(nonce, code),
+    expires: new Date(Date.now() + 600000),
   });
+  if (!stored) return false;
   const operation = {
     signup: ["Crear cuenta", "Create account", "Crear compte"],
     reset: [

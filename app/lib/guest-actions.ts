@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { sessionKey, logoutCustomer, customer } from "./customer";
 import { owner } from "./owner";
@@ -161,14 +162,13 @@ export async function guestAction(form: FormData) {
     );
   } else return out("fields");
   if (!r) return out("denied");
+  revalidatePath(path);
+  if (accountToken) revalidatePath("/" + locale + "/cliente");
   try {
     await notifyReservation(r.id);
   } catch {
     return out("saved");
   }
-  redirect(
-    path +
-      "?tab=reservas" +
-      (intent === "reserve" ? "&slot=" + r.slotId + "#reservas" : ""),
-  );
+  if (intent === "cancel") return out("cancelled");
+  redirect(path + "?tab=reservas&slot=" + r.slotId + "#reservas");
 }

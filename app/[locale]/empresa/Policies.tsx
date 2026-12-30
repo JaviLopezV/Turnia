@@ -22,13 +22,19 @@ export default async function Policies({ businessId }: { businessId: string }) {
     where: { id: businessId },
   });
   const events = await prisma.agendaEvent.findMany({
-    where: { businessId },
+    // Team activity is resolved to names and services in the dedicated history.
+    where: { businessId, action: { in: Object.keys(labels) } },
     take: 30,
     orderBy: { createdAt: "desc" },
   });
+  const members = await prisma.teamMember.findMany({
+    where: { businessId },
+    select: { id: true, name: true },
+  });
+  const actors = new Map(members.map((member) => [member.id, member.name]));
   return (
     <section id="politicas">
-      {(await prisma.teamMember.count({ where: { businessId } })) > 0 && (
+      {members.length > 0 && (
         <TeamForm>
           <input type="hidden" name="businessId" value={businessId} />
           <input type="hidden" name="admin" value="1" />
@@ -150,7 +156,7 @@ export default async function Policies({ businessId }: { businessId: string }) {
         {!events.length && <p>{t("Todavía no hay actividad.")}</p>}
         {events.map((e) => (
           <p key={e.id}>
-            <b>{t(labels[e.action])}</b> · {t(e.actor)} ·{" "}
+            <b>{t(labels[e.action])}</b> · {actors.get(e.actor) ?? t(e.actor)} ·{" "}
             {when(e.createdAt, locale)}{" "}
             {e.reservationId && "· " + e.reservationId.slice(-6)}
             <br />

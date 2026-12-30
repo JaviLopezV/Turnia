@@ -9,6 +9,16 @@ export type ServiceOption = {
   professionals: { id: string; name: string }[];
 };
 
+export function SlotTime({ initial }: { initial?: string }) {
+  const t = agendaText(useLocale());
+  return (
+    <label>
+      {t("Hora de inicio · hora peninsular española")}
+      <input required type="time" name="time" defaultValue={initial} />
+    </label>
+  );
+}
+
 export default function SlotFields({
   services,
   children,
@@ -77,7 +87,9 @@ export default function SlotFields({
       </div>
       <small>
         {t(
-          "Cada profesional puede atender un turno a la vez. Un turno sin asignar bloquea todo el horario. Si hay conflictos, no se publica la serie.",
+          professionals.length
+            ? "Cada profesional puede atender un turno a la vez. Un turno sin asignar bloquea todo el horario. Si hay conflictos, no se publica la serie."
+            : "Elige un horario libre. Si algún turno se solapa o ya ha pasado, no se publica la serie.",
         )}
       </small>
     </>

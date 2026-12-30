@@ -43,6 +43,7 @@ export default function Calendar({
   customerName,
   preference,
   managing,
+  preview,
   restaurant = false,
   startOnBookings,
   policy,
@@ -59,6 +60,7 @@ export default function Calendar({
   customerName?: string;
   preference?: string;
   managing: boolean;
+  preview: boolean;
   restaurant?: boolean;
   startOnBookings: boolean;
   policy: string;
@@ -562,6 +564,8 @@ export default function Calendar({
                 </Link>
               ) : !selected.mine && (selected.closed || selected.free <= 0) ? (
                 <p role="status">{slotStatus(selected)}</p>
+              ) : preview ? (
+                <p>{t("Vista previa de cliente · Solo lectura")}</p>
               ) : !verified ? (
                 <>
                   {["guestAccess", "guestReset"].map((form) => (

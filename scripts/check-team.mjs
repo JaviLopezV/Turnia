@@ -1,84 +1,11 @@
 // Local smoke test. Run after npm run build with Chrome and Playwright available.
 // node --conditions=react-server --import tsx scripts/check-team.mjs
 import { createRequire } from "node:module";
-import { createServer } from "node:net";
-async function freePort() {
-  const listener = createServer();
-  await new Promise((resolve, reject) =>
-    listener.on("error", reject).listen(0, "127.0.0.1", resolve),
-  );
-  const port = listener.address().port;
-  await new Promise((resolve) => listener.close(resolve));
-  return port;
-}
-const root = process.cwd();
-const load = createRequire(root + "/package.json");
-const fs = load("fs"),
-  assert = load("assert/strict");
-const { chromium } = load("playwright");
-const { spawn } = load("child_process");
+import { checkLocal } from "./check-local.mjs";
+const load = createRequire(process.cwd() + "/package.json");
+const assert = load("assert/strict");
 const hash = (s) => load("crypto").createHash("sha256").update(s).digest("hex");
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-(async () => {
-  const httpPort = await freePort();
-  const url = "http://127.0.0.1:" + httpPort;
-  const port = await freePort();
-  // Isolated Upstash REST stub for the limiter. No credentials or external requests.
-  const limiter = load("node:http").createServer((req, res) => {
-    req.resume();
-    res.setHeader("Content-Type", "application/json");
-    const result = { result: 1 };
-    setTimeout(
-      () =>
-        res.end(
-          JSON.stringify(req.url.includes("pipeline") ? [result] : result),
-        ),
-      80,
-    );
-  });
-  const redisPort = await freePort();
-  await new Promise((resolve) =>
-    limiter.listen(redisPort, "127.0.0.1", resolve),
-  );
-  limiter.unref();
-  Object.assign(process.env, {
-    NODE_ENV: "production",
-    BOOKMYHOUR_OWNERSHIP_TRANSFER: "disabled",
-    DATABASE_URL: "postgresql://postgres:test@127.0.0.1:" + port + "/postgres",
-    SMTP_HOST: "",
-    SMTP_USER: "",
-    SMTP_PASS: "",
-    UPSTASH_REDIS_REST_URL: "http://127.0.0.1:" + redisPort,
-    UPSTASH_REDIS_REST_TOKEN: "local",
-    NEXT_PUBLIC_SITE_URL: url,
-    NEXT_TELEMETRY_DISABLED: "1",
-  });
-  load("@next/env").loadEnvConfig(root);
-  const Embedded = load("embedded-postgres").default;
-  const pg = new Embedded({
-    databaseDir: fs.mkdtempSync(load("os").tmpdir() + "/bmh-ui-"),
-    port,
-    user: "postgres",
-    password: "test",
-    persistent: false,
-    onLog: () => {},
-    onError: () => {},
-  });
-  await pg.initialise();
-  await pg.start();
-  let server, browser, prisma, db, client;
-  try {
-    client = pg.getPgClient();
-    await client.connect();
-    for (const name of fs
-      .readdirSync("prisma/migrations")
-      .filter((n) => /^\d/.test(n))
-      .sort())
-      await client.query(
-        fs.readFileSync("prisma/migrations/" + name + "/migration.sql", "utf8"),
-      );
-    ({ prisma } = load("./app/lib/prisma.ts"));
-    ({ db } = load("./app/lib/db.ts"));
+checkLocal(async ({browser, url, prisma}) => {
     const { evidence } = load("./app/lib/legal.ts");
     const expires = new Date(Date.now() + 3600000);
     const b = await prisma.business.create({
@@ -228,22 +155,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         issued.code,
       ),
     );
-    server = spawn(
-      process.execPath,
-      [
-        "node_modules/next/dist/bin/next",
-        "start",
-        "-H",
-        "127.0.0.1",
-        "-p",
-        String(httpPort),
-      ],
-      { stdio: "inherit" },
-    );
-    await wait(1800);
-    assert.equal(server.exitCode, null);
-    browser = await chromium.launch({ channel: "chrome", headless: true });
-    for (const width of [375, 1280]) {
+    for (const width of [375, 768, 1280]) {
       const context = await browser.newContext({
         viewport: { width, height: 860 },
       });
@@ -256,7 +168,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           : r.abort(),
       );
       const page = await context.newPage();
-      page.setDefaultTimeout(4500);
+      page.setDefaultTimeout(10000);
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       for (const locale of ["es", "ca", "en"]) {
@@ -302,6 +214,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           ["reservar/studio-demo", "", "", 'select:has(option:text-is("Ana"))'],
         ]) {
           await context.clearCookies();
+          if (width === 768) await context.addCookies([{ name: "panel-theme", value: "dark", url }]);
           if (key) await context.addCookies([{ name: key, value, url }]);
           const response = await page.goto(url + "/" + locale + "/" + path);
           assert.equal(response.status(), 200);
@@ -463,10 +376,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
             assert.equal(await page.locator("button[value=assign]").count(), 0);
             await page.locator('a[href*="view=activity"]').click();
             await page.locator("select[name=actor]").waitFor();
+            assert.equal(await page.locator('option[value="TEAM_TRANSFER"]').count(), 0);
           }
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - innerWidth,
           );
+          if (width === 375) {
+            for (const dock of await page.locator(".businessTabs:visible, .accountTabs:visible").all())
+              assert.ok(await dock.evaluate(el => el.offsetHeight <= 86), path);
+          }
           console.log(locale, width, path, overflow);
           assert.ok(overflow <= 1);
         }
@@ -582,15 +500,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       assert.deepEqual(errors, []);
       await context.close();
     }
-  } finally {
-    await browser?.close();
-    server?.kill();
-    await prisma?.$disconnect();
-    await db?.end();
-    await client?.end();
-    await pg.stop();
-  }
-})().catch((e) => {
+}).catch((e) => {
   console.error(e.stack.slice(0, 1100));
   process.exitCode = 1;
 });

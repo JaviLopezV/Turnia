@@ -1,4 +1,16 @@
 {
+  "¿Necesito configurar un equipo?": ["Do I need to set up a team?", "Cal configurar un equip?"],
+  "Si trabajas por tu cuenta, publica directamente. En Equipo puedes invitar a un empleado o encargado, elegir sus permisos y servicios y consultar el historial de actividad. La invitación se acepta con una cuenta de cliente del mismo correo en Área profesional o Equipo en móvil. Si perteneces a varios negocios, selecciona el que quieras gestionar.": ["If you work alone, publish directly. In Team, invite an employee or manager, choose permissions and services and check activity history. Accept the invitation with a client account using the same email in Professional area or Team on mobile. If you belong to several businesses, select the one you want to manage.", "Si treballes pel teu compte, publica directament. A Equip pots convidar un empleat o encarregat, triar permisos i serveis i consultar l’historial d’activitat. Accepta la invitació amb un compte de client del mateix correu a Àrea professional o Equip al mòbil. Si pertanys a diversos negocis, selecciona el que vols gestionar."],
+  "¿Puedo publicar turnos simultáneos?": ["Can I publish simultaneous slots?", "Puc publicar torns simultanis?"],
+  "Asigna cada turno a un profesional distinto. Un turno sin asignar ocupa la franja para todo el negocio. Una persona no puede tener turnos solapados, incluso en negocios distintos. En Ajustes → Reservas puedes mostrar los nombres para que el cliente elija.": ["Assign each slot to a different professional. An unassigned slot blocks that time for the whole business. A professional cannot have overlapping slots, even across businesses. In Settings → Bookings you can show names so customers can choose.", "Assigna cada torn a un professional diferent. Un torn sense assignar ocupa la franja per a tot el negoci. Una persona no pot tenir torns solapats, ni en negocis diferents. A Ajustos → Reserves pots mostrar els noms perquè el client triï."],
+  "¿Puedo elegir profesional o reservar para varias personas?": ["Can I choose a professional or book for several people?", "Puc triar professional o reservar per a diverses persones?"],
+  "Si el negocio muestra los nombres, selecciona un profesional o deja «Cualquier profesional disponible». En restaurantes, indica los comensales antes de confirmar. Todos deben caber en el mismo turno. En una clase grupal reservas una plaza.": ["If the business shows names, select a professional or leave Any available professional selected. At restaurants, enter the number of diners before confirming. Everyone must fit in one slot. For a group class you book one place.", "Si el negoci mostra els noms, tria un professional o deixa «Qualsevol professional disponible». En restaurants, indica els comensals abans de confirmar. Han de cabre en un sol torn. En una classe de grup reserves una plaça."],
+  "¿Dónde veo las citas con mi cuenta?": ["Where can I see bookings in my account?", "On veig les cites del meu compte?"],
+  "En Área de clientes, abre Mis reservas y pulsa Gestionar. Verás las citas de los negocios donde reservaste con ese correo, incluso como invitado. Puedes guardar un negocio en Favoritos y volver a reservar desde allí.": ["In the Client area, open My bookings and choose Manage. You can see appointments made with the same email across businesses, including guest bookings. Save a business to your favourites to book again from there.", "A l’Àrea de clients, obre Les meves reserves i prem Gestiona. Hi veuràs cites dels negocis on has reservat amb el mateix correu, fins i tot com a convidat. Pots desar un negoci als preferits i tornar a reservar des d’allà."],
+  "Turno publicado": ["Slot published", "Torn publicat"],
+  "Elige un negocio. Puedes publicar un turno como negocio o reservar como cliente y ver la cita en la misma agenda.": ["Choose a business. Publish a slot as the business or book as a customer and see the appointment in the same calendar.", "Tria un negoci. Pots publicar un torn com a negoci o reservar com a client i veure la cita a la mateixa agenda."],
+  "Cancelación registrada. Puedes consultarla en el historial.": ["Cancellation recorded. You can check it in your history.", "Cancel·lació registrada. La pots consultar a l’historial."],
+  "Elige un horario libre. Si algún turno se solapa o ya ha pasado, no se publica la serie.": ["Choose a free time. If any slot overlaps or is in the past, the series will not be published.", "Tria una hora lliure. Si algun torn se solapa o ja ha passat, no es publicarà la sèrie."],
   "No se pudo guardar. Vuelve a intentarlo en unos minutos.": ["Could not save. Try again in a few minutes.", "No s’ha pogut desar. Torna-ho a provar en uns minuts."],
   "Área profesional": ["Professional area", "Àrea professional"],
   "Invitaciones": ["Invitations", "Invitacions"],
@@ -851,10 +863,7 @@
     "Can I offer appointments and group classes?",
     "Puc oferir cites individuals i classes en grup?"
   ],
-  "Sí. Elige una plaza para las citas individuales o indica el aforo de cada clase. Cada negocio tiene una agenda y los turnos no pueden solaparse.": [
-    "Yes. Set one place for appointments or specify class capacity. Each business has one schedule and slots cannot overlap.",
-    "Sí. Tria una plaça per cita o indica l’aforament de cada classe. Cada negoci té una agenda i els torns no es poden solapar."
-  ],
+  "Sí. Usa una plaza para una cita individual o indica el aforo de la clase. Dos profesionales distintos pueden atender turnos a la misma hora. Un turno sin asignar ocupa esa franja para todo el negocio.": ["Yes. Set one place for an appointment or enter the class capacity. Different professionals can take simultaneous slots. An unassigned slot blocks that time for the whole business.", "Sí. Tria una plaça per cita o indica l’aforament de la classe. Dos professionals diferents poden atendre torns alhora. Un torn sense assignar ocupa la franja per a tot el negoci."],
   "¿Cómo se cobran las reservas?": [
     "How are payments handled?",
     "Com es cobren les reserves?"
@@ -922,10 +931,7 @@
     "How do I publish slots?",
     "Com publico horaris?"
   ],
-  "En Turnos, pulsa un día del calendario o elige «Publicar horarios». Indica el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.": [
-    "In Slots, select a day on the calendar or choose Publish slots. Set the service and start time in mainland Spain. Chain up to 12 slots for up to 12 weeks. Past or overlapping slots prevent publication. Each business has one schedule.",
-    "A Torns, prem un dia del calendari o tria «Publica horaris». Indica el servei i l’hora d’inici en hora peninsular. Encadena fins a 12 torns durant fins a 12 setmanes. Si un torn se solapa o ha passat no es publica la sèrie. Cada negoci té una agenda."
-  ],
+  "En Turnos, pulsa un día o elige «Publicar horarios». Selecciona servicio, profesional si corresponde y hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si hay un conflicto, no se publica la serie.": ["In Slots, choose a day or Publish slots. Select the service, a professional if applicable and the start time in mainland Spain time. Chain up to 12 slots for up to 12 weeks. A conflict prevents the whole series from being published.", "A Torns, prem un dia o tria «Publica horaris». Indica el servei, el professional si escau i l’hora d’inici en hora peninsular. Pots encadenar fins a 12 torns durant 12 setmanes. Si hi ha conflictes, no es publica la sèrie."],
   "¿Por qué no aparece un turno?": [
     "Why is a slot missing?",
     "Per què no es veu un torn?"
@@ -946,10 +952,7 @@
     "How can I reduce no-shows?",
     "Com redueixo les absències?"
   ],
-  "En Ajustes, abre Políticas y limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.": [
-    "Under Settings, open Policies and set active and daily limits per email and the no-show threshold or review all requests. Pending requests count towards limits but only confirmed ones take places. Decide before the start.",
-    "A Ajustos, obre Polítiques i limita les reserves actives i diàries per correu i tria el llindar d’absències o revisa totes les peticions. Les pendents compten per als límits però només les confirmades ocupen plaça. Decideix abans de l’inici."
-  ],
+  "En Ajustes, abre Reservas y limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.": ["Under Settings, open Bookings and set active and daily limits per email and the no-show threshold or review all requests. Pending requests count towards limits but only confirmed ones take places. Decide before the start.", "A Ajustos, obre Reserves i limita les reserves actives i diàries per correu i tria el llindar d’absències o revisa totes les peticions. Les pendents compten per als límits però només les confirmades ocupen plaça. Decideix abans de l’inici."],
   "¿Cómo registro o corrijo la asistencia?": [
     "How do I record or correct attendance?",
     "Com registro o corregeixo l’assistència?"
@@ -1359,10 +1362,6 @@
   "Así se llena tu agenda desde un enlace": [
     "See how a booking link fills your calendar",
     "Així s’omple la teva agenda des d’un enllaç"
-  ],
-  "Elige un negocio de ejemplo, haz una reserva y comprueba cómo aparece en la agenda.": [
-    "Choose a sample business, make a booking and see it appear in the calendar.",
-    "Tria un negoci d’exemple, fes una reserva i comprova com apareix a l’agenda."
   ],
   "Entrenamiento personal": [
     "Personal training",

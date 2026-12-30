@@ -5,6 +5,7 @@ import {
   demoAvailability,
   demoBusinesses,
   demoSchedule,
+  extraSlot,
 } from "../app/lib/booking-demo";
 
 test("the public booking consumes capacity in the same schedule and cancellation releases it", () => {
@@ -61,4 +62,14 @@ test("group booking changes only the selected slot in the current visitor's demo
   assert.equal(demoAvailability(group.capacity, first, null), before);
   const cancelled = changeDemoBooking(group.capacity, booking, { type: "cancel" });
   assert.equal(demoAvailability(group.capacity, first, cancelled), before);
+});
+
+test("the business publishes a slot before it becomes bookable in the demo", () => {
+  const action = { type: "book", slotId: "published" } as const;
+  assert.equal(changeDemoBooking(1, null, action), null);
+  const booking = changeDemoBooking(1, null, action, true);
+  assert.equal(booking?.status, "confirmed");
+  assert.equal(demoAvailability(1, extraSlot, booking), 0);
+  const cancelled = changeDemoBooking(1, booking, { type: "cancel" }, true);
+  assert.equal(demoAvailability(1, extraSlot, cancelled), 1);
 });

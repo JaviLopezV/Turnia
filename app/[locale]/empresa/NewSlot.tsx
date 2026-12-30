@@ -7,7 +7,7 @@ import { useState, useTransition } from "react";
 import { useLocale } from "next-intl";
 import { agendaText } from "@/app/lib/agenda-language";
 import { publishFromCalendar } from "./actions";
-import SlotFields, { type ServiceOption } from "./SlotFields";
+import SlotFields, { SlotTime, type ServiceOption } from "./SlotFields";
 
 const errors = {
   overlap: "Hay horarios pasados o solapados. No se ha publicado ningún turno.",
@@ -80,10 +80,7 @@ export default function NewSlot({
         >
           <fieldset className="stack slotFields" disabled={pending}>
             <SlotFields services={services}>
-              <label>
-                {t("Hora de inicio · hora peninsular española")}
-                <input required type="time" name="time" />
-              </label>
+              <SlotTime />
             </SlotFields>
             {error && (
               <div role="alert" className="notice">

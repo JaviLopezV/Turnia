@@ -212,6 +212,7 @@ const messages: Record<string, string> = {
   throttle:
     "Espera al menos un minuto. Se permiten tres códigos por correo cada diez minutos.",
   mail: "No se pudo enviar el código. Inténtalo más tarde.",
+  cancelled: "Cancelación registrada. Puedes consultarla en el historial.",
   saved: "Cambio guardado. No se pudo enviar el aviso por correo.",
   denied:
     "No se pudo completar. Revisa la disponibilidad, los límites y las condiciones o contacta con el centro.",
@@ -235,6 +236,10 @@ export function Notice({ msg }: { msg?: string }) {
       className="notice"
       role="status"
       data-error={[
+        "taken",
+        "password",
+        "legal",
+        "throttle",
         "invalid",
         "denied",
         "mail",

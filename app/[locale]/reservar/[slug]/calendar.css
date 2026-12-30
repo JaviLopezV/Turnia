@@ -245,7 +245,7 @@
   color: var(--turnia-navy);
   font-size: 14px;
   min-height: 40px;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 .agenda .picker button:focus-visible {
   outline: 2px solid var(--turnia-violet);

@@ -239,7 +239,8 @@ export default async function Team({
               </Link>
               <Link href={home}>
                 <ArrowBack fontSize="small" />
-                {t("Área de clientes")}
+                <span className="fullLabel">{t("Área de clientes")}</span>
+                <span className="mobileLabel">{t("Mi cuenta")}</span>
               </Link>
             </PanelNav>
           </>

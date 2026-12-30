@@ -2,9 +2,9 @@
 
 ## Choose a service and book
 
-1. Open the business link or scan its QR code. In **Calendar**, choose a service, day and time. The calendar uses mainland Spain time.
+1. Open the business link or scan its QR code. In **Calendar**, choose a service, day and time. If you see a choice of names, pick one or leave **Any available professional** selected. The calendar uses mainland Spain time.
 2. Enter your email and request a code. Enter it in the same browser. The code expires in ten minutes and allows five attempts. Access through the business link lasts an hour. Request another code if it expires. If you have already signed into a customer account, the business can use that verified email.
-3. Check the service, price or payment method and terms. Enter your name and, for a restaurant, the number of diners. Accept the terms and submit.
+3. Check the service, price or payment method and terms. Enter your name and, for a restaurant, the number of diners. Everyone must fit in one slot. Group classes take one place per booking. Accept the terms and submit.
 4. Check **My bookings**. **Confirmed** means you have a place. A request marked **Awaiting approval** still needs the business to confirm it. You can download an upcoming confirmed booking as an .ics calendar file.
 
 ![Example calendar](capturas/pagina-reservas-en.png)
@@ -18,6 +18,8 @@
 
 ## Optional account
 
-Use the **Client area** to create an account with your verified email, view bookings from different businesses and save favourites. You can also book directly from each business link with an email code. Use the same address to see earlier bookings.
+Use the **Client area** to create an account with your verified email, view bookings from different businesses and save favourites. You can also book directly from each business link with an email code. Use the same address to see earlier bookings. Open **My bookings** and select **Manage** to open the appointment at the business. Check cancellations in **History**.
+
+If a business invites you to its team, sign in with the invited email and accept in **Professional area** (**Team** on mobile). If you work at several businesses, select the correct schedule before managing a slot.
 
 ![My bookings](capturas/mis-reservas-en.png)

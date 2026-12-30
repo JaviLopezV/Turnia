@@ -77,20 +77,25 @@ export const demoSchedule = [
   { id: "afternoon", day: 2, service: 0, clients: ["Luz M.", "Leo D."] },
 ] as const;
 
+export const extraSlot = {
+  id: "published",
+  day: 3,
+  service: 0,
+  clients: [],
+} as const;
+type DemoSlot = (typeof demoSchedule)[number] | typeof extraSlot;
+
 export type DemoBooking = { slotId: string; status: "confirmed" | "cancelled" };
 export type DemoAction = { type: "book"; slotId: string } | { type: "cancel" };
 
-export function demoClients(
-  capacity: number,
-  slot: (typeof demoSchedule)[number],
-) {
+export function demoClients(capacity: number, slot: DemoSlot) {
   if (capacity === 1 && slot.id === "afternoon") return [];
   return slot.clients.slice(0, capacity);
 }
 
 export function demoAvailability(
   capacity: number,
-  slot: (typeof demoSchedule)[number],
+  slot: DemoSlot,
   booking: DemoBooking | null,
 ) {
   const reserved = demoClients(capacity, slot).length;
@@ -104,6 +109,7 @@ export function changeDemoBooking(
   capacity: number,
   booking: DemoBooking | null,
   action: DemoAction,
+  published = false,
 ): DemoBooking | null {
   if (action.type === "cancel") {
     return booking?.status === "confirmed"
@@ -111,7 +117,10 @@ export function changeDemoBooking(
       : booking;
   }
   if (booking?.status === "confirmed") return booking;
-  const slot = demoSchedule.find(({ id }) => id === action.slotId);
+  const slot =
+    published && action.slotId === extraSlot.id
+      ? extraSlot
+      : demoSchedule.find(({ id }) => id === action.slotId);
   if (!slot || demoAvailability(capacity, slot, booking) < 1) return booking;
   return { slotId: slot.id, status: "confirmed" };
 }

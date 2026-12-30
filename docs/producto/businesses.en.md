@@ -11,9 +11,9 @@ Publish appointments or classes and share a link so customers can choose a time.
 
 ## 2. Add services and publish times
 
-1. In **Services and prices**, open the new service form. Enter the public name and duration. Use one spot for an individual appointment and set the capacity for a group class. For restaurants, capacity counts diners.
+1. In **Settings → Services**, open the new service form. Enter the public name and duration. Use one spot for an individual appointment and set the capacity for a group class. For restaurants, capacity counts diners.
 2. Choose how customers pay. On-site payment, bank transfer and Bizum display a euro amount per spot. Passes and memberships display their applicable condition. Select **Free** for a service without a charge.
-3. In **Schedule**, choose the service and first time in mainland Spain time. You can publish up to 12 consecutive slots per batch and repeat them for up to 12 weeks. Your business uses a single calendar, so slots must fit without overlapping. If a clock change makes the first time ambiguous, choose another time.
+3. In **Slots → Publish slots**, choose the service and first time in mainland Spain time. You can publish up to 12 consecutive slots per batch and repeat them for up to 12 weeks. If you work alone, publish directly without setting up a team. If a clock change makes the first time ambiguous, choose another time.
 4. From **Slots**, close or reopen availability. Closing a slot preserves existing bookings. Close a slot before deleting it and make sure it has no booking history.
 5. Open the public link in a private window to see what a customer sees. The owner view includes management controls.
 
@@ -21,7 +21,7 @@ Publish appointments or classes and share a link so customers can choose a time.
 
 ## 3. Set your booking rules
 
-Under **Policies**, open the limits and cancellations settings. Set the maximum active (1 to 50) and daily (1 to 20) bookings per email, booking lead time and cancellation notice (0 to 168 hours). Tick the acknowledgement and save your policies. Add terms about payments, changes or refunds. You can review every request or let eligible bookings confirm automatically, with manual review after your no-show threshold.
+Under **Settings → Bookings**, open the limits and cancellations settings. Set the maximum active (1 to 50) and daily (1 to 20) bookings per email, booking lead time and cancellation notice (0 to 168 hours). Tick the acknowledgement and save your policies. Add terms about payments, changes or refunds. You can review every request or let eligible bookings confirm automatically, with manual review after your no-show threshold.
 
 Pending requests count toward customer limits and occupy a place once approved. Review them before the slot starts. If the slot fills or closes, follow up with the customer. A cancellation before the appointment can be recorded as late. The notice period saved with the original booking determines its classification.
 
@@ -31,19 +31,26 @@ Pending requests count toward customer limits and occupy a place once approved. 
 - Collect payments using your own payment methods. Use the payment or balance validation action to record that you checked it. Manage refunds, passes and memberships outside the calendar.
 - After a slot ends, open **History** to mark attendance or a no-show. You can correct an attendance status. Use the customer controls to block or unblock future bookings from that email at your business.
 - Use **Reports** to review a period and export the CSV. Metrics use retained booking records. Restaurant reports distinguish bookings from diners.
-- See recent activity under **Policies**. Customers can download upcoming confirmed appointments as calendar files. They should check BookMyHour for any later changes.
+- See recent activity under **Settings → Bookings**. Customers can download upcoming confirmed appointments as calendar files. They should check BookMyHour for any later changes.
 
 ![A confirmed booking in Slots](capturas/panel-reserva-en.png)
 
-## 5. Share your link and check notifications
+## 5. Work with a team
+
+1. Go to **Team → Invite employee**. Enter their name and email, choose **Employee** or **Manager** and check their permissions and services. Viewing other people’s slots and managing them are separate permissions.
+2. Invitations expire after 72 hours. Invitees sign in with a client account using the same email and accept in **Professional area** (**Team** on mobile). People working at several businesses can switch schedules. You can resend a pending invitation or deactivate access.
+3. Select a professional when publishing or open a future slot in **Slots** to reassign it. Different people can work at the same time. Unassigned slots block that time for everyone. One person cannot have overlapping slots, even across businesses.
+4. To let customers choose, enable names in **Settings → Bookings**. Use **Team → Activity history** to filter by person, action and date.
+
+## 6. Share your link and check notifications
 
 Open **Share** to copy your public link, open a prepared WhatsApp message or download a QR code. You can also add the link to emails, your website and social profiles. Use it in your Google Business Profile if the profile supports booking links.
 
-Sample WhatsApp reply: “Hi! Here are our available times. Pick the one that works for you: [your link]”.
+Try “Hi! Here are our available times. Pick the one that works for you” and paste the link below.
 
 Customers verify their email before booking. Booking emails depend on the booking state and email delivery. If enabled, reminders apply to confirmed bookings created more than an hour ago and starting within 24 hours. If a customer misses an email, check the booking status before creating a replacement.
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 - **A time is missing.** Check that it is published, open, has spare capacity and satisfies the minimum notice. Check the dashboard for agreement or suspension notices.
 - **An email code did not arrive.** Verify the address and check spam. Use the resend option. Keep the browser where you requested it.

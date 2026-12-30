@@ -26,10 +26,12 @@ import {
   demoClients,
   demoBusinesses,
   demoSchedule,
+  extraSlot,
   type DemoAction,
   type DemoBooking,
   type DemoBusiness,
 } from "@/app/lib/booking-demo";
+import { SlotTime } from "./empresa/SlotFields";
 import SetupPreview from "./SetupPreview";
 import styles from "./preview.module.css";
 
@@ -57,7 +59,7 @@ export default function Preview({
         <h2 id="demo-title">{t("Así se llena tu agenda desde un enlace")}</h2>
         <p>
           {t(
-            "Elige un negocio de ejemplo, haz una reserva y comprueba cómo aparece en la agenda.",
+            "Elige un negocio. Puedes publicar un turno como negocio o reservar como cliente y ver la cita en la misma agenda.",
           )}
         </p>
       </div>
@@ -110,15 +112,17 @@ function Experience({
   const feedback = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"customer" | "business">("customer");
   const [booking, setBooking] = useState<DemoBooking | null>(null);
+  const [publishedTime, publish] = useState("");
   const [selection, setSelection] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [setupKey, setSetupKey] = useState(0);
   const [guided, setGuided] = useState(false);
   const [visited, setVisited] = useState(false);
   const confirmed = booking?.status === "confirmed";
-  const slots = demoSchedule.map((slot, index) => ({
+  const schedule = publishedTime ? [...demoSchedule, extraSlot] : demoSchedule;
+  const slots = schedule.map((slot, index) => ({
     ...slot,
-    time: business.times[index],
+    time: slot.id === extraSlot.id ? publishedTime : business.times[index],
     free: demoAvailability(business.capacity, slot, booking),
   }));
   const available = slots.reduce((sum, slot) => sum + slot.free, 0);
@@ -138,7 +142,7 @@ function Experience({
   };
   function act(action: DemoAction) {
     setBooking((current) =>
-      changeDemoBooking(business.capacity, current, action),
+      changeDemoBooking(business.capacity, current, action, !!publishedTime),
     );
     setSelection("");
     if (action.type === "book") setVisited(false);
@@ -343,10 +347,43 @@ function Experience({
                     <Book />
                     {t("Actividad reciente")}
                   </h4>
-                  <p>
-                    Alex R. · {serviceName(0)} · {business.times[0]} ·{" "}
-                    {t("Confirmada")}
-                  </p>
+                  {!booking && !publishedTime && (
+                    <p>
+                      Alex R. · {serviceName(0)} · {business.times[0]} ·{" "}
+                      {t("Confirmada")}
+                    </p>
+                  )}
+                  {!publishedTime && !confirmed && (
+                    <form
+                      className={styles.publish}
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        publish(
+                          String(new FormData(event.currentTarget).get("time")),
+                        );
+                        setSelection("");
+                      }}
+                    >
+                      <h4>
+                        <Calendar />
+                        {t("Crear turno")}
+                      </h4>
+                      <strong>
+                        {serviceName(0)} ·{" "}
+                        {relative.format(extraSlot.day, "day")}
+                      </strong>
+                      <SlotTime initial="10:30" />
+                      <button type="submit" className="solid">
+                        {t("Publicar un turno")}
+                      </button>
+                    </form>
+                  )}
+                  {publishedTime && !confirmed && (
+                    <p role="status">
+                      {t("Turno publicado")} ·{" "}
+                      {relative.format(extraSlot.day, "day")} · {publishedTime}
+                    </p>
+                  )}
                 </>
               )}
               {!booking && !selectedSlot && mode === "customer" && (
@@ -433,7 +470,15 @@ function Experience({
                 <button
                   className="solid"
                   type="button"
-                  onClick={() => setMode("customer")}
+                  onClick={() => {
+                    setMode("customer");
+                    if (publishedTime) {
+                      setSelection(extraSlot.id);
+                      requestAnimationFrame(() =>
+                        confirmation.current?.focus(),
+                      );
+                    }
+                  }}
                 >
                   {t("Reservar como cliente")}
                 </button>

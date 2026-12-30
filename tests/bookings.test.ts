@@ -133,6 +133,29 @@ test(
       await assert.rejects(() => resolve(), /ACCOUNT_INACTIVE/);
       await assert.rejects(() => resolve("unknown"), /ACCOUNT_INACTIVE/);
     });
+    await t.test("concurrent customer code requests respect the four-code limit per email", async () => {
+      const { storeCustomerCode, digestCode } = await import("../app/lib/customer");
+      const email = "customer-code@example.invalid";
+      const issue = (id: string, address = email) =>
+        storeCustomerCode({
+          id,
+          email: address,
+          purpose: "signup",
+          digest: digestCode(id, "123456"),
+          expires: new Date(Date.now() + 600000),
+        });
+      const results = await Promise.all(
+        Array.from({ length: 8 }, (_, i) => issue("demo-code-" + i)),
+      );
+      assert.equal(results.filter(Boolean).length, 4);
+      assert.equal(await prisma.customerCode.count({ where: { email } }), 4);
+      assert.ok(await issue("other-code", "other-code@example.invalid"));
+      await prisma.customerCode.updateMany({
+        where: { email },
+        data: { expires: new Date(0) },
+      });
+      assert.ok(await issue("fresh-code"));
+    });
     await t.test("restaurant bookings reserve and release seats by party size", async () => {
       const { book, change, hash } = await import("../app/lib/protection");
       const { evidence } = await import("../app/lib/legal");
@@ -247,7 +270,10 @@ test(
       await prisma.business.update({ where: { id: business.id }, data: { sector: "Yoga" } });
       await change(business.id, competing!.id, "CANCELED");
       assert.equal(await reserve(other, 2), null);
-      assert.equal((await reserve(other))?.partySize, 1);
+      const third = await reserve(other);
+      assert.equal(third?.partySize, 1);
+      await change(business.id, third!.id, "CANCELED", other);
+      assert.equal(await reserve(other), null, "three bookings per slot per hour, including cancellations");
     });
     await t.test(
       "privacy exports, scoped replies, restriction and destruction",

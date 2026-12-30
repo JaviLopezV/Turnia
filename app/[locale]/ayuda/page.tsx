@@ -20,7 +20,15 @@ const businesses = [
   ],
   [
     "¿Cómo publico horarios?",
-    "En Turnos, pulsa un día del calendario o elige «Publicar horarios». Indica el servicio y la hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si alguno se solapa o ya ha pasado, no se publica la serie. Solo hay una agenda por negocio.",
+    "En Turnos, pulsa un día o elige «Publicar horarios». Selecciona servicio, profesional si corresponde y hora de inicio en hora peninsular española. Puedes encadenar hasta 12 turnos y repetirlos hasta 12 semanas. Si hay un conflicto, no se publica la serie.",
+  ],
+  [
+    "¿Necesito configurar un equipo?",
+    "Si trabajas por tu cuenta, publica directamente. En Equipo puedes invitar a un empleado o encargado, elegir sus permisos y servicios y consultar el historial de actividad. La invitación se acepta con una cuenta de cliente del mismo correo en Área profesional o Equipo en móvil. Si perteneces a varios negocios, selecciona el que quieras gestionar.",
+  ],
+  [
+    "¿Puedo publicar turnos simultáneos?",
+    "Asigna cada turno a un profesional distinto. Un turno sin asignar ocupa la franja para todo el negocio. Una persona no puede tener turnos solapados, incluso en negocios distintos. En Ajustes → Reservas puedes mostrar los nombres para que el cliente elija.",
   ],
   [
     "¿Por qué no aparece un turno?",
@@ -32,7 +40,7 @@ const businesses = [
   ],
   [
     "¿Cómo reduzco las ausencias?",
-    "En Ajustes, abre Políticas y limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.",
+    "En Ajustes, abre Reservas y limita las reservas activas y diarias por correo. Elige cuántas ausencias activan la revisión manual o revisa todas las solicitudes. Las pendientes cuentan para los límites, pero solo las confirmadas ocupan plaza. Aprueba o rechaza antes del inicio.",
   ],
   [
     "¿Cómo registro o corrijo la asistencia?",
@@ -47,6 +55,14 @@ const clients = [
   [
     "¿Dónde reservo?",
     "Pide al centro su enlace. No necesitas una cuenta de empresa. Abre el enlace y verifica tu correo. El acceso dura una hora y solo sirve en ese centro. Las horas corresponden a la España peninsular.",
+  ],
+  [
+    "¿Puedo elegir profesional o reservar para varias personas?",
+    "Si el negocio muestra los nombres, selecciona un profesional o deja «Cualquier profesional disponible». En restaurantes, indica los comensales antes de confirmar. Todos deben caber en el mismo turno. En una clase grupal reservas una plaza.",
+  ],
+  [
+    "¿Dónde veo las citas con mi cuenta?",
+    "En Área de clientes, abre Mis reservas y pulsa Gestionar. Verás las citas de los negocios donde reservaste con ese correo, incluso como invitado. Puedes guardar un negocio en Favoritos y volver a reservar desde allí.",
   ],
   [
     "¿Y si no recibo el código?",
@@ -108,9 +124,12 @@ export default function Help() {
               </Link>
             </div>
           ) : (
-            <Link href={`/${locale}/legal/terms-and-conditions`}>
-              {t("Consultar condiciones de reserva →")}
-            </Link>
+            <div className="row">
+              <Link href={`/${locale}/cliente`}>{t("Área de clientes")}</Link>
+              <Link href={`/${locale}/legal/terms-and-conditions`}>
+                {t("Consultar condiciones de reserva →")}
+              </Link>
+            </div>
           )}
         </section>
       ))}
