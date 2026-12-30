@@ -197,6 +197,7 @@ export async function closeEmptyBusiness(
     await tx.guestBlock.deleteMany({ where });
     await tx.customerFavorite.deleteMany({ where });
     await tx.slot.deleteMany({ where });
+    await tx.teamMember.deleteMany({ where });
     await tx.service.deleteMany({ where });
     await tx.agendaEvent.deleteMany({
       where: { businessId: id, action: { not: "RETENTION" } },

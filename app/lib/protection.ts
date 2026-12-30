@@ -1,3 +1,4 @@
+import { operations, canManageSlot } from "./team-rights";
 import { currentAcceptance } from "./legal";
 import { allowedBusiness, isRestaurant, nonMedical } from "./sectors";
 import { prisma } from "./prisma";
@@ -24,7 +25,9 @@ export function currentReservations(now: Date): Prisma.ReservationWhereInput {
 }
 
 export function reservationLabel(state: string, start: Date, now: Date) {
-  return state === "REQUESTED" && start <= now ? "Solicitud vencida" : labels[state];
+  return state === "REQUESTED" && start <= now
+    ? "Solicitud vencida"
+    : labels[state];
 }
 
 export const labels: Record<string, string> = {
@@ -191,6 +194,7 @@ export async function book(
   revision: number,
   locale = "es",
   partySize = 1,
+  professional?: string,
 ) {
   if (!Number.isSafeInteger(partySize) || partySize < 1) return null;
   return prisma.$transaction(async (tx) => {
@@ -216,35 +220,58 @@ export async function book(
       }))
     )
       return null;
-    await tx.$queryRaw`SELECT id FROM "Slot" WHERE id=${id} AND "businessId"=${businessId} FOR UPDATE`;
+    const any = professional === "any";
+    if (professional && !any && !b.showProfessionals) return null;
+    // Lock equivalent slots in deterministic order before checking their capacity.
+    const candidates = await tx.$queryRaw<{ id: string }[]>`
+      SELECT s.id FROM "Slot" anchor JOIN "Slot" s
+      ON s."businessId"=anchor."businessId" AND s."serviceId"=anchor."serviceId"
+        AND s.start=anchor.start AND s.end=anchor.end
+      WHERE anchor.id=${id} AND anchor."businessId"=${businessId}
+        AND (${any} OR s.id=anchor.id)
+      ORDER BY s.id FOR UPDATE OF s`;
     const now = new Date();
-    const s = await tx.slot.findFirst({
+    const available = await tx.slot.findMany({
       where: {
-        id,
         businessId,
+        id: { in: candidates.map((c) => c.id) },
         open: true,
+        ...(professional && !any ? { memberId: professional } : {}),
+        OR: [
+          { memberId: null },
+          { member: { enabled: true, customerId: { not: null } } },
+        ],
         start: { gt: new Date(+now + b.leadHours * hour) },
       },
       include: {
         service: true,
-        reservations: { where: { state: { in: active } } },
+        reservations: {
+          where: { state: { in: active } },
+          select: { state: true, partySize: true },
+        },
       },
+      orderBy: { id: "asc" },
     });
-    if (
-      !s ||
-      !nonMedical(s.service.title) ||
-      s.reservations.length >= s.service.capacity * 3
-    )
-      return null;
-    const occupied = s.reservations.reduce(
-      (sum, r) => sum + (r.state === "CONFIRMED" ? r.partySize : 0),
-      0,
-    );
-    if (occupied + partySize > s.service.capacity) return null;
+    const fits = (slot: (typeof available)[number]) =>
+      slot.reservations.length < slot.service.capacity * 3 &&
+      slot.reservations.reduce(
+        (sum, r) => sum + (r.state === "CONFIRMED" ? r.partySize : 0),
+        0,
+      ) +
+        partySize <=
+        slot.service.capacity;
+    const s =
+      available.find((slot) => slot.id === id && fits(slot)) ??
+      available.find(fits);
+    if (!s || !nonMedical(s.service.title)) return null;
     // Count repeated cancellations too, so one verified address cannot churn the same slot.
     if (
       (await tx.reservation.count({
-        where: { email, slotId: id, createdAt: { gt: new Date(+now - hour) } },
+        where: {
+          email,
+          slotId: s.id,
+          createdAt: { gt: new Date(+now - hour) },
+        },
       })) >= 3
     )
       return null;
@@ -286,7 +313,7 @@ export async function book(
     ].join(" · ");
     const r = await tx.reservation.create({
       data: {
-        slotId: id,
+        slotId: s.id,
         name,
         email,
         partySize,
@@ -306,6 +333,7 @@ export async function change(
   id: string,
   action: string,
   session?: string,
+  staffSessionId?: string,
 ) {
   return prisma.$transaction(async (tx) => {
     await lock(tx, businessId);
@@ -326,6 +354,27 @@ export async function change(
     });
     if (!r) return null;
     const s = r.slot;
+    let actor = session === undefined ? "Empresa" : "Cliente";
+    if (staffSessionId !== undefined) {
+      if (session !== undefined || !Object.hasOwn(operations, action))
+        return null;
+      const member = await tx.teamMember.findFirst({
+        where: {
+          businessId,
+          enabled: true,
+          business: { suspendedAt: null },
+          customer: {
+            sessions: {
+              some: { id: staffSessionId, expires: { gt: new Date() } },
+            },
+          },
+          permissions: { has: operations[action as keyof typeof operations] },
+        },
+        select: { id: true, permissions: true },
+      });
+      if (!member || !canManageSlot(member, s.memberId)) return null;
+      actor = member.id;
+    }
     const now = Date.now();
     const email = r.email;
     if (
@@ -346,13 +395,13 @@ export async function change(
             update: {},
           });
         else await tx.guestBlock.deleteMany({ where: { businessId, email } });
-        await audit(tx, businessId, action, email, id);
+        await audit(tx, businessId, action, r.state, id, actor);
         return r;
       }
       case "PAID":
       case "UNPAID": {
         if (!["CONFIRMED", "ABSENT", "ATTENDED"].includes(r.state)) return null;
-        await audit(tx, businessId, action, email, id);
+        await audit(tx, businessId, action, r.state, id, actor);
         return tx.reservation.update({
           where: { id },
           data: { paid: action === "PAID" },
@@ -369,7 +418,11 @@ export async function change(
         break;
       case "CONFIRMED": {
         const business = await tx.business.findFirst({
-          where: { id: businessId, suspendedAt: null, acceptances: currentAcceptance },
+          where: {
+            id: businessId,
+            suspendedAt: null,
+            acceptances: currentAcceptance,
+          },
         });
         if (
           !business ||
@@ -406,14 +459,7 @@ export async function change(
       default:
         return null;
     }
-    await audit(
-      tx,
-      businessId,
-      state,
-      r.state,
-      id,
-      session === undefined ? "Empresa" : "Cliente",
-    );
+    await audit(tx, businessId, state, r.state, id, actor);
     return tx.reservation.update({ where: { id }, data: { state } });
   });
 }

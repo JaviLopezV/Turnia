@@ -25,7 +25,7 @@ const pending = z.discriminatedUnion("purpose", [
 ]);
 type Payload = z.infer<typeof pending>;
 export type Purpose = Payload["purpose"];
-const mac = (nonce: string, code: string) =>
+export const businessCodeMac = (nonce: string, code: string) =>
   createHmac("sha256", nonce).update(code).digest("hex");
 export async function pendingCode(nonce: string, purpose: Purpose) {
   if (!nonce) return null;
@@ -48,6 +48,19 @@ export async function pendingCode(nonce: string, purpose: Purpose) {
 }
 
 export async function issueCode(email: string, payload: Payload) {
+  return createCode(email, payload);
+}
+export type TransferPayload = {
+  purpose: "transfer";
+  businessId: string;
+  memberId: string;
+  customerId: string;
+  binding: string;
+};
+export async function createCode(
+  email: string,
+  payload: Payload | TransferPayload,
+) {
   const nonce = randomBytes(32).toString("hex");
   const code = randomInt(100000, 1000000).toString();
   const purpose = payload.purpose;
@@ -69,7 +82,7 @@ export async function issueCode(email: string, payload: Payload) {
         email,
         purpose,
         payload,
-        codeHash: mac(nonce, code),
+        codeHash: businessCodeMac(nonce, code),
         expires: new Date(now + 600000),
       },
     });
@@ -98,7 +111,7 @@ export async function redeemCode(
     });
     if (!attempted.count) return null;
     const row = await tx.businessCode.findFirst({
-      where: { id, codeHash: mac(nonce, code) },
+      where: { id, codeHash: businessCodeMac(nonce, code) },
     });
     if (!row) return null;
     const parsed = pending.safeParse(row.payload);

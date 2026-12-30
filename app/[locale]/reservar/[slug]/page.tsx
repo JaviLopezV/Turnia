@@ -42,7 +42,7 @@ type Props = {
   params: Promise<{ locale: string; slug: string }>;
   searchParams: Promise<{
     msg?: string;
-    slot?: string;
+    slot?: string;professional?:string;
     preview?: string;
     tab?: string;
   }>;
@@ -65,7 +65,7 @@ const findAgenda = cache(async (slug: string) =>
       revision: true,
       review: true,
       reviewAfter: true,
-      suspendedAt: true,
+      suspendedAt: true,showProfessionals:true,
       acceptances: { where: currentAcceptance.some, select: { id: true } },
     },
   }),
@@ -102,7 +102,7 @@ export default async function Agenda({ params, searchParams }: Props) {
   const locale = await getLocale();
   const t = agendaText(locale);
   const { slug } = await params;
-  const { msg, slot, preview, tab } = await searchParams;
+  const { msg, slot, preview, tab,professional } = await searchParams;
   const b = await findAgenda(slug);
   if (!b?.name) notFound();
   const restaurant = isRestaurant(b.sector);
@@ -133,10 +133,10 @@ export default async function Agenda({ params, searchParams }: Props) {
       businessId,
       ...(managing
         ? { end: { gte: now } }
-        : { open: true, start: { gt: new Date(+now + b.leadHours * hour) } }),
+        : {OR:[{memberId:null},{member:{enabled:true,customerId:{not:null}}}], open: true, start: { gt: new Date(+now + b.leadHours * hour) } }),
     },
     include: {
-      service: true,
+      member:{select:{name:true}},service: true,
       reservations: {
         where: { state: "CONFIRMED" },
         select: { partySize: true },
@@ -346,6 +346,7 @@ export default async function Agenda({ params, searchParams }: Props) {
         verified={!!user}
         customerName={me?.name}
         preference={me?.calendarView}
+        initialProfessional={typeof professional==="string"?professional:undefined}
         initial={
           tab === "reservas" && mine.some((r) => r.slotId === slot)
             ? undefined
@@ -357,6 +358,8 @@ export default async function Agenda({ params, searchParams }: Props) {
         slots={available.map((s) => ({
           id: s.id,
           service: s.serviceId,
+          instant:s.start.toISOString(),
+          professional:(b.showProfessionals||managing)&&s.member&&s.memberId?{id:s.memberId,name:s.member.name}:null,
           title: s.service.title,
           capacity: s.service.capacity,
           minutes: s.service.minutes,

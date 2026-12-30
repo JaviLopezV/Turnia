@@ -20,10 +20,11 @@ import { audit, change, lock, rules } from "@/app/lib/protection";
 import { issueCode, pendingCode, redeemCode } from "@/app/lib/business-codes";
 import { mail, notifyReservation } from "@/app/lib/guest-mail";
 import { profile } from "@/app/lib/business-profile";
-import { publish, methods } from "@/app/lib/agenda";
+import {parseService} from "@/app/lib/services";
+import { publishSlots } from "@/app/lib/agenda";
 
 import { getLocale } from "next-intl/server";
-const label = z.string().trim().min(2).max(90);
+
 const email = z.string().trim().email().max(254).toLowerCase();
 const slug = z
   .string()
@@ -250,22 +251,6 @@ export async function confirmAccount(form: FormData) {
   redirect(panel + "?msg=activated");
 }
 
-async function publishSlots(businessId: string, form: FormData) {
-  const parsed = z
-    .object({
-      id: z.string().min(1),
-      local: z.iso
-        .datetime({ local: true, precision: -1 })
-        .refine((v) => v.length === 16),
-      weeks: z.coerce.number().int().min(1).max(12),
-      count: z.coerce.number().int().min(1).max(12),
-    })
-    .safeParse(Object.fromEntries(form));
-  if (!parsed.success) return "invalid";
-  const { id, local, weeks, count } = parsed.data;
-  return publish(businessId, id, local, weeks, count);
-}
-
 export async function publishFromCalendar(form: FormData) {
   const b = await owner();
   if (!b) redirect((await paths()).panel + "/acceso");
@@ -336,26 +321,9 @@ export async function manage(form: FormData) {
       break;
     }
     case "service": {
-      const p = z
-        .object({
-          title: label.refine(nonMedical),
-          minutes: z.coerce.number().int().min(5).max(480),
-          capacity: z.coerce.number().int().min(1).max(500),
-          payment: z.enum(methods),
-          amount: z.string().regex(/^\d{1,6}(\.\d{1,2})?$/),
-        })
-        .safeParse(data);
-      if (!p.success) redirect(invalid);
-      const { amount, ...service } = p.data;
-      const cents = ["Gratis", "Bono", "Cuota"].includes(service.payment)
-        ? 0
-        : Math.round(Number(amount) * 100);
-      if (
-        !cents &&
-        ["En el centro", "Transferencia", "Bizum"].includes(service.payment)
-      )
-        redirect(invalid);
-      await prisma.service.create({ data: { businessId, ...service, cents } });
+      const service=parseService(data);
+      if(!service)redirect(invalid);
+      await prisma.service.create({data:{businessId,...service}});
       break;
     }
     case "publish": {

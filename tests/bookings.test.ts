@@ -59,10 +59,23 @@ test(
     INSERT INTO "Booking" (id,"sessionId","userId") VALUES ('legacy','legacy','legacy');`);
     for (const name of migrations.slice(
       migrations.indexOf("20260906120000_typed_booking_credits"),
-    ))
+    )) {
+      if (name === "20261230080000_team") {
+        await client.query(`
+          INSERT INTO "Business" (id,slug,name,sector,contact,email,password,"sessionHash",expires,"maxActive")
+            VALUES ('prior','prior','Prior','Restaurante','Office','prior@example.invalid','prior-password','prior-session',now()+interval '1 day',8);
+          INSERT INTO "Service" (id,"businessId",title,minutes,capacity,cents,payment)
+            VALUES ('prior-service','prior','Cena',60,6,0,'Gratis');
+          INSERT INTO "Slot" (id,"businessId","serviceId",start,"end")
+            VALUES ('prior-slot','prior','prior-service','2091-02-01 10:00','2091-02-01 11:00');
+          INSERT INTO "Reservation" (id,"slotId",name,email,paid,"partySize",locale)
+            VALUES ('prior-reservation','prior-slot','Guest','guest@prior.invalid',true,3,'ca');
+        `);
+      }
       await client.query(
         await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"),
       );
+    }
     const { prisma } = await import("../app/lib/prisma");
     const { db } = await import("../app/lib/db");
     const { reserveClass, cancelReservation, updateBookableClass } =
@@ -70,6 +83,30 @@ test(
     t.after(async () => {
       await prisma.$disconnect();
       await db.end();
+    });
+    await t.test("existing owner, assigned capacity and reservation survive team migrations", async () => {
+      const business = await prisma.business.findUniqueOrThrow({
+        where: { id: "prior" },
+        include: { team: true, slots: { include: { service: true, reservations: true } } },
+      });
+      assert.equal(business.sessionHash, "prior-session");
+      assert.ok(business.expires && business.expires > new Date());
+      assert.equal(business.email, "prior@example.invalid");
+      assert.equal(business.password, "prior-password");
+      assert.equal(business.showProfessionals, false);
+      assert.equal(business.maxActive, 8);
+      assert.equal(business.team.length, 0);
+      assert.equal(business.slots.length, 1);
+      const [slot] = business.slots;
+      assert.equal(slot.memberId, null);
+      assert.equal(slot.service.capacity, 6);
+      assert.equal(slot.reservations.length, 1);
+      const [reservation] = slot.reservations;
+      assert.equal(reservation.id, "prior-reservation");
+      assert.equal(reservation.partySize, 3);
+      assert.equal(reservation.paid, true);
+      assert.equal(reservation.locale, "ca");
+      assert.equal(reservation.state, "CONFIRMED");
     });
     await t.test("legacy sessions use the current role and reject inactive accounts", async () => {
       const { authOptions } = await import("../app/lib/auth");
@@ -1225,6 +1262,610 @@ test(
       });
       assert.deepEqual(events.map(event => event.action).sort(), ["BUSINESS_REACTIVATED", "BUSINESS_SUSPENDED"]);
     });
+    const { sectors, isRestaurant } = await import("../app/lib/sectors");
+    for (const [index, option] of sectors.entries()) {
+      const sector = option === "Otro" ? "Estudio de danza" : option;
+      await t.test(
+        "independent booking and cancellation without staff: " + sector,
+        async () => {
+          const { publish } = await import("../app/lib/agenda");
+          const { evidence } = await import("../app/lib/legal");
+          const { book, change, hash } = await import("../app/lib/protection");
+          const slug = "independent-" + index;
+          const business = await prisma.business.create({
+            data: {
+              slug,
+              name: "Studio",
+              sector,
+              email: slug + "@example.invalid",
+              contact: "Office",
+              password: "test",
+            },
+          });
+          const businessId = business.id;
+          await prisma.legalAcceptance.create({
+            data: { businessId, ...evidence("es", business.email, business) },
+          });
+          const size = isRestaurant(sector) ? 4 : 1;
+          const service = await prisma.service.create({
+            data: {
+              businessId,
+              title: "Servicio",
+              minutes: 60,
+              cents: 0,
+              capacity: size,
+              payment: "Gratis",
+            },
+          });
+          assert.equal(
+            await publish(businessId, service.id, "2092-05-01T10:00", 1, 1),
+            "ok",
+          );
+          const slot = await prisma.slot.findFirstOrThrow({
+            where: { businessId },
+          });
+          assert.equal(slot.memberId, null);
+          const sessions = [slug + "-a", slug + "-b"];
+          await prisma.guestAccess.createMany({
+            data: sessions.map((session) => ({
+              email: session + "@example.invalid",
+              businessId,
+              sessionHash: hash(session),
+              expires: new Date(Date.now() + 3600000),
+            })),
+          });
+          const reserve = (i: number) =>
+            book(
+              businessId,
+              sessions[i],
+              slot.id,
+              "Test",
+              business.revision,
+              ["ca", "es", "en"][index % 3],
+              size,
+              "any",
+            );
+          const first = await reserve(0);
+          assert.ok(first);
+          assert.equal(first.partySize, size);
+          assert.equal(await reserve(1), null);
+          assert.equal(
+            (await change(businessId, first.id, "CANCELED", sessions[0]))
+              ?.state,
+            "CANCELED",
+          );
+          assert.ok(await reserve(1));
+        },
+      );
+    }
+    await t.test(
+      "parallel professionals, reassignment and unassigned slots",
+      async () => {
+        const { publish } = await import("../app/lib/agenda");
+        const { administer } = await import("../app/lib/team");
+        const { evidence } = await import("../app/lib/legal");
+        const business = await prisma.business.create({
+          data: {
+            name: "Studio",
+            contact: "Test",
+            slug: "parallel",
+            sector: "Yoga",
+            email: "parallel@example.invalid",
+            password: "test",
+            sessionHash: "parallel",
+            expires: new Date(Date.now() + 3600000),
+          },
+        });
+        const businessId = business.id;
+        await prisma.legalAcceptance.create({
+          data: { businessId, ...evidence("es", business.email, business) },
+        });
+        const service = await prisma.service.create({
+          data: {
+            businessId,
+            title: "Yoga",
+            minutes: 60,
+            cents: 0,
+            capacity: 3,
+            payment: "Gratis",
+          },
+        });
+        const [a, b] = await Promise.all(
+          ["first", "second"].map(async (name) => {
+            const email = name + "@parallel.invalid";
+            const customer = await prisma.customer.create({
+              data: { name, email, password: "test" },
+            });
+            return prisma.teamMember.create({
+              data: {
+                businessId,
+                email,
+                name,
+                customerId: customer.id,
+                role: "EMPLOYEE",
+                permissions: [],
+                expires: new Date(),
+              },
+            });
+          }),
+        );
+        const create = (member?: string, time = "10:00", weeks = 1) =>
+          publish(
+            businessId,
+            service.id,
+            "2091-02-01T" + time,
+            weeks,
+            1,
+            member,
+          );
+        assert.deepEqual(await Promise.all([create(a.id), create(b.id)]), [
+          "ok",
+          "ok",
+        ]);
+        assert.equal(await create(a.id, "10:30"), "overlap");
+        assert.equal(await create(undefined, "10:30"), "overlap");
+        assert.equal(await create("unknown", "11:00"), "invalid");
+        const slot = await prisma.slot.findFirstOrThrow({
+          where: { businessId, memberId: a.id },
+        });
+        for (const target of ["", b.id])
+          assert.equal(
+            await administer("parallel", businessId, "assign", target, slot.id),
+            null,
+          );
+        assert.deepEqual(
+          (
+            await Promise.all([create(a.id, "11:00"), create(a.id, "11:00")])
+          ).sort(),
+          ["ok", "overlap"],
+        );
+        assert.equal(await create(undefined, "12:00"), "ok");
+        assert.equal(await create(b.id, "12:30"), "overlap");
+        assert.equal(await create(b.id, "14:00", 2), "ok");
+        assert.equal(await prisma.slot.count({ where: { businessId } }), 6);
+        const { book, hash } = await import("../app/lib/protection");
+        const sessions = Array.from({ length: 7 }, (_, i) => "parallel-" + i);
+        await prisma.guestAccess.createMany({
+          data: sessions.map((session) => ({
+            businessId,
+            email: session + "@example.invalid",
+            sessionHash: hash(session),
+            expires: new Date(Date.now() + 3600000),
+          })),
+        });
+        const reserve = (i: number, person: string) =>
+          book(businessId, sessions[i], slot.id, "Guest", 1, "es", 1, person);
+        assert.equal(await reserve(0, a.id), null);
+        assert.ok(
+          await administer("parallel", businessId, "visibility", "", true),
+        );
+        assert.equal(await reserve(0, b.id), null);
+        assert.equal((await reserve(0, a.id))?.slotId, slot.id);
+        const reservations = await Promise.all(
+          sessions.slice(1).map((_, i) => reserve(i + 1, "any")),
+        );
+        assert.equal(reservations.filter(Boolean).length, 5);
+        const other = await prisma.slot.findFirstOrThrow({
+          where: { businessId, memberId: b.id, start: slot.start },
+        });
+        for (const slotId of [slot.id, other.id]) {
+          assert.equal(
+            await prisma.reservation.count({ where: { slotId } }),
+            3,
+          );
+        }
+        const otherBusiness = await prisma.business.create({
+          data: {
+            name: "Second",
+            contact: "Test",
+            slug: "parallel-other",
+            sector: "Yoga",
+            email: "other@parallel.invalid",
+            password: "test",
+          },
+        });
+        await prisma.legalAcceptance.create({
+          data: {
+            businessId: otherBusiness.id,
+            ...evidence("es", otherBusiness.email, otherBusiness),
+          },
+        });
+        const secondService = await prisma.service.create({
+          data: {
+            businessId: otherBusiness.id,
+            title: "Yoga",
+            minutes: 60,
+            cents: 0,
+            capacity: 1,
+            payment: "Gratis",
+          },
+        });
+        const staff = await prisma.teamMember.create({
+          data: {
+            businessId: otherBusiness.id,
+            email: a.email,
+            name: a.name,
+            customerId: a.customerId,
+            role: "MANAGER",
+            permissions: ["all"],
+            expires: new Date(),
+          },
+        });
+        assert.equal(
+          await publish(
+            otherBusiness.id,
+            secondService.id,
+            "2091-02-01T10:30",
+            1,
+            1,
+            staff.id,
+          ),
+          "overlap",
+        );
+        assert.equal(
+          await publish(
+            otherBusiness.id,
+            secondService.id,
+            "2091-02-01T12:00",
+            1,
+            1,
+            staff.id,
+          ),
+          "ok",
+        );
+      },
+    );
+    await t.test(
+      "team invitations and slot permissions are tenant scoped and revocable",
+      async () => {
+        const { administer, acceptInvite } = await import("../app/lib/team");
+        const { change } = await import("../app/lib/protection");
+        const expires = new Date(Date.now() + 3600000);
+        const create = (slug: string) =>
+          prisma.business.create({
+            data: {
+              slug,
+              email: slug + "@example.invalid",
+              name: slug,
+              contact: "test",
+              password: "test",
+              sector: "Yoga",
+              sessionHash: slug,
+              expires,
+            },
+          });
+        const a = await create("team-a"),
+          b = await create("team-b");
+        const email = "staff@example.invalid";
+        await prisma.customer.create({
+          data: {
+            email,
+            name: "staff",
+            password: "test",
+            sessions: { create: { id: "staff", expires } },
+          },
+        });
+        const input = {
+          name: "Test",
+          email,
+          role: "EMPLOYEE",
+          permissions: ["cancel"],
+        };
+        assert.equal(await administer(a.slug, b.id, "invite", "", input), null);
+        assert.equal(
+          await administer(a.slug, a.id, "invite", "", {
+            ...input,
+            role: "OWNER",
+          }),
+          null,
+        );
+        assert.ok(await administer(a.slug, a.id, "invite", "", input));
+        const { id } = await prisma.teamMember.findFirstOrThrow({
+          where: { businessId: a.id },
+        });
+        assert.equal(await acceptInvite("staff", b.id, id), false);
+        assert.equal(await acceptInvite("wrong", a.id, id), false);
+        await prisma.teamMember.update({
+          where: { id },
+          data: { expires: new Date(0) },
+        });
+        assert.equal(await acceptInvite("staff", a.id, id), false);
+        await administer(a.slug, a.id, "resend", id, null);
+        assert.equal(await acceptInvite("staff", a.id, id), true);
+        assert.equal(await acceptInvite("staff", a.id, id), false);
+        const service = await prisma.service.create({
+          data: {
+            businessId: a.id,
+            title: "Yoga",
+            capacity: 1,
+            cents: 0,
+            minutes: 60,
+            payment: "Gratis",
+          },
+        });
+        const slot = await prisma.slot.create({
+          data: {
+            businessId: a.id,
+            serviceId: service.id,
+            start: expires,
+            end: new Date(+expires + 3600000),
+          },
+        });
+        const r = await prisma.reservation.create({
+          data: {
+            slotId: slot.id,
+            name: "Guest",
+            email: "guest@example.invalid",
+          },
+        });
+        const attempt = (action = "CANCELED") =>
+          change(a.id, r.id, action, undefined, "staff");
+        assert.equal(await attempt(), null);
+        const { setAvailability } = await import("../app/lib/team");
+        const { evidence } = await import("../app/lib/legal");
+        await prisma.legalAcceptance.create({
+          data: { businessId: a.id, ...evidence("es", a.email, a) },
+        });
+        const permit = (permissions: string[]) =>
+          administer(a.slug, a.id, "edit", id, { ...input, permissions });
+        const { publishSlots } = await import("../app/lib/agenda");
+        const form = new FormData();
+        for (const [key, value] of Object.entries({
+          id: service.id,
+          local: "2093-05-01T10:00",
+          professional: id,
+          weeks: "2",
+          count: "2",
+        }))
+          form.set(key, value);
+        assert.equal(await publishSlots(a.id, form, "staff"), "invalid");
+        await permit(["publish"]);
+        assert.equal(await publishSlots(a.id, form, "staff"), "ok");
+        assert.equal(
+          await prisma.slot.count({
+            where: { memberId: id, businessId: a.id },
+          }),
+          4,
+        );
+        form.delete("professional");
+        form.set("local", "2093-05-01T15:00");
+        assert.equal(await publishSlots(a.id, form, "staff"), "invalid");
+        await permit(["publish", "all", "others"]);
+        assert.equal(await publishSlots(a.id, form, "staff"), "ok");
+        const { createStaffService } = await import("../app/lib/services");
+        const data = {
+          title: "Yoga Flow",
+          minutes: "45",
+          capacity: "2",
+          payment: "Bizum",
+          amount: "25.50",
+        };
+        assert.equal(await createStaffService("staff", a.id, data), false);
+        await permit(["services"]);
+        assert.equal(await createStaffService("staff", b.id, data), false);
+        assert.equal(
+          await createStaffService("staff", a.id, { ...data, amount: "-1" }),
+          false,
+        );
+        assert.equal(await createStaffService("staff", a.id, data), true);
+        assert.equal(
+          (
+            await prisma.service.findFirstOrThrow({
+              where: { businessId: a.id, title: data.title },
+            })
+          ).cents,
+          2550,
+        );
+        assert.ok(await permit(["all", "cancel", "availability", "payments"]));
+        assert.equal(await attempt(), null);
+        assert.equal(await attempt("PAID"), null);
+        assert.equal(
+          await setAvailability("staff", a.id, slot.id, false),
+          false,
+        );
+        assert.ok(
+          await permit([
+            "all",
+            "others",
+            "cancel",
+            "availability",
+            "payments",
+            "blocks",
+          ]),
+        );
+        assert.equal(
+          await setAvailability("staff", a.id, slot.id, false),
+          true,
+        );
+        assert.equal(
+          await setAvailability("staff", b.id, slot.id, true),
+          false,
+        );
+        assert.equal(await setAvailability("staff", a.id, slot.id, true), true);
+        assert.equal((await attempt("PAID"))?.paid, true);
+        assert.equal((await attempt("UNPAID"))?.paid, false);
+        assert.ok(await attempt("BLOCK"));
+        assert.ok(await attempt("UNBLOCK"));
+        const events = await prisma.agendaEvent.findMany({
+          where: { reservationId: r.id },
+        });
+        assert.equal(events.length, 4);
+        assert.ok(
+          events.every((e) => e.actor === id && !e.detail.includes("@")),
+        );
+        await administer(a.slug, a.id, "edit", id, input);
+        assert.equal(
+          await administer(b.slug, b.id, "assign", id, slot.id),
+          null,
+        );
+        assert.equal(
+          await administer(a.slug, a.id, "edit", id, {
+            ...input,
+            serviceIds: ["unknown"],
+          }),
+          null,
+        );
+        assert.ok(await administer(a.slug, a.id, "assign", id, slot.id));
+        assert.equal(await attempt("PAID"), null);
+        await administer(a.slug, a.id, "disable", id, null);
+        assert.equal(await attempt(), null);
+        await administer(a.slug, a.id, "enable", id, null);
+        await administer(a.slug, a.id, "edit", id, {
+          ...input,
+          permissions: [],
+        });
+        assert.equal(await attempt(), null);
+        await administer(a.slug, a.id, "edit", id, input);
+        assert.equal((await attempt())?.state, "CANCELED");
+        assert.equal(
+          (
+            await prisma.agendaEvent.findFirstOrThrow({
+              where: { reservationId: r.id },
+            })
+          ).actor,
+          id,
+        );
+      },
+    );
+    await t.test(
+      "ownership requires current owner code and authenticated recipient",
+      async () => {
+        const {
+          startTransfer,
+          authorizeTransfer,
+          takeOwnership,
+          pendingTransfers,
+          cancelTransfer,
+        } = await import("../app/lib/ownership");
+        const { hash } = await import("../app/lib/protection");
+        const bcrypt = await import("bcryptjs");
+        const expires = new Date(Date.now() + 3600000);
+        const business = await prisma.business.create({
+          data: {
+            email: "before@transfer.invalid",
+            slug: "transfer",
+            sector: "Yoga",
+            contact: "Office",
+            name: "Transfer",
+            password: "before",
+            sessionHash: "current",
+            googleId: "previous",
+            expires,
+          },
+        });
+        const businessId = business.id;
+        const email = "after@transfer.invalid";
+        const customer = await prisma.customer.create({
+          data: {
+            email,
+            name: "New",
+            password: "test",
+            sessions: { create: { id: "recipient", expires } },
+          },
+        });
+        const member = await prisma.teamMember.create({
+          data: {
+            businessId,
+            customerId: customer.id,
+            email,
+            name: "New",
+            role: "MANAGER",
+            permissions: [],
+            expires,
+          },
+        });
+        const request = () => startTransfer(businessId, member.id, "current");
+        assert.equal(await startTransfer(businessId, member.id, "wrong"), null);
+        const expired = await request();
+        assert.ok(expired);
+        await prisma.businessCode.update({
+          where: { id: hash(expired.nonce) },
+          data: { expires: new Date(0) },
+        });
+        assert.equal(
+          await authorizeTransfer(
+            businessId,
+            member.id,
+            "current",
+            expired.nonce,
+            expired.code,
+          ),
+          false,
+        );
+        const first = await request();
+        assert.ok(first);
+        assert.equal(
+          await authorizeTransfer(
+            businessId,
+            member.id,
+            "current",
+            first.nonce,
+            "bad",
+          ),
+          false,
+        );
+        assert.equal(
+          await authorizeTransfer(
+            businessId,
+            member.id,
+            "current",
+            first.nonce,
+            first.code,
+          ),
+          true,
+        );
+        assert.equal(await cancelTransfer(businessId, "wrong"), false);
+        assert.equal(await cancelTransfer(businessId, "current"), true);
+        assert.deepEqual(await pendingTransfers(customer.id), []);
+        await prisma.businessCode.update({
+          where: { id: hash(first.nonce) },
+          data: { createdAt: new Date(0) },
+        });
+        const issued = await request();
+        assert.ok(issued);
+        const approve = () =>
+          authorizeTransfer(
+            businessId,
+            member.id,
+            "current",
+            issued.nonce,
+            issued.code,
+          );
+        assert.equal(await approve(), true);
+        assert.equal(await approve(), false);
+        const [offer] = await pendingTransfers(customer.id);
+        assert.ok(offer);
+        const accept = (session: string) =>
+          takeOwnership(
+            session,
+            businessId,
+            member.id,
+            offer.offer,
+            "local-test-credential",
+          );
+        assert.equal(await accept("wrong"), false);
+        assert.equal(
+          (
+            await prisma.business.findUniqueOrThrow({
+              where: { id: businessId },
+            })
+          ).email,
+          business.email,
+        );
+        assert.equal(await accept("recipient"), true);
+        assert.equal(await accept("recipient"), false);
+        const current = await prisma.business.findUniqueOrThrow({
+          where: { id: businessId },
+        });
+        assert.equal(current.email, email);
+        assert.equal(current.sessionHash, null);
+        assert.equal(current.googleId, null);
+        assert.equal(
+          await bcrypt.compare("local-test-credential", current.password),
+          true,
+        );
+      },
+    );
     await t.test("interval boundaries and wallet selection", () => {
       const a = { startsAt: new Date(0), endsAt: new Date(100) };
       assert.equal(

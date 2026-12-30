@@ -16,6 +16,13 @@ export async function owner() {
   if (!token) return null;
   return prisma.business.findFirst({
     where: { sessionHash: digest(token), expires: { gt: new Date() } },
-    select: { id: true, name: true, sector: true, slug: true, contact: true },
+    select: {
+      id: true,
+      name: true,
+      sector: true,
+      slug: true,
+      contact: true,
+      showProfessionals: true,
+    },
   });
 }

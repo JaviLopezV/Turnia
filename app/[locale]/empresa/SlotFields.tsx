@@ -1,8 +1,13 @@
-import type { ReactNode } from "react";
+"use client";
+import { useState, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { agendaText } from "@/app/lib/agenda-language";
 
-export type ServiceOption = { id: string; label: string };
+export type ServiceOption = {
+  id: string;
+  label: string;
+  professionals: { id: string; name: string }[];
+};
 
 export default function SlotFields({
   services,
@@ -12,11 +17,19 @@ export default function SlotFields({
   children: ReactNode;
 }) {
   const t = agendaText(useLocale());
+  const [selected, setSelected] = useState(services[0]?.id);
+  const professionals =
+    services.find((s) => s.id === selected)?.professionals ?? [];
   return (
     <>
       <label>
         {t("Servicio")}
-        <select name="id" required>
+        <select
+          name="id"
+          required
+          value={selected}
+          onChange={(event) => setSelected(event.target.value)}
+        >
           {services.map((service) => (
             <option key={service.id} value={service.id}>
               {service.label}
@@ -24,6 +37,19 @@ export default function SlotFields({
           ))}
         </select>
       </label>
+      {professionals.length > 0 && (
+        <label>
+          {t("Profesional")}
+          <select name="professional" key={selected}>
+            <option value="">{t("Sin asignar")}</option>
+            {professionals.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {children}
       <div className="pair">
         <label>
@@ -51,7 +77,7 @@ export default function SlotFields({
       </div>
       <small>
         {t(
-          "Se repite el mismo día y a la misma hora cada semana. Una agenda admite un servicio a la vez. Si un turno ya ha pasado o se solapa, no se publica la serie.",
+          "Cada profesional puede atender un turno a la vez. Un turno sin asignar bloquea todo el horario. Si hay conflictos, no se publica la serie.",
         )}
       </small>
     </>

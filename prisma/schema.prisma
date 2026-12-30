@@ -125,6 +125,8 @@ model Booking {
 }
 
 model Business {
+  showProfessionals Boolean @default(false)
+  team TeamMember[]
   retentionDays Int?
   blockDays Int?
   favorites CustomerFavorite[]
@@ -167,6 +169,8 @@ model Service {
 }
 
 model Slot {
+  memberId String?
+  member TeamMember? @relation(fields:[businessId,memberId],references:[businessId,id],onDelete:Restrict,onUpdate:NoAction)
   id String @id @default(cuid())
   businessId String
   business Business @relation(fields:[businessId],references:[id])
@@ -176,7 +180,8 @@ model Slot {
   end DateTime
   open Boolean @default(true)
   reservations Reservation[]
-  @@unique([businessId,start])
+  @@unique([businessId,memberId,start])
+  @@index([businessId,start])
 }
 
 model Reservation {
@@ -257,6 +262,7 @@ model LegalAcceptance {
 }
 
 model Customer {
+  memberships TeamMember[]
   calendarView String @default("Semana")
   id String @id @default(cuid())
   email String @unique
@@ -322,4 +328,28 @@ model BlockedRecord {
   destroyAt DateTime
   hold Boolean @default(false)
   @@index([destroyAt])
+}
+
+enum TeamRole {
+  MANAGER
+  EMPLOYEE
+}
+
+model TeamMember {
+  serviceIds String[] @default([])
+  id String @id @default(cuid())
+  businessId String
+  business Business @relation(fields:[businessId],references:[id])
+  email String
+  name String
+  customerId String?
+  customer Customer? @relation(fields:[customerId],references:[id],onDelete:SetNull)
+  role TeamRole
+  permissions String[]
+  enabled Boolean @default(true)
+  expires DateTime
+  slots Slot[]
+  @@unique([businessId,email])
+  @@unique([businessId,id])
+  @@unique([businessId,customerId])
 }

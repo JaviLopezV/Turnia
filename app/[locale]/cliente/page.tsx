@@ -568,6 +568,7 @@ export default async function CustomerPage({
         ) : (
           <h1 className="sectionTitle">{section}</h1>
         )}
+        {start && <Link href={root + "/equipo"}>{t("Mi equipo")}</Link>}
         {notice && (
           <p role="status" className="notice">
             {notice}

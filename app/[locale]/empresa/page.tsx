@@ -1,5 +1,5 @@
 import { searchDirectory } from "./directory-actions";
-import Pricing from "./Pricing";
+import ServiceForm from "./ServiceForm";
 import Planner from "./Planner";
 import SlotFields from "./SlotFields";
 import Overview from "./Overview";
@@ -25,7 +25,7 @@ import Link from "next/link";
 import { prisma } from "@/app/lib/prisma";
 import { platform } from "@/app/lib/platform";
 import { owner } from "@/app/lib/owner";
-import { methods, price, when } from "@/app/lib/agenda";
+import { price, when } from "@/app/lib/agenda";
 import { Action, Profile, Notice } from "./ui";
 import Workspace, { DashboardHeading } from "../components/Workspace";
 import AddRounded from "@mui/icons-material/AddRounded";
@@ -56,8 +56,9 @@ export default async function Panel({
     where: { businessId },
     orderBy: { title: "asc" },
   });
+  const professionals=await prisma.teamMember.findMany({where:{businessId,enabled:true,customerId:{not:null}},select:{id:true,name:true,serviceIds:true},orderBy:{name:"asc"}});
   const serviceOptions = services.map((s) => ({
-    id: s.id,
+    id: s.id, professionals:professionals.filter(m=>!m.serviceIds.length||m.serviceIds.includes(s.id)).map(({id,name})=>({id,name})),
     label: `${s.title} · ${s.minutes} min · ${price(s, locale, restaurant)}`,
   }));
   const [policy, firstSlot] = await Promise.all([
@@ -85,7 +86,7 @@ export default async function Panel({
           businessId,
           end: history ? { lt: new Date() } : { gte: new Date() },
         },
-        include: { service: true, reservations: true },
+        include: { service: true, reservations: true,member:{select:{name:true}} },
         orderBy: { start: history ? "desc" : "asc" },
       })
     : [];
@@ -238,54 +239,7 @@ export default async function Panel({
                   <b>{price(s, locale, restaurant)}</b>
                 </div>
               ))}
-              <details open={!services.length}>
-                <summary>{t("+ Nuevo servicio")}</summary>
-                <form action={manage} className="stack">
-                  <label>
-                    {t("Nombre público")}
-                    <input
-                      name="title"
-                      required
-                      minLength={2}
-                      maxLength={90}
-                      placeholder={t("Clase de iniciación")}
-                    />
-                  </label>
-                  <div className="pair">
-                    <label>
-                      {t("Minutos")}
-                      <input
-                        name="minutes"
-                        type="number"
-                        min={5}
-                        max={480}
-                        required
-                        defaultValue={60}
-                      />
-                    </label>
-                    <label>
-                      {t(restaurant ? "Aforo por turno" : "Plazas")}
-                      <input
-                        type="number"
-                        name="capacity"
-                        min={1}
-                        max={500}
-                        required
-                        defaultValue={b.sector === "Escuela de música" ? 1 : 10}
-                      />
-                    </label>
-                  </div>
-                  <Pricing methods={methods} />
-                  <small>
-                    {t(
-                      "Para bono, cuota o gratis se ignora el precio. Los pagos y saldos se gestionan fuera de la plataforma. Para cambiar el precio, crea otro servicio. Los turnos anteriores mantienen su tarifa.",
-                    )}
-                  </small>
-                  <SubmitButton value="service">
-                    {t("Añadir servicio")}
-                  </SubmitButton>
-                </form>
-              </details>
+              <ServiceForm locale={locale} sector={b.sector} businessId={businessId} action={manage} open={!services.length}/>
             </section>
           )}
           {current === "horarios" && (
@@ -329,7 +283,7 @@ export default async function Panel({
                   history={history}
                   events={slots.map((s) => ({
                     id: s.id,
-                    title: s.service.title,
+                    title: [s.service.title,s.member?.name].filter(Boolean).join(" · "),
                     startsAt: s.start.toISOString(),
                     ...localSlot(s.start),
                     end: localSlot(s.end).time,
@@ -362,7 +316,7 @@ export default async function Panel({
                               <AccessTimeOutlined fontSize="small" />
                               {when(s.start, locale)} · {s.service.minutes} min
                             </time>
-                            <h3>{s.service.title}</h3>
+                            <h3>{[s.service.title,s.member?.name].filter(Boolean).join(" · ")}</h3>
                             <div className="slotMeta">
                               <span>
                                 <PeopleOutline fontSize="small" />

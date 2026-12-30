@@ -30,13 +30,19 @@ export async function guestAction(form: FormData) {
   const slot = data.intent === "reserve" ? data.id : data.slot;
   const selected =
     typeof slot === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(slot) ? slot : "";
+  const professional =
+    typeof data.professional === "string" &&
+    /^[a-zA-Z0-9_-]{1,128}$/.test(data.professional)
+      ? data.professional
+      : undefined;
+  const choice = professional ? "&professional=" + professional : "";
   const out = (msg: string): never =>
     redirect(
       path +
         "?msg=" +
         msg +
         (data.intent === "reserve" && msg !== "saved" ? "" : "&tab=reservas") +
-        (selected ? "&slot=" + selected : "") +
+        (selected ? "&slot=" + selected + choice : "") +
         (msg === "sent" ? "#acceso" : ""),
     );
   const jar = await cookies();
@@ -67,7 +73,7 @@ export async function guestAction(form: FormData) {
     redirect(
       path +
         "?tab=reservas" +
-        (selected ? "&slot=" + selected : "") +
+        (selected ? "&slot=" + selected + choice : "") +
         "#acceso",
     );
   }
@@ -127,7 +133,7 @@ export async function guestAction(form: FormData) {
     jar.delete(key + "-code");
     redirect(
       selected
-        ? path + "?slot=" + selected + "#confirmar"
+        ? path + "?slot=" + selected + choice + "#confirmar"
         : path + "?tab=reservas",
     );
   }
@@ -151,6 +157,7 @@ export async function guestAction(form: FormData) {
       Number(data.revision),
       locale,
       Number(size.data),
+      professional,
     );
   } else return out("fields");
   if (!r) return out("denied");
@@ -162,6 +169,6 @@ export async function guestAction(form: FormData) {
   redirect(
     path +
       "?tab=reservas" +
-      (intent === "reserve" ? "&slot=" + selected + "#reservas" : ""),
+      (intent === "reserve" ? "&slot=" + r.slotId + "#reservas" : ""),
   );
 }

@@ -73,6 +73,7 @@ export function BusinessSidebar({
             {t(title)}
           </Link>
         ))}
+        <Link href={`/${locale}/equipo?admin=1`}><PeopleOutline fontSize="small" />{t("Equipo")}</Link>
       </PanelNav>
       <nav className="bookingActions" aria-label={t("Página de reservas")}>
         <small className="railLabel">{t("Página de reservas")}</small>

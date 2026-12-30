@@ -12,6 +12,7 @@ export default async function Report(props: {
   restaurant: boolean;
   year?: string;
   month?: string;
+  staff?:{id:string;exportCsv:boolean};
 }) {
   const { businessId, locale } = props;
   const t = agendaText(locale);
@@ -72,7 +73,7 @@ export default async function Report(props: {
   ].map(t);
   const trend = t("Reservas por mes");
   const ranking = t("Servicios más reservados");
-  const csv = reportCsv([
+  const csv = (!props.staff || props.staff.exportCsv) && reportCsv([
     [t("Periodo"), t("Detalle"), ...metrics],
     [title, t("Total"), ...report.period],
     ...report.months.map((values, i) => [year, months[i], ...values]),
@@ -99,16 +100,16 @@ export default async function Report(props: {
       <section>
         <div className="row">
           <h2>{title}</h2>
-          <a
+          {csv && <a
             className="cta light"
             download={`bookmyhour-${year}${month ? "-" + month : ""}.csv`}
             href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
           >
             {t("Descargar CSV")}
-          </a>
+          </a>}
         </div>
         <form className="reportFilters" key={title}>
-          <input type="hidden" name="tab" value="informes" />
+          {props.staff?<input type="hidden" name="report" value={props.staff.id}/>:<input type="hidden" name="tab" value="informes" />}
           <label>
             {t("Año")}
             <select name="year" defaultValue={year}>

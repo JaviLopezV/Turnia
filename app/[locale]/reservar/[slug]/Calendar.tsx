@@ -22,6 +22,8 @@ type Slot = {
   title: string;
   price: string;
   service: string;
+  instant: string;
+  professional: { id: string; name: string } | null;
   capacity: number;
   minutes: number;
   free: number;
@@ -46,6 +48,7 @@ export default function Calendar({
   policy,
   revision,
   initial,
+  initialProfessional,
   today,
   children,
 }: {
@@ -61,6 +64,7 @@ export default function Calendar({
   policy: string;
   revision: number;
   initial?: string;
+  initialProfessional?: string;
   today: string;
   children: ReactNode;
 }) {
@@ -87,23 +91,63 @@ export default function Calendar({
     setBookings(true);
     requestAnimationFrame(() => document.getElementById("reservas")?.focus());
   }
-  const saved = slots.find((s) => s.id === initial);
+  const saved = slots.find(
+    (s) =>
+      s.id === initial &&
+      (!initialProfessional ||
+        initialProfessional === "any" ||
+        initialProfessional === s.professional?.id),
+  );
   const [view, setView] = useState<View>(
     views.find((v) => v === preference) ?? "Semana",
   );
   const [date, setDate] = useState(saved?.date ?? slots[0]?.date ?? today);
   const [id, pick] = useState(saved?.id);
   const [service, setService] = useState(saved?.service ?? "");
+  const [professional, setProfessional] = useState(
+    saved && initialProfessional && initialProfessional !== "any"
+      ? initialProfessional
+      : "",
+  );
+  const people = new Map(
+    slots.flatMap((s) =>
+      s.professional && (!service || s.service === service)
+        ? [[s.professional.id, s.professional.name] as const]
+        : [],
+    ),
+  );
   const [search, setSearch] = useState("");
   const [name, setName] = useState(customerName ?? "");
   const [part, setPart] = useState(0);
   const services = new Map<string, Slot>();
   for (const s of slots)
     if (!services.has(s.service)) services.set(s.service, s);
-  function matches(s: Slot, filter: string, range: number) {
-    return (!filter || s.service === filter) && (!range || band(s) === range);
+  function matches(
+    s: Slot,
+    filter: string,
+    range: number,
+    person = professional,
+  ) {
+    return (
+      (!person || s.professional?.id === person) &&
+      (!filter || s.service === filter) &&
+      (!range || band(s) === range)
+    );
   }
-  const filtered = slots.filter((s) => matches(s, service, part));
+  const options = slots.filter((s) => matches(s, service, part));
+  const grouped = new Map<string, Slot>();
+  for (const s of options) {
+    const key = s.service + ":" + s.instant;
+    const prev = grouped.get(key);
+    if (
+      !prev ||
+      s.id === id ||
+      (prev.id !== id && (s.mine || (!prev.mine && s.free > prev.free)))
+    )
+      grouped.set(key, s);
+  }
+  const filtered =
+    managing || professional ? options : Array.from(grouped.values());
   const days = new Map<string, Slot[]>();
   for (const s of filtered) {
     if (!days.has(s.date)) days.set(s.date, []);
@@ -116,10 +160,15 @@ export default function Calendar({
     setDate(day);
     pick(undefined);
   }
-  function changeFilter(filter: string, range: number) {
+  function changeFilter(
+    filter: string,
+    range: number,
+    person = filter === service ? professional : "",
+  ) {
+    setProfessional(person);
     setService(filter);
     setPart(range);
-    const options = slots.filter((s) => matches(s, filter, range));
+    const options = slots.filter((s) => matches(s, filter, range, person));
     if (options.some((slot) => slot.id === id)) return;
     choose(
       options.find((slot) => slot.date >= date)?.date ??
@@ -296,6 +345,24 @@ export default function Calendar({
               ))}
             </div>
           </div>
+          {people.size > 0 && (
+            <label>
+              {t("Profesional")}
+              <select
+                value={professional}
+                onChange={(e) => changeFilter(service, part, e.target.value)}
+              >
+                <option value="">
+                  {t("Cualquier profesional disponible")}
+                </option>
+                {Array.from(people, ([key, name]) => (
+                  <option key={key} value={key}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="filters">
             <strong>
               {service
@@ -435,7 +502,12 @@ export default function Calendar({
                           <div>
                             <strong>{s.time}</strong> · {s.minutes} min
                           </div>
-                          <span>{s.title}</span>
+                          <span>
+                            {s.title}
+                            {(professional || managing) && s.professional
+                              ? " · " + s.professional.name
+                              : ""}
+                          </span>
                           <span>{slotStatus(s)}</span>
                           <span>{s.price}</span>
                         </button>
@@ -468,6 +540,13 @@ export default function Calendar({
                 {business} · {t("Tu selección")}
               </small>
               <h2>{selected.title}</h2>
+              {selected.professional && (
+                <p>
+                  {professional || managing
+                    ? selected.professional.name
+                    : t("Cualquier profesional disponible")}
+                </p>
+              )}
               <strong>
                 {format(date)} · {selected.time}
               </strong>
@@ -485,6 +564,15 @@ export default function Calendar({
                 <p role="status">{slotStatus(selected)}</p>
               ) : !verified ? (
                 <>
+                  {["guestAccess", "guestReset"].map((form) => (
+                    <input
+                      key={form + "choice"}
+                      form={form}
+                      name="professional"
+                      type="hidden"
+                      value={professional || "any"}
+                    />
+                  ))}
                   {["guestAccess", "guestReset"].map((form) => (
                     <input
                       key={form}
@@ -508,6 +596,11 @@ export default function Calendar({
                   <form action={guestAction} className="stack">
                     <input type="hidden" name="slug" value={slug} />
                     <input type="hidden" name="id" value={selected.id} />
+                    <input
+                      type="hidden"
+                      name="professional"
+                      value={professional || "any"}
+                    />
                     <input type="hidden" name="revision" value={revision} />
                     <label>
                       {t("Nombre")}
