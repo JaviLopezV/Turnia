@@ -15,7 +15,14 @@ export async function GET(request: Request) {
     reminders(Date.now() + batchStartWindowMs),
     privacyJobs.retention().then(
       () => true,
-      () => false,
+      (error: unknown) => {
+        const code = error instanceof Error && "code" in error ? error.code : null;
+        console.error(
+          "Cron retention failed",
+          typeof code === "string" && /^P\d{4}$/.test(code) ? code : "unknown",
+        );
+        return false;
+      },
     ),
   ]);
   if (!clean)

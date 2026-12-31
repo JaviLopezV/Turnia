@@ -84,4 +84,20 @@ test("external scheduler authenticates and defers late reservations", async (t) 
     pending: 1,
   });
   assert.equal(claim.mock.callCount(), 0);
+
+  // Keep the failure visible to the scheduler without logging private details.
+  const log = t.mock.method(console, "error", () => {});
+  cleanup.mock.mockImplementation(async () => {
+    throw Object.assign(new Error("sensitive query"), { code: "P2028" });
+  });
+  const failed = await GET(request("test-only"));
+  assert.equal(failed.status, 503);
+  assert.deepEqual(await failed.json(), {
+    processed: 0,
+    failed: 0,
+    pending: 1,
+    retentionFailed: true,
+  });
+  assert.deepEqual(log.mock.calls[0].arguments, ["Cron retention failed", "P2028"]);
+  assert.equal(claim.mock.callCount(), 0);
 });

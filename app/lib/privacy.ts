@@ -96,19 +96,24 @@ export async function respond(
 }
 
 const day = 86400000;
+// A suspended database can take longer than Prisma's default 2 s to connect.
+// Only extend checkout for maintenance. Keep the transaction timeout unchanged.
+const retentionOptions = { maxWait: 8000 };
+
 export async function retention(now = new Date()) {
-  await prisma.$transaction([
-    prisma.businessCode.deleteMany({ where: { expires: { lte: now } } }),
-    prisma.customerCode.deleteMany({ where: { expires: { lte: now } } }),
-    prisma.customerSession.deleteMany({ where: { expires: { lte: now } } }),
-    prisma.guestAccess.deleteMany({
+  await prisma.$transaction(async (tx) => {
+    const expired = { where: { expires: { lte: now } } };
+    await tx.businessCode.deleteMany(expired);
+    await tx.customerCode.deleteMany(expired);
+    await tx.customerSession.deleteMany(expired);
+    await tx.guestAccess.deleteMany({
       where: { expires: { lte: new Date(+now - 3600000) } },
-    }),
-    prisma.business.updateMany({
-      where: { expires: { lte: now } },
+    });
+    await tx.business.updateMany({
+      ...expired,
       data: { expires: null, sessionHash: null },
-    }),
-  ]);
+    });
+  }, retentionOptions);
   // Pick one queue with work. Recheck under the same business lock as bookings.
   const [candidate] = await prisma.$queryRaw<{ id: string }[]>`
  SELECT b.id FROM "Business" b
@@ -153,7 +158,7 @@ export async function retention(now = new Date()) {
       });
       await tx.agendaEvent.deleteMany({ where });
       await tx.reservation.deleteMany({ where: { id: { in: ids } } });
-    });
+    }, retentionOptions);
   await prisma.$executeRaw`DELETE FROM "BlockedRecord" WHERE id IN (SELECT a.id FROM "BlockedRecord" a WHERE NOT a.hold AND a."destroyAt" <= ${now} AND NOT EXISTS (SELECT 1 FROM "PrivacyRequest" p WHERE p."recipient"=a."businessId" AND p."closedAt" IS NULL) LIMIT 50) AND NOT hold`;
 }
 

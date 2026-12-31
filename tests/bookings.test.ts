@@ -275,6 +275,21 @@ test(
       await change(business.id, third!.id, "CANCELED", other);
       assert.equal(await reserve(other), null, "three bookings per slot per hour, including cancellations");
     });
+    await t.test("retention survives a slow database checkout on the first cron run", async () => {
+      const { retention } = await import("../app/lib/privacy");
+      // Occupy the local pool longer than Prisma's default transaction maxWait.
+      const clients = await Promise.all(
+        Array.from({ length: db.options.max }, () => db.connect()),
+      );
+      const release = delay(2700).then(() => {
+        for (const connection of clients) connection.release();
+      });
+      try {
+        await retention();
+      } finally {
+        await release;
+      }
+    });
     await t.test(
       "privacy exports, scoped replies, restriction and destruction",
       async () => {
