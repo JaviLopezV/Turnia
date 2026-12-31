@@ -28,8 +28,8 @@ Para revertir la aplicación recupera el despliegue anterior compatible con el e
 El despliegue no crea tareas automáticas. Configura una sola tarea por entorno cuando dispongas de una URL HTTPS accesible desde Internet. En desarrollo local sigue funcionando instrumentation.ts.
 
 1. En [cron-job.org](https://cron-job.org/) crea una tarea llamada BookMyHour con método GET y URL `https://<dominio>/api/cron/reminders`. Usa el dominio definitivo sin redirecciones.
-2. Selecciona cada cinco minutos (`*/5 * * * *`). En las opciones avanzadas añade la cabecera `Authorization` con valor `Bearer <CRON_SECRET>`. Sustituye el marcador por el secreto del entorno, sin los signos angulares. El programador almacenará esa credencial. Nunca la incluyas en la URL. Si cambias de proveedor, rótala.
+2. Selecciona cada 15 minutos (`*/15 * * * *`) en la zona horaria Europe/Madrid. En las opciones avanzadas añade la cabecera `Authorization` con valor `Bearer <CRON_SECRET>`. Sustituye el marcador por el secreto del entorno, sin los signos angulares. El programador almacenará esa credencial. Nunca la incluyas en la URL. Si cambias de proveedor, rótala.
 3. Activa los avisos de error. Prueba primero con datos de prueba. Una ejecución autenticada puede enviar correos reales. Espera HTTP 200 con processed, failed y pending. Un 401 indica que falta autorización y un 503 indica fallos de envío.
-4. Comprueba el historial tras cinco minutos. Si desactivas el entorno, pausa también la tarea.
+4. Comprueba el historial tras la siguiente ejecución programada (minutos 00, 15, 30 y 45). Si desactivas el entorno, pausa también la tarea.
 
 Cada ejecución consulta hasta 50 reservas por orden de inicio. Durante los primeros 10 segundos puede iniciar envíos. El margen restante permite terminar el último antes del [límite de 30 segundos](https://cron-job.org/en/faq/). Si la base de datos o SMTP tardan demasiado, la petición aún puede superar ese límite. Comprueba la entrega en el buzón de destino antes de reenviar manualmente. Las reservas pendientes y los envíos fallidos se vuelven a evaluar en el siguiente ciclo mientras sigan vigentes.

@@ -25,7 +25,7 @@ En restaurantes, una reserva confirmada ocupa tantas plazas como comensales se h
 
 Las citas futuras confirmadas ofrecen **Añadir al calendario (.ics)** desde la agenda del negocio y el área de cliente. El archivo es una copia puntual con el servicio, el negocio y el horario de la cita.
 
-Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En un despliegue hay que programar la comprobación cada cinco minutos con cron-job.org. Consulta la [guía de despliegue](docs/vercel.md).
+Con el servidor de desarrollo encendido, cada cinco minutos se comprueban las reservas confirmadas creadas hace más de una hora que comienzan en las próximas 24 horas. En producción, cron-job.org comprueba las reservas cada 15 minutos. Consulta la [guía de despliegue](docs/vercel.md).
 
 ## Alcance
 
